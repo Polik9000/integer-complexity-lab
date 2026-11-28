@@ -206,3 +206,34 @@ PR #5 (the audit stays a draft and documents version 1 as it was).
 The lead merged PR #6 (checker v2). On the EXP-0004 branch, `main` was merged in; `tools/run_tablefree.sh` and
 `tests/test_exp0004_strict_checker.py` now call `check_lower.py` with the expected statement (v2 CLI), and the strict
 xfail that documented F1 became a normal test that passes. No other change; R-0007 unchanged.
+
+## 2026-11-28: EXP-0006, design of a kernel-only proof of ‖2^61 − 1‖ > 126 (Claude Code + six subagents)
+
+The lead asked for a feasible, independently challenged architecture for a kernel-only `LowerBound (2^61 - 1) 127`,
+with bounded pilots only. Record: `research/EXP-0006-kernel-only-m61/`.
+- **State verified first:** PRs #5 and #6 are merged (`main` = `44b35bf`). The table-free certificate was regenerated
+  from committed files (body SHA-256 `ba70b22d…`, third time identical) and the Lean data hash `a562ff00…f56ce2` and all
+  32 per-chunk hashes reproduced (also independently by the reproducibility reviewer).
+- **Agents:** Lean, proof audit, mathematics, performance, adversarial, reproducibility/security; neutral brief, two
+  rounds (independent proposals, then cross-challenge). Four of six independently proposed the same family.
+- **Chosen: Architecture D** — claims and primes as fixed literal tables; each entry checked against the whole table with
+  lookups guarded below its value; soundness by strong induction on the value (`ICLCert.K.kcert_sound`, kernel-checked).
+  No record order, state or checkpoints; thousands of independent `decide +kernel` pieces. A (checkpoints) rejected
+  (≥ 0.39 M live claims per boundary must be literal state); B kept only as a fallback.
+- **Pilot, kernel only:** ‖2^20−1‖ ≥ 42, ‖2^30−1‖ ≥ 63 (the single-declaration check had died here at > 11.8 GB),
+  ‖2^40−1‖ ≥ 82; axioms [propext, Classical.choice, Quot.sound]; k=20 re-checked by leanchecker, nanoda and con-leche.
+  New R-0011 (`FORMALLY VERIFIED`).
+- **Found along the way:** `Nat.log2` is not kernel-accelerated; tree recursion 7× slower than `List.all` over a
+  flattened list; per-process RSS double-counts shared .olean pages (limiter now sums PSS).
+- **Estimate for k=61 (CONJECTURE):** 18–30 CPU-h as piloted, ≈ 8–15 CPU-h with the cheap optimisations, ≤ ≈ 5 GB per
+  process, ≈ 550 MB data olean; one independent re-check of similar cost. Exact workload: 1,664,219 claims, 15.9 M product
+  splits, 161,681 Pratt records.
+- **Security:** `#print axioms` alone is bypassable/forgeable (adversarial, measured); an `OfNat Nat 127` instance in a
+  generated module swaps the statement past every checker — fixed by a pinned `Target` module importing only `Basic`
+  (implemented; swap rejected). Lake does not rebuild on changed data files read at elaboration — fixed by a size+FNV
+  guard in the loader (implemented). Our claim that a skipped assembly piece fails to type-check was **false** (proof
+  auditor): it is silently re-evaluated (still sound); linter planned.
+- **Budget:** pilots ≈ 35 CPU-min, slightly above the 30-min cheap guideline (killed/failed attempts); no k=61 kernel run.
+- **Statuses:** R-0007 and R-0010 unchanged (`COMPUTATIONALLY VERIFIED`).
+- **Next (recommended):** optimisations + generator linters, k=40 audit rehearsal (cheap); external review
+  (`external-review-package.md`); then a written k=61 plan for the lead's explicit decision.

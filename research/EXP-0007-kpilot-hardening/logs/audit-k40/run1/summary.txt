@@ -1,0 +1,68 @@
+== 0 environment
+   PASS tracked files clean
+== 1 provenance
+   PASS data/kp/K40/SHA256SUMS
+   PASS TRUSTED.sha256 (hand-written trusted sources)
+   PASS lint --regen --statement
+   PASS lakefile sets no Lean options
+== 2 clean project build state
+   PASS removed .lake/build (Mathlib binary cache in .lake/packages kept)
+== 3 build
+   [build_core] MEASURE status=ok rc=0 wall=9.8s cpu=14.7s peak_tree_pss=2488MB max_single_proc_rss=2332MB
+   PASS build K40
+   [build] MEASURE status=ok rc=0 wall=5.6s cpu=5.5s peak_tree_pss=1717MB max_single_proc_rss=1584MB ICLCert.KPilot.Gen.K40.Data
+   [build] MEASURE status=ok rc=0 wall=57.5s cpu=56.8s peak_tree_pss=1658MB max_single_proc_rss=2289MB ICLCert.KPilot.Gen.K40.M_0001
+   [build] MEASURE status=ok rc=0 wall=61.2s cpu=60.6s peak_tree_pss=2059MB max_single_proc_rss=2690MB ICLCert.KPilot.Gen.K40.M_0000
+   [build] MEASURE status=ok rc=0 wall=67.2s cpu=66.4s peak_tree_pss=1942MB max_single_proc_rss=2397MB ICLCert.KPilot.Gen.K40.M_0002
+   [build] MEASURE status=ok rc=0 wall=79.0s cpu=78.2s peak_tree_pss=2277MB max_single_proc_rss=2619MB ICLCert.KPilot.Gen.K40.M_0003
+   [build] MEASURE status=ok rc=0 wall=112.1s cpu=111.0s peak_tree_pss=2670MB max_single_proc_rss=3301MB ICLCert.KPilot.Gen.K40.M_0004
+   [build] MEASURE status=ok rc=0 wall=190.3s cpu=188.6s peak_tree_pss=3706MB max_single_proc_rss=3998MB ICLCert.KPilot.Gen.K40.M_0005
+   [build] MEASURE status=ok rc=0 wall=281.2s cpu=279.0s peak_tree_pss=4764MB max_single_proc_rss=5360MB ICLCert.KPilot.Gen.K40.M_0006
+   [build] MEASURE status=ok rc=0 wall=270.2s cpu=264.4s peak_tree_pss=4532MB max_single_proc_rss=4376MB ICLCert.KPilot.Gen.K40.M_0007
+   [build] MEASURE status=ok rc=0 wall=4.4s cpu=4.8s peak_tree_pss=2850MB max_single_proc_rss=2683MB ICLCert.KPilot.Gen.K40.Assembly
+   [build] MEASURE status=ok rc=0 wall=4.0s cpu=4.1s peak_tree_pss=2853MB max_single_proc_rss=2692MB ICLCert.KPilot.K40
+   [build_audit] MEASURE status=ok rc=0 wall=84.3s cpu=206.5s peak_tree_pss=5386MB max_single_proc_rss=3862MB
+   PASS build ICLCert.Audit.Pilot
+== 4 exact axiom whitelist, pinned types, pinned target definitions
+   [axioms] MEASURE status=ok rc=1 wall=10.8s cpu=9.8s peak_tree_pss=4865MB max_single_proc_rss=4562MB
+   FAIL AxiomCheck
+   OK   ICLCert.K.kcert_sound: axioms #[Classical.choice, Quot.sound, propext]
+   FAIL ICLCert.K.kcertF_sound: constant ICLCert.K.kcertF_sound (reachable from ICLCert.K.kcertF_sound) is not in the environment
+   OK   kp40_lb: axioms #[Classical.choice, Quot.sound, propext]
+   OK   ICLCert.Audit.finalK40: axioms #[Classical.choice, Quot.sound, propext]
+   OK   ICLCert.Audit.finalK40 : ICLCert.Audit.TargetK40 (pinned type)
+   OK   ICLCert.Audit.TargetK40 := LowerBound 1099511627775 82 (pinned target definition)
+== 5 leanchecker replay (project closure of ICLCert.Audit.Pilot)
+   [leanchecker] MEASURE status=KILLED_RSS>9500MB rc=-9 wall=96.0s cpu=1.0s peak_tree_pss=9551MB max_single_proc_rss=9411MB
+   FAIL leanchecker
+== 6 export
+   [export] MEASURE status=ok rc=0 wall=16.1s cpu=11.1s peak_tree_pss=2816MB max_single_proc_rss=2649MB
+   PASS leanexport
+   export: 37307549 bytes, 702108 lines, sha256 0149edb670fff2062ca4c5ff8066c92993a3ff80c43f3e3904b350e12b6370fa
+== 7 independent checkers on the export
+   [nanoda] MEASURE status=ok rc=0 wall=902.2s cpu=894.9s peak_tree_pss=3336MB max_single_proc_rss=2539MB
+   PASS nanoda
+       "Unable to print axioms",
+   ]
+   [conleche] MEASURE status=KILLED_RSS>9000MB rc=-9 wall=199.9s cpu=1.1s peak_tree_pss=9099MB max_single_proc_rss=8317MB
+   FAIL con-leche
+== 8 negative controls (each must be REJECTED)
+   [neg_pin] MEASURE status=ok rc=1 wall=1.9s cpu=1.5s peak_tree_pss=844MB max_single_proc_rss=796MB
+   PASS statement swap rejected: error: Type mismatch
+   root entry: 1099511627775 81 28638903918475056965287235133702667415009729202215537305730787380723327735835002447274452744844425158153633008285029023458572825611554137190492367983639063962884048497991945449574381240009749012734267387654121307129200769863333544660872188580555915267 -> raised: 1099511627775 82 28638903918475056965287235133702667415009729202215537305730787380723327735835002447274452744844425158153633008285029023458572825611554137190492367983639063962884048497991945449574381240009749012734267387654121307129200769863333544660872188580555915267
+   [neg_genuine] MEASURE status=ok rc=0 wall=3.2s cpu=2.4s peak_tree_pss=1705MB max_single_proc_rss=1575MB
+   PASS positive control: genuine root entry accepted
+   [neg_raised] MEASURE status=ok rc=1 wall=2.2s cpu=2.1s peak_tree_pss=1609MB max_single_proc_rss=1560MB
+   PASS raised root claim rejected: decide` proved that the proposition
+   [neg_stale] MEASURE status=ok rc=1 wall=2.3s cpu=2.0s peak_tree_pss=1662MB max_single_proc_rss=1534MB
+   PASS one-byte change refused: stale or modified data file
+   [neg_axbuild] MEASURE status=ok rc=0 wall=1.7s cpu=1.5s peak_tree_pss=861MB max_single_proc_rss=802MB
+   PASS axiom/pin control ICLCert.Test.NegAxiom.bad_lb rejected
+   PASS axiom/pin control ICLCert.Test.NegAxiom.sorry_lb rejected
+   PASS axiom/pin control ICLCert.Test.NegAxiom.too_few rejected
+   PASS axiom/pin control ICLCert.Test.NegAxiom.pinned_wrong rejected
+   PASS axiom/pin control ICLCert.Test.NegAxiom.too_few:=ICLCert.Audit.TargetK40 rejected
+   PASS axiom/pin control kp40_lb:=ICLCert.Audit.TargetK40 rejected
+   PASS axiom/pin control ICLCert.Audit.TargetK40=1099511627775/83 rejected
+   PASS disposable copies removed; SHA256SUMS re-verified
+== result: 3 failure(s)

@@ -1,0 +1,17 @@
+== AsmOldOK
+MEASURE status=ok rc=0 wall=3.6s cpu=3.4s peak_tree_pss=2801MB max_single_proc_rss=2674MB 
+== AsmOld
+../research/EXP-0007-kpilot-hardening/tools/neg/AsmOld.lean:6:0: error: maximum recursion depth has been reached
+MEASURE status=ok rc=1 wall=13.5s cpu=13.2s peak_tree_pss=3266MB max_single_proc_rss=3142MB 
+== AsmNewOK
+MEASURE status=ok rc=0 wall=3.1s cpu=3.0s peak_tree_pss=2802MB max_single_proc_rss=2676MB 
+== AsmNew
+../research/EXP-0007-kpilot-hardening/tools/neg/AsmNew.lean:8:96: error: Application type mismatch: The last
+MEASURE status=ok rc=1 wall=3.1s cpu=2.8s peak_tree_pss=2970MB max_single_proc_rss=2677MB 
+== AsmOldRD
+../research/EXP-0007-kpilot-hardening/tools/neg/AsmOldRD.lean:7:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+MEASURE status=ok rc=1 wall=26.0s cpu=25.7s peak_tree_pss=3725MB max_single_proc_rss=3601MB 
+== AsmNewRD
+../research/EXP-0007-kpilot-hardening/tools/neg/AsmNewRD.lean:9:96: error: Application type mismatch: The last
+MEASURE status=ok rc=1 wall=3.7s cpu=3.4s peak_tree_pss=2808MB max_single_proc_rss=2677MB 
+MEASURE status=KILLED_RSS>7000MB rc=-9 wall=85.5s cpu=1.2s peak_tree_pss=7014MB max_single_proc_rss=6886MB 

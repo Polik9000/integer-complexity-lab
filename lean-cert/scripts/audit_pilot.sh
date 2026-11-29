@@ -110,8 +110,12 @@ grep -v MEASURE "$LOG/nanoda.log" | head -3 | sed 's/^/   /' | tee -a "$LOG/summ
 lake env leanexport ICLCert.Test.NegAxiom -- ICLCert.Test.NegAxiom.bad_lb > "$LOG/neg_export.ndjson" 2>/dev/null
 nanoda_cfg "$LOG/neg_export.ndjson" "$LOG/nanoda_neg.json"
 expect_fail nanoda_neg "planted" "nanoda negative control (export using a planted axiom)" -- lake env nanoda_bin "$LOG/nanoda_neg.json"
-run conleche 7200 9000 -- lake env con-leche --jobs=1 "$LOG/export.ndjson" && ok "con-leche" || bad "con-leche (not completed within the caps; see conleche.log)"
-grep -v MEASURE "$LOG/conleche.log" | tail -2 | sed 's/^/   /' | tee -a "$LOG/summary.txt"
+if [ "${CONLECHE:-1}" = 0 ]; then
+  echo "   SKIP con-leche (CONLECHE=0: not run in this pass; see the audit report for why)" | tee -a "$LOG/summary.txt"
+else
+  run conleche 7200 9000 -- lake env con-leche --jobs=1 "$LOG/export.ndjson" && ok "con-leche" || bad "con-leche (not completed within the caps; see conleche.log)"
+  grep -v MEASURE "$LOG/conleche.log" | tail -2 | sed 's/^/   /' | tee -a "$LOG/summary.txt"
+fi
 
 step "8 negative controls (each must be REJECTED for the expected reason)"
 NEG=$LOG/neg; mkdir -p "$NEG"

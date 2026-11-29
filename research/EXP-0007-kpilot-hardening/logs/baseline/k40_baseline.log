@@ -1,0 +1,41 @@
+✔ [10/10] Built ICLCert.KPilot.Gen.K40.Data (2.5s)
+Build completed successfully (10 jobs).
+MEASURE status=ok rc=0 wall=3.8s cpu=3.6s peak_tree_pss=1716MB max_single_proc_rss=1584MB cmd='lake build ICLCert.KPilot.Gen.K40.Data'
+✔ [11/11] Built ICLCert.KPilot.Gen.K40.M_0001 (55s)
+Build completed successfully (11 jobs).
+MEASURE status=ok rc=0 wall=57.0s cpu=55.6s peak_tree_pss=1649MB max_single_proc_rss=2289MB cmd='lake build ICLCert.KPilot.Gen.K40.M_0001'
+✔ [11/11] Built ICLCert.KPilot.Gen.K40.M_0000 (61s)
+Build completed successfully (11 jobs).
+MEASURE status=ok rc=0 wall=62.6s cpu=61.0s peak_tree_pss=2029MB max_single_proc_rss=2688MB cmd='lake build ICLCert.KPilot.Gen.K40.M_0000'
+✔ [11/11] Built ICLCert.KPilot.Gen.K40.M_0002 (68s)
+Build completed successfully (11 jobs).
+MEASURE status=ok rc=0 wall=70.1s cpu=69.1s peak_tree_pss=2144MB max_single_proc_rss=2397MB cmd='lake build ICLCert.KPilot.Gen.K40.M_0002'
+✔ [11/11] Built ICLCert.KPilot.Gen.K40.M_0003 (83s)
+Build completed successfully (11 jobs).
+MEASURE status=ok rc=0 wall=84.8s cpu=83.9s peak_tree_pss=2680MB max_single_proc_rss=2619MB cmd='lake build ICLCert.KPilot.Gen.K40.M_0003'
+✔ [11/11] Built ICLCert.KPilot.Gen.K40.M_0004 (108s)
+Build completed successfully (11 jobs).
+MEASURE status=ok rc=0 wall=109.7s cpu=108.7s peak_tree_pss=2664MB max_single_proc_rss=3295MB cmd='lake build ICLCert.KPilot.Gen.K40.M_0004'
+✔ [11/11] Built ICLCert.KPilot.Gen.K40.M_0005 (181s)
+Build completed successfully (11 jobs).
+MEASURE status=ok rc=0 wall=182.6s cpu=180.9s peak_tree_pss=3428MB max_single_proc_rss=4055MB cmd='lake build ICLCert.KPilot.Gen.K40.M_0005'
+⚠ [1630/1632] Replayed ICLCert.Sound
+warning: ICLCert/Sound.lean: imports `Mathlib.NumberTheory.LucasPrimality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [11/11] Built ICLCert.KPilot.Gen.K40.M_0006 (299s)
+Build completed successfully (11 jobs).
+MEASURE status=ok rc=0 wall=300.7s cpu=295.8s peak_tree_pss=4793MB max_single_proc_rss=5422MB cmd='lake build ICLCert.KPilot.Gen.K40.M_0006'
+✔ [1632/1632] Built ICLCert.KPilot.Gen.K40.M_0007 (307s)
+Build completed successfully (1632 jobs).
+MEASURE status=ok rc=0 wall=313.8s cpu=306.9s peak_tree_pss=4508MB max_single_proc_rss=4348MB cmd='lake build ICLCert.KPilot.Gen.K40.M_0007'
+⚠ [1627/1640] Replayed ICLCert.Sound
+warning: ICLCert/Sound.lean: imports `Mathlib.NumberTheory.LucasPrimality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [1640/1640] Built ICLCert.KPilot.Gen.K40.Assembly (2.5s)
+Build completed successfully (1640 jobs).
+MEASURE status=ok rc=0 wall=6.1s cpu=5.4s peak_tree_pss=2881MB max_single_proc_rss=2725MB cmd='lake build ICLCert.KPilot.Gen.K40.Assembly'
+⚠ [1627/1641] Replayed ICLCert.Sound
+warning: ICLCert/Sound.lean: imports `Mathlib.NumberTheory.LucasPrimality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [1641/1641] Built ICLCert.KPilot.K40 (2.5s)
+info: ICLCert/KPilot/K40.lean:6:0: 'kp40_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1641 jobs).
+MEASURE status=ok rc=0 wall=4.2s cpu=4.6s peak_tree_pss=2831MB max_single_proc_rss=2670MB cmd='lake build ICLCert.KPilot.K40'
+K40_DONE rc=0

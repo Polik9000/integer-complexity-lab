@@ -1,0 +1,16 @@
+FAIL ICLCert.Test.NegAxiom.bad_lb: axioms #[ICLCert.Test.NegAxiom.planted], expected exactly [propext, Classical.choice, Quot.sound]
+axiom check: 0/1 OK
+FAIL ICLCert.Test.NegAxiom.sorry_lb: axioms #[sorryAx], expected exactly [propext, Classical.choice, Quot.sound]
+axiom check: 0/1 OK
+FAIL ICLCert.Test.NegAxiom.too_few: axioms #[], expected exactly [propext, Classical.choice, Quot.sound]
+axiom check: 0/1 OK
+FAIL ICLCert.Test.NegAxiom.pinned_wrong: axioms #[sorryAx], expected exactly [propext, Classical.choice, Quot.sound]
+axiom check: 0/1 OK
+FAIL ICLCert.Test.NegAxiom.too_few: axioms #[], expected exactly [propext, Classical.choice, Quot.sound]
+FAIL ICLCert.Test.NegAxiom.too_few: type is True, expected the pinned constant ICLCert.Audit.TargetK40
+axiom check: 0/1 OK
+OK   kp40_lb: axioms #[Classical.choice, Quot.sound, propext]
+FAIL kp40_lb: type is IntegerComplexity.LowerBound (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (OfNat.ofNat.{0} Nat 40 (instOfNatNat 40))) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))) (OfNat.ofNat.{0} Nat 82 (instOfNatNat 82)), expected the pinned constant ICLCert.Audit.TargetK40
+axiom check: 0/1 OK
+FAIL ICLCert.Audit.TargetK40 := IntegerComplexity.LowerBound (OfNat.ofNat.{0} Nat 1099511627775 (instOfNatNat 1099511627775)) (OfNat.ofNat.{0} Nat 82 (instOfNatNat 82)), expected IntegerComplexity.LowerBound 1099511627775 83
+axiom check: 0/1 OK

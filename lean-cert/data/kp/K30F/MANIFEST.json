@@ -1,0 +1,368 @@
+{
+ "arguments": [
+  "--layout",
+  "cost",
+  "--checker",
+  "fast",
+  "data/certs/k30.jsonl.gz",
+  "K30F"
+ ],
+ "dataset": "K30F",
+ "files": [
+  {
+   "bytes": 15660,
+   "path": "ICLCert/KPilot/Gen/K30F/Assembly.lean",
+   "sha256": "0c3472e060d06cc2486a30065d626238da490417c035d4e84d2eb523780f464c"
+  },
+  {
+   "bytes": 11531,
+   "path": "ICLCert/KPilot/Gen/K30F/Data.lean",
+   "sha256": "b543bfcb237348da1148ec0795f29adfe83dc887368501c1b53fefe0982258ea"
+  },
+  {
+   "bytes": 3143,
+   "path": "ICLCert/KPilot/Gen/K30F/M_0000.lean",
+   "sha256": "d5c08263cb0266ba4d4e79a16ac193628c8e5efcfd050df61fbe4cc99b416b87"
+  },
+  {
+   "bytes": 3212,
+   "path": "ICLCert/KPilot/Gen/K30F/M_0001.lean",
+   "sha256": "bf43d4d735a67130738d11b8281c44dfc22618745c8be2b2af226377913202e1"
+  },
+  {
+   "bytes": 2264,
+   "path": "ICLCert/KPilot/Gen/K30F/M_0002.lean",
+   "sha256": "290a68540bfe3aa03f092cd9abbee2b18502c04526889792aee1797cf0135e90"
+  },
+  {
+   "bytes": 13647,
+   "path": "data/kp/K30F/G_0000.txt",
+   "sha256": "df824a8fb9dae8111d70512c2804d01f241c611e320ffab854c161cc680c4611"
+  },
+  {
+   "bytes": 12191,
+   "path": "data/kp/K30F/G_0001.txt",
+   "sha256": "e80107a6baad75842088384dc4ffc63d4f983e1b9010bb6e69dc23e306ec5fdc"
+  },
+  {
+   "bytes": 11627,
+   "path": "data/kp/K30F/G_0002.txt",
+   "sha256": "0862405eb7dad1f097998fa401eeb27ef3693f2f4d20467317615030723133d8"
+  },
+  {
+   "bytes": 11243,
+   "path": "data/kp/K30F/G_0003.txt",
+   "sha256": "a33d82be529d49699142190605d897741e957ad6f58cdbd935ec7a1728b63823"
+  },
+  {
+   "bytes": 11500,
+   "path": "data/kp/K30F/G_0004.txt",
+   "sha256": "db74d49512d1eabfe3dd9fe55e9bb8d44127b457cf4e147ca1ac19027fc1b828"
+  },
+  {
+   "bytes": 10981,
+   "path": "data/kp/K30F/G_0005.txt",
+   "sha256": "7def86d9a0b16643110cefe7c363656228f6b4de2dc3d5fc8a89c444cd7117e7"
+  },
+  {
+   "bytes": 11057,
+   "path": "data/kp/K30F/G_0006.txt",
+   "sha256": "cb0bc63993339b0d5d26ab62add690d5beea4b1c1a35f9d12bbd4874ed112f39"
+  },
+  {
+   "bytes": 11085,
+   "path": "data/kp/K30F/G_0007.txt",
+   "sha256": "d3a1364644ce57844ce8fe6511e451251d4e1e0c1918d96eea597f12424546d7"
+  },
+  {
+   "bytes": 11316,
+   "path": "data/kp/K30F/G_0008.txt",
+   "sha256": "850a0b62b5bc35104a3197f41e01368215d557d73bd1cc16a2329dcceae60542"
+  },
+  {
+   "bytes": 11152,
+   "path": "data/kp/K30F/G_0009.txt",
+   "sha256": "9bb53ef648b167be9fdeb1dfe06448dbdcf837e87f4a6fea284e0acb19d7babb"
+  },
+  {
+   "bytes": 10749,
+   "path": "data/kp/K30F/G_0010.txt",
+   "sha256": "d7683cfa41139fca1bd44bb8f6beb5f5cfc1e2304ccf2ea243642d60dcb76571"
+  },
+  {
+   "bytes": 10939,
+   "path": "data/kp/K30F/G_0011.txt",
+   "sha256": "0e8eb2fd1305adf0717d5dc1c96e16f29468c07b867098ad1f5cb1584232c9fd"
+  },
+  {
+   "bytes": 10209,
+   "path": "data/kp/K30F/G_0012.txt",
+   "sha256": "094ddf80661f3cf02f12ef758245d94ac48bd16afa02c717a3d1a803f10ade9f"
+  },
+  {
+   "bytes": 10188,
+   "path": "data/kp/K30F/G_0013.txt",
+   "sha256": "69cc335acb8b6cc744c90a3ee0978539cd2b367ab4e260a7e56fc5922b5d5aed"
+  },
+  {
+   "bytes": 10184,
+   "path": "data/kp/K30F/G_0014.txt",
+   "sha256": "61cd62418921f1faff37f1bdfd7a48c184380c50e2c0a6b77dd39c7d93d0eb61"
+  },
+  {
+   "bytes": 10116,
+   "path": "data/kp/K30F/G_0015.txt",
+   "sha256": "8edda8f85723832d41db213f61f5f4461af2faec692f4bae94a1fc321e64901e"
+  },
+  {
+   "bytes": 10341,
+   "path": "data/kp/K30F/G_0016.txt",
+   "sha256": "2c2cbf50a57910fba2dbe12238b1e7abe4717e51d95bb4b438f592aa6257b51c"
+  },
+  {
+   "bytes": 9723,
+   "path": "data/kp/K30F/G_0017.txt",
+   "sha256": "3729adcd7f5bc60233206e86f82f1a267c92a1f0a7709a2fcab6bb136aed8c34"
+  },
+  {
+   "bytes": 10164,
+   "path": "data/kp/K30F/G_0018.txt",
+   "sha256": "b325366aa350d8837221a2fa3e5d2ea62324e655dd652318bf6055daf20540ce"
+  },
+  {
+   "bytes": 9966,
+   "path": "data/kp/K30F/G_0019.txt",
+   "sha256": "d35d7b1c4734437f22dbb32433f203a81bab332d8aef35bd977ace2ea5e53497"
+  },
+  {
+   "bytes": 9720,
+   "path": "data/kp/K30F/G_0020.txt",
+   "sha256": "0fab93146173b168ad9fecd3701cc1a8684319081851f8c7d579976220a10e4f"
+  },
+  {
+   "bytes": 9569,
+   "path": "data/kp/K30F/G_0021.txt",
+   "sha256": "99f742dcb6afc4e15cfe1ad86b744a343479951c069227d4d4d62f68d5555705"
+  },
+  {
+   "bytes": 9132,
+   "path": "data/kp/K30F/G_0022.txt",
+   "sha256": "0dd7fb91c292de77392c48d26fca5300160ffed2a1d08a0f76ebfa269706b90c"
+  },
+  {
+   "bytes": 8885,
+   "path": "data/kp/K30F/G_0023.txt",
+   "sha256": "9932bceee8ebcac95fb5266d2450e395ab318207e28f5bcb414b25d1b3b9be86"
+  },
+  {
+   "bytes": 9163,
+   "path": "data/kp/K30F/G_0024.txt",
+   "sha256": "9712421fdfb267518dd659cfb8394d1039ce32c037fe21b69b4822cf40f9a82f"
+  },
+  {
+   "bytes": 8644,
+   "path": "data/kp/K30F/G_0025.txt",
+   "sha256": "85c0d1a6bbb69162f5d10365e27c8bf2bf025a05d7fde4191a61ec2786eeb812"
+  },
+  {
+   "bytes": 8527,
+   "path": "data/kp/K30F/G_0026.txt",
+   "sha256": "91ff3b44b98872a441574660e4be0cbba4fe37a56d3a19a3937130b3cec200f6"
+  },
+  {
+   "bytes": 8825,
+   "path": "data/kp/K30F/G_0027.txt",
+   "sha256": "5ed8195a4c0a67d8b0305e8f89e2ff55dcbbf932f837aaf62826a8ec211bdb1a"
+  },
+  {
+   "bytes": 9750,
+   "path": "data/kp/K30F/G_0028.txt",
+   "sha256": "336be3adbab22ef2325dcdd6dcabbca6e1573385587b7f031cbc7ad9bf0e9ec3"
+  },
+  {
+   "bytes": 8998,
+   "path": "data/kp/K30F/G_0029.txt",
+   "sha256": "e8d1e66cc36640f3ed48fa12a4efc603916b2df502d0c13b151c554ac924791e"
+  },
+  {
+   "bytes": 7378,
+   "path": "data/kp/K30F/G_0030.txt",
+   "sha256": "e9ac52b6c2ffae481e6ac4a2ca138120d5ba2314892e77e49d83cba3c546638b"
+  },
+  {
+   "bytes": 9221,
+   "path": "data/kp/K30F/G_0031.txt",
+   "sha256": "214cd0a594b7aace8d264e6d6ed4e6d5f0f03c03220994fe9b25807cfbaaa511"
+  },
+  {
+   "bytes": 9319,
+   "path": "data/kp/K30F/G_0032.txt",
+   "sha256": "3f9a6c18bdaf2d4fbb97660cc23f30fa68f129f0f82581756d14a75f1dd3b3f5"
+  },
+  {
+   "bytes": 7613,
+   "path": "data/kp/K30F/G_0033.txt",
+   "sha256": "42527a89b3b84743ce12c1ea4ef6657ba0ea2f37befa5cc83c5f116e68f0d1c3"
+  },
+  {
+   "bytes": 8297,
+   "path": "data/kp/K30F/G_0034.txt",
+   "sha256": "82a020ca4efe9dcd1da753295909deff494613f7253def2c9bbff20bceaffc73"
+  },
+  {
+   "bytes": 8984,
+   "path": "data/kp/K30F/G_0035.txt",
+   "sha256": "149b0129ca14d7787b178617bcdc99d70edf651ad02c2794d89f67510c33daec"
+  },
+  {
+   "bytes": 6887,
+   "path": "data/kp/K30F/G_0036.txt",
+   "sha256": "666c19e613bb829c436df1f7284b53181ceb7c2c2a935758654d9bb3e2104abe"
+  },
+  {
+   "bytes": 7856,
+   "path": "data/kp/K30F/G_0037.txt",
+   "sha256": "566b9d52c24b566cf1ed044d1e08b75061091cb3bb4bc3679aa3faf2da170018"
+  },
+  {
+   "bytes": 7568,
+   "path": "data/kp/K30F/G_0038.txt",
+   "sha256": "74423e544a416d5bb593bf778ef4705ca4aea1a8cfb5fd9adc6960bf9262d788"
+  },
+  {
+   "bytes": 6528,
+   "path": "data/kp/K30F/G_0039.txt",
+   "sha256": "f28cd7fcd33ee0ba2ed2fc9d239370453c95c44b632f800ac986fabc7ad09758"
+  },
+  {
+   "bytes": 7352,
+   "path": "data/kp/K30F/G_0040.txt",
+   "sha256": "75f9ad5cfa5ac9e7f218631e6b87aedfdcf5039a4bb8da6680e1d0fd21261f97"
+  },
+  {
+   "bytes": 7818,
+   "path": "data/kp/K30F/G_0041.txt",
+   "sha256": "dfb9fbe906689b6afcce7fce4551fc3de29861dfef593f79eb17d725d8fc6983"
+  },
+  {
+   "bytes": 7576,
+   "path": "data/kp/K30F/G_0042.txt",
+   "sha256": "e9101bef61a19ffaa9fa81255ba9e437eee002a09b10994a19c57ee3ee71e9c1"
+  },
+  {
+   "bytes": 6784,
+   "path": "data/kp/K30F/G_0043.txt",
+   "sha256": "b53b979aa550468d96f2b7d81a4d72f01a5b9b28c62d2883f98c20556e07a05d"
+  },
+  {
+   "bytes": 6288,
+   "path": "data/kp/K30F/G_0044.txt",
+   "sha256": "08d432d3d54206139fffe4309d0603980ca22340b05a91b2c42fdea9c39eb852"
+  },
+  {
+   "bytes": 5449,
+   "path": "data/kp/K30F/G_0045.txt",
+   "sha256": "e4c1a7bba7470f115b176df800e3d63ff98213753f155ff1458eb948776a0ecd"
+  },
+  {
+   "bytes": 4852,
+   "path": "data/kp/K30F/G_0046.txt",
+   "sha256": "795388f4dc85c15dca9e09557e35a67e22bee35e886cf70a6c62658b651df76b"
+  },
+  {
+   "bytes": 4199,
+   "path": "data/kp/K30F/G_0047.txt",
+   "sha256": "38a7cf843ba7ec6c92cca6103c74c6b910c8a7f3d2b96986c67648dcf821105a"
+  },
+  {
+   "bytes": 4882,
+   "path": "data/kp/K30F/G_0048.txt",
+   "sha256": "cc5409f9ecf3700a1e074b76a68ec3f58f6ae9a9080d6f16aaebd07663d3b2a0"
+  },
+  {
+   "bytes": 7037,
+   "path": "data/kp/K30F/G_0049.txt",
+   "sha256": "930b537bed7e4f8476a3d834a1f191d5dfe636566548025861fe9e8240780822"
+  },
+  {
+   "bytes": 227,
+   "path": "data/kp/K30F/G_0050.txt",
+   "sha256": "a0924e371dd36de830e672debf2f1f982ec86d16a1a89c2c097f6438f0212acd"
+  },
+  {
+   "bytes": 2701,
+   "path": "data/kp/K30F/P_0000.txt",
+   "sha256": "08a1f51178f00a194ad7b60e5a77138c2e6a1516eada12eae690f4b973a04824"
+  },
+  {
+   "bytes": 8319,
+   "path": "data/kp/K30F/P_0001.txt",
+   "sha256": "ba5444db606f243215d22437408e040bf50e9a57fd89c9338eb2bc6781831287"
+  },
+  {
+   "bytes": 4394,
+   "path": "data/kp/K30F/P_0002.txt",
+   "sha256": "eb90ac280c349094c0bc9920f01ebaa97dd8757309812892df63bac5d0b22d4b"
+  }
+ ],
+ "generator": {
+  "path": "scripts/gen_kpilot.py",
+  "sha256": "497ac4fbf17e5545cde96aaa119eafe34a83e7e52d15bdc5a012cd1a818c440c",
+  "version": "2.0.0"
+ },
+ "input": {
+  "bytes": 53942,
+  "claim_gt": 62,
+  "content_sha256": "f42bc36a76f37bc624431e8f096debdfbfeb2177d937710e5762ce2f4b5ffb8a",
+  "header_generator": {
+   "code": "algorithms/exact_single.py",
+   "commit": "f847df9"
+  },
+  "path": "data/certs/k30.jsonl.gz",
+  "records": {
+   "claim_records": 6384,
+   "claims_superseded_by_larger_j": 1465,
+   "duplicate_claim_records": 1610,
+   "duplicate_prime_records": 0,
+   "prime_records": 158
+  },
+  "sha256": "f30ecb4cd84ffb5cb89fceb81d1a3ccd02cb400d59e9d46d2dad04d4d6505c84",
+  "target": "1073741823"
+ },
+ "layout": {
+  "checker": "fast",
+  "gchunks": 0,
+  "layout": "cost",
+  "leaf_ms": 3000.0,
+  "module_ms": 60000.0,
+  "pchunks": 0,
+  "per": 0,
+  "slice": 0,
+  "slice_from": 0
+ },
+ "schema": "icl-kpilot-manifest/1",
+ "statement": {
+  "B": 63,
+  "N": "1073741823"
+ },
+ "tables": {
+  "G_leaves": 51,
+  "P_leaves": 3,
+  "claims": 4774,
+  "claims_raised_to_jcube": 0,
+  "estimated_kernel_ms": 154960,
+  "max_entry_estimated_ms": 551,
+  "max_leaf_estimated_ms": 2998,
+  "max_module_estimated_ms": 59233,
+  "modules": 3,
+  "pratt_primes": 158,
+  "primes": 705,
+  "small_primes": 547
+ },
+ "toolchain": {
+  "lake_manifest_sha256": "f863a4ebfabd56c6296d53c8bb70198b67a05013238a5e2d2c0a731b4e98da64",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "lean_toolchain_sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+  "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+ }
+}

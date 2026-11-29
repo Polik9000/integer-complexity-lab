@@ -1,0 +1,1 @@
+MEASURE status=ok rc=0 wall=4.3s cpu=4.1s peak_tree_pss=859MB max_single_proc_rss=806MB cmd='lake env leanchecker IntegerComplexity.Basic'

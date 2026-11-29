@@ -1,0 +1,18 @@
+✔ [9/10] Built ICLCert.KPilot.Load (1.6s)
+✔ [10/10] Built ICLCert.KPilot.Gen.K20.Data (1.1s)
+Build completed successfully (10 jobs).
+MEASURE status=ok rc=0 wall=4.0s cpu=4.0s peak_tree_pss=1698MB max_single_proc_rss=1573MB cmd='lake build ICLCert.KPilot.Gen.K20.Data'
+✔ [11/11] Built ICLCert.KPilot.Gen.K20.M_0000 (24s)
+Build completed successfully (11 jobs).
+MEASURE status=ok rc=0 wall=25.6s cpu=25.4s peak_tree_pss=2561MB max_single_proc_rss=2434MB cmd='lake build ICLCert.KPilot.Gen.K20.M_0000'
+⚠ [1627/1633] Replayed ICLCert.Sound
+warning: ICLCert/Sound.lean: imports `Mathlib.NumberTheory.LucasPrimality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [1633/1633] Built ICLCert.KPilot.Gen.K20.Assembly (1.9s)
+Build completed successfully (1633 jobs).
+MEASURE status=ok rc=0 wall=3.5s cpu=3.9s peak_tree_pss=2727MB max_single_proc_rss=2567MB cmd='lake build ICLCert.KPilot.Gen.K20.Assembly'
+⚠ [1627/1634] Replayed ICLCert.Sound
+warning: ICLCert/Sound.lean: imports `Mathlib.NumberTheory.LucasPrimality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [1634/1634] Built ICLCert.KPilot.K20 (2.2s)
+info: ICLCert/KPilot/K20.lean:6:0: 'kp20_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1634 jobs).
+MEASURE status=ok rc=0 wall=4.0s cpu=4.2s peak_tree_pss=2749MB max_single_proc_rss=2589MB cmd='lake build ICLCert.KPilot.K20'

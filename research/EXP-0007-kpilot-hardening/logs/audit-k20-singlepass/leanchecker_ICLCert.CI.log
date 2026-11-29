@@ -1,0 +1,1 @@
+MEASURE status=ok rc=0 wall=4.9s cpu=4.7s peak_tree_pss=2388MB max_single_proc_rss=2227MB cmd='lake env leanchecker ICLCert.CI'

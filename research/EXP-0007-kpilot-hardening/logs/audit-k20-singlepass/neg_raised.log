@@ -1,0 +1,4 @@
+LOGDIR/neg/Raised.lean:4:102: error: Tactic `decide` proved that the proposition
+  KTree.allB (claimChk ICLCert.KPilot.K20.G ICLCert.KPilot.K20.P) NegRaised = true
+is false
+MEASURE status=ok rc=1 wall=2.8s cpu=2.6s peak_tree_pss=1671MB max_single_proc_rss=1544MB cmd='lake env lean LOGDIR/neg/Raised.lean'

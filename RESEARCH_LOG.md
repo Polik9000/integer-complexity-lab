@@ -237,3 +237,34 @@ with bounded pilots only. Record: `research/EXP-0006-kernel-only-m61/`.
 - **Statuses:** R-0007 and R-0010 unchanged (`COMPUTATIONALLY VERIFIED`).
 - **Next (recommended):** optimisations + generator linters, k=40 audit rehearsal (cheap); external review
   (`external-review-package.md`); then a written k=61 plan for the lead's explicit decision.
+
+## 2026-11-29: EXP-0007, hardening Architecture D and the K40 audit rehearsal (Claude Code + five subagents)
+
+The lead asked to make Architecture D production-ready for k = 61 without running k = 61. Record:
+`research/EXP-0007-kpilot-hardening/`. Branch `research/exp-0007-hardening-k40` from main `a6c6c19` (verified).
+- **K40 guard gap fixed:** regenerated with the stale-data guard; all 68 data files byte-identical; only `Data.lean` changed.
+- **Generator 2.0.0:** strict validation derived from the producer (header, types, ranges, factorizations, Pratt,
+  duplicates, end count, last claim), deterministic manifest, `SHA256SUMS` over everything; legacy output byte-identical.
+  **Linter:** allow-list grammar, assembly completeness, cost budgets, `--regen`. **Loader:** guard mandatory, path
+  whitelist, canonical decimals. 80 generator/linter tests.
+- **Axioms:** `scripts/AxiomCheck.lean` (out of process) enforces exactly {propext, Classical.choice, Quot.sound}, pinned
+  types, the pinned target's value/module/imports and definition fingerprints of `Basic`; negative controls rejected.
+  **CI:** K30 required; whitelist and controls enforced; `leanchecker` over the CI closure; required `lean` context is now
+  an aggregate of `lean-core` + `lean-cert` (branch protection not changed); manual `k40-audit` workflow.
+- **K40 audit (MEASURED):** clean build 1,105 CPU-s (max 5.36 GB); `finalK40 : TargetK40`, exact axioms; `leanchecker`
+  32/32 modules (1,415 CPU-s); 37 MB export accepted by **nanoda** (895 CPU-s) and **con-leche --jobs=1** (1,825 CPU-s);
+  negative controls (statement swap, raised root claim, one-byte data change, planted axiom, sorry, wrong pins/target/
+  fingerprint) all rejected for the expected reason. Failed first: AxiomCheck (script bug), `leanchecker` in one process
+  (killed > 9.5 GB), con-leche with default jobs (killed > 9 GB) — each diagnosed and re-run once. Final script validated
+  single-pass on K20; its one failure was a false positive in the new shadow-olean scan, fixed afterwards (not re-run in full).
+- **Optimisation:** skip-on-hit `lbF` + cost-balanced leaves + `Checked` pieces (`kcertF_sound`, kernel-checked):
+  K40F 703 vs 1,105 CPU-s (−36 %), 2.19 vs 5.36 GB (same session). Lazy per-pair test rejected (measured +69 %).
+- **Agents:** two rounds, ≈ 45 findings, two successful audit bypasses against the EXP-0006 pipeline (elaborator rewrite
+  of statements; kernel skip via `-D` option), both now caught; open: self-certifying pins without branch protection,
+  same-name olean shadowing for in-process tools. Same model family: not external validation.
+- **Statuses:** R-0007, R-0010 unchanged (`COMPUTATIONALLY VERIFIED`); R-0011 evidence extended (scope unchanged); new
+  R-0012 (`FORMALLY VERIFIED`, optimised checker; K40F not replayed). k = 61 estimate stays `CONJECTURE`
+  (≈ 11–20 CPU-h build with `lbF`, ≈ 25–70 CPU-h audited). **No k = 61 run, no k = 61 tables generated or loaded.**
+- **Budget:** ≈ 2.5 CPU-h primary + ≈ 14 CPU-min agents (medium class, under the written plan `k40-audit-plan.md`).
+- **Next (recommended):** independent external review (package ready; nobody contacted); with the lead's go-ahead, the
+  full-depth heavy-claim measurement (k61-readiness §5); then a separate k = 61 execution plan for the lead's decision.

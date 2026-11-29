@@ -1,0 +1,4 @@
+Checked 8490 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+MEASURE status=ok rc=0 wall=902.2s cpu=894.9s peak_tree_pss=3336MB max_single_proc_rss=2539MB cmd='lake env nanoda_bin LOGDIR/nanoda.json'

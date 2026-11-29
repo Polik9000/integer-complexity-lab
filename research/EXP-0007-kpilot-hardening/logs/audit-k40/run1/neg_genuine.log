@@ -1,0 +1,1 @@
+MEASURE status=ok rc=0 wall=3.2s cpu=2.4s peak_tree_pss=1705MB max_single_proc_rss=1575MB cmd='lake env lean LOGDIR/neg/Genuine.lean'

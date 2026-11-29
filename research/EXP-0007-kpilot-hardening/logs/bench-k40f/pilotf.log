@@ -1,0 +1,7 @@
+⚠ [1628/1653] Replayed ICLCert.Sound
+warning: ICLCert/Sound.lean: imports `Mathlib.NumberTheory.LucasPrimality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [1652/1653] Replayed ICLCert.KPilot.K40F
+info: ICLCert/KPilot/K40F.lean:6:0: 'kp40f_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1653/1653] Built ICLCert.Audit.PilotF (1.9s)
+Build completed successfully (1653 jobs).
+MEASURE status=ok rc=0 wall=3.9s cpu=4.1s peak_tree_pss=2736MB max_single_proc_rss=2574MB cmd='lake build ICLCert.Audit.PilotF'

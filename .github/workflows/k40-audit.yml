@@ -1,0 +1,29 @@
+name: k40-audit
+# EXP-0007: the full Architecture D audit procedure on the k = 40 pilot (clean build, exact axioms, pinned targets,
+# leanchecker replay, export + nanoda + con-leche, negative controls). Too expensive for every pull request
+# (~1 CPU-hour), so it runs only on manual dispatch. Same script as the local rehearsal.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  k40-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean-cert
+          use-mathlib-cache: true
+          build: false
+      - name: Audit K40
+        working-directory: lean-cert
+        run: scripts/audit_pilot.sh K40 ICLCert.Audit.Pilot ICLCert.Audit.finalK40 ICLCert.Audit.TargetK40 2 "$RUNNER_TEMP/audit"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k40-audit-logs
+          path: |
+            ${{ runner.temp }}/audit/*.txt
+            ${{ runner.temp }}/audit/*.log

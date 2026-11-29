@@ -1,0 +1,17 @@
+OK   ICLCert.K.kcert_sound: axioms #[Classical.choice, Quot.sound, propext]
+OK   ICLCert.K.kcertF_sound: axioms #[Classical.choice, Quot.sound, propext]
+OK   kp20_lb: axioms #[Classical.choice, Quot.sound, propext]
+OK   kp30_lb: axioms #[Classical.choice, Quot.sound, propext]
+OK   kp40_lb: axioms #[Classical.choice, Quot.sound, propext]
+OK   ICLCert.Audit.finalK20: axioms #[Classical.choice, Quot.sound, propext]
+OK   ICLCert.Audit.finalK20 : ICLCert.Audit.TargetK20 (pinned type)
+OK   ICLCert.Audit.finalK30: axioms #[Classical.choice, Quot.sound, propext]
+OK   ICLCert.Audit.finalK30 : ICLCert.Audit.TargetK30 (pinned type)
+OK   ICLCert.Audit.finalK40: axioms #[Classical.choice, Quot.sound, propext]
+OK   ICLCert.Audit.finalK40 : ICLCert.Audit.TargetK40 (pinned type)
+OK   ICLCert.Audit.TargetK20 := LowerBound 1048575 42 (pinned target definition)
+OK   ICLCert.Audit.TargetK30 := LowerBound 1073741823 63 (pinned target definition)
+OK   ICLCert.Audit.TargetK40 := LowerBound 1099511627775 82 (pinned target definition)
+axiom check: 11/11 OK
+MEASURE status=ok rc=0 wall=369.0s cpu=13.8s peak_tree_pss=4494MB max_single_proc_rss=4372MB cmd='lake env lean --run scripts/AxiomCheck.lean ICLCert.Audit.Pilot ICLCert.KPilot.FastSound -- ICLCert.K.kcert_sound ICLCert.K.kcertF_sound kp20_lb kp30_lb kp40_lb ICLCert.Audit.finalK20:=ICLCert.Audit.TargetK20 ICLCert.Audit.finalK30:=ICLCert.Audit.TargetK30 ICLCert.Audit.finalK40:=ICLCert.Audit.TargetK40 ICLCert.Audit.TargetK20=1048575/42 ICLCert.Audit.TargetK30=1073741823/63 ICLCert.Audit.TargetK40=1099511627775/82'
+axioms rc=0

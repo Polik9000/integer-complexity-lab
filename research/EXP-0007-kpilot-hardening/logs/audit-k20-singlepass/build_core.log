@@ -1,0 +1,15 @@
+✔ [1621/1632] Built IntegerComplexity.Basic (855ms)
+✔ [1622/1632] Built ICLCertCore (926ms)
+✔ [1623/1632] Built ICLCert.Audit.Target (254ms)
+✔ [1624/1632] Built IntegerComplexity.PoC.Selfridge (1000ms)
+✔ [1625/1632] Built IntegerComplexity.PoC.Checker (1.6s)
+✔ [1626/1632] Built ICLCertCore:c.o (7.6s)
+✔ [1627/1632] Built ICLCertCore:shared (782ms)
+✔ [1628/1632] Built ICLCert.KPilot.Core (586ms)
+✔ [1629/1632] Built ICLCert.KPilot.Fast (434ms)
+⚠ [1630/1632] Built ICLCert.Sound (2.5s)
+warning: ICLCert/Sound.lean: imports `Mathlib.NumberTheory.LucasPrimality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [1631/1632] Built ICLCert.KPilot.Sound (2.2s)
+✔ [1632/1632] Built ICLCert.KPilot.FastSound (1.8s)
+Build completed successfully (1632 jobs).
+MEASURE status=ok rc=0 wall=17.3s cpu=17.0s peak_tree_pss=2367MB max_single_proc_rss=2226MB cmd='lake build ICLCert.KPilot.Sound ICLCert.KPilot.FastSound ICLCert.Audit.Target'

@@ -137,3 +137,15 @@ the reports.
 ## 7. Follow-ups
 
 See the decision gate. Recorded in `RESEARCH_QUESTIONS.md` (RQ-5) and `RESEARCH_LOG.md` (2026-11-28).
+
+## Errata (added 2026-11-29 by EXP-0007; the text above is kept as recorded)
+
+- The K40 reproduce command with `--no-guard` no longer applies: K40 was regenerated with the guard (data byte-identical)
+  and `gen_kpilot.py` 2.0.0 has no `--no-guard` option; `tools/INPUTS.sha256` lists the *old* generator hash. Current
+  commands: `research/EXP-0007-kpilot-hardening/README.md` §6.
+- "≤ 4.4 GB/process" for K40 is wrong: `M_0006` reaches ≈ 5.4 GB (measured twice in EXP-0007).
+- The 24-point cost fit is not reproducible from committed files (16 of 24 rows have no time; S61 data not committed),
+  and "within ≈ 5 %" is +8.8–9.5 % for two K40 modules (EXP-0007 perf specialist P1–P3).
+- The lazy per-pair test is slower than skip-on-hit alone on the tables (+69 %, EXP-0007 perf specialist P5).
+- The EXP-0006 k = 20 external-checker runs exported the unpinned `kp20_lb`; EXP-0007 exports the pinned theorem and target.
+- Superseding review package: `research/EXP-0007-kpilot-hardening/external-review-package.md`.

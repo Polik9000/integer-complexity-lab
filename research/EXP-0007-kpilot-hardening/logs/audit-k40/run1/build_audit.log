@@ -1,0 +1,23 @@
+⚠ [1627/1630] Replayed ICLCert.Sound
+warning: ICLCert/Sound.lean: imports `Mathlib.NumberTheory.LucasPrimality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [1642/1654] Replayed ICLCert.KPilot.K40
+info: ICLCert/KPilot/K40.lean:6:0: 'kp40_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1643/1654] Built ICLCert.KPilot.Gen.K20.Data (1.4s)
+✔ [1644/1654] Built ICLCert.KPilot.Gen.K30.Data (1.5s)
+✔ [1645/1654] Built ICLCert.KPilot.Gen.K30.M_0000 (21s)
+✔ [1646/1654] Built ICLCert.KPilot.Gen.K20.M_0000 (23s)
+✔ [1647/1654] Built ICLCert.KPilot.Gen.K20.Assembly (2.1s)
+ℹ [1648/1654] Built ICLCert.KPilot.K20 (2.2s)
+info: ICLCert/KPilot/K20.lean:6:0: 'kp20_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1649/1654] Built ICLCert.KPilot.Gen.K30.M_0001 (41s)
+✔ [1650/1654] Built ICLCert.KPilot.Gen.K30.M_0003 (61s)
+✔ [1651/1654] Built ICLCert.KPilot.Gen.K30.M_0002 (54s)
+✔ [1652/1654] Built ICLCert.KPilot.Gen.K30.Assembly (1.9s)
+ℹ [1653/1654] Built ICLCert.KPilot.K30 (1.8s)
+info: ICLCert/KPilot/K30.lean:6:0: 'kp30_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1654/1654] Built ICLCert.Audit.Pilot (1.6s)
+info: ICLCert/Audit/Pilot.lean:14:0: 'ICLCert.Audit.finalK20' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ICLCert/Audit/Pilot.lean:15:0: 'ICLCert.Audit.finalK30' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ICLCert/Audit/Pilot.lean:16:0: 'ICLCert.Audit.finalK40' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1654 jobs).
+MEASURE status=ok rc=0 wall=84.3s cpu=206.5s peak_tree_pss=5386MB max_single_proc_rss=3862MB cmd='lake build ICLCert.Audit.Pilot'

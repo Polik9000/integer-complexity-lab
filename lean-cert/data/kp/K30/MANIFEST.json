@@ -1,0 +1,192 @@
+{
+ "arguments": [
+  "data/certs/k30.jsonl.gz",
+  "K30",
+  "16",
+  "2",
+  "5"
+ ],
+ "dataset": "K30",
+ "files": [
+  {
+   "bytes": 5015,
+   "path": "ICLCert/KPilot/Gen/K30/Assembly.lean",
+   "sha256": "fabdc05f873a68f993dfe4849378052c8fa8847ace60d81af52f5deea04e7e99"
+  },
+  {
+   "bytes": 3708,
+   "path": "ICLCert/KPilot/Gen/K30/Data.lean",
+   "sha256": "c9742dde1721931ab395863613044a3d892deabc376ddfca70a90f3a3d628e4a"
+  },
+  {
+   "bytes": 769,
+   "path": "ICLCert/KPilot/Gen/K30/M_0000.lean",
+   "sha256": "d36ce5a1202011e7c643da934869887e31b93a4fda8b00c9c04d74e0accfe7d4"
+  },
+  {
+   "bytes": 811,
+   "path": "ICLCert/KPilot/Gen/K30/M_0001.lean",
+   "sha256": "86ed7f58ccbb59c79403dfb2dac1b26b35607b4d2d21a4ba1ab7097b899c6cbf"
+  },
+  {
+   "bytes": 811,
+   "path": "ICLCert/KPilot/Gen/K30/M_0002.lean",
+   "sha256": "aa8d4a8e31ead63bc41875646eaf0ecb26b3a43dbc0533eb22cce335a101e888"
+  },
+  {
+   "bytes": 507,
+   "path": "ICLCert/KPilot/Gen/K30/M_0003.lean",
+   "sha256": "5c9be7273530d82c40cdd3096f14b8bb88d34a7169da9889b1cc651adf6dc51d"
+  },
+  {
+   "bytes": 18920,
+   "path": "data/kp/K30/G_0000.txt",
+   "sha256": "b9d0a40753c7667bcfd4659e987454e2d8eb7685a53b11b9c22e8118b3e1ada1"
+  },
+  {
+   "bytes": 21704,
+   "path": "data/kp/K30/G_0001.txt",
+   "sha256": "b654b44fb50274dd6d6646acc86c96201f38caf9a927871efd53fdfb4c9a125d"
+  },
+  {
+   "bytes": 22554,
+   "path": "data/kp/K30/G_0002.txt",
+   "sha256": "2342305834da4256114ce7311a848bf3005bb6010f9c97bcc677fcab4c345616"
+  },
+  {
+   "bytes": 23438,
+   "path": "data/kp/K30/G_0003.txt",
+   "sha256": "18f16ed0734680cb0821f44c96ccab2d6da61a4db479c0734f18a5fa0d99adcf"
+  },
+  {
+   "bytes": 24973,
+   "path": "data/kp/K30/G_0004.txt",
+   "sha256": "eb6baa3a3fc7b159955f36a1d253c123821fc558b5a7f0457e1ca10176a87cf4"
+  },
+  {
+   "bytes": 26042,
+   "path": "data/kp/K30/G_0005.txt",
+   "sha256": "f6d30db7fc9e4ca0c53314884f74b4f504619607df055032b9d7fc5fea987eaf"
+  },
+  {
+   "bytes": 26928,
+   "path": "data/kp/K30/G_0006.txt",
+   "sha256": "f04568a50801e86654966b34127bb43f3ba5f0816da02da54c46da0e8aa52660"
+  },
+  {
+   "bytes": 27717,
+   "path": "data/kp/K30/G_0007.txt",
+   "sha256": "850ae6502f732df8219ce9f5a5335f5c78bc97bdd013b1a35cec1e9015ab4745"
+  },
+  {
+   "bytes": 28920,
+   "path": "data/kp/K30/G_0008.txt",
+   "sha256": "2fa277db42a3e616cd1c5f47f8db3f328dd8da48986a9d4b0ef0f565eb078fd2"
+  },
+  {
+   "bytes": 29652,
+   "path": "data/kp/K30/G_0009.txt",
+   "sha256": "8ab09a25aa53e8999345eff69a3abd25a676314195269dc38d9626137267a124"
+  },
+  {
+   "bytes": 30886,
+   "path": "data/kp/K30/G_0010.txt",
+   "sha256": "f00b4d53da17ab0872b195ea88b2dc20c5859db10b6f568fe7f374988b65ee44"
+  },
+  {
+   "bytes": 31297,
+   "path": "data/kp/K30/G_0011.txt",
+   "sha256": "f057936c8dd2510beafe52ad630917672d3f343f5c440e3a9cb3a70e86e0f34c"
+  },
+  {
+   "bytes": 32369,
+   "path": "data/kp/K30/G_0012.txt",
+   "sha256": "25a6c8190fe5aff8a33a4db9fadcafb049d02bcabfce11b9845d332b6d8340e8"
+  },
+  {
+   "bytes": 33885,
+   "path": "data/kp/K30/G_0013.txt",
+   "sha256": "704cc915b77fc52bdac15f0886b0a2ed8518a46d6786ce7efc6f9470908c5467"
+  },
+  {
+   "bytes": 35519,
+   "path": "data/kp/K30/G_0014.txt",
+   "sha256": "0434568aef97c31af98f53949115d5a1538cbae7a7163f5b68c456f222fc1922"
+  },
+  {
+   "bytes": 36902,
+   "path": "data/kp/K30/G_0015.txt",
+   "sha256": "1d46998da8651eddfc0cccb64efd64eb2bee739718d470d6c1c0e068b0e44837"
+  },
+  {
+   "bytes": 2980,
+   "path": "data/kp/K30/P_0000.txt",
+   "sha256": "f16387e33060262ce263a536947e396f1630a87b3ae7e4049b0ba5144fe0c959"
+  },
+  {
+   "bytes": 12434,
+   "path": "data/kp/K30/P_0001.txt",
+   "sha256": "1c5d358e7670ef458cb0388f3b87a2b0ecec3fb1b5b14d34b7c0b8a26bc667a7"
+  }
+ ],
+ "generator": {
+  "path": "scripts/gen_kpilot.py",
+  "sha256": "497ac4fbf17e5545cde96aaa119eafe34a83e7e52d15bdc5a012cd1a818c440c",
+  "version": "2.0.0"
+ },
+ "input": {
+  "bytes": 53942,
+  "claim_gt": 62,
+  "content_sha256": "f42bc36a76f37bc624431e8f096debdfbfeb2177d937710e5762ce2f4b5ffb8a",
+  "header_generator": {
+   "code": "algorithms/exact_single.py",
+   "commit": "f847df9"
+  },
+  "path": "data/certs/k30.jsonl.gz",
+  "records": {
+   "claim_records": 6384,
+   "claims_superseded_by_larger_j": 1465,
+   "duplicate_claim_records": 1610,
+   "duplicate_prime_records": 0,
+   "prime_records": 158
+  },
+  "sha256": "f30ecb4cd84ffb5cb89fceb81d1a3ccd02cb400d59e9d46d2dad04d4d6505c84",
+  "target": "1073741823"
+ },
+ "layout": {
+  "checker": "base",
+  "gchunks": 16,
+  "layout": "count",
+  "leaf_ms": 3000.0,
+  "module_ms": 60000.0,
+  "pchunks": 2,
+  "per": 5,
+  "slice": 0,
+  "slice_from": 0
+ },
+ "schema": "icl-kpilot-manifest/1",
+ "statement": {
+  "B": 63,
+  "N": "1073741823"
+ },
+ "tables": {
+  "G_leaves": 16,
+  "P_leaves": 2,
+  "claims": 4774,
+  "claims_raised_to_jcube": 0,
+  "estimated_kernel_ms": 154960,
+  "max_entry_estimated_ms": 551,
+  "max_leaf_estimated_ms": 19224,
+  "max_module_estimated_ms": 50062,
+  "modules": 4,
+  "pratt_primes": 158,
+  "primes": 705,
+  "small_primes": 547
+ },
+ "toolchain": {
+  "lake_manifest_sha256": "f863a4ebfabd56c6296d53c8bb70198b67a05013238a5e2d2c0a731b4e98da64",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "lean_toolchain_sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+  "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+ }
+}

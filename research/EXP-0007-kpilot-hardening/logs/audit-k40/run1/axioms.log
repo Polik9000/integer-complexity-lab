@@ -1,0 +1,8 @@
+OK   ICLCert.K.kcert_sound: axioms #[Classical.choice, Quot.sound, propext]
+FAIL ICLCert.K.kcertF_sound: constant ICLCert.K.kcertF_sound (reachable from ICLCert.K.kcertF_sound) is not in the environment
+OK   kp40_lb: axioms #[Classical.choice, Quot.sound, propext]
+OK   ICLCert.Audit.finalK40: axioms #[Classical.choice, Quot.sound, propext]
+OK   ICLCert.Audit.finalK40 : ICLCert.Audit.TargetK40 (pinned type)
+OK   ICLCert.Audit.TargetK40 := LowerBound 1099511627775 82 (pinned target definition)
+axiom check: 4/5 OK
+MEASURE status=ok rc=1 wall=10.8s cpu=9.8s peak_tree_pss=4865MB max_single_proc_rss=4562MB cmd='lake env lean --run scripts/AxiomCheck.lean ICLCert.Audit.Pilot -- ICLCert.K.kcert_sound ICLCert.K.kcertF_sound kp40_lb ICLCert.Audit.finalK40:=ICLCert.Audit.TargetK40 ICLCert.Audit.TargetK40=1099511627775/82'

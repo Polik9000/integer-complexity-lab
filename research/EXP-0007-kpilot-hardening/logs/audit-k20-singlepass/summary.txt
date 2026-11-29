@@ -1,0 +1,114 @@
+target ICLCert.Audit.TargetK20 = LowerBound 1048575 42 (2^20 - 1); dataset K20; statement ICLCert/KPilot/K20.lean (kp20_lb); final ICLCert.Audit.ciFinalK20
+== 0 environment
+   PASS tracked files clean
+== 1 provenance
+   PASS data/kp/K20/SHA256SUMS
+   PASS TRUSTED.sha256 (hand-written trusted sources, audit tools)
+   PASS lint --regen --statement
+   PASS manifest statement = pinned target (1048575, 42)
+   PASS lakefile sets no Lean options
+   FAIL shadowing candidates: .lake/packages/LeanSearchClient/.lake/build/lib/lean/LeanSearchClient.ir.sig.hash
+.lake/packages/LeanSearchClient/.lake/build/lib/lean/LeanSearchClient.olean.server.hash
+.lake/packages/LeanSearchClient/.lake/build/lib/lean/LeanSearchClient.ilean
+.lake/packages/LeanSearchClient/.lake/build/lib/lean/LeanSearchClient.olean.server
+.lake/packages/LeanSearchClient/.lake/build/lib/lean/LeanSearchClient.olean.private
+== 2 clean project build state
+   PASS removed .lake/build (Mathlib binary cache in .lake/packages kept)
+== 3 build
+   [build_core] MEASURE status=ok rc=0 wall=17.3s cpu=17.0s peak_tree_pss=2367MB max_single_proc_rss=2226MB
+   PASS build K20
+   [build] MEASURE status=ok rc=0 wall=4.0s cpu=4.0s peak_tree_pss=1698MB max_single_proc_rss=1573MB ICLCert.KPilot.Gen.K20.Data
+   [build] MEASURE status=ok rc=0 wall=25.6s cpu=25.4s peak_tree_pss=2561MB max_single_proc_rss=2434MB ICLCert.KPilot.Gen.K20.M_0000
+   [build] MEASURE status=ok rc=0 wall=3.5s cpu=3.9s peak_tree_pss=2727MB max_single_proc_rss=2567MB ICLCert.KPilot.Gen.K20.Assembly
+   [build] MEASURE status=ok rc=0 wall=4.0s cpu=4.2s peak_tree_pss=2749MB max_single_proc_rss=2589MB ICLCert.KPilot.K20
+   [build_audit] MEASURE status=ok rc=0 wall=72.0s cpu=207.1s peak_tree_pss=7840MB max_single_proc_rss=3863MB
+   PASS build ICLCert.CI
+== 4 exact axiom whitelist, pinned type, pinned target, Basic fingerprints
+   [axioms] MEASURE status=ok rc=0 wall=9.2s cpu=8.4s peak_tree_pss=4732MB max_single_proc_rss=4436MB
+   PASS AxiomCheck
+   OK   ICLCert.K.kcert_sound: axioms #[Classical.choice, Quot.sound, propext]
+   OK   ICLCert.K.kcertF_sound: axioms #[Classical.choice, Quot.sound, propext]
+   OK   kp20_lb: axioms #[Classical.choice, Quot.sound, propext]
+   OK   ICLCert.Audit.ciFinalK20: axioms #[Classical.choice, Quot.sound, propext]
+   OK   ICLCert.Audit.ciFinalK20 : ICLCert.Audit.TargetK20 (pinned type)
+   OK   ICLCert.Audit.TargetK20 := LowerBound 1048575 42 (pinned target definition)
+   OK   IntegerComplexity.LowerBound: fingerprint 11657944807902811738
+   OK   IntegerComplexity.Expr: fingerprint 17029762661230171497
+   OK   IntegerComplexity.Expr.eval: fingerprint 939525526333062341
+   OK   IntegerComplexity.Expr.ones: fingerprint 13450841400373440362
+   OK   IntegerComplexity.UpperBound: fingerprint 12669833039467005452
+== 5 leanchecker replay (project closure of ICLCert.CI, one process per module)
+   [closure] MEASURE status=ok rc=0 wall=7.9s cpu=7.3s peak_tree_pss=4541MB max_single_proc_rss=4418MB
+   PASS closure from .olean headers = closure from sources (25 modules)
+   [leanchecker_ICLCert.Audit.Target] MEASURE status=ok rc=0 wall=3.8s cpu=3.6s peak_tree_pss=860MB max_single_proc_rss=806MB
+   [leanchecker_ICLCert.CI] MEASURE status=ok rc=0 wall=4.9s cpu=4.7s peak_tree_pss=2388MB max_single_proc_rss=2227MB
+   [leanchecker_ICLCert.Data.K20] MEASURE status=ok rc=0 wall=4.0s cpu=4.0s peak_tree_pss=862MB max_single_proc_rss=806MB
+   [leanchecker_ICLCert.KPilot.Core] MEASURE status=ok rc=0 wall=4.1s cpu=4.0s peak_tree_pss=859MB max_single_proc_rss=806MB
+   [leanchecker_ICLCert.KPilot.Fast] MEASURE status=ok rc=0 wall=4.0s cpu=3.9s peak_tree_pss=861MB max_single_proc_rss=809MB
+   [leanchecker_ICLCert.KPilot.FastSound] MEASURE status=ok rc=0 wall=4.6s cpu=4.4s peak_tree_pss=2059MB max_single_proc_rss=1897MB
+   [leanchecker_ICLCert.KPilot.Gen.K20.Assembly] MEASURE status=ok rc=0 wall=4.8s cpu=4.7s peak_tree_pss=2385MB max_single_proc_rss=2224MB
+   [leanchecker_ICLCert.KPilot.Gen.K20.Data] MEASURE status=ok rc=0 wall=4.3s cpu=4.0s peak_tree_pss=1503MB max_single_proc_rss=1309MB
+   [leanchecker_ICLCert.KPilot.Gen.K20.M_0000] MEASURE status=ok rc=0 wall=27.0s cpu=26.8s peak_tree_pss=2378MB max_single_proc_rss=2213MB
+   [leanchecker_ICLCert.KPilot.Gen.K30.Assembly] MEASURE status=ok rc=0 wall=5.3s cpu=5.0s peak_tree_pss=2386MB max_single_proc_rss=2225MB
+   [leanchecker_ICLCert.KPilot.Gen.K30.Data] MEASURE status=ok rc=0 wall=4.7s cpu=4.7s peak_tree_pss=1515MB max_single_proc_rss=1350MB
+   [leanchecker_ICLCert.KPilot.Gen.K30.M_0000] MEASURE status=ok rc=0 wall=25.7s cpu=25.4s peak_tree_pss=2113MB max_single_proc_rss=1949MB
+   [leanchecker_ICLCert.KPilot.Gen.K30.M_0001] MEASURE status=ok rc=0 wall=44.2s cpu=43.7s peak_tree_pss=2442MB max_single_proc_rss=2278MB
+   [leanchecker_ICLCert.KPilot.Gen.K30.M_0002] MEASURE status=ok rc=0 wall=65.4s cpu=64.7s peak_tree_pss=2841MB max_single_proc_rss=2676MB
+   [leanchecker_ICLCert.KPilot.Gen.K30.M_0003] MEASURE status=ok rc=0 wall=62.7s cpu=62.3s peak_tree_pss=3811MB max_single_proc_rss=3647MB
+   [leanchecker_ICLCert.KPilot.K20] MEASURE status=ok rc=0 wall=4.9s cpu=4.7s peak_tree_pss=2385MB max_single_proc_rss=2224MB
+   [leanchecker_ICLCert.KPilot.K30] MEASURE status=ok rc=0 wall=5.6s cpu=5.2s peak_tree_pss=2386MB max_single_proc_rss=2225MB
+   [leanchecker_ICLCert.KPilot.Load] MEASURE status=ok rc=0 wall=5.2s cpu=5.0s peak_tree_pss=1356MB max_single_proc_rss=1104MB
+   [leanchecker_ICLCert.KPilot.Sound] MEASURE status=ok rc=0 wall=5.0s cpu=4.9s peak_tree_pss=2059MB max_single_proc_rss=1897MB
+   [leanchecker_ICLCert.Sound] MEASURE status=ok rc=0 wall=4.8s cpu=4.7s peak_tree_pss=2061MB max_single_proc_rss=1899MB
+   [leanchecker_ICLCert.Test.Kernel20] MEASURE status=ok rc=0 wall=24.2s cpu=23.9s peak_tree_pss=3714MB max_single_proc_rss=3552MB
+   [leanchecker_ICLCertCore] MEASURE status=ok rc=0 wall=3.7s cpu=3.6s peak_tree_pss=860MB max_single_proc_rss=806MB
+   [leanchecker_IntegerComplexity.Basic] MEASURE status=ok rc=0 wall=4.3s cpu=4.1s peak_tree_pss=859MB max_single_proc_rss=806MB
+   [leanchecker_IntegerComplexity.PoC.Checker] MEASURE status=ok rc=0 wall=4.5s cpu=4.3s peak_tree_pss=865MB max_single_proc_rss=806MB
+   [leanchecker_IntegerComplexity.PoC.Selfridge] MEASURE status=ok rc=0 wall=3.9s cpu=3.8s peak_tree_pss=862MB max_single_proc_rss=806MB
+   PASS leanchecker: all modules replayed, rc 0
+   leanchecker total: wall 336 s, cpu 330 s, max single-process RSS 3647 MB
+== 6 export
+   [export] MEASURE status=ok rc=0 wall=5.9s cpu=5.7s peak_tree_pss=2701MB max_single_proc_rss=2533MB
+   PASS leanexport
+   export: 30438446 bytes, 576050 lines, sha256 aadc44d71e49687ba059b3f6927f70cebcc45cc57090e431483fcc6eba11a590
+   PASS independent export scan (axioms, no unsafe, target value)
+== 7 independent checkers on the export
+   [nanoda] MEASURE status=ok rc=0 wall=19.8s cpu=19.7s peak_tree_pss=1431MB max_single_proc_rss=806MB
+   PASS nanoda
+   Checked 8059 declarations with no typechecker errors, 1 pretty printer errors: [
+       "Unable to print axioms",
+   ]
+   [nanoda_neg] MEASURE status=ok rc=1 wall=1.3s cpu=1.2s peak_tree_pss=807MB max_single_proc_rss=806MB
+   PASS nanoda negative control (export using a planted axiom): rejected (planted)
+   [conleche] MEASURE status=ok rc=0 wall=48.0s cpu=47.4s peak_tree_pss=1960MB max_single_proc_rss=1156MB
+   PASS con-leche
+   con-leche: accepted 7339 declarations (--verified)
+== 8 negative controls (each must be REJECTED for the expected reason)
+   [neg_pin] MEASURE status=ok rc=1 wall=1.7s cpu=1.5s peak_tree_pss=855MB max_single_proc_rss=806MB
+   PASS statement swap via an OfNat instance: rejected (Type mismatch)
+   root entry (m j): 1048575 41 -> raised: 1048575 42; check function claimChk
+   [neg_genuine] MEASURE status=ok rc=0 wall=2.2s cpu=2.1s peak_tree_pss=1681MB max_single_proc_rss=1550MB
+   PASS positive control: genuine root entry accepted
+   [neg_raised] MEASURE status=ok rc=1 wall=2.8s cpu=2.6s peak_tree_pss=1671MB max_single_proc_rss=1544MB
+   PASS root claim raised by one: rejected (proved that the proposition)
+   [neg_stale] MEASURE status=ok rc=1 wall=2.6s cpu=2.4s peak_tree_pss=1647MB max_single_proc_rss=1552MB
+   PASS one-byte change in a disposable data copy: rejected (stale or modified data file)
+   [neg_ax_ICLCert_Test_NegAxiom_bad_lb_] MEASURE status=ok rc=1 wall=8.2s cpu=7.7s peak_tree_pss=4556MB max_single_proc_rss=4427MB
+   PASS AxiomCheck control ICLCert.Test.NegAxiom.bad_lb: rejected (^FAIL)
+   [neg_ax_ICLCert_Test_NegAxiom_sorry_lb_] MEASURE status=ok rc=1 wall=8.3s cpu=7.8s peak_tree_pss=4556MB max_single_proc_rss=4433MB
+   PASS AxiomCheck control ICLCert.Test.NegAxiom.sorry_lb: rejected (^FAIL)
+   [neg_ax_ICLCert_Test_NegAxiom_too_few_] MEASURE status=ok rc=1 wall=8.5s cpu=8.2s peak_tree_pss=4556MB max_single_proc_rss=4433MB
+   PASS AxiomCheck control ICLCert.Test.NegAxiom.too_few: rejected (^FAIL)
+   [neg_ax_ICLCert_Test_NegAxiom_pinned_wrong_] MEASURE status=ok rc=1 wall=8.4s cpu=8.0s peak_tree_pss=4556MB max_single_proc_rss=4433MB
+   PASS AxiomCheck control ICLCert.Test.NegAxiom.pinned_wrong: rejected (^FAIL)
+   [neg_ax_ICLCert_Test_NegAxiom_too_few__ICLCert_Audit_TargetK20_] MEASURE status=ok rc=1 wall=8.2s cpu=7.9s peak_tree_pss=4535MB max_single_proc_rss=4433MB
+   PASS AxiomCheck control ICLCert.Test.NegAxiom.too_few:=ICLCert.Audit.TargetK20: rejected (^FAIL)
+   [neg_ax_kp20_lb__ICLCert_Audit_TargetK20_] MEASURE status=ok rc=1 wall=8.6s cpu=8.2s peak_tree_pss=4559MB max_single_proc_rss=4437MB
+   PASS AxiomCheck control kp20_lb:=ICLCert.Audit.TargetK20: rejected (^FAIL)
+   [neg_ax_ICLCert_Audit_TargetK20_1048575_43_] MEASURE status=ok rc=1 wall=8.1s cpu=7.6s peak_tree_pss=4556MB max_single_proc_rss=4434MB
+   PASS AxiomCheck control ICLCert.Audit.TargetK20=1048575/43: rejected (^FAIL)
+   [neg_ax_IntegerComplexity_LowerBound_1_] MEASURE status=ok rc=1 wall=8.1s cpu=7.8s peak_tree_pss=4556MB max_single_proc_rss=4433MB
+   PASS AxiomCheck control IntegerComplexity.LowerBound#1: rejected (^FAIL)
+   PASS project .olean files unchanged since the build
+   PASS disposable copies removed; SHA256SUMS re-verified
+== result: 1 failure(s)

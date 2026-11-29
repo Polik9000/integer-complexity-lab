@@ -51,7 +51,7 @@
  ],
  "generator": {
   "path": "scripts/gen_kpilot.py",
-  "sha256": "d9ff32d88926fdca25c02279c961d3869882abeb66ac277c8c3ef9153b4f1806",
+  "sha256": "497ac4fbf17e5545cde96aaa119eafe34a83e7e52d15bdc5a012cd1a818c440c",
   "version": "2.0.0"
  },
  "input": {
@@ -95,6 +95,9 @@
   "claims": 1224,
   "claims_raised_to_jcube": 0,
   "estimated_kernel_ms": 26101,
+  "max_entry_estimated_ms": 170,
+  "max_leaf_estimated_ms": 8160,
+  "max_module_estimated_ms": 26101,
   "modules": 1,
   "pratt_primes": 7,
   "primes": 194,

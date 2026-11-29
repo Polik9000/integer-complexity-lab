@@ -1,0 +1,109 @@
+{
+ "arguments": [
+  "data/certs/k20.jsonl.gz",
+  "K20",
+  "4",
+  "1",
+  "8"
+ ],
+ "dataset": "K20",
+ "files": [
+  {
+   "bytes": 1203,
+   "path": "ICLCert/KPilot/Gen/K20/Assembly.lean",
+   "sha256": "0fa068ec30d9eb4f08f681a24afd67f61d458e3ab07124b942740de84aec7434"
+  },
+  {
+   "bytes": 1035,
+   "path": "ICLCert/KPilot/Gen/K20/Data.lean",
+   "sha256": "ec66cc6720c7ff052212f66f7a4c55bc28d8550297ebd0d66754ecbbc0e3f042"
+  },
+  {
+   "bytes": 790,
+   "path": "ICLCert/KPilot/Gen/K20/M_0000.lean",
+   "sha256": "61939d734fde8c3b8db3027177ae7d1cb1656da94fa24795128b2b52345861e4"
+  },
+  {
+   "bytes": 19383,
+   "path": "data/kp/K20/G_0000.txt",
+   "sha256": "a6a953f10f48d9d73f0e3c5a707bd3e682117b1d577ab7c8942e336f9af778cc"
+  },
+  {
+   "bytes": 22286,
+   "path": "data/kp/K20/G_0001.txt",
+   "sha256": "bc9c64d52f14c52d794c37eec7b47c0cbac51eb9aea6385b417bee4b479bf3ec"
+  },
+  {
+   "bytes": 23131,
+   "path": "data/kp/K20/G_0002.txt",
+   "sha256": "b7c2f6ce4d7518bb4001ab47f2630058cc97620f764330909bcc08e80f0d558d"
+  },
+  {
+   "bytes": 27880,
+   "path": "data/kp/K20/G_0003.txt",
+   "sha256": "564c4ce84f0efacd3a1e82c9c8e4749ae84ef88150b47e0c3d9e12b2517847d1"
+  },
+  {
+   "bytes": 2025,
+   "path": "data/kp/K20/P_0000.txt",
+   "sha256": "8d5f850dd842eb8491a64f8480f7b6cfc111399800e8e8e38a67079d29df1e1a"
+  }
+ ],
+ "generator": {
+  "path": "scripts/gen_kpilot.py",
+  "sha256": "1c0a7e5fc1fc28d92bcd189cb835b9d92baa974b1a66251421286546d6bb2aa7",
+  "version": "2.0.0"
+ },
+ "input": {
+  "bytes": 9013,
+  "claim_gt": 41,
+  "content_sha256": "74e99ee46c74fe175a0246cb7e21bfa300672b1009795382c9b6e6a4b45cce74",
+  "header_generator": {
+   "code": "algorithms/exact_single.py",
+   "commit": "f847df9"
+  },
+  "path": "data/certs/k20.jsonl.gz",
+  "records": {
+   "claim_records": 1295,
+   "claims_superseded_by_larger_j": 65,
+   "duplicate_claim_records": 71,
+   "duplicate_prime_records": 0,
+   "prime_records": 7
+  },
+  "sha256": "0a1e1b80d65c86dcd37ac4ce0efed1ee07a6bf2c35ab6169f92f76071ab4d50e",
+  "target": "1048575"
+ },
+ "layout": {
+  "checker": "base",
+  "gchunks": 4,
+  "layout": "count",
+  "leaf_ms": 3000.0,
+  "module_ms": 60000.0,
+  "pchunks": 1,
+  "per": 8,
+  "slice": 0,
+  "slice_from": 0
+ },
+ "schema": "icl-kpilot-manifest/1",
+ "statement": {
+  "B": 42,
+  "N": "1048575"
+ },
+ "tables": {
+  "G_leaves": 4,
+  "P_leaves": 1,
+  "claims": 1224,
+  "claims_raised_to_jcube": 0,
+  "estimated_kernel_ms": 26101,
+  "modules": 1,
+  "pratt_primes": 7,
+  "primes": 194,
+  "small_primes": 187
+ },
+ "toolchain": {
+  "lake_manifest_sha256": "f863a4ebfabd56c6296d53c8bb70198b67a05013238a5e2d2c0a731b4e98da64",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "lean_toolchain_sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+  "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+ }
+}

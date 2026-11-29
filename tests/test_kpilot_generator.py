@@ -328,3 +328,36 @@ def test_statement_check(ws):
     assert lint(ws, "K20", "--statement", "ICLCert/KPilot/K20.lean").returncode == 0
     edit(ws, "ICLCert/KPilot/K20.lean", "(2 ^ 20 - 1) 42", "(2 ^ 20 - 1) 43")
     assert lint(ws, "K20", "--statement", "ICLCert/KPilot/K20.lean").returncode == 1
+
+
+# ------------------------------------------------------------------ round-1 review findings (generator specialist F-5..F-9, F-15)
+
+@pytest.mark.parametrize("mut", ["huge_j", "huge_exponent", "m_above_target"])
+def test_generator_rejects_review_findings(ws, mut):
+    rows = recs()
+    if mut == "huge_j":
+        rows = _claim(rows, lambda c: c["m"] == 7, j=10 ** 7)
+    elif mut == "huge_exponent":
+        rows = _claim(rows, lambda c: c["m"] == 16, f=[[2, 10 ** 12]])
+    else:
+        rows = rows[:-2] + [dict(rows[-2], m=int(rows[0]["target"]) * 3, f=[[3, 2]] + rows[-2]["f"][1:])] + rows[-1:]
+    r = gen(ws, write_cert(ws, rows), "T", "4", "1", "8")
+    assert r.returncode == 2 and "REJECTED" in r.stderr, (mut, r.stderr[-300:])
+
+
+@pytest.mark.parametrize("args", [["--layout", "cost", "--leaf-ms", "nan", CERT, "T"],
+                                  ["./data/certs/k20.jsonl.gz", "T", "4", "1", "8"],
+                                  ["data/certs/../certs/k20.jsonl.gz", "T", "4", "1", "8"]])
+def test_generator_rejects_bad_options(ws, args):
+    assert gen(ws, *args).returncode != 0
+
+
+def test_lint_regen_refuses_manifest_path_escape(gen20, tmp_path):
+    d = gen20 / "data/kp/T"
+    m = json.loads((d / "MANIFEST.json").read_text())
+    m["input"]["path"] = "../../outside.jsonl.gz"
+    (d / "MANIFEST.json").write_text(json.dumps(m, sort_keys=True, indent=1) + "\n")
+    rehash(gen20, "T")
+    r = lint(gen20, "T", "--regen")
+    assert r.returncode == 1 and "refusing to regenerate" in r.stdout
+    assert not (gen20.parent / "outside.jsonl.gz").exists()

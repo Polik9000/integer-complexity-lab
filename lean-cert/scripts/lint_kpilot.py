@@ -49,7 +49,7 @@ def fnv1a64(b):
 DENY = re.compile(r"\b(axiom|sorry|admit|native_decide|implemented_by|extern|unsafe|partial|opaque|instance|notation|"
                   r"infix|infixl|infixr|prefix|postfix|macro|macro_rules|elab|elab_rules|syntax|run_cmd|run_tac|run_elab|"
                   r"attribute|initialize|builtin_initialize|local|scoped|export|private|protected|mutual|"
-                  r"deriving|in)\b|#eval|#reduce|#exit|@\[|debug\.|Lean\.|\bset_option\b(?! maxRecDepth 100000$)",
+                  r"deriving|in)\b|#eval|#reduce|#exit|@\[|debug\.|Lean\.|\bset_option\b(?! maxRecDepth 100000$| maxHeartbeats 400$)",
                   re.M)
 
 
@@ -272,6 +272,9 @@ class Lint:
         st = statements(text)
         sound = "import ICLCert.KPilot.Sound" if self.layout == "count" else "import ICLCert.KPilot.FastSound"
         head = [sound] + ["import ICLCert.KPilot.Gen.%s.M_%04d" % (self.name, i) for i in range(nmods)] + ["", "open ICLCert.K", ""]
+        if self.layout == "cost":
+            head += ["-- EXP-0007: joins must be cheap; a heartbeat cap (honoured by the kernel) turns hidden re-evaluation into an error",
+                     "set_option maxHeartbeats 400", ""]
         if st[:len(head)] != head:
             fail("Assembly.lean: imports must be exactly the soundness module and M_0000..M_%04d once each" % (nmods - 1))
         self.joins, self.rootthm = {}, {}
@@ -494,6 +497,10 @@ class Lint:
     def regen(self):
         here = os.getcwd()
         cert = self.m["input"]["path"]
+        if (not isinstance(cert, str) or not re.fullmatch(r"data/certs/[A-Za-z0-9_][A-Za-z0-9_.-]*\.jsonl(\.gz)?", cert)
+                or os.path.normpath(cert) != cert or not isinstance(self.m.get("arguments"), list)
+                or not all(isinstance(x, str) for x in self.m["arguments"])):
+            fail("manifest input path / arguments are not in the allowed form; refusing to regenerate"); return
         with tempfile.TemporaryDirectory() as tmp:
             for f in ("lean-toolchain", "lake-manifest.json", cert):
                 os.makedirs(os.path.dirname(os.path.join(tmp, f)) or tmp, exist_ok=True)

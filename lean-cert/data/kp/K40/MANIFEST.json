@@ -403,7 +403,7 @@
  ],
  "generator": {
   "path": "scripts/gen_kpilot.py",
-  "sha256": "1c0a7e5fc1fc28d92bcd189cb835b9d92baa974b1a66251421286546d6bb2aa7",
+  "sha256": "d9ff32d88926fdca25c02279c961d3869882abeb66ac277c8c3ef9153b4f1806",
   "version": "2.0.0"
  },
  "input": {

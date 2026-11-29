@@ -26,7 +26,7 @@ Tables: G = one entry per m with the LARGEST j (see `generator-security.md` for 
         P = every Pratt record plus every prime < 2^16 used as a factor or as a Pratt q (trial division).
 Packing: a list of numbers is stored as one Nat in little-endian base 2^64 digits (at most 64 digits: `unpack 64`).
 """
-import argparse, gzip, hashlib, json, os, re, sys, zlib
+import argparse, gzip, hashlib, json, math, os, re, sys, zlib
 
 GENERATOR_VERSION = "2.0.0"
 W = 1 << 64
@@ -34,9 +34,11 @@ SMALL = 1 << 16
 MAX_DIGITS = 64                      # Core.lean: `unpack 64`
 TRIVIAL_TABLE_SHA = hashlib.sha256(bytes([0, 1])).hexdigest()
 TABLE_FORMAT = "uint8, index v = ||v||, v=0 unused"
+CERT_RE = re.compile(r"data/certs/[A-Za-z0-9_][A-Za-z0-9_.-]*\.jsonl(\.gz)?")
 NAME_RE = re.compile(r"[A-Z][A-Za-z0-9]{0,15}\Z")
 # cost model (EXP-0006 performance-model §7, fitted on K40 + k61 sample bands): ms of kernel time
 COST_CLAIM, COST_SPLIT, COST_PRIME = 6.6, 3.4, 9.3
+JOIN_HEARTBEATS = 400               # cost layout: cap for every join declaration in Assembly.lean
 
 
 class Reject(Exception):
@@ -225,6 +227,11 @@ def validate(path):
                     raise Reject("claim fields must be integers / a list")
                 if m < 2 or j < 0:
                     raise Reject("claim needs m >= 2 and j >= 0")
+                if m > int(header["target"]):
+                    raise Reject("claim m exceeds the target (the producer only emits m <= target)")
+                if j >= 3 * m.bit_length():
+                    # ||m|| <= 3 log2 m < 3 * bitlen(m) for m >= 2, so such a claim is false; also bounds 3^j below
+                    raise Reject("claim j = %d is impossible for m = %d (||m|| < 3 * bitlen(m))" % (j, m))
                 if not f or 2 * len(f) > MAX_DIGITS:
                     raise Reject("factorization empty or longer than %d pairs" % (MAX_DIGITS // 2))
                 prod, last, flat = 1, 1, []
@@ -232,8 +239,8 @@ def validate(path):
                     if not (type(pe) is list and len(pe) == 2 and is_int(pe[0]) and is_int(pe[1])):
                         raise Reject("factor entry must be [int, int]")
                     q, e = pe
-                    if q <= last or e < 1:
-                        raise Reject("factorization not strictly increasing or exponent < 1")
+                    if q <= last or e < 1 or e > m.bit_length():
+                        raise Reject("factorization not strictly increasing, or exponent < 1 or > bitlen(m)")
                     last = q
                     if not ((q < SMALL and trial_prime(q)) or q in primes):
                         raise Reject("factor %d is not a known prime" % q)
@@ -451,7 +458,9 @@ def generate(args):
                 body.append("theorem %s_all : %s.allB %s = true := by decide +kernel" % (c, c, F[tab]))
         files["%s/%s.lean" % (ldir, mn)] = ("\n".join(body) + "\n").encode()
         asm.append("import ICLCert.KPilot.Gen.%s.%s" % (name, mn))
-    asm += ["", "open ICLCert.K", ""]
+    asm += ["", "open ICLCert.K", ""] + ([] if args.layout == "count" else [
+        "-- EXP-0007: joins must be cheap; a heartbeat cap (honoured by the kernel) turns hidden re-evaluation into an error",
+        "set_option maxHeartbeats %d" % JOIN_HEARTBEATS, ""])
     for tab in ("P", "G"):
         for c, piv, l, r in tops.get(tab, []):
             if args.layout == "count":
@@ -522,11 +531,11 @@ def parse_args(argv):
     else:
         if a.nums:
             ap.error("cost layout takes no chunk counts")
-        if a.leaf_ms <= 0 or a.module_ms <= 0:
+        if not (math.isfinite(a.leaf_ms) and math.isfinite(a.module_ms)) or a.leaf_ms <= 0 or a.module_ms <= 0:
             ap.error("budgets must be positive")
         a.gchunks = a.pchunks = a.per = a.slice = a.slice_from = 0
-    if os.path.isabs(a.cert) or ".." in a.cert.split("/"):
-        ap.error("CERT must be a relative path inside lean-cert/ (it is recorded in the manifest)")
+    if not CERT_RE.fullmatch(a.cert) or os.path.normpath(a.cert) != a.cert:
+        ap.error("CERT must be a normalized relative path data/certs/<file>.jsonl[.gz] (it is recorded in the manifest)")
     a.argv = list(argv)
     return a
 

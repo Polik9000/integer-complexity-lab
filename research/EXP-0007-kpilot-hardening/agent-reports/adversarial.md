@@ -179,3 +179,90 @@ the olean hashes.
    error at k = 61? Not tested.
 5. Does `leanchecker` (without `--fresh`) replay modules that are imported but not named? EXP-0006 says no, so every
    module of the closure must be listed, including `Gen/**` and `Load`.
+
+## Round 2
+
+Scope: I re-ran my round-1 attacks against the hardened pipeline at `43d5c6f`: `lint_kpilot.py`, `AxiomCheck.lean`, the
+hardened `Load.lean`, `Checked` + `maxHeartbeats 400`, the CI `leanchecker` step, `TRUSTED.sha256` and `audit_pilot.sh`.
+I also tried new bypasses. The heavy lock was held throughout (two `flock -w 30` attempts timed out), so **no new Lean
+run was possible**. Round-2 evidence is therefore SOURCE-READ, Python MEASURED, or CONJECTURE. Round-1 Lean measurements
+are reused where the mechanism is unchanged. Scratch: `/tmp/claude-0/agents/adversarial/r2/`. The toy files `HB.lean`
+(join heartbeat with an inline re-evaluation) and `sh/Lean/` (prefix capture of `Lean`) are ready to run.
+
+### R2.1 Status of the round-1 attacks
+
+| Attack | Still succeeds? | Stopped by | Evidence |
+|---|---|---|---|
+| ADV-1 `command_elab` statement swap | **No**, for the pinned theorems. A swapped `ciFinalK20 : True` fails `AxiomCheck … ciFinalK20:=ICLCert.Audit.TargetK20` (`ci.type == mkConst t`). In `Gen/**` any `@[`/`elab` is rejected by the linter grammar and by `--regen` byte-compare. **Yes** for theorems listed without a pin (`k20_lb`, `kp20_lb`, `kp30_lb`, `checkCert_sound`, …): their *types* are not checked, only their axioms. | AxiomCheck pin (headline), linter | SOURCE-READ `AxiomCheck.lean` main, `axioms-ci.txt`. The check is the same as my round-1 auditor, which caught it (MEASURED K2) |
+| ADV-2 `skipKernelTC` | **No** via the lakefile (in `TRUSTED.sha256`, and `audit_pilot.sh` step 1 greps for `leanOptions/moreLeanArgs/debug.`). **No** via `set_option` in `Gen/**` (deny-list plus grammar). **Yes in CI, for any module that `closure.py` misses** (R2.2-A): `leanchecker` replays only the modules it is given. | `leanchecker` on the `closure.py` list | SOURCE-READ. Mechanism MEASURED in round 1 (L2) |
+| ADV-4 shadow olean | **Partly.** `checkTarget` checks that `T` comes from a module *named* `ICLCert.Audit.Target`, not that the olean *file* is the root's. `lake env` still puts package dirs first. `audit_pilot.sh` step 2 removes only `.lake/build`, so planted files under `.lake/packages/*/.lake/build/lib/lean/ICLCert/…` survive. A planted, *honest-looking* `ICLCert` tree there would be what AxiomCheck, `leanchecker` and `leanexport` all read, while `lake build` (explicit `--setup` paths) built the real one. On its own this gains nothing: it only hides a bad real build, and that needs a second bypass, since the lakefile is hashed. CI starts from a fresh checkout, so it is not exposed (except through cache contents, open question 1). | nothing (audit), fresh checkout (CI) | SOURCE-READ `AxiomCheck.lean:checkTarget`, `audit_pilot.sh` step 2. Prefix capture MEASURED in round 1 (K1: an empty `out/ICLCert/` captured every `ICLCert.*` import) |
+| ADV-5 stale data | Unchanged in Lake (no `needs`/input tracking). **Mitigated** by `sha256sum -c data/kp/*/SHA256SUMS` + `lint --regen` in CI, and by `rm -rf .lake/build` in the audit. This upgrades generator-specialist F-12 from CONJECTURE to MEASURED (my J9). | SHA256SUMS + clean build | round-1 MEASURED |
+| ADV-6 any path in `kdata_tree` | **No.** `pathOK` requires `data/kp/<alnum>/[GP]_dddd.txt` and the guard is mandatory. One residual: a committed *symlink* at an allowed path is followed by the loader, but the linter rejects symlinks in both output dirs. | `Load.pathOK`, linter | SOURCE-READ `Load.lean:51-58,73-81`, `lint_kpilot.py:check_files` |
+| ADV-7 omitted piece | **No** in `Gen/**`. The linter checks each piece is used once, joins exactly the children, and `--regen` byte-identity. Only the cost layout (K30F/K40F) has `maxHeartbeats 400`. The count-layout K20/K30/K40 in CI rely on the linter alone. Lean specialist measured the kernel honouring `maxHeartbeats`. My inline-`decide` toy (`r2/HB.lean`) is unrun. | linter (+ heartbeat cap in the cost layout) | SOURCE-READ |
+| ADV-9 NAME injection | **No.** `NAME_RE = [A-Z][A-Za-z0-9]{0,15}\Z` (`\Z`, so a trailing newline is also refused). | generator | MEASURED: `../../../escape2`, `K\naxiom`, `K20\n` each give `REJECTED: NAME must match …`, and nothing was written outside the work dir |
+
+### R2.2 New bypasses
+
+**A. `closure.py` misses imports, so the CI `leanchecker` replay is incomplete (audit-integrity; MEASURED in Python).**
+`closure.py` follows only lines matching `^\s*import\s+(\S+)\s*$`. A module `import ICLCert.B -- trailing comment` and
+an import placed after a block comment (`/- … -/ import ICLCert.D`) are skipped. Toy run
+(`r2/cl/`, `python3 -I closure.py ICLCert.A`) prints only `ICLCert.A ICLCert.C`. Lean accepts both header forms
+(comments are whitespace; ENGINEERING ASSUMPTION, not re-run because of the lock). The CI closure contains two project
+modules that are **neither hashed in `TRUSTED.sha256` nor linted**: `ICLCert/Test/Kernel20.lean` and
+`ICLCert/Data/K20.lean` (MEASURED: listed by `closure.py ICLCert.CI` and absent from TRUSTED). Attack:
+- add `import ICLCert.Test.Evil -- x` to `Test/Kernel20.lean`;
+- `Evil.lean` uses `set_option debug.skipKernelTC true` (or an `addDeclCore` metaprogram) to add a false lemma;
+- `k20_lb` uses that lemma.
+
+CI then builds, AxiomCheck passes (only the axioms of `k20_lb` are checked, and a kernel-skipped proof can show exactly
+the 3 standard axioms, as in ADV-2), and `leanchecker` never sees `Evil`. The headline pinned theorems
+(`ciFinalK20/30`) are **not** reachable this way: their closures pass only through hashed or linted modules, and
+`CI.lean` itself, which would host an elaborator attack on `ciFinalK20`, is hashed and replayed. So the impact is
+the old `k20_lb` claim ("kernel-checked, k = 20") and the general claim "CI replays every module".
+Fix:
+- take the module list from Lean itself (`importModules` → `env.header.moduleNames`, filtered to files under
+  `lean-cert/`), or run `leanchecker --fresh` on the CI module;
+- add `Test/Kernel20.lean` and `Data/K20.lean` to TRUSTED or lint them;
+- pin `k20_lb`'s type as well.
+
+**B. Hijacking the checker itself through `LEAN_PATH` (CONJECTURE, toy ready).** `AxiomCheck.lean` is run as
+`lake env lean --run`, and its own `import Lean` resolves through `LEAN_PATH`, package dirs first, before the toolchain
+(the sysroot is appended by `initSearchPath`). A planted `Lean/` tree in any package's build dir would therefore replace
+the `Lean` library the checker runs on, so every OK line could be forged. `leanchecker` and `leanexport` are separate
+binaries, but they also locate project oleans via `LEAN_PATH`. Same class as ADV-4, same precondition (write access to
+`.lake/packages`).
+Fix:
+- run the checker with `LEAN_PATH` set explicitly to `toolchain:root-build:mathlib-build`;
+- make the checker assert that every loaded module's olean path lies under an expected directory (my round-1 auditor
+  did this);
+- `audit_pilot.sh`: rebuild or verify `.lake/packages` from the manifest (e.g. delete it and re-fetch, then check the
+  Mathlib cache hashes).
+
+**C. Linter.** I found no grammar bypass. CI runs `--regen`, which byte-compares every file against a fresh generator
+run, so a bypass needs a change to `gen_kpilot.py` or `lint_kpilot.py`. Both are in `TRUSTED.sha256`. Residual:
+- `TRUSTED.sha256` is **self-certifying**: a PR that edits a trusted file and its hash line passes
+  `sha256sum -c`. There is no `.github/CODEOWNERS` (MEASURED: `.github/` contains only `workflows/`). The hash list
+  only protects with mandatory human review of `TRUSTED.sha256`, `ci.yml` and `lakefile.toml`.
+- CI lints `K20 K30 K40` only. `K30F`/`K40F` (the cost layout, which carries the heartbeat design) are linted only in
+  `audit_pilot.sh` / the manual `k40-audit.yml`.
+
+**D. AxiomCheck spec parsing.** I checked `C:=T`, `T=N/B` and plain specs. `C:=T` contains `=`, but its `nb` has no `/`, so
+it falls through to the pinned-type branch correctly. No bypass found. The exact-equality whitelist also rejects a
+kernel-skipped proof whose value mentions *no* axiom: an attacker must include all three (cosmetic, but it means "too
+few axioms" is a useful signal).
+
+### R2.3 Agreement and disagreement
+
+- **Generator specialist F-12** (stale data, CONJECTURE): agree, and it is MEASURED (round-1 J9). Resolved.
+- **Lean specialist** ("kernel honours `maxHeartbeats`", MEASURED): agree. My confirming toy is unrun. They also found
+  that `leanchecker` without arguments skips `ICLCertCore`/`IntegerComplexity.*`. The primary's fix (`closure.py`)
+  introduces the parsing gap R2.2-A. **Disagreement with the primary, open:** the CI comment "Kernel replay of every
+  project module in the CI closure" is not true as implemented.
+- **Math auditor** ("CI only prints `#print axioms`"): fixed by the AxiomCheck step plus negative controls. Resolved.
+- **Primary, `Target.lean` "hash-pinned"**: now true (in TRUSTED). Resolved, subject to the self-certification caveat
+  in R2.2-C.
+- **Primary, `checkTarget` as a guard against substitution of the target module**: it checks the module *name*, not the
+  file. **Disagreement, open** (R2.1 ADV-4 and R2.2-B). It matters only for audits on a machine whose `.lake/packages`
+  is not trusted.
+- **Primary, `AxiomCheck` covers the CI theorems**: it does for the headline. **Disagreement, open:** the non-headline
+  constants (`k20_lb`, `kp20_lb`, `kp30_lb`) have no type pin, so their statements are unchecked.

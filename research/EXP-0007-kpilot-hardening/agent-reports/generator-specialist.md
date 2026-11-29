@@ -257,3 +257,71 @@ be a real tokenizer rather than line regexes:
 - Also check the hand-written statement module, `K*.lean`: its only content is `kcert_sound NS.P_all NS.G_all (by decide +kernel)`,
   N and B match the manifest, and its result is restated against `Audit/Target.lean`. Lint should also verify that
   `Audit/Target.lean` matches its pinned SHA-256.
+
+## Round 2
+
+Scope: the committed `gen_kpilot.py` 2.0.0 (`c7c857e`), `lint_kpilot.py`, the hardened `Load.lean`, `TRUSTED.sha256`,
+`audit_pilot.sh` (working tree, which differs from the commit), the CI python job, the untracked K30F/K40F cost-layout
+output, and the adversarial report's ADV-6/8/9. Scratch: `/tmp/claude-0/agents/generator-specialist/r2/`
+(`lintmut.py`, `dos/`). No Lean was run in round 2.
+
+### R2.1 Round-1 fixes verified
+
+Diff between the round-1 working-tree v2 and the committed 2.0.0, plus reruns:
+
+| Round-1 | Status | Evidence |
+|---|---|---|
+| F-5 (no bound on j) | **fixed** for the `3^j` literal: `j >= 3*bitlen(m)` rejected | SOURCE-READ `gen_kpilot.py:230-234`. But see R2-G1. |
+| F-6 (`q**e` hang) | **fixed**: `e > bitlen(m)` is rejected before the power, and m ≤ target is checked first. Worst case: q < 2^64, e ≤ 61 at k61 | SOURCE-READ `:242` |
+| F-7 (m > target) | **fixed** | SOURCE-READ `:230` |
+| F-8 (non-canonical CERT path) | **fixed**: `CERT_RE` plus `normpath` equality | SOURCE-READ `:537` |
+| F-9 (`nan` budget) | **fixed**: `math.isfinite` | SOURCE-READ `:534` |
+| F-15 (lint `--regen` path escape) | **fixed**: input path and arguments validated before any copy | SOURCE-READ lint `:500-503` |
+| F-12 / ADV-5 (stale `.olean`) | **resolved for audits**: `audit_pilot.sh` step 2 does `rm -rf .lake/build`, and CI starts from a fresh checkout. Incremental developer builds remain unguarded, which is acceptable. | SOURCE-READ |
+| F-17 (CI regen) | **partly fixed**: CI runs `TRUSTED.sha256`, SHA256SUMS and `lint --regen --statement` for K20/K30/K40 only (see R2-C2) | SOURCE-READ `ci.yml:21-29` |
+
+All five datasets pass `lint --regen --statement` (K20, K30, K40, K30F, K40F) (MEASURED, run from `lean-cert/`).
+
+### R2.2 New findings
+
+| ID | Severity | Claim | Label | Location | Suggested fix |
+|----|----------|-------|-------|----------|---------------|
+| R2-G1 | resource-architecture | The `3·bitlen` rule still lets `claim_cost` run a Selfridge sum loop of about 2^(0.585·b) iterations for one claim with b-bit m and j = 3b−1. `claim_cost` runs in **both** layouts (`cost[c]` is always computed). One extra line `{"m":2^36,"j":110,"f":[[2,36]]}` in k40 added about 1.3 s and raised `est_kernel_s` from 894 to 16342. Extrapolated to b = 61: about 5·10^10 iterations, roughly 4–5 h of generator time from one input line. The kernel is not affected: such a claim is false, so `sumsFrom` fails at x = 1. | MEASURED (b = 34, 37: 1.1 s and 1.9 s total); CONJECTURE (b = 61 extrapolation) | `gen_kpilot.py` `claim_cost` | Compute the loop length in closed form: x_max is the largest x with x(m−x) ≤ ⌊∛(3^j)⌋, found with an integer cube root and an integer square root. Or cap the count, e.g. reject a claim whose sum range exceeds 2^20. Honest data stays far below that (check_lower_strict `max_sum_loop`). |
+| R2-L1 | resource-architecture | Without `--regen`, the lint does not check the **module partition**. Moving every `Checked` piece of K40F into `M_0000` and leaving `M_0001..15` empty, or moving one piece between modules, then re-hashing the manifest gives `lint K40F: OK`. The per-module cost bound is the whole point of the cost layout. At k61 the input certificate is not committed, so `--regen` cannot run in CI and this structural layer is the only check. | MEASURED (`r2/lintmut.py`: `repartition_all_into_M0000`, `move_one_piece_between_modules`) | lint `lint_module` / `check_structure` | Leaves and modules are a deterministic function of the data files (`split_cost` over entries; `claim_cost` depends only on (m, j, fac)). Have lint recompute the leaf boundaries and the module assignment from the data and the manifest's `leaf_ms`/`module_ms`, and require equality. For the count layout, recompute `split_even`. |
+| R2-L2 | provenance | Without `--regen`, the data files are not bound to the certificate. Lowering one j in `K40F/G_0100.txt`, then updating its `kdata_tree` guard and re-hashing the manifest, gives `lint OK`. This is expected (only regeneration binds the data to the input), but it matters for k61, where CI cannot regenerate. | MEASURED (`lower_a_j_in_data`) | integrity model | For k61, the manifest's `input.content_sha256` must be re-derived off-repo by a recorded regen run. Record that run (machine, commit, log hash) in the audit log, and say plainly that CI lint alone does not establish it. |
+| R2-L3 | cosmetic | A malformed manifest crashes the lint with a traceback (`KeyError: 'tables'`) instead of `LINT FAIL`. It still fails closed (rc = 1). | MEASURED (`manifest_missing_key`) | lint `load_manifest` | Validate the manifest against a schema first, and catch exceptions into `fail()`. |
+| R2-L4 | cosmetic | The statement-module doc comment check accepts `/-! x /- y -/`. Lean block comments nest, so in Lean the comment stays open. It fails closed (unterminated comment), but the grammar is wrong. | MEASURED (lint OK); Lean behaviour SOURCE-READ / CONJECTURE | lint `check_statement` | Reject `/-` inside the comment as well as `-/`. |
+| R2-A1 | audit-integrity | `audit_pilot.sh` takes the "pinned" target values N and B **from the manifest of the dataset under audit** (`N=$(… MANIFEST.json …)`) and passes `Target$NAME=$N/$B` to AxiomCheck. The pin is therefore circular: a commit that changes both `Audit/Target.lean` and the manifest passes step 4. Only `TRUSTED.sha256` stands in the way (see R2-T1). | SOURCE-READ `audit_pilot.sh:18-19,58` | `audit_pilot.sh` | Hard-code the expected (N, B) per dataset in the audit script or the CI file (e.g. `K40 → 1099511627775/82`). Better, derive them from `RESULTS.md`'s headline row, and fail if the manifest disagrees. |
+| R2-A2 | audit-integrity | `audit_pilot.sh` cannot audit the F datasets. `K=${NAME#K}` gives `40F`, so the script looks for `kp40F_lb` (the theorem is `kp40f_lb`, from `K40F.lean`), and `PinNeg.lean` contains `2 ^ 40F - 1`. That is a parse error, which the script records as "statement swap rejected": a **negative control that passes for the wrong reason**. More generally, every negative control counts *any* failure as a rejection (`&& bad || ok`). | SOURCE-READ `audit_pilot.sh:15,88-90` + `K40F.lean` | `audit_pilot.sh` | Take K (and the theorem name) from the manifest/statement grammar, not from NAME. Require each negative control to fail with its *expected* message (grep the exact error: `type mismatch`, `decide` failure, `stale or modified data file`, the AxiomCheck FAIL line), and treat any other failure as FAIL. |
+| R2-T1 | audit-integrity | `TRUSTED.sha256` is in the same tree as the files it pins and is checked by CI from the PR's own checkout. A PR that edits `Load.lean`, `lint_kpilot.py` or `gen_kpilot.py` and updates `TRUSTED.sha256` in the same commit passes. Lint and `--regen` also run the PR's own generator and linter. The file gives change visibility, not integrity. | SOURCE-READ `ci.yml:24` | integrity model | Protect `TRUSTED.sha256`, `lean-cert/scripts/`, `ICLCert/KPilot/{Core,Sound,Load,Fast,FastSound}.lean` and `Audit/Target.lean` with CODEOWNERS (review by the lead required). Add a CI step that fails when `TRUSTED.sha256` differs from the base branch unless a label is set. For headline results, rely on the lead's signed tag (round-1 §6.2). |
+| R2-T2 | provenance | `sha256sum -c TRUSTED.sha256` **fails on the current working tree**: `scripts/audit_pilot.sh` was edited after `43d5c6f` (leanchecker one process per module, `--jobs=1`) without re-pinning. Step 0 of `audit_pilot.sh` would also report "tracked files modified". | MEASURED | `TRUSTED.sha256`, `audit_pilot.sh` | Re-pin when the edit is committed. Add K30F/K40F (`K*.lean`, generated output) when they are committed. |
+| R2-C1 | provenance | `TRUSTED.sha256` does not pin the tools the audit relies on: `research/EXP-0007-kpilot-hardening/tools/runlimited.py`, `build_measured.sh`, `ICLCert.lean`, and the `ICLCert/Test/Kernel20.lean` that `CI.lean` imports. | SOURCE-READ | `TRUSTED.sha256` | Add them, or move the audit tools under `lean-cert/scripts/`. |
+| R2-C2 | provenance | The CI python job lints only `K20 K30 K40`, a hard-coded list. Once K30F/K40F are committed they would not be checked. `git diff --exit-code` ignores untracked files, so a step that writes new files in the tree would also go unnoticed (today the regen runs in a temporary directory, so nothing is missed). | SOURCE-READ `ci.yml:25-29` | CI | Loop over `data/kp/*/MANIFEST.json`. Add `test -z "$(git status --porcelain)"` after the step. |
+| R2-D1 | cosmetic | The loader still skips empty lines and accepts a file without a final newline. Lint rejects both, so the loader and lint grammars differ slightly. The loader's `pathOK` does not tie the path's `<NAME>` to the constant's namespace (lint does), and it follows symlinks. Lint rejects a symlinked `data/kp/NAME` but not a symlinked `data/` or `data/kp/`. | SOURCE-READ `Load.lean:59-66,83-86`; lint `check_files` | `Load.lean`, lint | Reject empty lines except the final one. Check that the `data` and `data/kp` path components are real directories (lint). |
+
+### R2.3 Load.lean parser and generator output
+
+The hardened `parseLine` uses single spaces only and `canonNat?` (ASCII digits, no leading zero, `"0"` allowed). It
+accepts exactly the generator's `"%d %d %d"` lines, rejects `1_0`, `007`, tabs, repeated spaces and CR, and requires
+strictly increasing keys (SOURCE-READ `Load.lean:41-49,69-71`). That matches lint's data regex
+`(0|[1-9]\d*) (0|[1-9]\d*) (0|[1-9]\d*)`. The only remaining differences are R2-D1. The round-1 F-19 is resolved.
+ADV-6 is resolved by `pathOK` plus the mandatory guard: absolute paths, `..` and other directories are rejected
+(SOURCE-READ). The residual cwd/symlink dependence is meta-code trust and is covered by the replay.
+
+### R2.4 Disagreements
+
+- **Adversarial ADV-8** classed v1's missing validation as "provenance (completeness only)". I disagree: it is
+  audit-integrity. A certificate that the strict checker rejects (bad first duplicate prime record, records after `end`,
+  `m: 12.9`) produced tables the kernel accepts (my F-1–F-4). Soundness is unaffected, but "kernel-checked certificate X"
+  was false. Its suggested fix also allows `^[0-9]+$` strings for integers, which contradicts the spec v2 rule (JSON
+  integers only). The committed 2.0.0 correctly rejects strings. **Resolved in code; the severity wording is still
+  disputed.**
+- **ADV-9:** confirmed fixed by `NAME_RE = [A-Z][A-Za-z0-9]{0,15}` (SOURCE-READ). This rule is wider than ADV-9's
+  `^K[0-9]{1,3}$` and needs `F` suffixes, which is fine. **Resolved.**
+- **ADV-6:** resolved (R2.3).
+- **Math auditor**, on my F-5 ("closed by the 3·bitlen rule"): it agrees for the `3^j` literal and the kernel, but not
+  for the generator. The rule still admits a 2^(0.585b) cost-estimator loop (R2-G1). **Open** until `claim_cost` is closed-form.
+- **Primary:** the lint docstring says it "protects the resource architecture". Without `--regen` it does not protect
+  the module partition (R2-L1), and at k61 `--regen` is unavailable in CI. **Open.**
+- **Primary:** the audit script's target pin is circular (R2-A1), and its negative controls accept any failure
+  (R2-A2). **Open.**

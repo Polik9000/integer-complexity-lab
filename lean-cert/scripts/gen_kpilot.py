@@ -38,6 +38,7 @@ CERT_RE = re.compile(r"data/certs/[A-Za-z0-9_][A-Za-z0-9_.-]*\.jsonl(\.gz)?")
 NAME_RE = re.compile(r"[A-Z][A-Za-z0-9]{0,15}\Z")
 # cost model (EXP-0006 performance-model §7, fitted on K40 + k61 sample bands): ms of kernel time
 COST_CLAIM, COST_SPLIT, COST_PRIME = 6.6, 3.4, 9.3
+MAX_SUM_SPLITS = 100000              # far above any genuine claim (k = 61: 2.5 M sum splits over 1.66 M claims)
 JOIN_HEARTBEATS = 400               # cost layout: cap for every join declaration in Assembly.lean
 
 
@@ -229,9 +230,10 @@ def validate(path):
                     raise Reject("claim needs m >= 2 and j >= 0")
                 if m > int(header["target"]):
                     raise Reject("claim m exceeds the target (the producer only emits m <= target)")
-                if j >= 3 * m.bit_length():
-                    # ||m|| <= 3 log2 m < 3 * bitlen(m) for m >= 2, so such a claim is false; also bounds 3^j below
-                    raise Reject("claim j = %d is impossible for m = %d (||m|| < 3 * bitlen(m))" % (j, m))
+                if j > 3 * m.bit_length() - 3:
+                    # ||m|| <= 3 bitlen(m) - 2 for m >= 2 (binary Horner expansion: (1+1)*x and (1+1)*x+1 per bit), so a
+                    # claim ||m|| > j with j >= 3 bitlen(m) - 2 is false. Also bounds 3^j (round-1 F-5).
+                    raise Reject("claim j = %d is impossible for m = %d (||m|| <= 3 bitlen(m) - 2)" % (j, m))
                 if not f or 2 * len(f) > MAX_DIGITS:
                     raise Reject("factorization empty or longer than %d pairs" % (MAX_DIGITS // 2))
                 prod, last, flat = 1, 1, []
@@ -310,6 +312,9 @@ def claim_cost(m, j, packed):
     t, x, sums = 3 ** j, 1, 0
     while 2 * x <= m and (x * (m - x)) ** 3 <= t:
         sums += 1; x += 1
+        if sums > MAX_SUM_SPLITS:
+            # round-2 R2-G1: a (false) claim with a huge j would make this loop, and the kernel, run ~2^(0.585 b) steps
+            raise Reject("claim (m = %d, j = %d) needs more than %d sum splits" % (m, j, MAX_SUM_SPLITS))
     return COST_CLAIM + COST_SPLIT * (prods + sums)
 
 
@@ -386,7 +391,7 @@ def generate(args):
     else:
         gchunks = split_cost(gitems, lambda it: claim_cost(it[0], it[1][0], it[1][1]), args.leaf_ms)
         pchunks = split_cost(pitems, lambda it: COST_PRIME, args.leaf_ms)
-    cost = {}
+    cost, maxcost = {}, {}
     for tab, chunks in (("G", gchunks), ("P", pchunks)):
         leaves[tab] = []
         for i, ch in enumerate(chunks):
@@ -398,6 +403,7 @@ def generate(args):
             leaves[tab].append((c, ch[0][0]))
             sizes[c] = (tab, i, len(ch))
             cost[c] = (sum(claim_cost(k, a, b) for k, (a, b) in ch) if tab == "G" else COST_PRIME * len(ch))
+            maxcost[c] = (max(claim_cost(k, a, b) for k, (a, b) in ch) if tab == "G" else COST_PRIME)
     tops = {}
 
     def top(tab, lo, hi, path):
@@ -493,7 +499,10 @@ def generate(args):
                    "pratt_primes": sum(1 for p in primes if p >= SMALL),
                    "small_primes": sum(1 for p in primes if p < SMALL),
                    "G_leaves": len(leaves["G"]), "P_leaves": len(leaves["P"]), "modules": len(mods),
-                   "estimated_kernel_ms": round(sum(cost.values()))},
+                   "estimated_kernel_ms": round(sum(cost.values())),
+                   "max_leaf_estimated_ms": round(max(cost.values())),
+                   "max_entry_estimated_ms": round(max(maxcost.values())),
+                   "max_module_estimated_ms": round(max(sum(cost[c] for _, c in js) for js in mods))},
         "toolchain": toolchain_identity(),
         "files": [{"path": p, "sha256": sha256(b), "bytes": len(b)} for p, b in sorted(files.items())],
     }

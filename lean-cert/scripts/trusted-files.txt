@@ -24,3 +24,10 @@ scripts/closure.py
 scripts/lint_kpilot.py
 scripts/gen_kpilot.py
 scripts/audit_pilot.sh
+scripts/ModClosure.lean
+scripts/scan_export.py
+ICLCert/Audit/PilotF.lean
+ICLCert/KPilot/K30F.lean
+ICLCert/KPilot/K40F.lean
+../research/EXP-0007-kpilot-hardening/tools/runlimited.py
+../research/EXP-0007-kpilot-hardening/tools/build_measured.sh

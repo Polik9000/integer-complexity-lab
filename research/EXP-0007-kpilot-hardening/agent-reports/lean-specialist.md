@@ -241,3 +241,50 @@ at 4.6 GB, and X1 at 3.3 GB, mostly mmapped imports. At thousands of modules thi
   modules? CONJECTURE; it needs a toy measurement.
 - What do nanoda and con-leche cost on a k = 40 export of the pinned theorem? Not run (budget).
 - Why does `Target`'s olean header list `Init` twice? Harmless, but the X2-style check should compare *sets*.
+
+## Round 2
+
+Scope: commits `c7c857e` and `43d5c6f` (`AxiomCheck.lean`, `closure.py`, `audit_pilot.sh`, `TRUSTED.sha256`,
+`Fast*.lean`, the hardened `Load.lean`, the K40F cost layout), the K40 audit logs in `/tmp/claude-0/audit-k40/`, and the
+adversarial and perf reports. Lean CPU used in round 2: 0. The heavy lock stayed busy, and two `flock -w 30` attempts
+failed, so the nanoda negative control below was **not run**. Everything else here is source-read, or Python over
+existing files.
+
+### R2 findings
+
+| ID | Severity | Claim | Evidence | Fix |
+|---|---|---|---|---|
+| R2-1 | audit-integrity | **AxiomCheck closes F4 and F5's value check, but it pins only the module of `IntegerComplexity.LowerBound`, not its definition.** A weakened `LowerBound`/`Expr.eval`/`Expr.ones` in a `Basic.olean` gets past every audit step. It is kernel-consistent, so `leanchecker` accepts it. The export is taken from the same oleans, so nanoda accepts it. `TRUSTED.sha256` hashes sources, not oleans. The ways in are a forged or stale olean, or ADV-4 shadowing through a dependency lib directory, which `rm -rf .lake/build` (audit step 2) does not clean. | SOURCE-READ `AxiomCheck.lean:checkTarget`, `audit_pilot.sh` step 2; ADV-4 (adversarial, MEASURED) | (a) In AxiomCheck, compare the `type`/`value` `Expr` of `LowerBound`, `Expr`, its constructors, `Expr.eval` and `Expr.ones` against a committed golden dump (`toString` of the `Expr`, which is deterministic for a fixed toolchain). (b) For every loaded project module, print the olean path resolved via `findOLean` and its SHA-256. Fail if it is not under `lean-cert/.lake/build/lib/lean`, or if the same module name also exists in another search-path entry (the ADV-4 check). Record the hashes before step 5 and after step 7. |
+| R2-2 | audit-integrity | **AxiomCheck cannot be made to lie through environment extensions**, because it reads only `env.find?`, which comes from the olean constant arrays, and the module headers. `importModules` with default `loadExts := false` and no plugins runs no user `initialize`. Built-in extensions such as the `exportedAxiomsExt` cache are loaded but not consulted. It *can* be fooled by a forged olean. That case is covered only when `leanchecker` replays the **same files**, so TOCTOU between steps matters (see the hashing in R2-1b). | SOURCE-READ `AxiomCheck.lean`, `Lean/Environment.lean:importModules` | As R2-1b. |
+| R2-3 | audit-integrity | **`closure.py` silently drops imports.** Its regex `\s*import\s+(\S+)\s*$` does not match `import A B` (several modules on one line), `public import X`, or `import X -- comment`. Such modules are skipped: they are not replayed and the script raises no error. | MEASURED (Python on the regex: `import A.B C.D` → False, `public import X` → False, `  import X -- c` → False) | Take the closure from Lean itself: `importModules [AUDIT]`, then `env.header.moduleNames` filtered to modules whose `.lean` lies under `lean-cert/`. Or make `closure.py` fail on any line that starts with `import`/`public`/`meta`/`private` and is not of the single-module form. |
+| R2-4 | coverage (minor) | AxiomCheck checks `ICLCert.K.kcertF_sound`, but `FastSound` is not in the `leanchecker` closure of `ICLCert.Audit.Pilot` (32 modules, none of them FastSound; MEASURED). It is not on `finalK40`'s path, but a K61 run on `kcertF_sound` must use `closure.py <final module>`. | MEASURED (`closure.py ICLCert.Audit.Pilot`) | Run `closure.py` on every module given to AxiomCheck. |
+| R2-5 | assessment | **Per-module `leanchecker` gives the same coverage as one process.** `checkOlean` in non-fresh mode already runs one `replayFromImports m` task per module. Each task loads that module's imports from oleans and replays only the module's own constants, which is also why 32 parallel tasks reached 9.4 GB. Running one module per process executes the same function sequentially. Neither form replays `Init`/`Lean`/`Mathlib`; nanoda covers those. Conditions: the module list must be complete (R2-3), and the olean files must not change between the 32 runs (R2-1b). | SOURCE-READ `src/lean/LeanChecker.lean:checkOlean/replayFromImports` | — |
+| R2-6 | assessment | **nanoda's printer error does not weaken the axiom check for this export.** I scanned `/tmp/claude-0/audit-k40/export.ndjson` independently. It holds 3 axiom records, `propext`, `Quot.sound` and `Classical.choice`, plus 331 inductives, 2591 defs (all `safe`), 4839 theorems, 2 opaques and 4 quot records. No unpermitted axiom is present, so the hard error could not have triggered. "Unable to print axioms" is a pretty-printer failure (no `pp_declars` were configured), and nanoda exited with rc 0 after "Checked 8490 declarations with no typechecker errors". What this run does **not** show is that this nanoda build really aborts on an unpermitted axiom: `audit_pilot.sh` has no nanoda negative control. | MEASURED (Python scan of the export) | Add the Python export scan (a few lines; it parses `in`/`str` name records and `axiom` records) as a mandatory step independent of nanoda. Add the control `leanexport ICLCert.Test.NegAxiom -- ICLCert.Test.NegAxiom.bad_lb`, which nanoda must **reject** (tiny export, seconds). Not run here because the lock was busy. |
+| R2-7 | resource-architecture | **`Checked` + `maxHeartbeats 400` on joins.** Heartbeats count small allocations (`lean_inc_heartbeat`, `lean.h:490-524`), not time. A `Checked.split` join's cost does not depend on table size: the arguments are constants, and the kernel compares their types syntactically and unfolds one routing definition. 400 (×1000 allocations) is therefore as safe at K61 as at K40 (CONJECTURE, strong). **Not shown:** that the kernel's count is per declaration rather than cumulative per thread. The C++ side is not in the toolchain, so I could not read it. X1 is indirect evidence for per-declaration counting: a join under a cap of 50 passed after a Mathlib-closure import. No cost-layout Assembly (K30F/K40F, about 300 joins in one file under one `set_option`) has been built yet: there are no `.olean`s under `Gen/` for K30F/K40F. If counting were cumulative, the failure would be a false alarm, not a soundness hole. | SOURCE-READ; MEASURED (absence of the K*F oleans) | Build `Gen/K30F/Assembly` as the positive control. If it passes, the last joins in the file prove the count is per declaration. Keep the AsmNew negative control. |
+| R2-8 | soundness check | **`FastSound.lean`: no problem found.** `lbF_sound` uses the table only for keys `< bound` and Selfridge otherwise. `claims_validF` is the same induction as before. `kcertF_sound` combines `Checked.ok` with the *old* `finalOK`/`lbK`, which is still sound because it needs only `GValid`. Completeness depends on the generator raising `j` to `jcube(m)`, which the cube branch of `claimChkF` then accepts. | SOURCE-READ | — |
+| R2-9 | assessment | **The loader hardening** (path whitelist, mandatory guard, canonical decimals, sorted keys) narrows what a data module can do, but has no effect on soundness. A symlinked data path is still followed. That is harmless, because the content is pinned by FNV and SHA256SUMS. | SOURCE-READ | — |
+| R2-10 | closure of F6 | `audit_pilot.sh` step 8 now has controls that isolate each check: `kp40_lb:=TargetK40` (clean axioms, wrong type) and `TargetK40=N/(B+1)`. Both were rejected in the K40 run (`summary.txt`). F6 is resolved for the audit script. CI should run the same two controls. | MEASURED (log read) | Copy both controls into `ci.yml`. |
+
+### Disagreements and corrections
+
+- **My F1 magnitude (correction).** The perf report (P9) is right that `runlimited.py` PSS and RSS include shared
+  mmapped oleans. With the same imports, X4c peaked at 2.7 GB, so the *anonymous* growth in X4k was about 1.3 GB in
+  19 s, not 4 GB. It was still growing. The qualitative finding stands, and the primary's AsmOldNoLimit run (killed at
+  7 GB) confirms it. **Resolved.**
+- **Perf, import-Lean.** I accept the measured figures, ≈ 0.1 GB physical and ≈ 0.8 s per process, in place of my
+  round-1 CONJECTURE of 1–3 s. One caveat: page cache was warm. A cold-cache K61 build reads the `Lean` oleans once,
+  and that is shared afterwards, so the conclusion does not change. **Resolved.**
+- **ADV-1 (agree, measured by them; my round-1 CONJECTURE).** AxiomCheck's `C:=T` check catches it, because the
+  statement is compared in the olean, not in the elaborated text. ADV-1 also implies that every in-file
+  `#print axioms` and `theorem … : Target…` line in CI/Pilot is decoration and must not be cited as evidence.
+  **Resolved by AxiomCheck.**
+- **ADV-4 (agree, extend).** The primary's AxiomCheck does not perform the adversarial auditor's SHADOWED check. A
+  shadowed `Target.olean` is caught by the value check. A shadowed `Basic.olean` is caught by nothing (R2-1).
+  **Open.**
+- **Primary: "leanchecker on the CI closure" equals "every project module".** It holds only if `closure.py` is
+  complete, and it is not robust (R2-3). **Open.**
+- **Primary: nanoda "PASS".** Valid for this export by my independent scan (R2-6). Unproven as a general guard
+  without a nanoda negative control. **Partly open.**
+- **con-leche.** It was killed at more than 9 GB in 200 s. The CPU figure of 1.1 s is a limiter artefact, the same
+  pattern as my X4 runs. Until the `--jobs=1` re-run finishes, the K40 audit has only **one** independent kernel
+  (nanoda). Do not report K40 as "re-checked by two external checkers". **Open.**

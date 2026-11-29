@@ -315,6 +315,28 @@ class Lint:
         del suf
 
     # ---------------------------------------------------------------- structure
+    def check_budgets(self, leaves_by_mod):
+        """Cost layout (round-2 R2-L1): every leaf with more than one entry stays within leaf_ms, and every module with
+        more than one piece within module_ms, by the generator's cost estimate recomputed from the data files."""
+        from importlib import util
+        spec = util.spec_from_file_location("gen_kpilot", os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen_kpilot.py"))
+        g = util.module_from_spec(spec); spec.loader.exec_module(g)
+        lay = self.m["layout"]
+        lcost = {}
+        for c, (tab, idx, path, n, h) in self.kdata.items():
+            txt = self.bytes.get(path, b"").decode("ascii", "replace")
+            rows = [tuple(map(int, ln.split())) for ln in txt.split("\n") if ln]
+            try:
+                lcost[c] = (sum(g.claim_cost(k, a, b) for k, a, b in rows) if tab == "G" else g.COST_PRIME * len(rows))
+            except g.Reject as ex:
+                fail("leaf %s: %s" % (c, ex)); lcost[c] = 0
+            if len(rows) > 1 and lcost[c] > lay["leaf_ms"] + 1e-6:
+                fail("leaf %s: estimated %.0f ms > leaf budget %.0f ms with %d entries" % (c, lcost[c], lay["leaf_ms"], len(rows)))
+        for mod, cs in leaves_by_mod.items():
+            tot = sum(lcost.get(c, 0) for c in cs)
+            if len(cs) > 1 and tot > lay["module_ms"] + 1e-6:
+                fail("%s: estimated %.0f ms > module budget %.0f ms" % (mod, tot, lay["module_ms"]))
+
     def check_structure(self):
         leaves = {"G": [], "P": []}
         for c, (tab, idx, path, n, h) in self.kdata.items():
@@ -414,6 +436,11 @@ class Lint:
             for i, (take, drops, f, _p) in sl.items():
                 if f != self.F("G") or drops != [lay["slice"]] * i or take != (lay["slice"] if i < k - 1 else None):
                     fail("slice %s_s%d has the wrong drop/take shape" % (c, i))
+        if self.layout == "cost":
+            bymod = {}
+            for c, (f, path) in self.pieces.items():
+                bymod.setdefault(path, []).append(c)
+            self.check_budgets(bymod)
         # assembly joins
         for x, (tab, piv, l, r) in self.defs.items():
             j = self.joins.get(x)
@@ -443,7 +470,7 @@ class Lint:
             fail("unsupported combination")
         m = None
         if (len(st) == 5 and st[0] == "import ICLCert.KPilot.Gen.%s.Assembly" % self.name
-                and re.fullmatch(r"/-! [^\n]*? -/", st[1]) and "-/" not in st[1][3:-2]
+                and re.fullmatch(r"/-! [^\n]*? -/", st[1]) and "-/" not in st[1][3:-2] and "/-" not in st[1][3:]
                 and st[2] == "open ICLCert.K IntegerComplexity"):
             m = re.fullmatch(r"theorem ([a-z0-9_]+) : LowerBound \(2 \^ (\d+) - 1\) (\d+) :=\n  %s %s\.P%s %s\.G%s \(by decide \+kernel\)"
                              % (thm, self.NS, suf, self.NS, suf), st[3])
@@ -525,7 +552,10 @@ def main(argv):
     ap.add_argument("--statement")
     a = ap.parse_args(argv)
     del FAILS[:]
-    Lint(a.name).run(a.regen, a.statement)
+    try:
+        Lint(a.name).run(a.regen, a.statement)
+    except (KeyError, TypeError, ValueError, AttributeError, IndexError) as ex:   # malformed manifest/input: a finding
+        fail("malformed input (%s: %s)" % (type(ex).__name__, ex))
     for f in FAILS:
         print("LINT FAIL: %s" % f)
     print("lint %s: %s (%d findings)" % (a.name, "OK" if not FAILS else "FAILED", len(FAILS)))

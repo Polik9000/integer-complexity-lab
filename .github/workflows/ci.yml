@@ -22,11 +22,12 @@ jobs:
         working-directory: lean-cert
         run: |
           sha256sum -c --quiet TRUSTED.sha256       # hand-written trusted sources, lakefile, toolchain pins
-          for n in K20 K30 K40; do
+          for n in K20 K30 K40 K30F K40F; do
             sha256sum -c --quiet data/kp/$n/SHA256SUMS
             python -I scripts/lint_kpilot.py $n --regen --statement ICLCert/KPilot/$n.lean
           done
           git diff --exit-code
+          test -z "$(git status --porcelain)"      # also no untracked files left behind
   lean-core:
     runs-on: ubuntu-latest
     steps:
@@ -71,7 +72,10 @@ jobs:
           done
       - name: Kernel replay of every project module in the CI closure (catches skipped kernel checks)
         working-directory: lean-cert
-        run: lake env leanchecker $(python3 -I scripts/closure.py ICLCert.CI)
+        run: |
+          lake env lean --run scripts/ModClosure.lean ICLCert.CI > closure.txt      # from the .olean headers
+          python3 -I scripts/closure.py ICLCert.CI | diff - closure.txt            # cross-check with the sources
+          for m in $(cat closure.txt); do lake env leanchecker "$m"; done          # one process per module
   # Required status context `lean` (branch protection): an aggregate gate, so that a failing lean-cert job
   # cannot be hidden behind a passing required check.
   lean:

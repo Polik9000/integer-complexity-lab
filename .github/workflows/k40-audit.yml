@@ -19,7 +19,7 @@ jobs:
           build: false
       - name: Audit K40
         working-directory: lean-cert
-        run: scripts/audit_pilot.sh K40 ICLCert.Audit.Pilot 2 "$RUNNER_TEMP/audit"
+        run: scripts/audit_pilot.sh K40 ICLCert.Audit.Pilot ICLCert.Audit.finalK40 ICLCert.Audit.TargetK40 2 "$RUNNER_TEMP/audit"
       - if: always()
         uses: actions/upload-artifact@v4
         with:

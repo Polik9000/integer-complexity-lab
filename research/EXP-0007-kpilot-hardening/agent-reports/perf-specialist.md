@@ -217,3 +217,93 @@ Recommended order: 1, 3b/4 together, 5, then the §5 measurement. Skip 2 unless 
 3. Kernel behaviour (time, stack) for τ = 9,216 in one `List.all`.
 4. Per-split cost for light claims under V1, i.e. the whole-module saving.
 5. Cost of `nanoda`/`leanchecker` on a k = 61 export. Not addressed here.
+
+## Round 2
+
+Scope: performance-relevant claims in the other reports, the cost layout in `gen_kpilot.py` 2.0.0 and `Fast.lean`,
+a plan the lead could approve for the full-depth heavy-claim measurement, and a fair K40 vs K40F comparison.
+**No Lean run this round** (the lock was busy). Python ≈ 5 CPU-s.
+
+### R2.1 Other reports
+
+| Claim (report) | My assessment | Label |
+|---|---|---|
+| Lean F13: `.drop` slicing is quadratic, ≈ n²/48 list steps per chunk | **Correct but overstated in effect.** Chunk of 260 → ≈ 1.4 k steps; chunk of 1,000 → ≈ 21 k steps at ≈ 10–30 µs, i.e. < 1 s. It only matters if chunks grow to ≫ 10³ entries with small slices. The cost layout removes slicing altogether, so this is **resolved**. The real costs of slicing were memory and the Mathlib import (my P7), not CPU. | CONJECTURE from SOURCE-READ unit cost (`performance-model.md:49`) |
+| Lean F10: `decide +kernel` evaluates twice on failure (Meta `whnf` diagnostic) | **Agree, and it interacts with heartbeats.** It costs only on failure, but a *kernel heartbeat timeout* is a failure too. A tight per-piece cap would therefore trigger a slow Meta re-evaluation, the opposite of what a cap is for. At K40 the 0.6 → 0.8 s toy result is n = 1 and small. The k = 61 magnitude is unmeasured. Mitigation: wall and RSS cap per module (runlimited), generous piece caps (≥ 4× estimate), or the Meta-free term elaborator Lean proposed. **Open** until measured on one deliberately failing heavy K40 piece. | SOURCE-READ Lean report; CONJECTURE |
+| Lean X4c: the kernel honours `maxHeartbeats` | Consequence the primary has not costed: pieces run under the **default** 200,000 heartbeats. K40 count-layout declarations of ≈ 30 s passed, so 30 s is under the default. The heaviest k = 61 piece as piloted (24–30 s, §4) would be at that edge. With `lbF` it is ≈ 13–17 s, which has headroom. Measure the actual heartbeat use of the heaviest K40 piece by bisection with `set_option maxHeartbeats N in` (≈ 6 runs × 4 s). | CONJECTURE |
+| ADV-7 timings (omitted piece 5.34 s vs chunk 5.48 s vs honest join < 20 ms) | Numbers are n = 1. The 0.14 s difference is within my measured ±5–8 % noise, so "same cost" is the right reading. They support "no reuse across declarations", which I also measured (interleaved repetitions). The `Checked` + `maxHeartbeats 400` join design converts that re-evaluation into an error. **Untested:** whether 400 heartbeats is enough for every *honest* join at k = 61 (≈ 22 k joins, root types over deep split constants). It should be, since joins compare constants and do not unfold them, but it is unmeasured. Add a K40F negative test (omitted piece → error) and record the maximum honest join heartbeats. | SOURCE-READ adversarial §3.5; CONJECTURE |
+| Lean report "lazy test: 0.82/0.89 lookups per check" | **Disagree** (round 1, P5): on the tables it is 1.05–1.09 per pair, and once the hit shortcut is in, the lazy test is slower (MEASURED +69 %). The primary's `lbF` takes the hit-shortcut route and no lazy test, so it agrees with me in effect. **Resolved by the primary's choice.** | MEASURED (round 1) |
+| Generator F-22: v2 peak RSS ≈ 2–3 GB at k = 61 | Plausible. `claim_cost` additionally enumerates the divisors of all 1.66 M claims. k61counts did the same work in 27 s and 0.8 GB PSS (SOURCE-READ `k61counts.out.txt`). So generator time is not an issue; streaming the input is still advisable. | CONJECTURE |
+| EXP-0006 / D6 "2.3 GB per process for `import Lean`" | **Refuted** for physical memory: ≈ 0.1 GB per process (round 1 §3.4). The Lean specialist's numbers are correct as RSS. The difference is the metric, not the facts. **Resolved.** | MEASURED |
+
+### R2.2 Cost layout (`gen_kpilot.py` 2.0.0, `--layout cost`)
+
+SOURCE-READ `gen_kpilot.py:40-41, 301-330, 384-425, 463, 518-535`; MEASURED by Python on `data/kp/K40F`.
+
+1. **The coefficients belong to the other checker.** `claim_cost` uses `6.6 / 3.4 / 9.3` ms: the EXP-0006 base-checker fit, on the EXP-0006 machine, at depth ≈ 13. The cost layout uses `claimChkF` (`lbF`). I MEASURED ≈ 2.3 ms per split for the equivalent shortcut (V1) at today's speed and K40 depth. So leaves are ≈ 30 % cheaper than budgeted at K40, which is the safe direction. At k = 61 depth (+0.6–1.4 ms per split) estimate and reality roughly coincide by accident. The 9.3 ms Pratt cost was fitted by one module (P2). **Fix:** make the coefficients a recorded input (in the manifest) per checker, and recalibrate from the K40F build. Regress measured per-piece kernel time on estimated cost and record slope, R² and the maximum ratio.
+2. **`--leaf-ms 3000`.** K40F: 309 G leaves with estimated cost 1,301–3,271 ms. The greedy cut gives leaves between budget/2 and budget, plus single-claim outliers. Total estimate 870 s, i.e. about 3 s per declaration (MEASURED). At k = 61 that is ≈ 65,000 s / 3 s ≈ **22 k G pieces + ≈ 0.5 k P pieces**, and the same number of joins (CONJECTURE). Fixed per-piece overhead (elaborating `decide`, instance synthesis, `mkAuxLemma`, flattening a ≤ 223-entry leaf) has never been measured. At 50 ms it would add 0.3 CPU-h; at 200 ms, 1.2 CPU-h. The K40F build can measure it: Σ module CPU − Σ profiler kernel time, divided by 318 pieces. 3 s is safe for memory (≈ +0.4 GB per declaration). From a memory standpoint, 8–10 s would also be safe and would cut the piece count ≈ 3×. Choose after measuring the overhead.
+3. **`--module-ms 60000`.** K40F has 16 modules. At k = 61 that gives ≈ 1,100 modules × (start-up ≈ 2.2 s with `import Lean` via Data, MEASURED round 1, plus loading a ≈ 550 MB data olean with ≈ 22 k leaf constants, unmeasured). That is ≈ 0.7–1.5 CPU-h of overhead (CONJECTURE). A larger module budget (≈ 300 s) cuts the overhead 5× at no memory cost, because memory resets between declarations (round 1). The trade-off is coarser restart granularity.
+4. **A heavy claim above the budget is isolated but not split, and nothing reports it.** `split_cost` starts a new group only `if cur and …`, so an over-budget item becomes a group of one. K40F: one leaf (`G_0307.txt`, the 959-split claim) at 3,271 ms, over the 3,000 budget (MEASURED). At k = 61 the 4,607-split claim gets an estimate of ≈ 15.7 s, 5× the budget, silently. Estimated actual with `lbF`: ≈ 13–17 s, ≈ 3.3–4.4 GB (round 1 §4), so it is acceptable. **Fix:** record `max_leaf_ms` and the list of over-budget leaves in the manifest. Have the linter fail above a hard cap (e.g. 30 s estimated) unless claim-internal splitting is implemented.
+5. **The `Data` module is unmeasured at k = 61.** The K40 Data build took 3.6 s CPU and 1.6 GB RSS for 19 k entries (primary log). At 1.83 M entries plus ≈ 22 k `kdata_tree` constants in **one** module, that could take minutes and several GB of RSS (`Expr` construction plus kernel type check of the literals). It is part of the plan below (R2.3 step 0). The plan does not load the full table into Lean, but someone must eventually. Splitting `Data` into ≈ 32 modules keeps each load bounded.
+6. **`lbF` + `jcube` raising** (Fast.lean:8-13) changes the table: stored `j` values are raised to `jcube(m)`. Per-pair work is therefore not identical to the base checker's, so any K40 vs K40F comparison must report pair counts per variant (from the manifest or `replay.py`).
+
+### R2.3 Plan for the full-depth measurement of the heaviest k = 61 claims (for approval; not run)
+
+Question: kernel time, memory and heartbeat use of the ≈ 50 heaviest k = 61 claims (plus a stratified light sample), checked by `claimChkF` against exact path-pruned replicas of the production k = 61 trees. The full k = 61 table is not loaded into Lean.
+
+| Step | What | Command / tool | Cap | Expected cost |
+|---|---|---|---|---|
+| 0 | Input | `research/EXP-0004-independent-proof-audit/tools/run_tablefree.sh WORK` (or reuse an existing file); check that the body SHA-256 equals `ba70b22d…9f59` | 1,200 s, 2 GB | 8.2 CPU-min (`performance-model.md:93`) |
+| 1 | Production shape | new `scripts/prune_k61.py` (not in the trust base), reusing `gen_kpilot.validate`, `claim_cost` and `split_cost` with the production parameters (`--layout cost --checker fast --leaf-ms L`), applying the `jcube` raise, and computing leaf boundaries and split pivots by index arithmetic (no tree materialised). It writes `shape.json` (leaf count, pivots, SHA-256 of the table) | 600 s, 3 GB | 1–2 CPU-min |
+| 2 | Selection | top 50 by estimated cost under `claimChkF`, plus 200 claims stratified by product-split decile, seed recorded, selected by `sha256(seed‖m)` rank (generator F-18) | — | seconds |
+| 3 | Replicas | per group of ≈ 10 claims: `PG_g.txt`, `PP_g.txt` (pre-order `N k a b / S p / L`, visited nodes only), `CL_g.txt`, plus `SHA256SUMS`. Expect ≈ 62 k nodes for the 4,607-split claim | — | 1 CPU-min, ≈ 200 MB on disk in total |
+| 4 | Lean | one file per group: `import ICLCert.KPilot.Fast` + `import Lean` (local `mkShape`, as in my round-1 `Prune40.lean`), `set_option profiler true`, one `theorem` per claim: `CLi.allB (claimChkF PG PP) = true := by decide +kernel`. Run: `flock /tmp/claude-0/agents/heavy.lock python3 runlimited.py 900 6000 -- lake env lean X.lean`, one at a time. Two interleaved repetitions for the top 10. A base-checker (`claimChk`) control for the top 5. | 900 s wall, 6 GB PSS, abort on first kill | heavy 50: 81–116 k splits × 2.9–3.7 ms ≈ 4–7 min; repetitions + control ≈ 3 min; light 200: < 1 min; 6–8 files × ≈ 4 s start-up ≈ 0.5 min |
+| 5 | Heartbeats | for the 3 heaviest claims, bisect `set_option maxHeartbeats N in` (expect ≤ 6 runs each) | same | ≈ 2–3 min |
+| 6 | Memory per claim | the top 3 as one claim per file, sampled with `memprobe`-style Anonymous/RSS sampling | same | ≈ 1.5 min |
+| 7 | Reference | the reference benchmark (R2.4) before and after | — | 0.5 min |
+
+**Total ≈ 20–28 CPU-min** (≈ 12–20 of it Lean). Peak ≤ 6 GB, one process at a time. That is the cheap class, but the input regeneration takes 8 min of it, so it is near the 30-min guideline: the lead's go-ahead and an `experiments/EXP-NNNN` record are needed (CLAUDE.md rule 11).
+
+**Outputs:** per claim, kernel s, s per split, heartbeats, Anonymous and RSS peak, and the estimate/measured ratio; a refit of the per-split coefficient at full depth for `claimChkF`; the τ = 9,216 recursion behaviour.
+
+**Decision rules (proposed):**
+- max claim > 30 s, or > 5 GB, or > 50 % of default heartbeats → implement claim-internal splitting before any k = 61 run;
+- measured/estimated > 1.5 on the heavy set → recalibrate `claim_cost` before generating k = 61;
+- light-sample per-split cost differs from the heavy set by > 30 % → the total estimate uses two coefficients.
+
+**Not shown:**
+- full data-olean load cost;
+- `Data` module build at 1.83 M entries;
+- piece count × overhead;
+- Assembly with ≈ 22 k joins;
+- parallel contention;
+- external checkers (nanoda took 895 CPU-s and 3.3 GB on the 37 MB K40 export, so a k = 61 export needs its own plan).
+
+### R2.4 Fair K40 (count, base) vs K40F (cost, fast) comparison
+
+1. **Same session, same machine, same P, back to back**, with the heavy lock held throughout and other agents idle. Compare against today's baseline (1,105 / 1,162 CPU-s), **never** against EXP-0006's 822 s (session drift 1.33–1.50×). Prefer **P = 1** for per-module CPU, and repeat at P = 2 only for a wall/contention figure. If P = 2 is used, use it for both arms.
+2. **Reference benchmark** at the start, middle and end: my `Var40.lean` V0 on the two heaviest K40 claims (≈ 9 s, `/tmp/claude-0/agents/perf-specialist/Var40.lean`), or a committed equivalent. Report all times also divided by the reference. If the reference drifts by > 10 % during the session, discard the session.
+3. **Order ABBA** (K40, K40F, K40F, K40), or at least AB plus a repeat of the two most expensive modules of each. Clean only `.lake/build/lib/lean/ICLCert/KPilot/Gen/<NAME>/` and the statement module; keep upstream oleans. Run one discarded warm-up import so the page cache is warm for both arms.
+4. **Separate the two changes.** K40F changes both the layout and the checker. Add the arm **cost layout + base checker** (`--layout cost --checker base`, ≈ 1,100 CPU-s), or, more cheaply, the full factorial on **K30** (≈ 2 CPU-min per arm), with K40 measured only for the two endpoints.
+5. **Same metric for both arms:**
+   - Σ module CPU (rusage from `runlimited`) and wall;
+   - Data, Assembly and statement-module costs separately;
+   - max single-process RSS **and** Σ Anonymous peak (not only summed PSS);
+   - per-declaration kernel time from `set_option profiler true` (needs a generator flag, or a `lakefile` `moreLeanArgs` for this run only);
+   - number of pieces, modules and joins;
+   - pair counts per arm (the `jcube` raise changes them).
+   From these, compute the per-piece overhead and the estimate/measured slope.
+6. **Equal outcome checks:** both arms end with the pinned target and the `AxiomCheck` whitelist passing. A faster arm that fails the audit does not count.
+7. **Record** (round 1 §7): `lscpu`, steal before/after, P, cache state, toolchain/Mathlib hashes, commit, generator manifest SHA-256, limiter version.
+
+Cost: endpoints ≈ 1,105 + ≈ 600–700 CPU-s (CONJECTURE for K40F: about −40 to −50 % kernel, plus piece overhead), plus repetition of the top modules ≈ 5 min, plus references ≈ 0.5 min. That is **≈ 35–40 CPU-min** for K40 alone, above the 30-min cheap guideline, so it needs the lead's go-ahead. K30 factorial: ≈ 10 CPU-min.
+
+### R2.5 Disagreements
+
+| With | Point | Status |
+|---|---|---|
+| Lean specialist | lazy test 0.82–0.89 lookups/check is a good optimisation | Disagree (table: 1.05–1.09; MEASURED slower than the hit shortcut). Resolved in practice: the primary implemented `lbF` only. |
+| Lean specialist | slicing cost "grows quadratically" as a performance issue | Partly disagree: true asymptotically, negligible at realistic chunk sizes. Moot under the cost layout. |
+| EXP-0006 primary | `import Lean` ≈ 2.3 GB/process; ≤ 4.4 GB/process at K40; 18–30 CPU-h; 8–15 CPU-h with "1 + lazy" | Disagree on all four (round 1 P5, P8, P9, D6). Only D6 is resolved by measurement; the others await the K40F benchmark and R2.3. |
+| Primary (EXP-0007) | `claim_cost` coefficients reused for `claimChkF`; over-budget leaves silent; module budget 60 s | Open: calibrate from K40F; add manifest fields and a linter cap; reconsider a 300 s module budget after measuring per-module start-up. |
+| Adversarial | none on numbers | `maxHeartbeats 400` sufficiency for honest k = 61 joins is unmeasured. |

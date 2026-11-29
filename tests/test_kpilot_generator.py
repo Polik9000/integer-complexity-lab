@@ -361,3 +361,30 @@ def test_lint_regen_refuses_manifest_path_escape(gen20, tmp_path):
     r = lint(gen20, "T", "--regen")
     assert r.returncode == 1 and "refusing to regenerate" in r.stdout
     assert not (gen20.parent / "outside.jsonl.gz").exists()
+
+
+# ------------------------------------------------------------------ round-2 review findings (R2-G1, R2-L1)
+
+def test_claim_cost_caps_sum_splits():
+    from importlib import util
+    spec = util.spec_from_file_location("g", LC / "scripts/gen_kpilot.py"); g = util.module_from_spec(spec); spec.loader.exec_module(g)
+    m = 2 ** 61 - 1
+    with pytest.raises(g.Reject):
+        g.claim_cost(m, 3 * m.bit_length() - 3, g.pack([m, 1]))     # j at the generator's bound: ~2e10 sum splits
+    assert g.claim_cost(1048575, 41, g.pack([3, 1, 5, 2, 11, 1, 31, 1, 41, 1])) > 0
+
+
+def test_linter_rejects_all_pieces_in_one_module(ws):
+    assert gen(ws, "--layout", "cost", "--checker", "fast", "--leaf-ms", "500", "--module-ms", "3000", CERT, "TF").returncode == 0
+    d = ws / "ICLCert/KPilot/Gen/TF"
+    mods = sorted(f for f in os.listdir(d) if f.startswith("M_"))
+    assert len(mods) >= 3
+    first = (d / mods[0]).read_text()
+    for f in mods[1:]:
+        body = (d / f).read_text().split("\n", 3)[3]          # drop import / open / blank
+        first += body
+        (d / f).write_text("import ICLCert.KPilot.Gen.TF.Data\nopen ICLCert.K\n\n")
+    (d / mods[0]).write_text(first)
+    rehash(ws, "TF")
+    r = lint(ws, "TF")
+    assert r.returncode == 1 and "module budget" in r.stdout, r.stdout

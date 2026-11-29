@@ -12,7 +12,10 @@ requires the type of `C` to be literally the constant `T` (used for the pinned a
 `ICLCert.Audit.final… : ICLCert.Audit.Target…`). `T=N/B` checks a pinned target definition itself (EXP-0007, Lean
 specialist F4): `T` is declared in module `ICLCert.Audit.Target`, that module imports exactly `Init` and
 `IntegerComplexity.Basic`, `IntegerComplexity.LowerBound` is declared in `IntegerComplexity.Basic`, and the value of `T`
-is literally `IntegerComplexity.LowerBound N B` with plain `instOfNatNat` numerals. Exit code 0 iff every check passes.
+is literally `IntegerComplexity.LowerBound N B` with plain `instOfNatNat` numerals. `C#H` requires the structural
+fingerprint (`Expr.hash` of type and value; for an inductive also of every constructor type) of `C` to equal `H`; `C#?`
+prints it. Used to pin `IntegerComplexity.LowerBound`, `Expr`, `Expr.eval`, `Expr.ones` against a reviewed build
+(round-2 R2-1: a shadowed `Basic.olean` could otherwise weaken them). Exit code 0 iff every check passes.
 
 Why not `#print axioms`: it is a command elaborated inside the importing file, and an imported module can replace its
 elaborator (EXP-0006 attack A6). `importModules` does not run imported `initialize` blocks or elaborators, and this file
@@ -79,6 +82,20 @@ def checkTarget (env : Environment) (t : Name) (N B : Nat) : List String := Id.r
   | none => errs := errs ++ ["module ICLCert.Audit.Target is not loaded"]
   return errs
 
+/-- Structural fingerprint of a constant: type, value (definitions/theorems) and constructor types (inductives). -/
+def fingerprint (env : Environment) (c : Name) : Option UInt64 := do
+  let ci ← env.find? c
+  let mut h := mixHash (hash ci.type) (hash ci.levelParams)
+  match ci with
+  | .defnInfo v => h := mixHash h (hash v.value)
+  | .thmInfo v => h := mixHash h (hash v.value)
+  | .inductInfo v =>
+    for k in v.ctors do
+      let some ki := env.find? k | none
+      h := mixHash h (mixHash (hash k) (hash ki.type))
+  | _ => pure ()
+  return h
+
 def main (args : List String) : IO UInt32 := do
   let (mods, rest) := args.span (· != "--")
   let consts := rest.drop 1
@@ -90,6 +107,14 @@ def main (args : List String) : IO UInt32 := do
   let wl := whitelist.foldl (·.insert ·) ({} : NameSet)
   let mut bad := 0
   for spec in consts do
+    if let [c, hs] := spec.splitOn "#" then
+      match fingerprint env c.toName with
+      | none => IO.println s!"FAIL {c}: not found"; bad := bad + 1
+      | some h =>
+        if hs == "?" then IO.println s!"FP   {c}#{h}"
+        else if toString h == hs then IO.println s!"OK   {c}: fingerprint {h}"
+        else IO.println s!"FAIL {c}: fingerprint {h}, expected {hs}"; bad := bad + 1
+      continue
     if let [t, nb] := spec.splitOn "=" then
       if let [n, b] := nb.splitOn "/" then
         if !spec.contains ':' then

@@ -20,9 +20,12 @@ def main(mods):
             continue
         seen.add(m)
         for ln in path(m).read_text().splitlines():
-            mm = re.match(r"\s*import\s+(\S+)\s*$", ln)
+            mm = re.fullmatch(r"import ([A-Za-z][A-Za-z0-9_.]*)", ln)
             if mm:
                 todo.append(mm.group(1))
+            elif re.search(r"\bimport\b", ln.split("--")[0]) and not ln.lstrip().startswith(("/-", "-", "`")):
+                # round-2 bypass A: refuse rather than silently skip an import form we do not parse
+                sys.exit("closure.py: unparsed import line in %s: %r" % (path(m), ln))
     print("\n".join(sorted(seen)))
 
 

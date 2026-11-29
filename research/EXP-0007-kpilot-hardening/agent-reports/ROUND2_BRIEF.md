@@ -23,7 +23,7 @@ AxiomCheck, the loader hardening, the CI gate and the audit script; check the so
 check the cost-layout/heartbeat design. (3) state explicitly where you disagree with another agent or with the primary,
 and whether the disagreement is resolved.
 
-**Resources:** the primary's K40 audit holds `/tmp/claude-0/agents/heavy.lock` for about an hour. Do not wait for it:
+**Resources:** the primary's K40 audit holds `SCRATCH/agents/heavy.lock` for about an hour. Do not wait for it:
 use `flock -w 30 …` so a Lean run fails fast if the lock is busy, and prefer analysis and Python. Budget ≤ 3 CPU-min of
 Lean. Same rules as `COMMON_BRIEF.md` (read-only repo except your report). Append a section `## Round 2` to your own
 report file, then reply with a ≤ 12-line summary including your disagreements.

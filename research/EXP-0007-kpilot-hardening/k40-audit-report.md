@@ -46,8 +46,8 @@ fingerprints of `LowerBound`, `Expr`, `Expr.eval`, `Expr.ones`, `UpperBound`.
 
 **nanoda's printer error.** nanoda's axiom report was not printed, so its run alone does not show *which* axioms it
 saw. Two independent facts cover it: the Python scan lists exactly the three axioms in the export, and the Lean specialist's
-round-2 scan found the same. Whether nanoda actually aborts on an unpermitted axiom is tested by the nanoda negative
-control in the single-pass K40F run ([performance-comparison.md](performance-comparison.md) §3), not in this run.
+round-2 scan found the same. Whether nanoda actually aborts on an unpermitted axiom was tested by the nanoda negative control in the single-pass
+K20 run (§3 item 4): it rejects an export that uses the planted axiom.
 
 ## 2. Negative controls (MEASURED, K40 environment)
 
@@ -77,8 +77,19 @@ control in the single-pass K40F run ([performance-comparison.md](performance-com
    - **Step 7b (con-leche, default jobs)**: **killed by the 9 GB cap after 200 s** (RSS 8.3 GB).
 2. **Re-run of steps 4, 5, 7b** against the same build, after diagnosis: AxiomCheck with `FastSound` added (11/11 OK);
    `leanchecker` one process per module (32/32 rc 0); con-leche with `--jobs=1` (accepted, 1,825 CPU-s). `audit_pilot.sh` was
-   then corrected (and further hardened after round 2). Its single-pass run on K40F is in performance-comparison §3.
-3. A first attempt at the per-module `leanchecker` runs was not needed. No step was retried more than once.
+   then corrected (and further hardened after round 2).
+3. No step was retried more than once.
+4. **Single pass of the final script** (`audit_pilot.sh K20 ICLCert.CI ICLCert.Audit.ciFinalK20 ICLCert.Audit.TargetK20 1`,
+   commit `860b68f`, clean build; logs `logs/audit-k20-singlepass/`). A second full K40 pass did not fit the budget, so
+   the final script was validated end to end on K20, where every step is cheap. Everything passed: provenance,
+   build, AxiomCheck (exact axioms, pinned type, pinned target, five definition fingerprints), the closure from olean
+   headers equal to the one from sources (25 modules), `leanchecker` 25/25, the export (30 MB) and its scan, nanoda
+   (8,059 declarations), the **nanoda negative control** (an export using the planted axiom is rejected), con-leche
+   (7,339 declarations, `--verified`), all negative controls for the expected reason, and the oleans unchanged.
+   **One check failed: the shadow-olean scan**, a false positive in the scan itself (`*/lib/lean/Lean*` matched the
+   legitimate Mathlib dependency `LeanSearchClient`). The pattern was corrected to exact module roots. The corrected
+   check, run on its own, finds nothing in `.lake/packages` and does find a planted `IntegerComplexity.olean` in a test
+   directory. The full script has **not** been re-run after this fix.
 
 ## 4. Resource accounting
 

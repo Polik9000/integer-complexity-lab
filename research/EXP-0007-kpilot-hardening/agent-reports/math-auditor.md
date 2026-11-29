@@ -2,7 +2,7 @@
 
 Scope: the mathematical soundness of Architecture D (`ICLCert.K`, EXP-0006), from the definitions
 (`IntegerComplexity/Basic.lean`) through Selfridge, Theorem C, the sum cut-off, the product rule over a
-factorisation, Pratt/Lucas, the two strong inductions, to `finalOK`. Work files: `/tmp/claude-0/agents/math-auditor/`.
+factorisation, Pratt/Lucas, the two strong inductions, to `finalOK`. Work files: `SCRATCH/agents/math-auditor/`.
 
 ## 1. Summary
 
@@ -31,9 +31,9 @@ No finding of severity *soundness*.
 
 ## 3. Counterexample attempts and commands
 
-**Python re-implementation** (`/tmp/claude-0/agents/math-auditor/kpilot_py.py`). It mirrors `Core.lean` and `ICLCertCore.lean`, including fuel,
+**Python re-implementation** (`SCRATCH/agents/math-auditor/kpilot_py.py`). It mirrors `Core.lean` and `ICLCertCore.lean`, including fuel,
 `guessK`/`startK`, `unpack`, `pairs`, `divisorsOf` and short-circuit evaluation. Ground truth is a plain O(n²) DP for ‖n‖.
-Command: `cd /tmp/claude-0/agents/math-auditor && python3 -I tests.py 1500` (0.37 s). MEASURED output:
+Command: `cd SCRATCH/agents/math-auditor && python3 -I tests.py 1500` (0.37 s). MEASURED output:
 
 ```
 T1 greedy-max: soundness violations [] count 0 | not-tight 0 []
@@ -55,10 +55,10 @@ T5 claims where a lookup key >= m was evaluated: [] 0
   `tdPrime` equals naive trial division on all n < 65536.
   `startK`+`selfFrom` equals the exact least r with v³ ≤ 3^r on 20,000 random v < 2^62.
 
-**Lean experiment** `/tmp/claude-0/agents/math-auditor/X.lean`: `#print axioms kcert_sound`, the pinned-target restatement
+**Lean experiment** `SCRATCH/agents/math-auditor/X.lean`: `#print axioms kcert_sound`, the pinned-target restatement
 of `kp20_lb`, and small negative/positive `decide +kernel` tests: false claim `‖6‖>5` rejected, duplicate-key tree rejected,
 6 as a "prime" factor rejected, 65536 not certifiable, 65537 certifiable. Command:
-`cd lean-cert; flock /tmp/claude-0/agents/heavy.lock python3 /tmp/claude-0/agents/runlimited.py 600 6000 -- lake env lean /tmp/claude-0/agents/math-auditor/X.lean`.
+`cd lean-cert; flock SCRATCH/agents/heavy.lock python3 SCRATCH/agents/runlimited.py 600 6000 -- lake env lean SCRATCH/agents/math-auditor/X.lean`.
 Result: see §6 (it was queued behind the K40 baseline build holding the lock).
 
 ## 4. What I checked and found no problem with (re-derivations)
@@ -134,7 +134,7 @@ Scope (coordinator focus):
 - the new rule that rejects `j ≥ 3·bitlen(m)`;
 - the mathematical statements in the other round-1 reports.
 
-No Lean was run in round 2 (0 CPU-min). Python scripts are in `/tmp/claude-0/agents/math-auditor/` (`r2.py`, `r3.py`).
+No Lean was run in round 2 (0 CPU-min). Python scripts are in `SCRATCH/agents/math-auditor/` (`r2.py`, `r3.py`).
 
 ### R2.1 FastSound.lean: sound (SOURCE-READ Fast.lean:24-41, FastSound.lean:58-101)
 

@@ -1,5 +1,7 @@
 # EXP-0006 — External review package: a kernel-only Lean proof of ‖2^61 − 1‖ ≥ 127
 
+> **Superseded** (2026-11-29) by [`research/EXP-0007-kpilot-hardening/external-review-package.md`](../EXP-0007-kpilot-hardening/external-review-package.md). Kept unchanged below as the EXP-0006 record.
+
 **For:** an independent mathematician or Lean 4 specialist. **Status:** prepared 2026-11-28; **no external review has
 taken place.** Everything below was produced or checked by AI agents of one model family and by machine checks.
 Repository: `Polik9000/integer-complexity-lab`; the files named are on branch `ccr-47a62b74-7qgnpd` (EXP-0006).

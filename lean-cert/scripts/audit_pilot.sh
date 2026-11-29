@@ -58,8 +58,8 @@ python3 -I scripts/lint_kpilot.py "$NAME" --regen --statement "$STMT" > "$LOG/li
 python3 -c "import json,sys; s=json.load(open('data/kp/$NAME/MANIFEST.json'))['statement']; sys.exit(0 if (int(s['N']),s['B'])==($N,$B) else 1)" \
   && ok "manifest statement = pinned target ($N, $B)" || bad "manifest statement differs from the pinned target"
 grep -nE "leanOptions|moreLeanArgs|moreServerArgs|weakLeanArgs|debug\." lakefile.toml && bad "lakefile sets Lean options" || ok "lakefile sets no Lean options"
-SH=$(find .lake/packages -path '*/lib/lean/*' \( -name 'ICLCert*' -o -name 'IntegerComplexity*' -o -path '*/lib/lean/Lean*' \
-       -o -path '*/lib/lean/Init*' -o -path '*/lib/lean/Std*' -o -path '*/lib/lean/Lake*' \) 2>/dev/null | head -5)
+# exact module roots only (a first version also matched the legitimate dependency LeanSearchClient)
+SH=$(find .lake/packages -regextype posix-extended -regex '.*/lib/lean/(ICLCert|ICLCertCore|IntegerComplexity|Lean|Init|Std|Lake)(\..*|/.*)' 2>/dev/null | head -5)
 test -z "$SH" && ok "no project/Lean/Init/Std/Lake .olean shadowed under .lake/packages" || bad "shadowing candidates: $SH"
 
 step "2 clean project build state"

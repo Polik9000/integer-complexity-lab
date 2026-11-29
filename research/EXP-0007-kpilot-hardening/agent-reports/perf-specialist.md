@@ -1,11 +1,11 @@
 # EXP-0007 round 1 — performance and reproducibility specialist
 
 Role: performance and reproducibility. Repository read-only (only this file written). Work files in
-`/tmp/claude-0/agents/perf-specialist/` (not kept). Lean CPU used: ≈ 4.0 CPU-min (6 runs under the heavy lock and
+`SCRATCH/agents/perf-specialist/` (not kept). Lean CPU used: ≈ 4.0 CPU-min (6 runs under the heavy lock and
 `runlimited.py`, max 2.5 GB summed PSS); Python ≈ 0.5 CPU-min. Nothing was run at k = 61. No k = 61 tables were generated.
 
 Labels: MEASURED (I ran it, command + output given), SOURCE-READ (file:line), CONJECTURE, ENGINEERING ASSUMPTION.
-"Primary log" means `/tmp/claude-0/logs/k40_baseline.log`, written today by the primary's K40 rebuild (P = 2). I only read it.
+"Primary log" means `SCRATCH/logs/k40_baseline.log`, written today by the primary's K40 rebuild (P = 2). I only read it.
 
 ## 1. Summary
 
@@ -88,7 +88,7 @@ m = 2^61 − 2 = 2·3²·5²·7·11·13·31·41·61·151·331·1321 gives τ = 9
 ### 3.3 Kernel measurements at K40 (MEASURED)
 
 Command, for both files:
-`export PATH=$HOME/.elan/bin:$PATH; cd lean-cert; flock /tmp/claude-0/agents/heavy.lock python3 /tmp/claude-0/agents/runlimited.py 600 6000 -- lake env lean /tmp/claude-0/agents/perf-specialist/{Prune40,Var40}.lean`
+`export PATH=$HOME/.elan/bin:$PATH; cd lean-cert; flock SCRATCH/agents/heavy.lock python3 SCRATCH/agents/runlimited.py 600 6000 -- lake env lean SCRATCH/agents/perf-specialist/{Prune40,Var40}.lean`
 Both import the K40 Data module that the primary's guarded build produced today. The claim tree `CL` holds the two heaviest K40 claims (959 + 767 splits, 4 sums, 3,456 G lookups). Times are increments of the cumulative `set_option profiler true` "type checking took" lines. The whole-file wall time matches their sum.
 
 `Prune40.lean` checks whether depth matters and whether a pruned replica is faithful. G variants:
@@ -257,7 +257,7 @@ Question: kernel time, memory and heartbeat use of the ≈ 50 heaviest k = 61 cl
 | 1 | Production shape | new `scripts/prune_k61.py` (not in the trust base), reusing `gen_kpilot.validate`, `claim_cost` and `split_cost` with the production parameters (`--layout cost --checker fast --leaf-ms L`), applying the `jcube` raise, and computing leaf boundaries and split pivots by index arithmetic (no tree materialised). It writes `shape.json` (leaf count, pivots, SHA-256 of the table) | 600 s, 3 GB | 1–2 CPU-min |
 | 2 | Selection | top 50 by estimated cost under `claimChkF`, plus 200 claims stratified by product-split decile, seed recorded, selected by `sha256(seed‖m)` rank (generator F-18) | — | seconds |
 | 3 | Replicas | per group of ≈ 10 claims: `PG_g.txt`, `PP_g.txt` (pre-order `N k a b / S p / L`, visited nodes only), `CL_g.txt`, plus `SHA256SUMS`. Expect ≈ 62 k nodes for the 4,607-split claim | — | 1 CPU-min, ≈ 200 MB on disk in total |
-| 4 | Lean | one file per group: `import ICLCert.KPilot.Fast` + `import Lean` (local `mkShape`, as in my round-1 `Prune40.lean`), `set_option profiler true`, one `theorem` per claim: `CLi.allB (claimChkF PG PP) = true := by decide +kernel`. Run: `flock /tmp/claude-0/agents/heavy.lock python3 runlimited.py 900 6000 -- lake env lean X.lean`, one at a time. Two interleaved repetitions for the top 10. A base-checker (`claimChk`) control for the top 5. | 900 s wall, 6 GB PSS, abort on first kill | heavy 50: 81–116 k splits × 2.9–3.7 ms ≈ 4–7 min; repetitions + control ≈ 3 min; light 200: < 1 min; 6–8 files × ≈ 4 s start-up ≈ 0.5 min |
+| 4 | Lean | one file per group: `import ICLCert.KPilot.Fast` + `import Lean` (local `mkShape`, as in my round-1 `Prune40.lean`), `set_option profiler true`, one `theorem` per claim: `CLi.allB (claimChkF PG PP) = true := by decide +kernel`. Run: `flock SCRATCH/agents/heavy.lock python3 runlimited.py 900 6000 -- lake env lean X.lean`, one at a time. Two interleaved repetitions for the top 10. A base-checker (`claimChk`) control for the top 5. | 900 s wall, 6 GB PSS, abort on first kill | heavy 50: 81–116 k splits × 2.9–3.7 ms ≈ 4–7 min; repetitions + control ≈ 3 min; light 200: < 1 min; 6–8 files × ≈ 4 s start-up ≈ 0.5 min |
 | 5 | Heartbeats | for the 3 heaviest claims, bisect `set_option maxHeartbeats N in` (expect ≤ 6 runs each) | same | ≈ 2–3 min |
 | 6 | Memory per claim | the top 3 as one claim per file, sampled with `memprobe`-style Anonymous/RSS sampling | same | ≈ 1.5 min |
 | 7 | Reference | the reference benchmark (R2.4) before and after | — | 0.5 min |
@@ -282,7 +282,7 @@ Question: kernel time, memory and heartbeat use of the ≈ 50 heaviest k = 61 cl
 ### R2.4 Fair K40 (count, base) vs K40F (cost, fast) comparison
 
 1. **Same session, same machine, same P, back to back**, with the heavy lock held throughout and other agents idle. Compare against today's baseline (1,105 / 1,162 CPU-s), **never** against EXP-0006's 822 s (session drift 1.33–1.50×). Prefer **P = 1** for per-module CPU, and repeat at P = 2 only for a wall/contention figure. If P = 2 is used, use it for both arms.
-2. **Reference benchmark** at the start, middle and end: my `Var40.lean` V0 on the two heaviest K40 claims (≈ 9 s, `/tmp/claude-0/agents/perf-specialist/Var40.lean`), or a committed equivalent. Report all times also divided by the reference. If the reference drifts by > 10 % during the session, discard the session.
+2. **Reference benchmark** at the start, middle and end: my `Var40.lean` V0 on the two heaviest K40 claims (≈ 9 s, `SCRATCH/agents/perf-specialist/Var40.lean`), or a committed equivalent. Report all times also divided by the reference. If the reference drifts by > 10 % during the session, discard the session.
 3. **Order ABBA** (K40, K40F, K40F, K40), or at least AB plus a repeat of the two most expensive modules of each. Clean only `.lake/build/lib/lean/ICLCert/KPilot/Gen/<NAME>/` and the statement module; keep upstream oleans. Run one discarded warm-up import so the page cache is warm for both arms.
 4. **Separate the two changes.** K40F changes both the layout and the checker. Add the arm **cost layout + base checker** (`--layout cost --checker base`, ≈ 1,100 CPU-s), or, more cheaply, the full factorial on **K30** (≈ 2 CPU-min per arm), with K40 measured only for the two endpoints.
 5. **Same metric for both arms:**

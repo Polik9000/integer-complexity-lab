@@ -67,6 +67,10 @@ Negative controls (all rejected, MEASURED): planted axiom, `sorry`, empty axiom 
 type, wrong pinned type (`too_few`, and the unpinned `kp20_lb`/`kp40_lb` whose type is the elaborated expression),
 wrong bound in the target definition (`TargetK20=1048575/43`, `TargetK40=…/83`).
 
+Later additions (round 2): `C#H` definition fingerprints of `LowerBound`, `Expr`, `Expr.eval`, `Expr.ones`,
+`UpperBound` (pinned in `scripts/axioms-ci.txt`); `scripts/ModClosure.lean` (project closure from `.olean` headers);
+`scripts/scan_export.py` (independent export scan); a nanoda negative control in the audit script.
+
 ## 7. CI
 
 `.github/workflows/ci.yml`:

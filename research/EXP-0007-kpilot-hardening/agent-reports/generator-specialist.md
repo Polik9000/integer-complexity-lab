@@ -1,7 +1,7 @@
 # EXP-0007 round 1: Python and generator specialist report
 
 Role: audit of `lean-cert/scripts/gen_kpilot.py` and `lean-cert/scripts/sample_k61.py`, the pipeline from certificate to
-Lean data. Scratch: `/tmp/claude-0/agents/generator-specialist/`. Nothing in the repository was changed except this file.
+Lean data. Scratch: `SCRATCH/agents/generator-specialist/`. Nothing in the repository was changed except this file.
 
 **Two generator versions.** When I started, `gen_kpilot.py` was the committed EXP-0006 version (sha256 `e4aeb526…`,
 commit `e6ea44d`, called **v1** below). At 07:45 UTC another process replaced it in the working tree with an
@@ -64,7 +64,7 @@ v2 is what will be used next. Copies are in `gens/gen_v1.py`, `gens/gen_v2.py` a
 ## 3. Counterexamples and commands
 
 Harness: `tools/mutate.py` (run against v1) and `tools/mutate2.py GEN OUTDIR` (run against any generator) in
-`/tmp/claude-0/agents/generator-specialist/`. Each mutation copies `k20.jsonl.gz`, edits it, recompresses it, and runs the
+`SCRATCH/agents/generator-specialist/`. Each mutation copies `k20.jsonl.gz`, edits it, recompresses it, and runs the
 generator in its own directory as `python3 -I GEN c.jsonl.gz T 4 1 8` (the input is a relative path, and `lean-toolchain`
 and `lake-manifest.json` are copied in for v2). The harness prints the exit code, a hash of the produced `.txt` tables and
 the last stderr line. The baseline table hash is `3959993e1138`.
@@ -96,7 +96,7 @@ The three committed certificates pass the strict checker:
 
 The lint path escape (F-15):
 ```
-cd /tmp/claude-0/agents/generator-specialist/rv2     # a copy of lean-cert outputs; v2 as scripts/gen_kpilot.py
+cd SCRATCH/agents/generator-specialist/rv2     # a copy of lean-cert outputs; v2 as scripts/gen_kpilot.py
 mkdir -p x ../tt; echo PAYLOAD > ../esc.gz
 # MANIFEST.json with input.path = "x/../../esc.gz"
 TMPDIR=$PWD/../tt python3 -I ../gens/lint_v1.py K20 --regen
@@ -117,7 +117,7 @@ FNV test vectors (MEASURED, Python `fnv1a64` from the generator): `""` → `0xcb
 which equals the value in the committed `Data.lean`. Lean side (SOURCE-READ, `Load.lean:44–45`): `b.foldl (fun h c => (h ^^^ c.toUInt64) * 1099511628211) 14695981039346656037`
 over `UInt64`. It uses the same offset basis (< 2^64, so it is represented exactly), the same prime, xor before multiply,
 and wrap-around mod 2^64. The comparison `(fnv1a64 bytes).toNat != h` is against the decimal literal that Python writes.
-These are equal. **Lean `#eval` (MEASURED,** `lake env lean /tmp/claude-0/agents/generator-specialist/lean/T.lean`,
+These are equal. **Lean `#eval` (MEASURED,** `lake env lean SCRATCH/agents/generator-specialist/lean/T.lean`,
 importing the built `ICLCert.KPilot.Load`): the five vectors give 14695981039346656037, 12638187200555641996,
 9625390261332436968, 4774620800949106213 and 16570818846497497565, and `data/kp/K20/P_0000.txt` gives (2025,
 5366926082844813744). These are identical to the Python values. In the same run, `parseLine` gave `"1_0 2 3"` → `some (10,2,3)`,
@@ -160,7 +160,7 @@ importing the built `ICLCert.KPilot.Load`): the five vectors give 14695981039346
    were not observed, because the run was cut off after an unrelated `#eval` compiler panic. Expected results from
    SOURCE-READ: unsorted accepted (tree built, lookups wrong); tab → "bad line"; `\r` → "bad line"; BOM → "bad line";
    wrong FNV → "stale or modified data file". `parseLine` and FNV were MEASURED (§3). Scratch file:
-   `/tmp/claude-0/agents/generator-specialist/lean/T.lean`. Rerun it without the `#eval …toL` lines.
+   `SCRATCH/agents/generator-specialist/lean/T.lean`. Rerun it without the `#eval …toL` lines.
 2. F-12 (incremental build with a data-only change reusing the stale `.olean`) is not measured here, because I was not
    allowed to run `lake build` in the repository. A scratch Lake package with one `kdata_tree` would settle it in about
    1 CPU-min.
@@ -262,7 +262,7 @@ be a real tokenizer rather than line regexes:
 
 Scope: the committed `gen_kpilot.py` 2.0.0 (`c7c857e`), `lint_kpilot.py`, the hardened `Load.lean`, `TRUSTED.sha256`,
 `audit_pilot.sh` (working tree, which differs from the commit), the CI python job, the untracked K30F/K40F cost-layout
-output, and the adversarial report's ADV-6/8/9. Scratch: `/tmp/claude-0/agents/generator-specialist/r2/`
+output, and the adversarial report's ADV-6/8/9. Scratch: `SCRATCH/agents/generator-specialist/r2/`
 (`lintmut.py`, `dos/`). No Lean was run in round 2.
 
 ### R2.1 Round-1 fixes verified

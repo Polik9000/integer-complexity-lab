@@ -1,0 +1,13 @@
+OK   ICLCert.K.kcert_sound: axioms #[Classical.choice, Quot.sound, propext]
+OK   ICLCert.K.kcertF_sound: axioms #[Classical.choice, Quot.sound, propext]
+OK   kp20_lb: axioms #[Classical.choice, Quot.sound, propext]
+OK   ICLCert.Audit.ciFinalK20: axioms #[Classical.choice, Quot.sound, propext]
+OK   ICLCert.Audit.ciFinalK20 : ICLCert.Audit.TargetK20 (pinned type)
+OK   ICLCert.Audit.TargetK20 := LowerBound 1048575 42 (pinned target definition)
+OK   IntegerComplexity.LowerBound: fingerprint 11657944807902811738
+OK   IntegerComplexity.Expr: fingerprint 17029762661230171497
+OK   IntegerComplexity.Expr.eval: fingerprint 939525526333062341
+OK   IntegerComplexity.Expr.ones: fingerprint 13450841400373440362
+OK   IntegerComplexity.UpperBound: fingerprint 12669833039467005452
+axiom check: 10/10 OK
+MEASURE status=ok rc=0 wall=9.2s cpu=8.4s peak_tree_pss=4732MB max_single_proc_rss=4436MB cmd='lake env lean --run scripts/AxiomCheck.lean ICLCert.CI ICLCert.KPilot.FastSound -- ICLCert.K.kcert_sound ICLCert.K.kcertF_sound kp20_lb ICLCert.Audit.ciFinalK20:=ICLCert.Audit.TargetK20 ICLCert.Audit.TargetK20=1048575/42 IntegerComplexity.LowerBound#11657944807902811738 IntegerComplexity.Expr#17029762661230171497 IntegerComplexity.Expr.eval#939525526333062341 IntegerComplexity.Expr.ones#13450841400373440362 IntegerComplexity.UpperBound#12669833039467005452'

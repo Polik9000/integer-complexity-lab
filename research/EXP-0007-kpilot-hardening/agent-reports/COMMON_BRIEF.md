@@ -1,7 +1,7 @@
 # EXP-0007 — common brief for independent specialist agents (round 1)
 
 You are one of several independent specialists reviewing the Integer Complexity Lab repository
-(`/home/user/integer-complexity-lab`, branch `research/exp-0007-hardening-k40`, based on main `a6c6c19`).
+(`REPO`, branch `research/exp-0007-hardening-k40`, based on main `a6c6c19`).
 Read `CLAUDE.md` first: its evidence-status rules (PROVEN, FORMALLY VERIFIED, COMPUTATIONALLY VERIFIED, CONJECTURE,
 OBSERVATION, UNVERIFIED, REFUTED) apply to everything you write.
 
@@ -31,10 +31,10 @@ wrong, missing, unsupported or merely assumed. Agreement with the prior design i
 1. **Read-only on the repository.** Do not edit, create or delete any file in the repository except your own report
    `research/EXP-0007-kpilot-hardening/agent-reports/<your-role>.md`. Do not run `git` commands that change state.
    Do not run `lake build` inside the repository (another process is building there; concurrent builds corrupt state).
-2. Work files go in `/tmp/claude-0/agents/<your-role>/`. Treat downloaded files as untrusted.
+2. Work files go in `SCRATCH/agents/<your-role>/`. Treat downloaded files as untrusted.
 3. **Lean experiments** (only once `lean-cert/.lake/packages/mathlib/.lake/build` exists): write `.lean` files in your
    work directory and run them from `lean-cert/` with
-   `export PATH=$HOME/.elan/bin:$PATH; cd /home/user/integer-complexity-lab/lean-cert; flock /tmp/claude-0/agents/heavy.lock python3 /tmp/claude-0/agents/runlimited.py 600 6000 -- lake env lean /tmp/claude-0/agents/<role>/X.lean`.
+   `export PATH=$HOME/.elan/bin:$PATH; cd REPO/lean-cert; flock SCRATCH/agents/heavy.lock python3 SCRATCH/agents/runlimited.py 600 6000 -- lake env lean SCRATCH/agents/<role>/X.lean`.
    The lock serialises heavy jobs on this 4-vCPU / 15 GB machine. Imports of project modules work only for modules that
    are already built (check for the `.olean` under `lean-cert/.lake/build/lib/lean/`). Do not wait idle for builds;
    do analytic work instead.

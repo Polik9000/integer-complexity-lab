@@ -95,7 +95,8 @@ audited at k = 20, 30, 40, i.e. for `LowerBound (2^k − 1) B` with B = 42, 63, 
 4. `leanchecker` replay of all 32 project modules in the closure (one process each).
 5. Export of `finalK40` + `TargetK40`: 37 MB. Checks on it: an independent Python scan (axioms, no unsafe
    declarations, target value), **nanoda** ("Checked 8490 declarations with no typechecker errors"; its axiom printer
-   reported an error, hence the scan and a nanoda negative control), and con-leche (see the report for its status).
+   reported an error, hence the scan and a nanoda negative control, run on K20), and **con-leche** with `--jobs=1`
+   ("accepted 7770 declarations (--verified)"; with default parallelism it exceeded the 9 GB cap).
 6. Negative controls, all rejected for the expected reason:
    - an `OfNat` statement swap against the pinned target;
    - the root claim raised by one;

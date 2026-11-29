@@ -125,3 +125,13 @@ All of these pass (`#guard`; the build fails otherwise):
   table-free certificate (`research/EXP-0004-independent-proof-audit/tools/run_tablefree.sh`); `mut40` with
   `python3 scripts/make_mutants.py data/k40/chunk_000.txt data/mut40 1099511627775`; `k61mut` with `mkdir -p data/k61mut && sed "s/^C 2305843009213693951 126 /C 2305843009213693951 127 /" data/k61/chunk_031.txt > data/k61mut/chunk_031_root127.txt`.
 - `ICLCert/CI.lean`: the CI target.
+
+## EXP-0006: kernel-only route (pilot)
+
+`ICLCert/KPilot/` holds an order-free table checker (`Core.lean`), its soundness proof `ICLCert.K.kcert_sound`
+(`Sound.lean`, strong induction on the value; kernel-checked, three standard axioms) and a meta data loader
+(`Load.lean`, `kdata_tree`, raw-literal BSTs, size+FNV stale-data guard). `scripts/gen_kpilot.py` turns a certificate into
+table files and generated modules under `ICLCert/KPilot/Gen/<NAME>/`; the statements are hand-written in
+`ICLCert/KPilot/K{20,30,40}.lean` and restated against pinned targets in `ICLCert/Audit/`. Kernel-only results:
+‖2^20−1‖ ≥ 42, ‖2^30−1‖ ≥ 63, ‖2^40−1‖ ≥ 82 (R-0011). CI builds the k=20 case. Not run for 2^61 − 1. Design, measurements,
+commands and the plan: `research/EXP-0006-kernel-only-m61/`.

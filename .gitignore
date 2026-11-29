@@ -34,3 +34,7 @@ lean-cert/.lake/
 lean-cert/data/k61/
 lean-cert/data/k61mut/
 lean-cert/data/mut40/
+
+# EXP-0006: k=61 timing sample (not a proof; regenerate with lean-cert/scripts/sample_k61.py, see EXP-0006 README)
+lean-cert/ICLCert/KPilot/Gen/S61/
+lean-cert/data/kp/S61/

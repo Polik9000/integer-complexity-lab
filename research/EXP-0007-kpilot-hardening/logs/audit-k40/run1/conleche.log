@@ -1,0 +1,1 @@
+MEASURE status=KILLED_RSS>9000MB rc=-9 wall=199.9s cpu=1.1s peak_tree_pss=9099MB max_single_proc_rss=8317MB cmd='lake env con-leche LOGDIR/export.ndjson'

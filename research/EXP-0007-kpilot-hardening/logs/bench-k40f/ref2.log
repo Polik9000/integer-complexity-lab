@@ -1,0 +1,1 @@
+MEASURE status=ok rc=0 wall=117.4s cpu=116.3s peak_tree_pss=3415MB max_single_proc_rss=3290MB cmd='lake env lean ICLCert/KPilot/Gen/K40/M_0004.lean'

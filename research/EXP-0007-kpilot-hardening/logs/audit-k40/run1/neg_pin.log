@@ -1,0 +1,7 @@
+LOGDIR/neg/PinNeg.lean:5:44: error: Type mismatch
+  fake
+has type
+  LowerBound (2 ^ 40 - 1) 82
+but is expected to have type
+  ICLCert.Audit.TargetK40
+MEASURE status=ok rc=1 wall=1.9s cpu=1.5s peak_tree_pss=844MB max_single_proc_rss=796MB cmd='lake env lean LOGDIR/neg/PinNeg.lean'

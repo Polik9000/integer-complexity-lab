@@ -1,0 +1,4 @@
+con-leche: accepted 7770 declarations (--verified)
+MEASURE status=ok rc=0 wall=1841.4s cpu=1824.6s peak_tree_pss=5927MB max_single_proc_rss=5125MB cmd='lake env con-leche --jobs=1 LOGDIR/export.ndjson'
+conleche rc=0
+DONE

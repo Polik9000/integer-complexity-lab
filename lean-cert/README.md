@@ -135,3 +135,33 @@ table files and generated modules under `ICLCert/KPilot/Gen/<NAME>/`; the statem
 `ICLCert/KPilot/K{20,30,40}.lean` and restated against pinned targets in `ICLCert/Audit/`. Kernel-only results:
 ‖2^20−1‖ ≥ 42, ‖2^30−1‖ ≥ 63, ‖2^40−1‖ ≥ 82 (R-0011). CI builds the k=20 case. Not run for 2^61 − 1. Design, measurements,
 commands and the plan: `research/EXP-0006-kernel-only-m61/`.
+
+## EXP-0007: hardening and the K40 audit rehearsal
+
+Record: `research/EXP-0007-kpilot-hardening/`. What changed here:
+
+- `scripts/gen_kpilot.py` 2.0.0: strict certificate validation (nothing written on rejection), deterministic
+  `data/kp/<NAME>/MANIFEST.json`, `SHA256SUMS` over data + generated Lean + manifest; legacy layout byte-identical;
+  new `--layout cost [--checker fast]` (cost-balanced leaves, `Checked` pieces, heartbeat-capped joins, `lbF`).
+  The `--no-guard` option is gone: K40's `Data.lean` was regenerated with the guard (data byte-identical).
+- `scripts/lint_kpilot.py NAME [--regen] [--statement FILE]`: provenance, allow-list grammar, assembly completeness,
+  cost budgets, byte-exact regeneration.
+- `ICLCert/KPilot/Load.lean`: guard mandatory, path `data/kp/<NAME>/{G,P}_dddd.txt` only, canonical decimals, sorted keys.
+- `ICLCert/KPilot/{Fast,FastSound}.lean`: `Checked`, `lbF`, `claimChkF`, `kcertF_sound`; `KPilot/K30F.lean`, `K40F.lean`.
+- `scripts/AxiomCheck.lean`: exact axiom whitelist (fails on deviation), pinned types `C:=T`, pinned target definitions
+  `T=N/B`, definition fingerprints `C#H`; list for CI in `scripts/axioms-ci.txt`; negative controls in
+  `ICLCert/Test/NegAxiom.lean`.
+- `scripts/ModClosure.lean` (project closure from `.olean` headers) and `scripts/closure.py` (from sources; must agree),
+  `scripts/scan_export.py` (independent scan of a `leanexport` file), `scripts/audit_pilot.sh` (the full audit),
+  `TRUSTED.sha256` / `scripts/trusted-files.txt` (hashes of the hand-written trusted files and audit tools).
+
+```
+cd lean-cert
+for n in K20 K30 K40 K30F K40F; do sha256sum -c data/kp/$n/SHA256SUMS; python3 -I scripts/lint_kpilot.py $n --regen --statement ICLCert/KPilot/$n.lean; done
+sha256sum -c TRUSTED.sha256
+lake build ICLCert.CI && lake env lean --run scripts/AxiomCheck.lean ICLCert.CI -- $(cat scripts/axioms-ci.txt)
+scripts/audit_pilot.sh K40 ICLCert.Audit.Pilot ICLCert.Audit.finalK40 ICLCert.Audit.TargetK40 2 /tmp/audit-k40   # ≈ 1 CPU-h
+```
+Measured K40 results, the replay and checker outcomes, and the negative controls: `research/EXP-0007-kpilot-hardening/k40-audit-report.md`.
+Corrections to the EXP-0006 text above: K40's max process memory is ≈ 5.4 GB (`M_0006`), not ≤ 4.4 GB; K40 timings vary
+1.33–1.5× between sessions; the k = 61 cost fit is not reproducible from committed files (perf specialist P1).

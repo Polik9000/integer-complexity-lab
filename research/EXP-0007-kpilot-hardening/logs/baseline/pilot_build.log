@@ -1,0 +1,53 @@
+⚠ [1627/1660] Replayed ICLCert.Sound
+warning: ICLCert/Sound.lean: imports `Mathlib.NumberTheory.LucasPrimality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [1629/1660] Replayed ICLCert.Test.Kernel20
+info: ICLCert/Test/Kernel20.lean:6:0: type checking took 16.8s
+info: ICLCert/Test/Kernel20.lean:8:0: 'k20_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: stderr:
+cumulative profiling times:
+	attribute application 0.0161ms
+	declTypeLinter 2.06ms
+	elaboration 4.48ms
+	fix level params 0.0163ms
+	instantiate metavars 0.109ms
+	let-to-have transformation 0.0152ms
+	process pre-definitions 0.627ms
+	share common exprs 0.0537ms
+	tactic execution 3.37ms
+	tacticAnalysis 0.723ms
+	type checking 16.8s
+	typeclass inference 5.32ms
+ℹ [1636/1660] Replayed ICLCert.KPilot.K20
+info: ICLCert/KPilot/K20.lean:6:0: 'kp20_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1648/1660] Replayed ICLCert.KPilot.K40
+info: ICLCert/KPilot/K40.lean:6:0: 'kp40_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1649/1660] Built ICLCert.Test.NegAxiom (377ms)
+warning: ICLCert/Test/NegAxiom.lean:15:8: declaration uses `sorry`
+warning: ICLCert/Test/NegAxiom.lean:21:8: declaration uses `sorry`
+✔ [1650/1660] Built ICLCert.KPilot.Fast (542ms)
+✔ [1651/1660] Built ICLCert.KPilot.Gen.K30.Data (1.5s)
+✔ [1652/1660] Built ICLCert.KPilot.FastSound (2.3s)
+✔ [1653/1660] Built ICLCert.KPilot.Gen.K30.M_0000 (25s)
+✔ [1654/1660] Built ICLCert.KPilot.Gen.K30.M_0001 (43s)
+✔ [1655/1660] Built ICLCert.KPilot.Gen.K30.M_0003 (63s)
+✔ [1656/1660] Built ICLCert.KPilot.Gen.K30.M_0002 (66s)
+✔ [1657/1660] Built ICLCert.KPilot.Gen.K30.Assembly (2.3s)
+ℹ [1658/1660] Built ICLCert.KPilot.K30 (1.7s)
+info: ICLCert/KPilot/K30.lean:6:0: 'kp30_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1659/1660] Built ICLCert.CI (1.7s)
+info: ICLCert/CI.lean:16:0: 'ICLCert.checkCert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ICLCert/CI.lean:17:0: 'ICLCert.mem_divisorsOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ICLCert/CI.lean:18:0: 'ICLCert.prattOK_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ICLCert/CI.lean:19:0: 'k20_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ICLCert/CI.lean:20:0: 'ICLCert.K.kcert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ICLCert/CI.lean:21:0: 'ICLCert.K.kcertF_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ICLCert/CI.lean:22:0: 'kp20_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ICLCert/CI.lean:23:0: 'kp30_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ICLCert/CI.lean:28:0: 'ICLCert.Audit.ciFinalK20' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ICLCert/CI.lean:29:0: 'ICLCert.Audit.ciFinalK30' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1660/1660] Built ICLCert.Audit.Pilot (1.8s)
+info: ICLCert/Audit/Pilot.lean:14:0: 'ICLCert.Audit.finalK20' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ICLCert/Audit/Pilot.lean:15:0: 'ICLCert.Audit.finalK30' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ICLCert/Audit/Pilot.lean:16:0: 'ICLCert.Audit.finalK40' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1660 jobs).
+MEASURE status=ok rc=0 wall=75.8s cpu=203.2s peak_tree_pss=5588MB max_single_proc_rss=3865MB cmd='lake build ICLCert.CI ICLCert.Audit.Pilot ICLCert.Test.NegAxiom'

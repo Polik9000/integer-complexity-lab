@@ -18,7 +18,17 @@ jobs:
         run: |
           python lean/scripts/gen_certificates.py
           git diff --exit-code lean/IntegerComplexity/Certificates/
-  lean:
+      - name: Architecture D generated output - manifests, lint, byte-exact regeneration (EXP-0007)
+        working-directory: lean-cert
+        run: |
+          sha256sum -c --quiet TRUSTED.sha256       # hand-written trusted sources, lakefile, toolchain pins
+          for n in K20 K30 K40 K30F K40F; do
+            sha256sum -c --quiet data/kp/$n/SHA256SUMS
+            python -I scripts/lint_kpilot.py $n --regen --statement ICLCert/KPilot/$n.lean
+          done
+          git diff --exit-code
+          test -z "$(git status --porcelain)"      # also no untracked files left behind
+  lean-core:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -43,6 +53,38 @@ jobs:
           lake-package-directory: lean-cert
           use-mathlib-cache: true
           build: false
-      - name: Build soundness proofs and the kernel-only 2^20-1 check (prints axioms)
+      - name: Build soundness proofs and the kernel-only k=20 and k=30 checks
         working-directory: lean-cert
         run: lake build ICLCert.CI
+      - name: Exact axiom whitelist (fails on any deviation)
+        working-directory: lean-cert
+        run: lake env lean --run scripts/AxiomCheck.lean ICLCert.CI -- $(cat scripts/axioms-ci.txt)
+      - name: Axiom check negative control (a planted axiom, sorry and a too-small set must each fail)
+        working-directory: lean-cert
+        run: |
+          lake build ICLCert.Test.NegAxiom
+          for c in ICLCert.Test.NegAxiom.bad_lb ICLCert.Test.NegAxiom.sorry_lb ICLCert.Test.NegAxiom.too_few \
+                   ICLCert.Test.NegAxiom.pinned_wrong ICLCert.Test.NegAxiom.too_few:=ICLCert.Audit.TargetK20 \
+                   kp20_lb:=ICLCert.Audit.TargetK20 ICLCert.Audit.TargetK20=1048575/43; do
+            if lake env lean --run scripts/AxiomCheck.lean ICLCert.Test.NegAxiom ICLCert.CI -- "$c"; then
+              echo "negative control $c was ACCEPTED"; exit 1
+            fi
+          done
+      - name: Kernel replay of every project module in the CI closure (catches skipped kernel checks)
+        working-directory: lean-cert
+        run: |
+          lake env lean --run scripts/ModClosure.lean ICLCert.CI > closure.txt      # from the .olean headers
+          python3 -I scripts/closure.py ICLCert.CI | diff - closure.txt            # cross-check with the sources
+          for m in $(cat closure.txt); do lake env leanchecker "$m"; done          # one process per module
+  # Required status context `lean` (branch protection): an aggregate gate, so that a failing lean-cert job
+  # cannot be hidden behind a passing required check.
+  lean:
+    if: always()
+    needs: [lean-core, lean-cert]
+    runs-on: ubuntu-latest
+    steps:
+      - name: All Lean jobs passed
+        run: |
+          echo "lean-core: ${{ needs.lean-core.result }}  lean-cert: ${{ needs.lean-cert.result }}"
+          test "${{ needs.lean-core.result }}" = success
+          test "${{ needs.lean-cert.result }}" = success

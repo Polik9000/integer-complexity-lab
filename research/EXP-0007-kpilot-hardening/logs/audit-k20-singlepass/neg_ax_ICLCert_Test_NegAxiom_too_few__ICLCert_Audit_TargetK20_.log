@@ -1,0 +1,4 @@
+FAIL ICLCert.Test.NegAxiom.too_few: axioms #[], expected exactly [propext, Classical.choice, Quot.sound]
+FAIL ICLCert.Test.NegAxiom.too_few: type is True, expected the pinned constant ICLCert.Audit.TargetK20
+axiom check: 0/1 OK
+MEASURE status=ok rc=1 wall=8.2s cpu=7.9s peak_tree_pss=4535MB max_single_proc_rss=4433MB cmd='lake env lean --run scripts/AxiomCheck.lean ICLCert.Test.NegAxiom ICLCert.CI -- ICLCert.Test.NegAxiom.too_few:=ICLCert.Audit.TargetK20'

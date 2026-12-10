@@ -1,0 +1,64 @@
+MEASURE status=ok rc=0 wall=19.5s cpu=5.4s peak_tree_pss=2360MB max_single_proc_rss=2145MB cmd='lake env leanchecker ICLCert.Audit.Pilot'
+RC ICLCert.Audit.Pilot 0
+MEASURE status=ok rc=0 wall=3.6s cpu=3.6s peak_tree_pss=858MB max_single_proc_rss=805MB cmd='lake env leanchecker ICLCert.Audit.Target'
+RC ICLCert.Audit.Target 0
+MEASURE status=ok rc=0 wall=3.8s cpu=3.7s peak_tree_pss=891MB max_single_proc_rss=805MB cmd='lake env leanchecker ICLCert.KPilot.Core'
+RC ICLCert.KPilot.Core 0
+MEASURE status=ok rc=0 wall=5.7s cpu=5.6s peak_tree_pss=2375MB max_single_proc_rss=2214MB cmd='lake env leanchecker ICLCert.KPilot.Gen.K20.Assembly'
+RC ICLCert.KPilot.Gen.K20.Assembly 0
+MEASURE status=ok rc=0 wall=5.1s cpu=4.9s peak_tree_pss=1512MB max_single_proc_rss=1347MB cmd='lake env leanchecker ICLCert.KPilot.Gen.K20.Data'
+RC ICLCert.KPilot.Gen.K20.Data 0
+MEASURE status=ok rc=0 wall=29.1s cpu=28.6s peak_tree_pss=2376MB max_single_proc_rss=2212MB cmd='lake env leanchecker ICLCert.KPilot.Gen.K20.M_0000'
+RC ICLCert.KPilot.Gen.K20.M_0000 0
+MEASURE status=ok rc=0 wall=5.7s cpu=5.5s peak_tree_pss=2376MB max_single_proc_rss=2215MB cmd='lake env leanchecker ICLCert.KPilot.Gen.K30.Assembly'
+RC ICLCert.KPilot.Gen.K30.Assembly 0
+MEASURE status=ok rc=0 wall=4.5s cpu=4.5s peak_tree_pss=1513MB max_single_proc_rss=1347MB cmd='lake env leanchecker ICLCert.KPilot.Gen.K30.Data'
+RC ICLCert.KPilot.Gen.K30.Data 0
+MEASURE status=ok rc=0 wall=24.9s cpu=24.6s peak_tree_pss=2111MB max_single_proc_rss=1947MB cmd='lake env leanchecker ICLCert.KPilot.Gen.K30.M_0000'
+RC ICLCert.KPilot.Gen.K30.M_0000 0
+MEASURE status=ok rc=0 wall=43.7s cpu=43.1s peak_tree_pss=2438MB max_single_proc_rss=2274MB cmd='lake env leanchecker ICLCert.KPilot.Gen.K30.M_0001'
+RC ICLCert.KPilot.Gen.K30.M_0001 0
+MEASURE status=ok rc=0 wall=58.8s cpu=58.0s peak_tree_pss=2839MB max_single_proc_rss=2675MB cmd='lake env leanchecker ICLCert.KPilot.Gen.K30.M_0002'
+RC ICLCert.KPilot.Gen.K30.M_0002 0
+MEASURE status=ok rc=0 wall=56.4s cpu=55.9s peak_tree_pss=3810MB max_single_proc_rss=3646MB cmd='lake env leanchecker ICLCert.KPilot.Gen.K30.M_0003'
+RC ICLCert.KPilot.Gen.K30.M_0003 0
+MEASURE status=ok rc=0 wall=5.1s cpu=5.0s peak_tree_pss=2380MB max_single_proc_rss=2218MB cmd='lake env leanchecker ICLCert.KPilot.Gen.K40.Assembly'
+RC ICLCert.KPilot.Gen.K40.Assembly 0
+MEASURE status=ok rc=0 wall=4.5s cpu=4.4s peak_tree_pss=1423MB max_single_proc_rss=1325MB cmd='lake env leanchecker ICLCert.KPilot.Gen.K40.Data'
+RC ICLCert.KPilot.Gen.K40.Data 0
+MEASURE status=ok rc=0 wall=59.6s cpu=58.9s peak_tree_pss=2626MB max_single_proc_rss=2462MB cmd='lake env leanchecker ICLCert.KPilot.Gen.K40.M_0000'
+RC ICLCert.KPilot.Gen.K40.M_0000 0
+MEASURE status=ok rc=0 wall=57.0s cpu=56.4s peak_tree_pss=2226MB max_single_proc_rss=2062MB cmd='lake env leanchecker ICLCert.KPilot.Gen.K40.M_0001'
+RC ICLCert.KPilot.Gen.K40.M_0001 0
+MEASURE status=ok rc=0 wall=63.4s cpu=62.6s peak_tree_pss=2330MB max_single_proc_rss=2166MB cmd='lake env leanchecker ICLCert.KPilot.Gen.K40.M_0002'
+RC ICLCert.KPilot.Gen.K40.M_0002 0
+MEASURE status=ok rc=0 wall=79.7s cpu=78.9s peak_tree_pss=2551MB max_single_proc_rss=2387MB cmd='lake env leanchecker ICLCert.KPilot.Gen.K40.M_0003'
+RC ICLCert.KPilot.Gen.K40.M_0003 0
+MEASURE status=ok rc=0 wall=119.9s cpu=118.6s peak_tree_pss=3234MB max_single_proc_rss=3070MB cmd='lake env leanchecker ICLCert.KPilot.Gen.K40.M_0004'
+RC ICLCert.KPilot.Gen.K40.M_0004 0
+MEASURE status=ok rc=0 wall=199.2s cpu=197.1s peak_tree_pss=4003MB max_single_proc_rss=3839MB cmd='lake env leanchecker ICLCert.KPilot.Gen.K40.M_0005'
+RC ICLCert.KPilot.Gen.K40.M_0005 0
+MEASURE status=ok rc=0 wall=282.9s cpu=280.1s peak_tree_pss=5366MB max_single_proc_rss=5202MB cmd='lake env leanchecker ICLCert.KPilot.Gen.K40.M_0006'
+RC ICLCert.KPilot.Gen.K40.M_0006 0
+MEASURE status=ok rc=0 wall=268.9s cpu=266.6s peak_tree_pss=3967MB max_single_proc_rss=3806MB cmd='lake env leanchecker ICLCert.KPilot.Gen.K40.M_0007'
+RC ICLCert.KPilot.Gen.K40.M_0007 0
+MEASURE status=ok rc=0 wall=5.0s cpu=4.8s peak_tree_pss=2375MB max_single_proc_rss=2214MB cmd='lake env leanchecker ICLCert.KPilot.K20'
+RC ICLCert.KPilot.K20 0
+MEASURE status=ok rc=0 wall=5.0s cpu=4.8s peak_tree_pss=2376MB max_single_proc_rss=2215MB cmd='lake env leanchecker ICLCert.KPilot.K30'
+RC ICLCert.KPilot.K30 0
+MEASURE status=ok rc=0 wall=4.6s cpu=4.5s peak_tree_pss=2379MB max_single_proc_rss=2218MB cmd='lake env leanchecker ICLCert.KPilot.K40'
+RC ICLCert.KPilot.K40 0
+MEASURE status=ok rc=0 wall=4.5s cpu=4.3s peak_tree_pss=1511MB max_single_proc_rss=1347MB cmd='lake env leanchecker ICLCert.KPilot.Load'
+RC ICLCert.KPilot.Load 0
+MEASURE status=ok rc=0 wall=4.6s cpu=4.5s peak_tree_pss=2049MB max_single_proc_rss=1888MB cmd='lake env leanchecker ICLCert.KPilot.Sound'
+RC ICLCert.KPilot.Sound 0
+MEASURE status=ok rc=0 wall=5.0s cpu=4.8s peak_tree_pss=2050MB max_single_proc_rss=1889MB cmd='lake env leanchecker ICLCert.Sound'
+RC ICLCert.Sound 0
+MEASURE status=ok rc=0 wall=4.1s cpu=4.0s peak_tree_pss=858MB max_single_proc_rss=805MB cmd='lake env leanchecker ICLCertCore'
+RC ICLCertCore 0
+MEASURE status=ok rc=0 wall=3.8s cpu=3.7s peak_tree_pss=859MB max_single_proc_rss=808MB cmd='lake env leanchecker IntegerComplexity.Basic'
+RC IntegerComplexity.Basic 0
+MEASURE status=ok rc=0 wall=3.9s cpu=3.7s peak_tree_pss=864MB max_single_proc_rss=805MB cmd='lake env leanchecker IntegerComplexity.PoC.Checker'
+RC IntegerComplexity.PoC.Checker 0
+MEASURE status=ok rc=0 wall=3.8s cpu=3.7s peak_tree_pss=858MB max_single_proc_rss=805MB cmd='lake env leanchecker IntegerComplexity.PoC.Selfridge'
+RC IntegerComplexity.PoC.Selfridge 0

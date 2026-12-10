@@ -1,0 +1,24 @@
+✔ [11/11] Built ICLCert.KPilot.Gen.K30F.Data (1.8s)
+Build completed successfully (11 jobs).
+MEASURE status=ok rc=0 wall=3.1s cpu=2.9s peak_tree_pss=1704MB max_single_proc_rss=1575MB cmd='lake build ICLCert.KPilot.Gen.K30F.Data'
+✔ [12/12] Built ICLCert.KPilot.Gen.K30F.M_0000 (43s)
+Build completed successfully (12 jobs).
+MEASURE status=ok rc=0 wall=45.0s cpu=44.7s peak_tree_pss=2142MB max_single_proc_rss=2015MB cmd='lake build ICLCert.KPilot.Gen.K30F.M_0000'
+✔ [12/12] Built ICLCert.KPilot.Gen.K30F.M_0001 (45s)
+Build completed successfully (12 jobs).
+MEASURE status=ok rc=0 wall=47.6s cpu=47.0s peak_tree_pss=1970MB max_single_proc_rss=1843MB cmd='lake build ICLCert.KPilot.Gen.K30F.M_0001'
+✔ [12/12] Built ICLCert.KPilot.Gen.K30F.M_0002 (28s)
+Build completed successfully (12 jobs).
+MEASURE status=ok rc=0 wall=29.8s cpu=29.4s peak_tree_pss=1956MB max_single_proc_rss=1829MB cmd='lake build ICLCert.KPilot.Gen.K30F.M_0002'
+⚠ [1627/1637] Replayed ICLCert.Sound
+warning: ICLCert/Sound.lean: imports `Mathlib.NumberTheory.LucasPrimality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [1637/1637] Built ICLCert.KPilot.Gen.K30F.Assembly (2.2s)
+Build completed successfully (1637 jobs).
+MEASURE status=ok rc=0 wall=4.3s cpu=4.7s peak_tree_pss=2744MB max_single_proc_rss=2591MB cmd='lake build ICLCert.KPilot.Gen.K30F.Assembly'
+⚠ [1627/1638] Replayed ICLCert.Sound
+warning: ICLCert/Sound.lean: imports `Mathlib.NumberTheory.LucasPrimality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [1638/1638] Built ICLCert.KPilot.K30F (2.4s)
+info: ICLCert/KPilot/K30F.lean:6:0: 'kp30f_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1638 jobs).
+MEASURE status=ok rc=0 wall=4.1s cpu=4.5s peak_tree_pss=2749MB max_single_proc_rss=2589MB cmd='lake build ICLCert.KPilot.K30F'
+build rc=0

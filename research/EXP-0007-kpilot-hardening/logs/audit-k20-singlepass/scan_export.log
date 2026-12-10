@@ -1,0 +1,3 @@
+axioms in export: ['Classical.choice', 'Quot.sound', 'propext']
+OK   ICLCert.Audit.TargetK20 := LowerBound 1048575 42 (read from the export)
+scan: OK

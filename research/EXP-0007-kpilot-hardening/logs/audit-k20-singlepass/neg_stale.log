@@ -1,0 +1,2 @@
+LOGDIR/neg/Stale.lean:2:0: error: stale or modified data file data/kp/NEGK20/G_0002.txt: 19383 bytes, fnv 3840968647984415557; expected 19383 bytes, fnv 11815028126635484462
+MEASURE status=ok rc=1 wall=2.6s cpu=2.4s peak_tree_pss=1647MB max_single_proc_rss=1552MB cmd='lake env lean LOGDIR/neg/Stale.lean'

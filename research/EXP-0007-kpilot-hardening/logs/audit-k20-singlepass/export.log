@@ -1,0 +1,1 @@
+MEASURE status=ok rc=0 wall=5.9s cpu=5.7s peak_tree_pss=2701MB max_single_proc_rss=2533MB cmd='sh -c lake env leanexport ICLCert.CI -- ICLCert.Audit.ciFinalK20 ICLCert.Audit.TargetK20 > LOGDIR/export.ndjson'

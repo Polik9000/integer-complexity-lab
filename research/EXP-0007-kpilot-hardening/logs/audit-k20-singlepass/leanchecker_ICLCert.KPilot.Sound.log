@@ -1,0 +1,1 @@
+MEASURE status=ok rc=0 wall=5.0s cpu=4.9s peak_tree_pss=2059MB max_single_proc_rss=1897MB cmd='lake env leanchecker ICLCert.KPilot.Sound'

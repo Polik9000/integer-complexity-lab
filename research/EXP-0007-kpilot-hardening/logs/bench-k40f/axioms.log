@@ -1,0 +1,7 @@
+OK   ICLCert.K.kcertF_sound: axioms #[Classical.choice, Quot.sound, propext]
+OK   kp40f_lb: axioms #[Classical.choice, Quot.sound, propext]
+OK   ICLCert.Audit.finalK40F: axioms #[Classical.choice, Quot.sound, propext]
+OK   ICLCert.Audit.finalK40F : ICLCert.Audit.TargetK40 (pinned type)
+OK   ICLCert.Audit.TargetK40 := LowerBound 1099511627775 82 (pinned target definition)
+axiom check: 4/4 OK
+MEASURE status=ok rc=0 wall=9.1s cpu=8.6s peak_tree_pss=4561MB max_single_proc_rss=4438MB cmd='lake env lean --run scripts/AxiomCheck.lean ICLCert.Audit.PilotF ICLCert.KPilot.FastSound -- ICLCert.K.kcertF_sound kp40f_lb ICLCert.Audit.finalK40F:=ICLCert.Audit.TargetK40 ICLCert.Audit.TargetK40=1099511627775/82'

@@ -1,0 +1,3 @@
+FAIL ICLCert.Audit.TargetK20 := IntegerComplexity.LowerBound (OfNat.ofNat.{0} Nat 1048575 (instOfNatNat 1048575)) (OfNat.ofNat.{0} Nat 42 (instOfNatNat 42)), expected IntegerComplexity.LowerBound 1048575 43
+axiom check: 0/1 OK
+MEASURE status=ok rc=1 wall=8.1s cpu=7.6s peak_tree_pss=4556MB max_single_proc_rss=4434MB cmd='lake env lean --run scripts/AxiomCheck.lean ICLCert.Test.NegAxiom ICLCert.CI -- ICLCert.Audit.TargetK20=1048575/43'

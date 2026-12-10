@@ -1,0 +1,3 @@
+FAIL ICLCert.Test.NegAxiom.bad_lb: axioms #[ICLCert.Test.NegAxiom.planted], expected exactly [propext, Classical.choice, Quot.sound]
+axiom check: 0/1 OK
+MEASURE status=ok rc=1 wall=8.2s cpu=7.7s peak_tree_pss=4556MB max_single_proc_rss=4427MB cmd='lake env lean --run scripts/AxiomCheck.lean ICLCert.Test.NegAxiom ICLCert.CI -- ICLCert.Test.NegAxiom.bad_lb'

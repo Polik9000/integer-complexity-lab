@@ -1,0 +1,5 @@
+⚠ [4/4] Built ICLCert.Test.NegAxiom (300ms)
+warning: ICLCert/Test/NegAxiom.lean:15:8: declaration uses `sorry`
+warning: ICLCert/Test/NegAxiom.lean:21:8: declaration uses `sorry`
+Build completed successfully (4 jobs).
+MEASURE status=ok rc=0 wall=1.7s cpu=1.5s peak_tree_pss=861MB max_single_proc_rss=802MB cmd='lake build ICLCert.Test.NegAxiom'

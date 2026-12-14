@@ -67,6 +67,12 @@ Use exactly these labels (in `RESULTS.md`, hypotheses, research notes, review pa
 
 A claim can carry two labels when it is useful, e.g. `LITERATURE + COMPUTATIONALLY VERIFIED`.
 
+**Exact values from pruned searches** (adopted 2026-12-14, BLOCKED B-6): a value ‖n‖ = v found by a search that does not
+enumerate all expressions or fill a complete table up to n is `COMPUTATIONALLY VERIFIED` only with (a) an expression with v
+ones accepted by `certificates/verify.py` and (b) a lower-bound certificate for ‖n‖ > v − 1 accepted by a checker with the
+statement pinned, plus a rejected tampered copy. Agreeing solvers without (b) give `CONJECTURE` (the upper bound alone may
+be `COMPUTATIONALLY VERIFIED`). Rationale: `research/2026-12-14-b6-label-policy-proposal.md`.
+
 ## 5. Where things go
 
 | Content | Location |

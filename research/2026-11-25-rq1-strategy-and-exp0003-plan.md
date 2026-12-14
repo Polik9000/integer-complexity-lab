@@ -80,6 +80,9 @@ sensitive to it. Treat them as order-of-magnitude estimates.
 2. **Iraids' Observation 2:** ‖2^{2^j} − 1‖ = 2^{j+1} + j − 2 is known for j ≤ 5. **j = 6 (2^64 − 1) is
    one ~5-minute computation away** (predicted value 132). A clean, quotable test of a published
    pattern.
+   *(Note added 2026-12-14: checked against the source. Observation 2 is stated for 0 ≤ k ≤ 5 and is false
+   as printed at k = 0; correct for 1 ≤ k ≤ 5. ‖2^64 − 1‖ = 132 was confirmed in EXP-0008. See
+   `research/lit-Iraids2012.md`, R-0207.)*
 3. **Structure of A(k) = ‖2^k − 1‖ − 2k.** Known: A(k) ≤ ⌊log₂ k⌋ + H(k) − 3 (Iraids Cor. 2), and our
    data shows this is tight at k = 32, 33, 34. Is A(k) bounded, or does it grow like log k? Which k
    attain the bound? This is a conjecture-and-prove direction close to Rawsthorne's ‖2^k‖ = 2k problem, and

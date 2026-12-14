@@ -303,3 +303,14 @@ Stacked on EXP-0008 (PR #9). No computation beyond seconds; nothing sent or publ
 - **B-6:** proposal `research/2026-12-14-b6-label-policy-proposal.md`: exact values from pruned searches need a lower-bound certificate for
   `COMPUTATIONALLY VERIFIED`; R-0201 k = 55..61 already have certificates (EXP-0008 scaling rows); recommended: certify k = 40..54
   (≈ 7 CPU-min, extrapolated). Not applied; R-0201 gains a note only.
+
+## 2026-12-14: B-6 rule adopted, k = 40..54 certified (Claude Code)
+
+The lead delegated both open decisions. (1) The label rule for pruned searches is now in CLAUDE.md §4: an exact value needs a
+verified expression **and** an accepted lower-bound certificate (with a rejected tampered copy) for `COMPUTATIONALLY VERIFIED`.
+Option (B) ran: `run_k.py` for k = 40..54 at commit `fc558be`; all 15 values equal EXP-0002/0003, both checkers accept, both reject
+the tampered copies, `verify.py` accepts all expressions. CPU 13.7 CPU-min (+ ≈ 1 for tables; the estimate of 7 was low by ≈ 2×).
+Rows: `experiments/EXP-0008-mersenne-k62plus/results_k40-54.jsonl`; certificates (≤ 3.2 MB) not committed. R-0201 now meets the
+rule (status unchanged, evidence completed); R-0204 stays `CONJECTURE`. (2) RP-0002 stays unsent; a reviewer-profile note was added
+(§8). The Claude Chat knowledge package is rebuilt from CLAUDE.md by `claude-project/build_knowledge_package.sh`; the uploaded copy
+predates this rule.

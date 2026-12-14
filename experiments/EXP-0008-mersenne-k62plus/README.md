@@ -151,6 +151,15 @@ with a day of CPU, k ≈ 80 only with a faster checker and generator.**
 | ‖2^64 − 1‖ = 132 equals the value 2^(j+1) + j − 2 for j = 6 predicted in our own plan note (`research/2026-11-25-rq1-strategy-and-exp0003-plan.md:80`) | `OBSERVATION` as first recorded, not checked against the source. **Updated 2026-12-14:** source read; this is the case k = 6 of Iraids et al.'s Observation 2 (stated there for k ≤ 5), now `COMPUTATIONALLY VERIFIED` + `LITERATURE`, see RESULTS R-0207 and `research/lit-Iraids2012.md`. |
 | Iraids Cor. 2 (A(k) ≤ ⌊log₂ k⌋ + H(k) − 3, H = Hamming weight, our reading) is tight for every k = 64..69 and for no other k in 40..63; A(k+1) ≤ A(k) + 1 (Thm 8) holds for 20 ≤ k ≤ 69 | `OBSERVATION` as first recorded. **Updated 2026-12-14:** H is the Hamming weight in the source (verbatim). Split by evidence in R-0207: k = 64..67 `COMPUTATIONALLY VERIFIED`, k = 68, 69 `CONJECTURE` (rests on R-0204). |
 
+## Addendum 2026-12-14: B-6 backfill, k = 40..54
+
+After the label rule for pruned searches was adopted (CLAUDE.md §4, BLOCKED B-6), the same pipeline certified the R-0201 values
+k = 40..54, which had only two agreeing solvers: `for k in $(seq 40 54); do python3 experiments/EXP-0008-mersenne-k62plus/run_k.py W $k; done`
+(commit `fc558be`, same container type; tables rebuilt, 1e8 table SHA-256 `34dbc4da…38f6` reproduced). Rows: `results_k40-54.jsonl`
+(phase "B-6 backfill"). All 15 values equal EXP-0002 and EXP-0003; all four verdicts hold for every k; `verify.py` accepts every expression.
+CPU 820 s (13.7 CPU-min) for the pipeline plus ≈ 1 CPU-min for the tables; certificates 25,933 (k = 40) to 324,493 records (k = 54),
+≤ 3.2 MB gzip, not committed. With the EXP-0008 scaling rows (k = 55..61), every k in 40..67 now has a certificate.
+
 ## Re-check the upper bounds (d) without committed certificates
 
 ```bash

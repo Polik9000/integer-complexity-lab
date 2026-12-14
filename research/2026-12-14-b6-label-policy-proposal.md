@@ -1,6 +1,6 @@
 # Proposal: label rule for exact values from pruned searches (BLOCKED.md B-6)
 
-**Status of this document:** proposal for the project lead. Nothing in `RESULTS.md` has been relabelled on the basis of it.
+**Status of this document:** **adopted 2026-12-14** (the lead delegated the decision; rule added to CLAUDE.md §4; option (B) run, see the end).
 Written 2026-12-14 (Claude Code), stacked on EXP-0008.
 
 ## The inconsistency
@@ -49,3 +49,11 @@ R-0204 consistent without downgrading anything that will be certified anyway. Un
 that k = 40..54 have no certificate. If the lead prefers not to spend even that, (A) is the honest fallback.
 
 Decision needed from the lead: adopt the rule? (A) or (B)?
+
+## Outcome (2026-12-14)
+
+Option (B) was run with `run_k.py` (commit `fc558be`, same 4-core container as EXP-0008): for every k = 40..54 He's solver and
+`exact_single.py` agree with each other and with EXP-0002/0003, both checkers accept the table-free certificate, both reject the
+tampered copy, and `verify.py` accepts the expression. Measured CPU: **820 s = 13.7 CPU-min** for the 15 k (the estimate above,
+≈ 7 CPU-min, was low by about 2×), plus ≈ 1 CPU-min for the tables. Certificates 0.2–3.2 MB gzip; not committed, body SHA-256 in
+`experiments/EXP-0008-mersenne-k62plus/results_k40-54.jsonl`. R-0201 now meets the rule; no label was downgraded.

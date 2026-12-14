@@ -59,7 +59,7 @@ A value v = ‖n‖ needs (U) an expression with v ones and (L) a proof that no 
 
 The two solvers share the mathematical method (Selfridge-pruned exhaustive split search), so their agreement is weaker evidence than two different methods. The certificate is what removes trust in the solvers: a bug in a solver can only produce a certificate that fails to check.
 
-**C3** is arithmetic on these values: for k = 64, 2·2^6 + 6 − 2 = 132; the bound ⌊log₂ k⌋ + popcount(k) − 3 equals A(k) for k = 64, 65, 66, 67 (4, 5, 5, 6) and exceeds it for every k = 40..63. The values for k = 40..54 rest on two solvers only (no certificate), so the "no k in 40..54" part inherits that weaker evidence.
+**C3** is arithmetic on these values: for k = 64, 2·2^6 + 6 − 2 = 132; the bound ⌊log₂ k⌋ + popcount(k) − 3 equals A(k) for k = 64, 65, 66, 67 (4, 5, 5, 6) and exceeds it for every k = 40..63. The values for k = 40..61 are certified in the same way (R-0201; k = 40..54 added 2026-12-14, rows in `experiments/EXP-0008-mersenne-k62plus/results_k40-54.jsonl`).
 
 ## 5. Relevant files
 
@@ -112,9 +112,24 @@ The certificates themselves (31–77 MB gzip for k = 62..67) are **not** in the 
 - **Python checkers.** Both checkers are Python, written by the same team from the same spec; a shared misreading of the spec would affect both. A Lean checker with a kernel-checked soundness proof exists, but has only been run (via `native_decide`, not the kernel alone) for k = 61; nothing for k > 61 is in Lean.
 - **Pratt certificates and factorizations** are checked with exact integers; there is no Miller–Rabin in the trust base. Still, the 2^20-divisor resource guard rejects (never accepts) claims; it can only cause false rejections.
 - **Literature novelty** of the values k ≥ 40 is based on our searches (EXP-0004, RQ-6), not on contact with the authors.
-- **Label inconsistency (being fixed).** Our table k = 40..54 is currently labelled `COMPUTATIONALLY VERIFIED` on two solvers without certificates, which contradicts the rule used for C2. A rule and a fix are proposed in `research/2026-12-14-b6-label-policy-proposal.md`; it does not affect C1.
+- **Label rule.** Since 2026-12-14 an exact value from a pruned search is `COMPUTATIONALLY VERIFIED` only with an accepted lower-bound certificate (CLAUDE.md §4); k = 40..67 all meet it, k = 68, 69 do not. Rationale: `research/2026-12-14-b6-label-policy-proposal.md`. Tell us if you think the rule is too weak or too strict.
 - **Typos in the source.** Iraids' Observation 2 is false as printed at k = 0 and refers to "Theorem 2" where Cor. 2 is meant (`research/lit-Iraids2012.md`); our reading of the intended statement could be challenged.
 
-## 8. Reviewer response (filled in after review)
+## 8. Suitable reviewers (note for the project lead; nobody has been contacted)
+
+The package asks two different things, so it fits best with one of these profiles, or two people splitting the work:
+
+- **Someone from the integer-complexity community**, for §2 items 1, 4 and 5: authors or readers of the papers we build on
+  (the Riga group behind Iraids et al. 2012, Q. He for the single-target algorithm, H. Altman / J. Zelinsky for defect theory),
+  or an OEIS editor familiar with A005245. They can judge novelty and whether the method is the standard one fast.
+- **A computational or experimental number theorist** used to certificate-style verification (Pratt certificates, exhaustive search
+  with pruning), for items 1–2: checking Theorem C, the induction and one checker against the spec.
+- **A software reviewer with proof-checking experience** (e.g. someone who has audited proof checkers or written Lean/Coq
+  verifiers), for item 2 only, if no mathematician wants to read Python.
+
+ChatGPT, as in the project's standing workflow, can do a first pass, but it is not an independent human review and does not change
+any label on its own. Contacting any person needs the lead's approval (CLAUDE.md rule 10).
+
+## 9. Reviewer response (filled in after review)
 
 Saved verbatim in `review-<date>.md`. Our point-by-point response is in `response.md`.

@@ -279,9 +279,9 @@ The lead's prompt lifted the 2026-11-25 hold on k > 61 and approved ≤ 6 CPU-h.
 - **Scaling (k = 55..61, all tools):** CPU of one certified k grows ≈ 1.30 per k (fit over 13 points; EXP-0004's 1.42 was too high), depends on A(k) (±30 %).
 - **Results:** ‖2^k−1‖ = 128, 130, 132, 135, 137, 140 for k = 62..67, each with two agreeing implementations, a table-free certificate accepted by `check_lower.py` v2 and
   `check_lower_strict.py`, both rejecting the root-raised copy, and a `verify.py`-accepted expression (for k = 62, 64 the peel bound was not tight; the expression was rebuilt from the exact search).
-  k = 68, 69: 141, 144 from the two solvers only. K_max = 67; stop: the model predicted ≈ 87–97 CPU-min for k = 68 and ≈ 80 remained.
+  k = 68, 69: 141, 144 from the two solvers only (`CONJECTURE`, no certificate). K_max = 67; stop: the model predicted ≈ 87–97 CPU-min for k = 68 and ≈ 80 remained.
 - **Observation:** ‖2^64−1‖ = 132 equals the Observation-2 value from our own plan note (source not re-read); Iraids' Cor. 2 bound is tight at k = 64..69 (H = Hamming weight, our reading).
 - **Failures / incidents:** the background job was killed twice while the session was idle (k = 59 and 60 re-run from scratch; the lost partial runs are not in the totals; harness-managed background jobs fixed it). My first waiter script matched its own command line (killed). No disagreement, no rejection of a genuine certificate.
-- **Budget:** ≈ 5 CPU-h of 6 (per-k sum 298 CPU-min + ≈ 3 CPU-min one-offs; the CPU of the killed partial runs (k = 59 and 60, first attempts) was not measured and is not in the rows). RSS ≤ 1.2 GB. Disk ≈ 1.4 GB.
+- **Budget:** ≈ 5 CPU-h of 6 (per-k sum 298 CPU-min + ≈ 3 CPU-min one-offs; the CPU of the two killed first attempts (k = 59 and 60) was not measured and is not in the rows; worst case ≈ 22 CPU-min, so the total is ≤ ≈ 5.4 CPU-h). RSS ≤ 1.2 GB. Disk ≈ 1.4 GB.
 - **Statuses:** new R-0203..R-0206; R-0007, R-0010, R-0201, R-0202 unchanged.
 - **Next:** see `BLOCKED.md` B-5 and the README's recommendation (faster checker before going beyond k ≈ 72).

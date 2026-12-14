@@ -50,23 +50,23 @@ reproduces the known tight cases k = 32, 33, 34). Rows 55..61 are the scaling st
 CPU = user+sys of each child process (`os.wait4`), single core each; two checkers and the two negative controls ran in parallel
 on a 4-core machine, so wall time is lower than CPU.
 
-| k | v | A(k) | Iraids Cor. 2 bound | He s | exact_single s | gen s | strict s | v2 s | neg strict/v2 s | total CPU-min | max RSS MB | cert MB | records | UB | body SHA-256 |
-|---|---|------|------|------|------|------|------|------|------|------|------|------|------|------|------|
-| 55 | 114 | 4 | 7 | 9 | 12 | 33 | 20 | 18 | 18/20 | 2.2 | 410 | 4.2 | 422231 | verified | `4a2fe37e6dc8927b9967fe0fad9a908c5e7850314e500259e6ae247a55117b28` |
-| 56 | 116 | 4 | 5 | 13 | 26 | 65 | 40 | 37 | 35/40 | 4.3 | 420 | 7.1 | 704324 | verified | `69f9134e57ee448c610674007b97a0bd201995d56b1d46f3c23b0abd395f2976` |
-| 57 | 118 | 4 | 6 | 10 | 27 | 75 | 43 | 45 | 41/46 | 4.8 | 424 | 7.7 | 749413 | verified | `8acd100d588c54eeb281d2350f06442350a7613b632ce0efb5a9372a8b62abcc` |
-| 58 | 121 | 5 | 6 | 11 | 37 | 86 | 53 | 53 | 52/59 | 5.9 | 428 | 9.6 | 921560 | verified | `a55482b18a2cc59645c79f014dbc925fee8e817af2a72afe51370346e6f65df0` |
-| 59 | 124 | 6 | 7 | 11 | 61 | 139 | 81 | 86 | 86/90 | 9.3 | 432 | 12.4 | 1181880 | verified | `bfc9d617a1a1156000587d0b389129d5b2cf8a0bd66a20595478abca630ad573` |
-| 60 | 124 | 4 | 6 | 11 | 77 | 218 | 114 | 119 | 114/120 | 12.9 | 476 | 23.6 | 2352344 | verified | `2e2897d1c109a1ffa626e18ee8aa5ceb1a6e3666aa67508e3ef9d3cf93f45b57` |
-| 61 | 127 | 5 | 7 | 13 | 105 | 297 | 159 | 166 | 160/168 | 17.9 | 495 | 31.2 | 3068111 | verified | `ba70b22d2272b1e469fb255cba154d8fe054819d68d2f311b302d970e82b9f59` |
-| 62 | 128 | 4 | 7 | 14 | 152 | 322 | 159 | 165 | 159/165 | 19.0 | 510 | 31.2 | 2980182 | verified (not peel) | `e997db2da95202f8232eff8c3b192a820d0c19b6e60922152064115e39cc9354` |
-| 63 | 130 | 4 | 8 | 10 | 139 | 325 | 192 | 197 | 191/197 | 20.9 | 560 | 33.1 | 3091302 | verified | `2a1cfc67965497413072127d244bcf5c8a539477de82da73a1c0b6444b204af7` |
-| 64 | 132 | 4 | 4 | 13 | 232 | 442 | 277 | 283 | 273/281 | 30.1 | 606 | 39.9 | 3701099 | verified (not peel) | `1adbe3616f6bba11e1f49893ceba30b3395215e461cc2a0a8101faee69f2aeb7` |
-| 65 | 135 | 5 | 5 | 14 | 272 | 545 | 324 | 334 | 325/334 | 35.9 | 727 | 47.3 | 4348449 | verified | `9271e45234f5cabca851cf1e72bc6b7a7aa4e5230526a09864e6495bc795be6b` |
-| 66 | 137 | 5 | 5 | 15 | 358 | 741 | 441 | 458 | 443/454 | 48.6 | 798 | 63.1 | 5762757 | verified | `5c640ebc71e761eb4866d47b5e47364e833a59a9af9337006fbd4bea228b0507` |
-| 67 | 140 | 6 | 6 | 17 | 468 | 983 | 606 | 627 | 604/619 | 65.6 | 880 | 76.9 | 6957631 | verified | `589a283289526afdd3a2eb1bbcb657f9febdfd0d4e7b41ccaf85dff92931060d` |
-| 68 | 141 | 5 | 5 | 14 | 548 | – | – | – | – | 9.4 | 1062 | – | – | verified (not peel) | – |
-| 69 | 144 | 6 | 6 | 19 | 665 | – | – | – | – | 11.4 | 1173 | – | – | verified | – |
+| k | v | A(k) | status | Iraids Cor. 2 bound | He s | exact_single s | gen s | strict s | v2 s | neg strict/v2 s | total CPU-min | max RSS MB | cert MB | records | UB | body SHA-256 |
+|---|---|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|
+| 55 | 114 | 4 | CV | 7 | 9 | 12 | 33 | 20 | 18 | 18/20 | 2.2 | 410 | 4.2 | 422231 | verified | `4a2fe37e6dc8927b9967fe0fad9a908c5e7850314e500259e6ae247a55117b28` |
+| 56 | 116 | 4 | CV | 5 | 13 | 26 | 65 | 40 | 37 | 35/40 | 4.3 | 420 | 7.1 | 704324 | verified | `69f9134e57ee448c610674007b97a0bd201995d56b1d46f3c23b0abd395f2976` |
+| 57 | 118 | 4 | CV | 6 | 10 | 27 | 75 | 43 | 45 | 41/46 | 4.8 | 424 | 7.7 | 749413 | verified | `8acd100d588c54eeb281d2350f06442350a7613b632ce0efb5a9372a8b62abcc` |
+| 58 | 121 | 5 | CV | 6 | 11 | 37 | 86 | 53 | 53 | 52/59 | 5.9 | 428 | 9.6 | 921560 | verified | `a55482b18a2cc59645c79f014dbc925fee8e817af2a72afe51370346e6f65df0` |
+| 59 | 124 | 6 | CV | 7 | 11 | 61 | 139 | 81 | 86 | 86/90 | 9.3 | 432 | 12.4 | 1181880 | verified | `bfc9d617a1a1156000587d0b389129d5b2cf8a0bd66a20595478abca630ad573` |
+| 60 | 124 | 4 | CV | 6 | 11 | 77 | 218 | 114 | 119 | 114/120 | 12.9 | 476 | 23.6 | 2352344 | verified | `2e2897d1c109a1ffa626e18ee8aa5ceb1a6e3666aa67508e3ef9d3cf93f45b57` |
+| 61 | 127 | 5 | CV | 7 | 13 | 105 | 297 | 159 | 166 | 160/168 | 17.9 | 495 | 31.2 | 3068111 | verified | `ba70b22d2272b1e469fb255cba154d8fe054819d68d2f311b302d970e82b9f59` |
+| 62 | 128 | 4 | CV | 7 | 14 | 152 | 322 | 159 | 165 | 159/165 | 19.0 | 510 | 31.2 | 2980182 | verified (not peel) | `e997db2da95202f8232eff8c3b192a820d0c19b6e60922152064115e39cc9354` |
+| 63 | 130 | 4 | CV | 8 | 10 | 139 | 325 | 192 | 197 | 191/197 | 20.9 | 560 | 33.1 | 3091302 | verified | `2a1cfc67965497413072127d244bcf5c8a539477de82da73a1c0b6444b204af7` |
+| 64 | 132 | 4 | CV | 4 | 13 | 232 | 442 | 277 | 283 | 273/281 | 30.1 | 606 | 39.9 | 3701099 | verified (not peel) | `1adbe3616f6bba11e1f49893ceba30b3395215e461cc2a0a8101faee69f2aeb7` |
+| 65 | 135 | 5 | CV | 5 | 14 | 272 | 545 | 324 | 334 | 325/334 | 35.9 | 727 | 47.3 | 4348449 | verified | `9271e45234f5cabca851cf1e72bc6b7a7aa4e5230526a09864e6495bc795be6b` |
+| 66 | 137 | 5 | CV | 5 | 15 | 358 | 741 | 441 | 458 | 443/454 | 48.6 | 798 | 63.1 | 5762757 | verified | `5c640ebc71e761eb4866d47b5e47364e833a59a9af9337006fbd4bea228b0507` |
+| 67 | 140 | 6 | CV | 6 | 17 | 468 | 983 | 606 | 627 | 604/619 | 65.6 | 880 | 76.9 | 6957631 | verified | `589a283289526afdd3a2eb1bbcb657f9febdfd0d4e7b41ccaf85dff92931060d` |
+| 68 | 141 | 5 | CONJECTURE | 5 | 14 | 548 | – | – | – | – | 9.4 | 1062 | – | – | verified (not peel) | – |
+| 69 | 144 | 6 | CONJECTURE | 6 | 19 | 665 | – | – | – | – | 11.4 | 1173 | – | – | verified | – |
 
 Sum of per-k CPU: 298.2 CPU-min
 
@@ -87,6 +87,9 @@ raised to v, always at the final claim (`sum split 1 + (2^k−2) not refuted` or
 | ‖2^k − 1‖ | 128 | 130 | 132 | 135 | 137 | 140 | 141 | 144 |
 | A(k) | 4 | 4 | 4 | 5 | 5 | 6 | 5 | 6 |
 | certificate | yes | yes | yes | yes | yes | yes | no | no |
+| status | CV | CV | CV | CV | CV | CV | CONJECTURE | CONJECTURE |
+
+CV = `COMPUTATIONALLY VERIFIED` (R-0203); k = 68, 69 are `CONJECTURE` (R-0204). The k = 55..61 rows of the big table are scaling re-runs of R-0201/R-0007 data (same values as EXP-0002/0003).
 
 ### CPU per step (CPU-min)
 
@@ -105,7 +108,7 @@ raised to v, always at the final claim (`sum split 1 + (2^k−2) not refuted` or
 
 Sum of per-k CPU: **298.2 CPU-min**. One-off costs (C tables 1e8 and 4e8: 0.7; He's checkout, build and k = 55..61 comparison: 0.3; the k = 40 harness test: 0.3;
 the baseline pytest: 0.3; He's k = 62..68 look-ahead: 0.8) ≈ 2.5 CPU-min. **Total ≈ 301 CPU-min ≈ 5.0 CPU-h of the 6 CPU-h budget.**
-The CPU of two killed first attempts (k = 59 and k = 60, background job lost while the session was idle) was not measured and is not included; it is below the one-off margin (the budget is not exceeded even if it were as large as a full k = 60 run, 13 CPU-min).
+The CPU of two killed first attempts (k = 59 and k = 60, background job lost while the session was idle) was not measured and is not included. Worst case it is one full k = 59 run plus one full k = 60 run, 9.3 + 12.9 ≈ 22 CPU-min, so the total is at most ≈ 5.4 CPU-h, still under the 6 CPU-h budget.
 Peak RSS per process: 1.2 GB (`exact_single`, k = 69); checkers ≈ 0.36 GB; generator ≈ 0.37 GB. Disk: tables 0.5 GB, certificates ≈ 0.6 GB in the work directory (not committed).
 
 ### Why the certified loop stopped at 67
@@ -144,9 +147,23 @@ with a day of CPU, k ≈ 80 only with a faster checker and generator.**
 | Claim | Status |
 |-------|--------|
 | ‖2^k − 1‖ = 128, 130, 132, 135, 137, 140 for k = 62..67 | `COMPUTATIONALLY VERIFIED`: two implementations (He's solver, ours), a table-free lower-bound certificate accepted by two checkers with the statement pinned, a rejected tampered copy, and an upper-bound expression accepted by `verify.py`. The two implementations use the same mathematical method (EXP-0003); the checkers trust only the lemmas of the certificate spec; **not `PROVEN`**, no external review, no Lean check for k > 61. |
-| ‖2^68 − 1‖ = 141, ‖2^69 − 1‖ = 144 | `COMPUTATIONALLY VERIFIED`, weaker tier: two implementations and an upper-bound expression; **no lower-bound certificate**, so exactness rests on the two programs only. |
+| ‖2^68 − 1‖ = 141, ‖2^69 − 1‖ = 144 | `CONJECTURE`. Evidence: two agreeing implementations (same method) and verified upper-bound expressions (so ≤ 141, ≤ 144 are `COMPUTATIONALLY VERIFIED`); **no lower-bound certificate**. Refuted by: a rejected correct certificate, a solver disagreement, or an expression with fewer ones. |
 | ‖2^64 − 1‖ = 132 equals the value 2^(j+1) + j − 2 for j = 6 predicted in our own plan note (`research/2026-11-25-rq1-strategy-and-exp0003-plan.md:80`) | `OBSERVATION`. **Not checked against the source** (Iraids et al. 2012, Observation 2 was not read verbatim; BIBLIOGRAPHY.md records only Table 3, Thm 8, Cor. 2–3). |
-| Iraids Cor. 2 (A(k) ≤ ⌊log₂ k⌋ + H(k) − 3, H = Hamming weight, our reading) is tight for every k = 64..69 and for no other k in 40..63; A(k+1) ≤ A(k) + 1 (Thm 8) holds for all k ≤ 69 | `OBSERVATION` |
+| Iraids Cor. 2 (A(k) ≤ ⌊log₂ k⌋ + H(k) − 3, H = Hamming weight, our reading) is tight for every k = 64..69 and for no other k in 40..63; A(k+1) ≤ A(k) + 1 (Thm 8) holds for 20 ≤ k ≤ 69 | `OBSERVATION` |
+
+## Re-check the upper bounds (d) without committed certificates
+
+```bash
+python3 - <<'PY'
+import json, subprocess, sys, tempfile, os
+for l in open("experiments/EXP-0008-mersenne-k62plus/results.jsonl"):
+    r = json.loads(l)
+    if r["k"] < 62: continue
+    f = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)
+    json.dump({"id": f"M{r['k']}", "n": r["n"], "ones": r["v_exact"], "expression": r["ub_expression"]}, f); f.close()
+    print(subprocess.run([sys.executable, "certificates/verify.py", f.name], capture_output=True, text=True).stdout.strip()); os.unlink(f.name)
+PY
+```
 
 ## Not shown
 

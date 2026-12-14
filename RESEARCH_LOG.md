@@ -285,3 +285,21 @@ The lead's prompt lifted the 2026-11-25 hold on k > 61 and approved ≤ 6 CPU-h.
 - **Budget:** ≈ 5 CPU-h of 6 (per-k sum 298 CPU-min + ≈ 3 CPU-min one-offs; the CPU of the two killed first attempts (k = 59 and 60) was not measured and is not in the rows; worst case ≈ 22 CPU-min, so the total is ≤ ≈ 5.4 CPU-h). RSS ≤ 1.2 GB. Disk ≈ 1.4 GB.
 - **Statuses:** new R-0203..R-0206; R-0007, R-0010, R-0201, R-0202 unchanged.
 - **Next:** see `BLOCKED.md` B-5 and the README's recommendation (faster checker before going beyond k ≈ 72).
+
+## 2026-12-14: Iraids et al. 2012 read from the source; RP-0002 prepared; B-6 proposal (Claude Code)
+
+Stacked on EXP-0008 (PR #9). No computation beyond seconds; nothing sent or published.
+- **Source read:** arXiv:1203.6462v1 and the journal PDF (hashes in `research/lit-Iraids2012.md`). Cor. 2 defines H(n) verbatim as the
+  binary Hamming weight, with ⌊log₂ n⌋. Our formula ⌊log₂ k⌋ + popcount(k) − 3 reproduces all 38 printed values of Table 3's bound column
+  (script: compare against the column for n = 2..39; all equal). Observation 2: ‖2^(2^k) − 1‖ = 2·2^k + k − 2 "for all 0 ≤ k ≤ 5";
+  so 132 for 2^64 − 1 is its k = 6 case. Two slips in the source: false at k = 0 as printed (‖1‖ = 1), and "Theorem 2" where Cor. 2 is meant.
+- **Labels:** R-0206 superseded by R-0207 (k = 64 case of Observation 2 and Cor. 2 tightness at k = 64..67 `COMPUTATIONALLY VERIFIED` +
+  `LITERATURE`; k = 68, 69 part `CONJECTURE`). New H-0003 (Observation 2 for all j ≥ 1, `CONJECTURE`). EXP-0008 README, RQ-2, RQ-9,
+  BIBLIOGRAPHY, BLOCKED (B-5c resolved) and the 2026-11-25 plan note updated with dated notes. Full Cor. 2 tight set in k = 2..69:
+  {2, 3, 4, 5, 8, 10, 11, 16, 17, 32, 33, 34, 64..69}.
+- **Upper bounds re-checked** for k = 62..69 with `verify.py` and with an independent `ast`-based evaluator: all correct.
+- **RP-0002** (`review-packages/RP-0002-mersenne-k62-69/`, flattened `RP-0002-mersenne-k62-69.md`): claims C1–C3, certificate reasoning,
+  checkers inlined, data appendix with body hashes and expressions. Not sent; who reviews is the lead's decision.
+- **B-6:** proposal `research/2026-12-14-b6-label-policy-proposal.md`: exact values from pruned searches need a lower-bound certificate for
+  `COMPUTATIONALLY VERIFIED`; R-0201 k = 55..61 already have certificates (EXP-0008 scaling rows); recommended: certify k = 40..54
+  (≈ 7 CPU-min, extrapolated). Not applied; R-0201 gains a note only.

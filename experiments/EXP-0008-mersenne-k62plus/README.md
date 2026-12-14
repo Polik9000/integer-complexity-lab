@@ -45,8 +45,8 @@ So 6 CPU-h allows roughly k = 62..65 or 66. The real numbers are written below a
 
 **K_max = 67.** For every k in 62..67 all four conditions (a)–(d) hold. All values below come from `results.jsonl`
 (raw rows, one per k; `summarize.py` regenerates the table). A(k) = ‖2^k − 1‖ − 2k. "Iraids Cor. 2 bound" is
-⌊log₂ k⌋ + H(k) − 3 with H(k) read by us as the binary Hamming weight (BIBLIOGRAPHY.md does not define H; this reading
-reproduces the known tight cases k = 32, 33, 34). Rows 55..61 are the scaling step; their k = 61 body hash equals EXP-0004's.
+⌊log₂ k⌋ + H(k) − 3 with H(k) the binary Hamming weight (when this experiment ran, H was our reading; on 2026-12-14 it was
+checked against the source, where Cor. 2 defines H verbatim as the Hamming weight, see `research/lit-Iraids2012.md`). Rows 55..61 are the scaling step; their k = 61 body hash equals EXP-0004's.
 CPU = user+sys of each child process (`os.wait4`), single core each; two checkers and the two negative controls ran in parallel
 on a 4-core machine, so wall time is lower than CPU.
 
@@ -148,8 +148,8 @@ with a day of CPU, k ≈ 80 only with a faster checker and generator.**
 |-------|--------|
 | ‖2^k − 1‖ = 128, 130, 132, 135, 137, 140 for k = 62..67 | `COMPUTATIONALLY VERIFIED`: two implementations (He's solver, ours), a table-free lower-bound certificate accepted by two checkers with the statement pinned, a rejected tampered copy, and an upper-bound expression accepted by `verify.py`. The two implementations use the same mathematical method (EXP-0003); the checkers trust only the lemmas of the certificate spec; **not `PROVEN`**, no external review, no Lean check for k > 61. |
 | ‖2^68 − 1‖ = 141, ‖2^69 − 1‖ = 144 | `CONJECTURE`. Evidence: two agreeing implementations (same method) and verified upper-bound expressions (so ≤ 141, ≤ 144 are `COMPUTATIONALLY VERIFIED`); **no lower-bound certificate**. Refuted by: a rejected correct certificate, a solver disagreement, or an expression with fewer ones. |
-| ‖2^64 − 1‖ = 132 equals the value 2^(j+1) + j − 2 for j = 6 predicted in our own plan note (`research/2026-11-25-rq1-strategy-and-exp0003-plan.md:80`) | `OBSERVATION`. **Not checked against the source** (Iraids et al. 2012, Observation 2 was not read verbatim; BIBLIOGRAPHY.md records only Table 3, Thm 8, Cor. 2–3). |
-| Iraids Cor. 2 (A(k) ≤ ⌊log₂ k⌋ + H(k) − 3, H = Hamming weight, our reading) is tight for every k = 64..69 and for no other k in 40..63; A(k+1) ≤ A(k) + 1 (Thm 8) holds for 20 ≤ k ≤ 69 | `OBSERVATION` |
+| ‖2^64 − 1‖ = 132 equals the value 2^(j+1) + j − 2 for j = 6 predicted in our own plan note (`research/2026-11-25-rq1-strategy-and-exp0003-plan.md:80`) | `OBSERVATION` as first recorded, not checked against the source. **Updated 2026-12-14:** source read; this is the case k = 6 of Iraids et al.'s Observation 2 (stated there for k ≤ 5), now `COMPUTATIONALLY VERIFIED` + `LITERATURE`, see RESULTS R-0207 and `research/lit-Iraids2012.md`. |
+| Iraids Cor. 2 (A(k) ≤ ⌊log₂ k⌋ + H(k) − 3, H = Hamming weight, our reading) is tight for every k = 64..69 and for no other k in 40..63; A(k+1) ≤ A(k) + 1 (Thm 8) holds for 20 ≤ k ≤ 69 | `OBSERVATION` as first recorded. **Updated 2026-12-14:** H is the Hamming weight in the source (verbatim). Split by evidence in R-0207: k = 64..67 `COMPUTATIONALLY VERIFIED`, k = 68, 69 `CONJECTURE` (rests on R-0204). |
 
 ## Re-check the upper bounds (d) without committed certificates
 
@@ -197,5 +197,5 @@ Cloud container, 4 cores, 15 GB RAM, Linux 6.18, Python 3.13.18, gcc 13.3.0. Cod
 ## Recommendation for the next phase
 
 1. Do not extend the Python pipeline much beyond k ≈ 72; if more k are wanted, first write the checker (and ideally the generator) in C and keep the Python/Lean ones as reference.
-2. Treat 128..144 as new data: ask the lead whether to send the table (k = 40..69, A(k)) to a reviewer and read Iraids et al. 2012, Observation 2 and the definition of H verbatim, so that the k = 64 match and the tightness observation can be labelled `LITERATURE`-checked.
+2. Treat 128..144 as new data: ask the lead whether to send the table (k = 40..69, A(k)) to a reviewer and read Iraids et al. 2012, Observation 2 and the definition of H verbatim, so that the k = 64 match and the tightness observation can be labelled `LITERATURE`-checked. *(2026-12-14: source read, `research/lit-Iraids2012.md`; review package prepared, `review-packages/RP-0002-mersenne-k62-69/`, not sent.)*
 3. The tightness at k = 64..69 deserves a hypothesis file (RQ-9): A(k) = ⌊log₂ k⌋ + H(k) − 3 for these k, which a few more k (70..72, one day of CPU) would test.

@@ -19,3 +19,4 @@ Template:
 |----|-------------------|--------|
 | [H-0001](H-0001-m61-exact-computation-feasible.md) | ‖2^61−1‖ can be computed exactly on a single machine | COMPUTATIONALLY VERIFIED (117 s, EXP-0002) |
 | [H-0002](H-0002-m61-below-127.md) | ‖2^61−1‖ < 127 | REFUTED (computationally, EXP-0002 + EXP-0003; not a proof) |
+| [H-0003](H-0003-iraids-observation2-all-j.md) | ‖2^(2^j)−1‖ = 2^(j+1) + j − 2 for all j ≥ 1 (Iraids' Observation 2 extended) | CONJECTURE (j ≤ 6 checked; j = 6 by EXP-0008) |

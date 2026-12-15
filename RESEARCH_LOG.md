@@ -314,3 +314,15 @@ Rows: `experiments/EXP-0008-mersenne-k62plus/results_k40-54.jsonl`; certificates
 rule (status unchanged, evidence completed); R-0204 stays `CONJECTURE`. (2) RP-0002 stays unsent; a reviewer-profile note was added
 (§8). The Claude Chat knowledge package is rebuilt from CLAUDE.md by `claude-project/build_knowledge_package.sh`; the uploaded copy
 predates this rule.
+
+## 2026-12-15: RP-0002 status and accuracy fixes (Claude Code)
+
+Documentation only; no computation, no status change in RESULTS.md.
+- RP-0002 was sent on 2026-12-14 to two researchers (names kept out of the repository until they agree). The README said
+  "Not yet sent" and "nobody has been contacted"; both updated.
+- §7 said the Lean checker had only been run for k = 61 via `native_decide`. Wrong: the kernel alone has checked certificates for
+  k = 20, 24, 30, 40 (R-0009, R-0011, R-0012); k = 61 is `native_decide` only (R-0010). Corrected.
+- §7 now also says that He's solver ran upstream in EXP-0008, i.e. with its defect < 1 list (Altman–Zelinsky 2012, Thm 1.6), while
+  the Selfridge-only run covers k ≤ 61 (EXP-0003); and that the certificate is emitted by `ExactSearch` through a hook
+  (`gen_table_free_cert.py`), so the generator is not separate from the solver (it stays untrusted).
+- Flattened package regenerated with `review-packages/flatten.py` (same include list).

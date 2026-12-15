@@ -2,7 +2,7 @@
 
 > Review package for an independent reviewer. Self-contained: you shouldn't need any
 > other conversation. Repository: integer-complexity-lab (path references are relative to its root).
-> Prepared 2026-12-14 from branch state `ef56438` + this package's commit. **Not yet sent to anyone.**
+> Prepared 2026-12-14 from branch state `ef56438` + this package's commit. **Sent 2026-12-14** to two researchers from the integer-complexity community (§8); no review received yet (status 2026-12-15).
 > The same certificate method also underlies our claim ‖2^61 − 1‖ = 127 (RESULTS R-0007), so a review of §4 covers that too.
 
 ## 1. Exact claims under review
@@ -108,14 +108,17 @@ The certificates themselves (31–77 MB gzip for k = 62..67) are **not** in the 
 ## 7. Known uncertainties and weak points
 
 - **No external review yet.** All earlier audits (EXP-0004, EXP-0005, EXP-0007) were done by agents of the same model family as the author. This package is the first request to an independent reviewer.
-- **Same method in both solvers.** Agreement of He's solver and ours does not test the pruning idea itself; only the certificate does. For k = 68, 69 there is no certificate, hence `CONJECTURE`.
-- **Python checkers.** Both checkers are Python, written by the same team from the same spec; a shared misreading of the spec would affect both. A Lean checker with a kernel-checked soundness proof exists, but has only been run (via `native_decide`, not the kernel alone) for k = 61; nothing for k > 61 is in Lean.
+- **Same method in both solvers.** Agreement of He's solver and ours does not test the pruning idea itself; only the certificate does. For k = 68, 69 there is no certificate, hence `CONJECTURE`. He's solver ran in its upstream form in EXP-0008, which also prunes with a hard-coded list of the numbers of defect < 1 (Altman–Zelinsky 2012, Thm 1.6); the run with that pruning switched off (Selfridge only) covers k ≤ 61 (EXP-0003). Our solver and the certificates use only Selfridge's bound.
+- **The certificate is emitted by the search.** `gen_table_free_cert.py` runs `ExactSearch` with an output hook, so the generator is not separate from the solver. It is not trusted: the checkers share no code with it.
+- **Python checkers.** Both checkers are Python, written by the same team from the same spec; a shared misreading of the spec would affect both. Lean checkers with kernel-checked soundness proofs exist (R-0009, R-0011, R-0012). The kernel alone has checked certificates for k = 20, 24, 30 and 40; k = 61 is checked only via `native_decide` (R-0010); nothing for k > 61 is in Lean.
 - **Pratt certificates and factorizations** are checked with exact integers; there is no Miller–Rabin in the trust base. Still, the 2^20-divisor resource guard rejects (never accepts) claims; it can only cause false rejections.
 - **Literature novelty** of the values k ≥ 40 is based on our searches (EXP-0004, RQ-6), not on contact with the authors.
 - **Label rule.** Since 2026-12-14 an exact value from a pruned search is `COMPUTATIONALLY VERIFIED` only with an accepted lower-bound certificate (CLAUDE.md §4); k = 40..67 all meet it, k = 68, 69 do not. Rationale: `research/2026-12-14-b6-label-policy-proposal.md`. Tell us if you think the rule is too weak or too strict.
 - **Typos in the source.** Iraids' Observation 2 is false as printed at k = 0 and refers to "Theorem 2" where Cor. 2 is meant (`research/lit-Iraids2012.md`); our reading of the intended statement could be challenged.
 
-## 8. Suitable reviewers (note for the project lead; nobody has been contacted)
+## 8. Suitable reviewers (note for the project lead)
+
+*Update 2026-12-15:* the package was sent on 2026-12-14 to two researchers from the first group below; who they are is kept out of the repository until they agree to be named.
 
 The package asks two different things, so it fits best with one of these profiles, or two people splitting the work:
 

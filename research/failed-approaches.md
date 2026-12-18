@@ -44,3 +44,13 @@ what happened, why we think it failed, and what might still be worth trying.
   independent reviewer to propose mutants.
 - **Lean, kernel-only full certificate as one declaration:** k = 30 (6,542 records) already used 11.8 GB and was killed.
   A kernel-only proof needs the run split into checkpointed declarations.
+
+## 2026-12-18 · M67 structural shortcuts (EXP-0009)
+
+[Report](2026-12-18-mersenne-rank-cs.md) · [Data and reproduction](../experiments/EXP-0009-mersenne-rank/)
+
+- **Cole factors.** `COMPUTATIONALLY VERIFIED` minimum cost 142 for a nontrivial product at the root, versus 140 unrestricted. The factorization is useful for excluding these roots.
+- **Zeckendorf and Lucas sums.** `COMPUTATIONALLY VERIFIED` lower bound 1,488 for 24 separately built Fibonacci terms. Even the two parity-group sums require at least 248. Pairing adjacent entries of each parity cuts one construction from 1,725 to 974. The tested Lucas expression costs 2,142. This last number is an upper bound. The obstruction for any root partition of the original Fibonacci list is that every nonempty group has value at least 55, whereas an optimal split must have one side equal to 1.
+- **Prime-index congruences as a recursive pruning rule.** `REFUTED` by the divisor 2 of M67−1 and the divisor 3 of M68. A residue-class maximum is sound. On M67 modulus 134 gives 129, the same as modulus 9 at much higher cost (`OBSERVATION`).
+- **Large fixed windows and one-off setup.** A preliminary fixed-defect enumeration was abandoned as the lists grew. Its counts were not retained as evidence. Rank truncation gives bounded row sizes. Even that setup dominates a small standalone target. No conclusion that it always reduces elapsed time.
+- **Binary-exponent equality.** The six Fermat masks tested beyond the full mask 63 give no counterexample to H-0003. Searching for an exact cost of M70 solely to decide binary tightness is unnecessary. The explicit witness from M35 already yields a strict saving.

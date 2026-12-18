@@ -39,3 +39,13 @@ Hardening record: [`experiments/EXP-0005-checker-hardening/`](../experiments/EXP
 
 Together with `m61/M61-UB127-*.json`, this gives ‖2^61−1‖ = 127, `COMPUTATIONALLY VERIFIED` with a checkable
 certificate. It is not `PROVEN` (see RESULTS R-0007).
+## EXP-0009
+
+[Eleven upper expressions](exp0009/) cover the two prime factors of M67, M67 through M69 and
+six Fermat products. In F64..F69 the number is a bit mask, so F64 selects just the seventh Fermat number.
+The [new Lean witnesses](../lean/IntegerComplexity/Certificates/Exp0009.lean) are generated alongside M61.
+
+[Run the experiment](../experiments/EXP-0009-mersenne-rank/) to regenerate the lower files and both negative
+controls. [check_rank.py](lower/check_rank.py) extends v2 by a recomputed bound. [check_cover.py](lower/check_cover.py)
+checks a narrower, sorted format using independently verified closure. These lower checks support
+`COMPUTATIONALLY VERIFIED` results. They have no Lean soundness theorem yet.

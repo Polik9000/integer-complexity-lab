@@ -1,0 +1,15 @@
+{
+  "id": "EXP0009-P-UB58",
+  "n": "193707721",
+  "ones": 58,
+  "expression": "1+(1+1)*((1+1)*((1+1+1)*((1+1+1)*((1+1+1)*(1+(1+1+1)*(1+(1+(1+1+1)*((1+1+1)*((1+1+1)*(1+1+1))))*(1+(1+1)*((1+1+1)*((1+1+1)*((1+1+1)*((1+1+1)*((1+1+1)*((1+1+1)*(1+1+1+1+1))))))))))))))",
+  "method": "ICL ExactSearch, seed 1000, reconstructed by EXP-0009 upper.py",
+  "n_form": "193707721",
+  "claim": "||193707721|| <= 58",
+  "evidence_status": "COMPUTATIONALLY VERIFIED (upper bound only)",
+  "provenance": {
+    "source": "EXP-0009 upper.py",
+    "date": "2026-12-18",
+    "license": "MIT"
+  }
+}

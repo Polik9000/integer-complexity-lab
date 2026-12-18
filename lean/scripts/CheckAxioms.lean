@@ -11,3 +11,8 @@ import IntegerComplexity
 #print axioms IntegerComplexity.checkAll_sound
 #print axioms IntegerComplexity.lowerBound_of_check
 #print axioms IntegerComplexity.PoC.M10.exact
+#print axioms IntegerComplexity.Certificates.Exp0009.upperBound_c_exp0009_m67_ub140
+#print axioms IntegerComplexity.Certificates.Exp0009.upperBound_c_exp0009_m68_ub141
+#print axioms IntegerComplexity.Certificates.Exp0009.upperBound_c_exp0009_m69_ub144
+#print axioms IntegerComplexity.Certificates.Exp0009.upperBound_c_exp0009_p_ub58
+#print axioms IntegerComplexity.Certificates.Exp0009.upperBound_c_exp0009_q_ub84

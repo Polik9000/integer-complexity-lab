@@ -35,6 +35,11 @@ class ConstructionTest(unittest.TestCase):
                 self.assertEqual(2*k + path.excess, price)
                 c.replay(k, price, path.start, path.steps, c.START | seeds, expand=True)
 
+    def test_initial_increments(self):
+        cost = {k: expr.count("1") - 2*k for k, expr in c.anchors().items()}
+        self.assertTrue(all(cost[k+1] <= cost[k]+1 for k in range(20, 69)))
+        self.assertEqual(cost[69], c.binary(69))
+
     def test_tampering(self):
         # 2 -> 6 -> 7 -> 8 uses two copies of P(2) and two increments.
         c.replay(8, 19, 2, "c", c.START, expand=True)

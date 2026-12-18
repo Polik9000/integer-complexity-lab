@@ -106,6 +106,7 @@ def audit(data):
     worst = max(ratios)
     require(worst == ratios[45] == Fraction(data["ratio_at_1000"]), "max ratio")
     require(worst*p == Fraction(data["bound_at_1000"]) < Fraction(1, 25), "slice")
+    require(survival(gap_hist(rows), denom) < Fraction(38715, 10**6), "infinite tail")
     print("OK", count, "transitions,", peak, "peak states, 13 checkpoints, 138 ratios")
 
 

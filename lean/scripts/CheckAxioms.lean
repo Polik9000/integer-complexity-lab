@@ -16,3 +16,7 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Certificates.Exp0009.upperBound_c_exp0009_m69_ub144
 #print axioms IntegerComplexity.Certificates.Exp0009.upperBound_c_exp0009_p_ub58
 #print axioms IntegerComplexity.Certificates.Exp0009.upperBound_c_exp0009_q_ub84
+example : IntegerComplexity.LowerBound (2^67 - 1) 130 := IntegerComplexity.M67Short.lower
+example : IntegerComplexity.LowerBound (2^67 - 2) 129 := IntegerComplexity.M67Short.predecessor
+#print axioms IntegerComplexity.M67Short.lower
+#print axioms IntegerComplexity.M67Short.predecessor

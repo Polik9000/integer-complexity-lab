@@ -1,4 +1,5 @@
 import IntegerComplexity.Basic
+import IntegerComplexity.Bounds.M67Short
 import IntegerComplexity.Certificates.M61
 import IntegerComplexity.Certificates.Exp0009
 import IntegerComplexity.PoC.Selfridge

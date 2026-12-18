@@ -1,6 +1,7 @@
 """Finite controls for Lemma 2. These checks do not replace the proof."""
 from collections import Counter
 from fractions import Fraction
+from functools import cache
 from itertools import product
 import unittest
 
@@ -20,6 +21,42 @@ class BarrierTest(unittest.TestCase):
             self.assertGreaterEqual(excess, s.bit_length()-4)
             if s.bit_count() == 1:
                 self.assertEqual(excess, c.binary(s))
+
+    def test_minimum_triples_for_any_saving(self):
+        # Entries count first strict improvements at budgets 0..6.
+        expected = [
+            [(0, 0, 0, 0, 0, 0, 0), (0, 16, 6, 1, 0, 0, 0),
+             (0, 120, 65, 10, 4, 0, 0), (0, 974, 458, 84, 47, 19, 0)],
+            [(19, 6, 0, 0, 0, 0, 0), (115, 32, 1, 4, 0, 0, 0),
+             (707, 189, 12, 30, 1, 0, 0), (4406, 1148, 94, 222, 13, 1, 11)],
+        ]
+        for seeds, rows in zip([{}, c.anchors()], expected):
+            starts = c.START | seeds
+            full = c.solver(seeds)
+
+            @cache
+            def limited(k, budget):
+                values = []
+                if k in starts:
+                    values.append(starts[k].count("1") - 2*k)
+                if k >= 4:
+                    values.append(limited(k//2, budget) + 1 + k%2)
+                if k >= 6 and budget:
+                    values.append(limited(k//3, budget-1) + 2 + k%3)
+                return min(values)
+
+            for r, row in enumerate(rows, 3):
+                counts = [0]*7
+                for k in c.layer(r):
+                    b = next((i for i in range(7) if limited(k, i) < c.binary(k)), None)
+                    self.assertEqual(b is None, full(k).excess == c.binary(k))
+                    if b is not None:
+                        counts[b] += 1
+                self.assertEqual(tuple(counts), row)
+            if seeds:
+                self.assertEqual([limited(131227, i) for i in range(7)], [20]*6 + [19])
+            limited.cache_clear()
+            full.cache_clear()
 
     def test_constants(self):
         self.assertLess(5001**5001, 4*5000**5001)

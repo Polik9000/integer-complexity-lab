@@ -146,9 +146,55 @@ def density():
     return {"sums": totals, "log_floor_10000": lo, "moments_and_digest": True}
 
 
+def history_test(csv_path):
+    """Check all stopped paths for selected initial states with one copy per prime."""
+    actions = [int(line.split(",")[1]) for line in csv_path.read_text().splitlines()]
+    modulus = 20160
+    primes = (2, 3, 5, 7)
+    supply = 210
+    require(len(actions) == modulus and set(actions) == set(primes), "policy")
+    starts = {0, 1, 105, 110, 210, 637, 10146, 16667, modulus-1}
+    stopped = Counter()
+    histories = 0
+    for start in sorted(starts):
+        # Actual divisions for every allowed high part, grouping entire histories.
+        observed = Counter()
+        for z in range(supply):
+            value = start + modulus*z
+            states = [start]
+            used = set()
+            while (p := actions[states[-1]]) not in used:
+                used.add(p)
+                value //= p
+                states.append(value % modulus)
+            observed[tuple(states)] += 1
+            stopped[len(used)] += 1
+        # The ideal Markov law stops before requesting a repeated factor.
+        expected = {}
+        stack = [((start,), supply)]
+        while stack:
+            path, multiplicity = stack.pop()
+            x = path[-1]
+            p = actions[x]
+            if multiplicity % p:
+                expected[path] = multiplicity
+            else:
+                for j in range(p):
+                    y = x//p + j*(modulus//p)
+                    stack.append((path+(y,), multiplicity//p))
+        require(observed == expected, ("stopped paths", start))
+        histories += len(observed)
+    require(set(stopped) == {1, 2, 3, 4}, "missing history length")
+    return dict(starts=sorted(starts), inputs=len(starts)*supply,
+                histories=histories, divisions=dict(sorted(stopped.items())))
+
+
 if __name__ == "__main__":
     start, wall = time.process_time(), time.monotonic()
     report = dict(transition_trees=trees(), prefix_tests=prefixes(), density=density())
+    if len(sys.argv) > 1:
+        require(len(sys.argv) == 2, "usage: audit.py [potential.csv]")
+        report["coupling"] = history_test(Path(sys.argv[1]))
     report.update(python=sys.version.split()[0], cpu_s=round(time.process_time()-start, 4),
                   wall_s=round(time.monotonic()-wall, 4),
                   maxrss_linux_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)

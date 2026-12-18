@@ -1,0 +1,120 @@
+{
+  "3": {
+    "additional_gain": {
+      "1": 8,
+      "2": 14,
+      "3": 3
+    },
+    "extra_witnesses": {
+      "EXP-0002 binary": 7,
+      "EXP-0008 binary": 12,
+      "EXP-0008 mixed": 6
+    },
+    "n": 28,
+    "origins": {
+      "seed-only": 25,
+      "unresolved": 3
+    },
+    "raw": {
+      "0": 28
+    },
+    "seeded": {
+      "0": 3,
+      "1": 8,
+      "2": 14,
+      "3": 3
+    }
+  },
+  "4": {
+    "additional_gain": {
+      "1": 48,
+      "2": 87,
+      "3": 17
+    },
+    "extra_witnesses": {
+      "EXP-0002 binary": 36,
+      "EXP-0002 mixed": 6,
+      "EXP-0008 binary": 71,
+      "EXP-0008 mixed": 39
+    },
+    "n": 165,
+    "origins": {
+      "raw+extra": 23,
+      "seed-only": 129,
+      "unresolved": 13
+    },
+    "raw": {
+      "0": 142,
+      "1": 23
+    },
+    "seeded": {
+      "0": 13,
+      "1": 39,
+      "2": 82,
+      "3": 31
+    }
+  },
+  "5": {
+    "additional_gain": {
+      "1": 255,
+      "2": 587,
+      "3": 97
+    },
+    "extra_witnesses": {
+      "EXP-0002 binary": 209,
+      "EXP-0002 mixed": 78,
+      "EXP-0008 binary": 413,
+      "EXP-0008 mixed": 239
+    },
+    "n": 1001,
+    "origins": {
+      "raw+extra": 199,
+      "seed-only": 740,
+      "unresolved": 62
+    },
+    "raw": {
+      "0": 802,
+      "1": 199
+    },
+    "seeded": {
+      "0": 62,
+      "1": 194,
+      "2": 512,
+      "3": 231,
+      "4": 2
+    }
+  },
+  "6": {
+    "additional_gain": {
+      "1": 1506,
+      "2": 3691,
+      "3": 659
+    },
+    "extra_witnesses": {
+      "EXP-0002 binary": 1130,
+      "EXP-0002 mixed": 686,
+      "EXP-0008 binary": 2390,
+      "EXP-0008 mixed": 1650
+    },
+    "n": 6188,
+    "origins": {
+      "raw": 39,
+      "raw+extra": 1543,
+      "seed-only": 4313,
+      "unresolved": 293
+    },
+    "raw": {
+      "0": 4606,
+      "1": 1287,
+      "2": 295
+    },
+    "seeded": {
+      "0": 293,
+      "1": 1066,
+      "2": 3003,
+      "3": 1638,
+      "4": 184,
+      "5": 4
+    }
+  }
+}

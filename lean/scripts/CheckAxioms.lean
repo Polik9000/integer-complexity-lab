@@ -20,3 +20,9 @@ example : IntegerComplexity.LowerBound (2^67 - 1) 130 := IntegerComplexity.M67Sh
 example : IntegerComplexity.LowerBound (2^67 - 2) 129 := IntegerComplexity.M67Short.predecessor
 #print axioms IntegerComplexity.M67Short.lower
 #print axioms IntegerComplexity.M67Short.predecessor
+#print axioms IntegerComplexity.Certificates.Exp0009.upperBound_c_exp0009_f64_ub129
+#print axioms IntegerComplexity.Certificates.Exp0009.upperBound_c_exp0009_f65_ub132
+#print axioms IntegerComplexity.Certificates.Exp0009.upperBound_c_exp0009_f66_ub134
+#print axioms IntegerComplexity.Certificates.Exp0009.upperBound_c_exp0009_f67_ub137
+#print axioms IntegerComplexity.Certificates.Exp0009.upperBound_c_exp0009_f68_ub138
+#print axioms IntegerComplexity.Certificates.Exp0009.upperBound_c_exp0009_f69_ub141

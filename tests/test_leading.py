@@ -108,4 +108,6 @@ def test_new_witness_targets():
     values = {int(cert["n"]): cert["ones"] for path in certs.glob("*.json")
               if (cert := json.loads(path.read_text()))}
     assert values == {193707721: 58, 761838257287: 84, 2**67-1: 140,
-                      2**68-1: 141, 2**69-1: 144}
+                      2**68-1: 141, 2**69-1: 144,
+                      **{(2**64+1)*f: v for f, v in zip((1, 3, 5, 15, 17, 51),
+                                                        (129, 132, 134, 137, 138, 141))}}

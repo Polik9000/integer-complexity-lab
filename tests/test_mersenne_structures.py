@@ -9,7 +9,7 @@ from tests.test_exact_single import IRAIDS_A
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"experiments/EXP-0009-mersenne-rank"))
 import structures as st
 import density
-from upper import binary, make
+from upper import binary, fermat_expression, make
 sys.path.pop(0)
 
 
@@ -83,3 +83,16 @@ def test_costs_forward_and_backward():
             assert density.forward(a, b) == st.cost_block(a, b)[0]
     assert 4*15**600 * 8**279 < 16**600 * 7**279
     assert (2**16 * 3**3)**293 > 2**6080
+
+
+def test_fermat_masks_and_complements():
+    for mask in range(1, 70):
+        # Expansion by distributivity, using all binary submasks.
+        n = sum(1 << x for x in range(mask+1) if x & mask == x)
+        assert st.checked(fermat_expression(mask), n) == 2*mask + mask.bit_count()
+        if mask < 63:
+            other = st.evaluate(fermat_expression(63 ^ mask))
+            assert n * other.value == 2**64 - 1
+            assert 2*mask + mask.bit_count() + other.ones == 132
+        if mask >= 64:
+            assert make(f"f{mask}")["n"] == str(n)

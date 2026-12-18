@@ -13,3 +13,9 @@
   The next case, j = 7 (2^128 − 1, predicted 261), is far beyond our exact search (EXP-0008 extrapolates the practical limit
   at k ≈ 72–80), so computation alone will not go further soon.
 - **History:** 2026-12-14 created after reading the source (Claude Code).
+
+## 2026-12-18 · Consequences and potential counterexamples
+
+Status remains `CONJECTURE`. [EXP-0009](../experiments/EXP-0009-mersenne-rank/) tests products of selected Fermat numbers. Let $P_m$ be the product of $2^{2^i}+1$ over the set bits $i$ of $m>0$. The obvious expression costs $2m+H(m)$. For $m=2^j-1$ it is the H-0003 expression. Any saving on a subset would save just as much on every larger full mask by multiplying by the complementary factors. Thus H-0003 is equivalent to equality for **all** nonempty masks. The verified full mask 63 already settles masks 1 through 63. Six separate certificates now cover masks 64 through 69. The remaining masks through 127 include the full open case.
+
+A saving on any power $2^d$ would also contradict H-0003 at every sufficiently large index. For a direct argument take $2^i\ge d$ and replace $2^{2^i}$ in one Fermat factor by the shorter power times the remaining twos, omitting an empty product. The [repunit argument in §7](../research/2026-12-18-mersenne-rank-cs.md) gives a stronger asymptotic consequence. The proposed density estimate in [H-0004](H-0004-rare-tight-exponents.md) cannot by itself decide H-0003.

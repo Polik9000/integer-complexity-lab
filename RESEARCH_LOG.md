@@ -326,3 +326,14 @@ Documentation only; no computation, no status change in RESULTS.md.
   the Selfridge-only run covers k ≤ 61 (EXP-0003); and that the certificate is emitted by `ExactSearch` through a hook
   (`gen_table_free_cert.py`), so the generator is not separate from the solver (it stays untrusted).
 - Flattened package regenerated with `review-packages/flatten.py` (same include list).
+
+## 2026-12-18 · EXP-0009, Mersenne root structure, rank certificates and mixed digits
+
+Started from main `3a50dea` after reviewing the Mersenne work through EXP-0008, the earlier audit and the status rules.
+[Research report in Czech](research/2026-12-18-mersenne-rank-cs.md) · [reproducible protocol, measurements and digests](experiments/EXP-0009-mersenne-rank/) · [sources](BIBLIOGRAPHY.md).
+
+- `de173ef` introduced the ranked search, binary replay and upper expressions. `29d7f44` added the construction tests. `8ba3c6d` added the one-sided closure checker and the short Lean proof. `9e4796a` checked the proposed digit moments by forward propagation. `fb81ddf` archived the main runs and added the Fermat witnesses.
+- R-0208–R-0212. The two Cole factors cost 58 and 84. Both legacy checkers and both new checkers reject false raised bounds. Every optimal M67 root adds one, the predecessor is solid, and the M67 value stays 140. M68 and M69 move from `CONJECTURE` to `COMPUTATIONALLY VERIFIED` under B-6. The EXP-0008 historical checker metric remains unchanged. The six subproducts containing the seventh Fermat number have no saving. All exactness claims in this paragraph have computational status.
+- R-0209. Lean verifies the short lower bounds 130 and 129 for M67 and its predecessor with only propext and Quot.sound. All eleven new upper expressions depend on no axioms. The Python lower checkers have no Lean proof of soundness. No change to the M61 kernel project.
+- R-0213–R-0214. Separate Fibonacci terms require at least 1,488 ones. Positive pairings and modulus 134 failed to be competitive on M67. A preliminary fixed-defect approach had growing lists and was abandoned. An exploratory small-case assertion was discarded and replaced by full-set boundary comparisons. See [failed approaches](research/failed-approaches.md). Mixed exponent constructions give strict savings for 70..127. Proposed general arguments for repunit slope and [H-0004](hypotheses/H-0004-rare-tight-exponents.md) await review. H-0003 remains open.
+- Rechecked the 18 lower body digests, witness regeneration, archived pins, seed controls, core Lean build, axiom report and kernel replay of both new modules. The existing Architecture D manifests, five linter regenerations and shared definitions matched. The unchanged separate Mathlib project was not rebuilt locally. No exact Mersenne search above 69, no release assets or submissions.

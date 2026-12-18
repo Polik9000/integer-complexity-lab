@@ -42,3 +42,19 @@ extraction that garbled some formulas · ○ not read yet (cited by others).
 | Board-M61 | GitHub `math-market/integer-complexity-m61` ("Problem Market" board), main @ `394bec0`, created 2026-08-07. Apache-2.0. | ✅ (cloned 2026-11-25) | Task: an expression for 2^61−1 with < 150 ones. Baseline 150 (Horner, base 32767). "Floor 116" = ⌈3 log₃ N⌉. |
 | Board-M61-PR4 | Same repo, pull request #4 by GitHub user `Prev56`, commit `0995202` (2026-10-02), CI re-trigger `6b79a63` (2026-11-01). | ✅ expression re-verified | **Open, not merged** as of 2026-11-25. Gives a 127-ones expression and no method. We couldn't see CI results or review comments (no API access to that repo). |
 | Cody-42834 | MathWorks Cody Problem 42834, "Integer complexity (Large numbers)", by Peng Liu. | ◐ | Unrelated scoring-by-runtime challenge. The test cases load through JavaScript and we couldn't read them. No link to 2^61−1 found. |
+
+## EXP-0009 source checks · 2026-12-18
+
+These location-specific checks supplement the earlier entries. They record reading the claims and definitions, without implying replication of the authors' computations. See [the report](research/2026-12-18-mersenne-rank-cs.md) for the application boundaries.
+
+| Key | Primary source and location checked | Use |
+|---|---|---|
+| KSS2021 | ✅ M. Křížek, L. Somer, A. Šolcová, [From Great Discoveries in Number Theory to Applications](https://doi.org/10.1007/978-3-030-83899-7), Springer, 2021. Printed pp. 81–88 (§4.1, Thms 4.1–4.10, Cole pair p. 83), 90–96, 103, 114, 160–181 (especially Thms 7.1–7.8, 7.10, 7.15–7.17), 195–199. | Definition of Mersenne numbers in §4.1 restricts exponents to primes. The congruences, positive identities and Zeckendorf index convention are separated in §§2–4 of the report. |
+| Iraids2012 | ✅ [arXiv:1203.6462](https://arxiv.org/pdf/1203.6462) §3.1, Thm 6, Cor. 2 (K. Balodis), Table 3 and Observation 2. | Use the trivial upper bound of one on the paper's plus-one excess to obtain the doubling and tripling rules. |
+| AltmanZelinsky2012 | ✅ [arXiv:1207.4841](https://arxiv.org/pdf/1207.4841) §§3.1–3.2, Defs 3.1–3.2, Props 3.3–3.4. | Solid numbers and factors of optimal products. |
+| Altman2019a | ✅ [arXiv:1804.07446](https://arxiv.org/pdf/1804.07446) §1.2, Def. 1.11, Thm 1.12 and Tables 1–3. | Ordered attainable values and eventual formulas. No assumption of reaching the eventual regime at budget 144. |
+| Altman2018 | ✅ [arXiv:1606.03635](https://arxiv.org/pdf/1606.03635), Thm 1.6 and §8. | Exact complexities of 2^k 3^ℓ for k ≤ 48, excluding both exponents zero. |
+| He2024 | ✅ [arXiv:2308.10301](https://arxiv.org/pdf/2308.10301), Alg. 2, Thm 8 and App. A.1. | Single-value complexity and prior computational coverage of powers of two through exponent 126 and the plus-one family through 121. |
+| AriasDeReyna2014 | ✅ [arXiv:1404.2183](https://arxiv.org/pdf/1404.2183), p. 16, (9)–(10), Prop. 8. | Digit-cost inequalities for general integers. |
+| Amano2022 | ✅ K. Amano, [Integer Complexity and Mixed Binary-Ternary Representation](https://doi.org/10.4230/LIPIcs.ISAAC.2022.29), ISAAC 2022, §§1–2 and (4)–(5). | Mixed radices on the integer. EXP-0009 applies them to the Mersenne exponent with a different cost function. |
+| KonyaginOganesyan2026 | ✅ [arXiv:2603.20876](https://arxiv.org/pdf/2603.20876), Thms 1–2 and §2. | The scope of average and uniform results matters. Almost-all lower bounds for integers do not specialize to the Mersenne sequence. |

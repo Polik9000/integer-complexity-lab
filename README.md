@@ -18,6 +18,13 @@ and ‖11‖ = 8 because `11 = (1+1+1)*(1+1+1)+1+1` and nothing shorter works.
 Details, provenance and caveats: [`RESULTS.md`](RESULTS.md) and the research brief
 [`research/2026-11-25-m61-benchmark-brief.md`](research/2026-11-25-m61-benchmark-brief.md).
 
+## Mersenne results beyond the benchmark
+
+[EXP-0009](experiments/EXP-0009-mersenne-rank/) extends the computationally verified range through k = 69.
+Every optimal tree for M67 ends in a unit addition. The equality ‖M67‖ = 140 is computationally verified.
+Lean checks 130 ≤ ‖M67‖ ≤ 140. See [the Czech research report](research/2026-12-18-mersenne-rank-cs.md)
+for the root argument, Fermat subproducts, the limitations of Fibonacci sums and proposed proofs on exponent density.
+
 ## Quick start
 
 ```bash

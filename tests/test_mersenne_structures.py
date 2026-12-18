@@ -8,6 +8,7 @@ from tests.test_exact_single import IRAIDS_A
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"experiments/EXP-0009-mersenne-rank"))
 import structures as st
+import density
 from upper import binary, make
 sys.path.pop(0)
 
@@ -74,3 +75,11 @@ def test_base96_by_all_six_orders():
     assert list(costs) == [min(cost(n,order) for order in orders) for n in range(96)]
     assert sum(costs) == 945
     assert 2**105 < 96**16   # 945/96 < 1.5 log2(96)
+
+
+def test_costs_forward_and_backward():
+    for a in range(7):
+        for b in range(4):
+            assert density.forward(a, b) == st.cost_block(a, b)[0]
+    assert 4*15**600 * 8**279 < 16**600 * 7**279
+    assert (2**16 * 3**3)**293 > 2**6080

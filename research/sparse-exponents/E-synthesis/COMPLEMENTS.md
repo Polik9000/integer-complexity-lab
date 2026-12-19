@@ -22,7 +22,7 @@ To je rozklad podle posledního kroku. Každý strom je legální podle (2) hlav
 | 5 | 1 001 | 199 | 939 | 62 |
 | 6 | 6 188 | 1 582 | 5 895 | 293 |
 
-V $S_3$ zůstávají u $G_1$ čísla 262, 268, 274. Klesající podíly jsou `OBSERVATION`. U $131227$ dává nejvýše pět ztrojení přebytek 20 a šest už 19. Předpony 1030 a 1042 mají stejnou délku, váhu i zbytek modulo 3 a obě $G_1=B$. Připojením bitu 1 se u 2061 ušetří dva listy, u 2085 žádný. Rozhodnutí vyžaduje více informací o podílech. Minimum v těchto rodinách neposkytuje dolní mez na $C$.
+V $S_3$ zůstávají u $G_1$ čísla 262, 268, 274. Klesající podíly nevyřešených případů jsou `OBSERVATION`. U $131227$ dává nejvýše pět ztrojení přebytek 20 a šest už 19. Předpony 1030 a 1042 mají stejnou délku, váhu i zbytek modulo 3 a obě $G_1=B$. Připojením bitu 1 se u 2061 ušetří dva listy, u 2085 žádný. Rozhodnutí vyžaduje více informací o podílech. Minimum v těchto rodinách neposkytuje dolní mez na $C$.
 
 ## 2. Přenos přes předpony
 
@@ -90,7 +90,7 @@ Z (B1) plyne pro každé celé $r\ge46$ mez $E_r/\#S_r\le P R(r,46)$. [Přímá 
 
 Protože $R(r+1,46)/R(r,46)=f(r+1)/f(r-45)<1$, platí **$25E_r<\#S_r$ pro všechna celá $r\ge883$**. Jde o první úspěch této horní meze. O skutečném překročení hranice při 882 nevíme.
 
-**Pokračování do nekonečna.** Při $J=1$ se $d=g_0$ mění jen při $t_0=1$, o $+1$ pro bit 0 a $-1$ pro bit 1. Z ostatních stavů se do 1 vstupuje s pravděpodobností alespoň $1/3$ na další krok, takže návštěv je skoro jistě nekonečně mnoho při pokračování bez zastavení. Jejich okamžiky určuje minulost před čtením aktuálního bitu. Opakovaným podmíněním mají vybrané bity původní nezávislý zákon. Pro $L>d$ má pravděpodobnost zasažení $-1$ před $L$ hodnotu $(2^{-d}-2^{-L})/(2-2^{-L})$ podle okrajů a rekurence $u_d=(2u_{d+1}+u_{d-1})/3$. Absorpci zaručí dost dlouhý běh nul v nezávislých skupinách bitů. Po $L\to\infty$ je pravděpodobnost úspěchu $2^{-d-1}$. Podle (B2) tedy s [koncovými daty](https://github.com/Polik9000/integer-complexity-lab/blob/8bdfa203a14f51c1e2320ca29714ac12f4453423/research/sparse-exponents/B-constructions/projection.json) vychází
+**Pokračování do nekonečna.** Při $J=1$ se $d=g_0$ mění jen při $t_0=1$, o $+1$ pro bit 0 a $-1$ pro bit 1. Z ostatních stavů se do 1 vstupuje s pravděpodobností alespoň $1/3$ na další krok, takže návštěv je skoro jistě nekonečně mnoho při pokračování bez zastavení. Jejich okamžiky určuje minulost před čtením aktuálního bitu. Opakovaným podmíněním mají vybrané bity původní nezávislý zákon. Pokus o přechod z 0 do $-1$ přesně odpovídá přísné úspoře $s_0=1$, po níž končíme. Pro $L>d$ má pravděpodobnost zasažení $-1$ před $L$ hodnotu $(2^{-d}-2^{-L})/(2-2^{-L})$ podle okrajů a rekurence $u_d=(2u_{d+1}+u_{d-1})/3$. Absorpci zaručí dost dlouhý běh nul v nezávislých skupinách bitů. Po $L\to\infty$ je pravděpodobnost úspěchu $2^{-d-1}$. Podle (B2) tedy s [koncovými daty](https://github.com/Polik9000/integer-complexity-lab/blob/8bdfa203a14f51c1e2320ca29714ac12f4453423/research/sparse-exponents/B-constructions/projection.json) vychází
 
 $$
  \limsup_{r\to\infty}E_r/\#S_r\le
@@ -101,7 +101,7 @@ Tento poslední faktor nelze bez dalšího použít na pevné vrstvě. Pro limsu
 
 ## 4. Kde záleží na okamžiku měření rozpočtu
 
-**Lemma B2 o počtu ztrojení.** V obou gramatikách povolme všechny čistě binární cesty. U ostatních měřme $b$, počet ztrojení, při exponentu $v$ bezprostředně po posledním kroku se základem 3. Pro každé pevné celé $K\ge0$ povolme $b\le K+(H(v)-1)/10000$. Podíl exponentů na $S_r$ bez přísné povolené úspory má **kladnou limitu**. Toto zesílení výroku o liminf je již v závěru důkazu B. Pro menší rodiny s pevným stropem či stropem $o(H(v))$ tak dostáváme alespoň kladnou liminf, neboť lze zvětšit $K$ pro konečně mnoho malých vah.
+**Druhé lemma výzkumu B o počtu ztrojení.** V obou gramatikách povolme všechny čistě binární cesty. U ostatních měřme $b$, počet ztrojení, při exponentu $v$ bezprostředně po posledním kroku se základem 3. Pro každé pevné celé $K\ge0$ povolme $b\le K+(H(v)-1)/10000$. Podíl exponentů na $S_r$ bez přísné povolené úspory má **kladnou limitu**. Toto zesílení výroku o liminf je již v závěru důkazu B. Pro menší rodiny s pevným stropem či stropem $o(H(v))$ tak dostáváme alespoň kladnou liminf, neboť lze zvětšit $K$ pro konečně mnoho malých vah.
 
 **Kontrola důkazu.** Pro každý počátek $2\le s<128$ v §1 je $c_s\ge\lfloor\log_2s\rfloor-3$ a u mocnin dvou $c_s=B(s)$. Po $a$ dvojkách a $b$ trojkách je $s2^a3^b\le v<(s+1)2^a3^b$. Pro délku $L$ a součet přidaných cifer $D_*$ je přebytek alespoň $L-4+D_*$, jelikož $L-1\le\lfloor\log_2s\rfloor+a+2b$. Přísnost vyžaduje $D_*<H(v)$. Pro mocninu dvou je tak vyloučena, protože nulové cifry by vyžadovaly $b=0$ a počátek mocninu dvou. Koncové dvojkové kroky zachovávají rozdíl přesně.
 
@@ -142,7 +142,7 @@ $$
 
 Každá rovnost spadá alespoň do jedné z těchto množin.
 
-* Při $A(k)\ge c_0\log_2 k$ a $D_0^t\le k<D_0^{t+1}$ musí $t$ koncových cifer stát aspoň $152t/5-O(1)$, protože vedoucí cifru zaplatíme pevnou konstantou. Součet exponenciálních vah všech koncovek je $(D_0 F)^t$. Počet takových $k$ je $O((D_0 Fz^{-152/5})^t)=O(D_0^{299t/300})$.
+* Při $A(k)\ge c_0\log_2 k$ a $D_0^t\le k<D_0^{t+1}$ musí $t$ koncových cifer stát aspoň $152t/5-O(1)$, protože vedoucí cifru zaplatíme pevnou konstantou. Součet exponenciálních vah všech koncovek je $(D_0 F)^t$. Vedoucí cifra má jen $D_0-1$ možností. Počet takových $k$ je $O((D_0 Fz^{-152/5})^t)=O(D_0^{299t/300})$.
 * Při $B(k)\le c_0\log_2 k$ a $2^t\le k<2^{t+1}$ je v koncovce nejvýše $93t/200+O(1)$ jedniček. Protože $v<1$, každá taková koncovka má váhu alespoň $v^{93t/200+O(1)}$. Z celkové váhy $(1+v)^t$ vychází počet $O(((1+v)v^{-93/200})^t)=O(2^{299t/300})$.
 
 Sečteme obě geometrické řady zvlášť až po poslední zasaženou vrstvu včetně. Tím je odhad H-0004 doložen s konečným vstupem, bez nezávislosti obou soustav.

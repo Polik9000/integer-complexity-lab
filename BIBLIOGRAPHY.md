@@ -58,3 +58,17 @@ These location-specific checks supplement the earlier entries. They record readi
 | AriasDeReyna2014 | ✅ [arXiv:1404.2183](https://arxiv.org/pdf/1404.2183), p. 16, (9)–(10), Prop. 8. | Digit-cost inequalities for general integers. |
 | Amano2022 | ✅ K. Amano, [Integer Complexity and Mixed Binary-Ternary Representation](https://doi.org/10.4230/LIPIcs.ISAAC.2022.29), ISAAC 2022, §§1–2 and (4)–(5). | Mixed radices on the integer. EXP-0009 applies them to the Mersenne exponent with a different cost function. |
 | KonyaginOganesyan2026 | ✅ [arXiv:2603.20876](https://arxiv.org/pdf/2603.20876), Thms 1–2 and §2. | The scope of average and uniform results matters. Almost-all lower bounds for integers do not specialize to the Mersenne sequence. |
+
+## RQ-9 · Priority review G · 2026-12-19
+
+[Literature and derivations](research/sparse-exponents/G-priority-review/SOURCES.md) records the source links, exact locations, hypotheses, calculations and limits of each check. Status `LITERATURE` applies to source statements. The repricings, finite exclusions and deduction for prescribed weight are documented separately from what the authors state.
+
+| Source checked | Location and use |
+|---|---|
+| [Iraids et al.](https://www.lu.lv/fileadmin/user_upload/lu_portal/apgads/PDF/LUR-787_Datorzinatne.pdf#page=162) | Theorem 8, Corollary 2 (Balodis), pp. 162–163. The preprint numbers the theorem 6. |
+| [Cordwell et al.](https://math.colgate.edu/~integers/t12/t12.pdf#page=6) and [Amano](https://doi.org/10.4230/LIPIcs.ISAAC.2022.29) | Equations (7)–(9) of the former and Theorems 3–4, 9 of the latter. Mixed radices and reported sums. |
+| [Steinerberger](https://cdm.ucalgary.ca/article/view/62145) and [Shriver](https://arxiv.org/pdf/1511.07842) | Algorithm in §2 and Shriver's Theorem 4.7, Table 3 and Appendix D. Residue rules for ordinary complexity. |
+| [Shmerkin](https://doi.org/10.4007/annals.2019.189.2.1) | Definitions 1.9–1.10, Theorem 1.11, (1.6). Uniformity in the projection parameter for the digit part of the proof. |
+| [Glasscock, Moreira and Richter](https://doi.org/10.1112/jlms.12902) and [Hochman](https://arxiv.org/pdf/2103.08938) | Definition 2.13 and Theorems 2.15–2.16 of the former, Theorems 1.1 and 2.1–2.2 of the latter. Uniform allowed digits and qualitative equidistribution, respectively. |
+
+The linked record also checks general complexity estimates and work on restricted digits. Isbell was checked indirectly. [Mauduit and Sárközy (1997)](https://matwbn.icm.edu.pl/ksiazki/aa/aa81/aa8122.pdf#page=7), Theorem 2, p. 151, (2.22)–(2.25), was checked directly for the odd-modulus restriction and the exponential error term. Only an abstract and indexed excerpts were accessible for Jelinek. Amano's supplementary policy file was unavailable. [G1](research/sparse-exponents/G-priority-review/FINITE.md) tests all actions in the stated model without reading that file. Worldwide priority is `UNVERIFIED`.

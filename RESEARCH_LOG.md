@@ -338,9 +338,26 @@ Started from main `3a50dea` after reviewing the Mersenne work through EXP-0008, 
 - R-0213–R-0214. Separate Fibonacci terms require at least 1,488 ones. Positive pairings and modulus 134 failed to be competitive on M67. A preliminary fixed-defect approach had growing lists and was abandoned. An exploratory small-case assertion was discarded and replaced by full-set boundary comparisons. See [failed approaches](research/failed-approaches.md). Mixed exponent constructions give strict savings for 70..127. Proposed general arguments for repunit slope and [H-0004](hypotheses/H-0004-rare-tight-exponents.md) await review. H-0003 remains open.
 - Rechecked the 18 lower body digests, witness regeneration, archived pins, seed controls, core Lean build, axiom report and kernel replay of both new modules. The existing Architecture D manifests, five linter regenerations and shared definitions matched. The unchanged separate Mathlib project was not rebuilt locally. No exact Mersenne search above 69, no release assets or submissions.
 
+## 2026-12-19 · RQ-9, independent review of the D1 coefficient
+
+[Audit in Czech](research/sparse-exponents/F-d1-audit/REPORT.md) · [Independent verifier](research/sparse-exponents/F-d1-audit/verify.py) · [Tests](tests/test_sparse_exponents_d1.py)
+
+- Reviewed D1 at `6115634` in #16 and the separate D1 entry in synthesis E at `62d59f0` in #17. Commit `d34638f` reconstructs the D1 potential independently. All 20,160 local inequalities, the span 7.459621, and the numerical bounds for both routes are `COMPUTATIONALLY VERIFIED`. Eight tests passed. The old A potential fails at state 5 for 166/125.
+- Both mathematical implications are `PROVEN` with that finite input. The quota method A works with the D1 witness. The original D1 proof also passes, including cycle independence, transfer of a fixed ordering to a digit, and conditioning on the exact weight. On the layer of 3r bits and weight r, the saving exceeds 2r/125 outside an exponentially small fraction.
+- This review leaves the source branches and central statuses unchanged. No formal verification, new large exact search, or priority claim.
+
 ## 2026-12-19 · RQ-9 and H-0004 · Independent priority review G
 
 - Reviewed [E at 62d59f0](https://github.com/Polik9000/integer-complexity-lab/commit/62d59f0ca8ad8e1309e49e47d6f2b5e417a49604). The [report](research/sparse-exponents/G-priority-review/REPORT.md) separates internal precedence in A and D2 from external priority. [Source checks](research/sparse-exponents/G-priority-review/SOURCES.md) give the weighted digit estimate as a consequence of Shmerkin's Theorem 1.11. No earlier sufficient exponent construction was identified. Priority remains `UNVERIFIED`.
 - [G1 and G2](research/sparse-exponents/G-priority-review/FINITE.md) are implications from finite checks at 78c815b (`COMPUTATIONALLY VERIFIED`). Direct repricing fails in the specified residue model and on all 527 binary-ternary pairs. In a separate grid, 322 of 14,854 bases remain undecided. See [failed approaches](research/failed-approaches.md) for limitations.
 - Replayed G and E's finite verifier. The Python suite passed 254 tests, including eight new checks. No change to a conjecture, a result status or an exact value. No submission or author contact.
 - A final check located the original Mauduit–Sárközy Theorem 2 (1997). Subtracting the two word counts gives exponential precision for a fixed odd modulus on the target layer. The size restriction still excludes a linear number of base-D digits. The [literature record](research/sparse-exponents/G-priority-review/SOURCES.md) gives the calculation.
+
+## 2026-12-19 · RQ-9 · Manuscript draft H
+
+[Manuscript and package](papers/mersenne-binary-weight/README.md) · [Czech guide](papers/mersenne-binary-weight/guide-cs/PRUVODCE.md) · [Integration plan](papers/mersenne-binary-weight/INTEGRATION-PLAN.md)
+
+- Verified the heads of #13–#19 against the requested SHAs (all match; all open). Started from #19 (`9edd72d`) and merged #14, #15, #16 and #18 as an integration rehearsal; the only conflict was this log. Applied E's checker patch to A's `certificate.py` and added a regression test that fails without the patch.
+- Wrote a 10-page English LaTeX manuscript for the 166/125 result, using D1's proof path as audited by F (cycles + Chebyshev for the fixed block, exponential tilt for the digits). The quota route of A is a remark: same finite input, so not independent computational evidence. Proposition 3.2 is credited to Shmerkin's Thm 1.11 and not claimed as new.
+- Wrote an independent exact checker `papers/mersenne-binary-weight/code/verify_drift.py`; it regenerates the D1 vector with the same SHA-256 as F (`dd1a01d7…`), checks all 20,160 inequalities with integer bit lengths, rejects four tampered copies and checks every constant of §5 (`COMPUTATIONALLY VERIFIED`). `trees.py` evaluates ~2,900 explicit trees for Lemmas 2.1–2.3.
+- Added a Czech proof guide, a referee dossier, a human-review checklist, an AI-use record and a journal-policy check (INTEGERS requires author-written wording; LMS allows disclosed AI use incl. proofs). Theorem status unchanged: `PROVEN` from a `COMPUTATIONALLY VERIFIED` input by AI audits only; novelty `UNVERIFIED`. Nothing was sent to anyone; nothing merged.

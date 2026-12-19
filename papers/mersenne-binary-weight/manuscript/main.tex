@@ -1,0 +1,676 @@
+% Integer Complexity of Mersenne Numbers with Exponents of Prescribed Binary Weight
+% DRAFT prepared with AI assistance (see the section "Use of AI tools").
+% Not peer reviewed, not submitted, not published. Novelty status: UNVERIFIED.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\hypersetup{pdftitle={Integer complexity of Mersenne numbers with exponents of prescribed binary weight (draft)}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cx}{\mathsf{C}}       % integer complexity
+\newcommand{\Ex}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ee}{\mathbf{e}}       % e(x) = exp(2 pi i x)
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Sl}{\mathcal{S}}
+
+\title[Mersenne numbers with exponents of prescribed binary weight]{Integer complexity of Mersenne numbers\\with exponents of prescribed binary weight}
+\author{[Author(s) to be decided by the project lead]}
+\date{Draft of 19 December 2026. Not peer reviewed.}
+
+\begin{document}
+
+\begin{abstract}
+The integer complexity $\cx(N)$ is the least number of ones needed to write $N$ using
+only $+$, $\times$ and parentheses. For the Mersenne numbers $M_k=2^k-1$ a classical
+binary construction, due to Balodis, gives $\cx(M_k)\le 2k+\lfloor\log_2 k\rfloor+H(k)-3$,
+where $H(k)$ is the number of ones in the binary expansion of $k$. We show that this
+bound is almost never attained on the sets of exponents with a prescribed length and
+binary weight. More precisely, let $k$ be chosen uniformly among the $n$-bit integers
+with exactly $h$ binary ones. For every $\eta\in(0,1/2]$ there are $C_\eta,\gamma_\eta>0$
+such that
+\[
+ \Prob\bigl(\cx(M_k)\ge 2k+\tfrac{166}{125}\,n-4\bigr)\le C_\eta\,\e^{-\gamma_\eta n}
+ \qquad\text{whenever } \eta\le h/n\le 1-\eta .
+\]
+Consequently the Balodis bound is attained only on an exponentially small proportion of
+each such layer with $h/n\ge 41/125$; on the layer of $3r$-bit exponents of weight $r$,
+all but an exponentially small proportion of exponents admit a representation that
+saves more than $2r/125$ ones. The proof turns a residue-dependent division rule, whose
+mean cost is certified by an exact finite computation on $20160$ states, into a single
+fixed mixed-radix block, and then controls the digits of the exponent in that fixed base
+on the exponents of prescribed binary weight.
+\end{abstract}
+
+\maketitle
+
+\noindent\textbf{Status of this draft.}\;
+\emph{This is a working draft. It has not been peer reviewed, it has not been submitted, and
+the novelty of the main result has not been confirmed by any human expert (status
+UNVERIFIED). The finite input (Lemma~\ref{lem:cert}) is a computer-verified
+statement. See the section ``Use of AI tools'' at the end.}
+
+\section{Introduction}
+
+\subsection{Integer complexity}
+For a positive integer $N$ let $\cx(N)$ be the least number of leaves in a finite binary
+tree whose leaves are labelled $1$, whose inner nodes are labelled $+$ or $\times$, and
+whose value is $N$. Equivalently, $\cx(N)$ is the least number of ones in an expression
+for $N$ that uses only addition, multiplication and parentheses. The function goes back
+to Mahler and Popken~\cite{MahlerPopken1953} and was popularised by Guy~\cite{Guy1986};
+it is sequence A005245 of the OEIS. It satisfies
+\[
+ \cx(1)=1,\qquad \cx(N)=\min\Bigl(\min_{a+b=N}\bigl(\cx(a)+\cx(b)\bigr),\ \min_{ab=N,\ a,b>1}\bigl(\cx(a)+\cx(b)\bigr)\Bigr),
+\]
+and $3\log_3 N\le \cx(N)$ for all $N\ge 1$ (Selfridge, see~\cite{Guy1986}). Upper bounds of
+the form $\cx(N)\le \alpha\log N$ for all $N$, or for almost all $N$, have been obtained
+with mixed-radix and residue-dependent constructions~\cite{Steinerberger2014,Shriver2015,
+Cordwell2019,Amano2022,Zelinsky2022}; exact values are computed by the algorithms
+of~\cite{AriasDeReyna2014,Cordwell2019,He2024}.
+
+\subsection{Mersenne numbers}
+Write $M_k=2^k-1$. A tree with $2k$ leaves for $2^k$ is $(1+1)^k$, and $M_{k+1}=(1+1)M_k+1$.
+It is therefore natural to measure the \emph{excess}
+\[
+ A(k):=\cx(M_k)-2k\qquad(k\ge 1).
+\]
+Iraids, Balodis, \v{C}er\c{n}enoks, Opmanis, Opmanis and
+Podnieks~\cite[Thm.~8 and Cor.~2]{Iraids2012} proved, in our notation,
+\begin{equation}\label{eq:balodis}
+ A(k)\le B(k):=\lfloor\log_2 k\rfloor+H(k)-3\qquad(k\ge 2),
+\end{equation}
+where $H(k)$ is the binary weight (Hamming weight) of $k$. Corollary~2 is attributed there to
+K.~Balodis, and we call~\eqref{eq:balodis} the \emph{Balodis bound}. If $k$ has $n$ binary
+digits and weight $h$, then $B(k)=n+h-4$. The bound comes from reading the binary digits
+of $k$ from the top: each further digit $b$ costs $1+b$ (Lemma~\ref{lem:balodis}).
+
+How often is~\eqref{eq:balodis} attained? For small $k$ equality is common. A single cheaper
+tree for $M_k$ already shows $A(k)<B(k)$, whereas proving $A(k)=B(k)$ requires a lower bound
+for $\cx(M_k)$. We study the question on the \emph{layers}
+\[
+ \Sl(n,h):=\{k\in\N:\ 2^{n-1}\le k<2^n,\ H(k)=h\},\qquad \#\Sl(n,h)=\tbinom{n-1}{h-1},
+\]
+with the uniform probability measure. On $\Sl(n,h)$ the Balodis bound is the constant
+$n+h-4$, while the cost of other constructions fluctuates with the digits of $k$.
+
+\subsection{Results}
+Throughout, $c:=166/125=1.328$.
+
+\begin{theorem}\label{thm:main}
+For every $\eta\in(0,1/2]$ there are constants $C_\eta,\gamma_\eta>0$ such that for all
+integers $n\ge 2$ and $1\le h\le n$ with $\eta\le h/n\le 1-\eta$,
+\[
+ \Prob_{k\in\Sl(n,h)}\bigl(A(k)\ge cn-4\bigr)\le C_\eta\,\e^{-\gamma_\eta n}.
+\]
+\end{theorem}
+
+Since $B(k)=n+h-4\ge cn-4$ exactly when $h\ge (c-1)n=\tfrac{41}{125}n$, we obtain:
+
+\begin{corollary}\label{cor:equality}
+Let $0<\eta\le1/2$ and $\max(\eta,41/125)\le h/n\le 1-\eta$. Then
+\[
+ \Prob_{k\in\Sl(n,h)}\bigl(\cx(M_k)=2k+\lfloor\log_2k\rfloor+H(k)-3\bigr)\le C_\eta\,\e^{-\gamma_\eta n}.
+\]
+\end{corollary}
+
+The case $n=3r$, $h=r$ was the original motivation. Put $\Sl_r:=\Sl(3r,r)$,
+$U(k):=2k+4r-4$ (the Balodis cost on $\Sl_r$) and $E_r:=\#\{k\in\Sl_r:\cx(M_k)=U(k)\}$.
+Since $1/3\ge 41/125$ and $4r-4-3cr=2r/125-4$, Theorem~\ref{thm:main} with $\eta=1/3$ gives:
+
+\begin{corollary}\label{cor:layer}
+There are absolute constants $C_0,\gamma_0>0$ such that for all $r\ge1$
+\[
+ \frac{E_r}{\binom{3r-1}{r-1}}\ \le\ \Prob_{k\in\Sl_r}\Bigl(\cx(M_k)\ge U(k)-\tfrac{2r}{125}\Bigr)\ \le\ C_0\,\e^{-\gamma_0 r}.
+\]
+In particular, for all $k\in\Sl_r$ outside an exponentially small proportion,
+$\cx(M_k)<U(k)-2r/125$, i.e. at least $\lfloor 2r/125\rfloor+1$ ones are saved.
+\end{corollary}
+
+Theorem~\ref{thm:main} also says that for typical exponents of density $h/n\in[\eta,1-\eta]$,
+\[
+ \cx(M_k)<2k+c\log_2 k-2,
+\]
+whereas the Balodis bound grows like $2k+(1+h/n)\log_2 k$.
+
+\subsection{What is new, and what is not}\label{sec:novelty}
+The following ingredients are known or are immediate consequences of known results:
+the binary construction and the Balodis bound~\cite{Iraids2012}; building $bN+r$ from $N$
+by mixed-radix steps whose cost depends on the residue, and minimising over the order of
+the prime factors of a fixed base~\cite{AriasDeReyna2014,Cordwell2019,Amano2022};
+residue-dependent division rules analysed through a Markov chain and its stationary
+averages~\cite{Steinerberger2014,Shriver2015,Amano2022}. The digit estimate
+(Proposition~\ref{prop:digits}) can be derived from Shmerkin's
+theorem~\cite[Thm.~1.11 and~(1.6)]{Shmerkin2019} on $L^q$ dimensions of projections of
+self-similar measures, uniformly in the projection parameter
+(see Remark~\ref{rem:shmerkin}); we give an elementary self-contained proof.
+
+What we believe is new, subject to expert confirmation, is
+(i)~a residue-dependent rule for the \emph{exponent} $k$ whose costs are those of trees for
+$M_k$ (not for $k$), with a certified average cost below $c\log_2$ per binary digit
+(Lemma~\ref{lem:cert}); (ii)~the conversion of such an adaptive rule into one \emph{fixed}
+mixed-radix block with the same average guarantee (Proposition~\ref{prop:block}); and
+(iii)~the resulting statement that the Balodis bound is exponentially rare on layers of
+prescribed binary weight (Theorem~\ref{thm:main} and its corollaries). A search of the
+literature listed in Section~\ref{sec:prior} found no earlier statement of (ii) or (iii),
+and the fixed bases with published costs that we re-priced for the exponent all have
+average cost above $\tfrac43$ per bit; this is not a proof of priority.
+
+\subsection{What is not proved}
+We do not determine $\cx(M_k)$ for any new $k$, and we do not prove that $A(k)$ is bounded,
+nor anything for weight $h=1$ (the case $k=2^j$, see Remark~\ref{rem:weight1}). The constants
+$C_\eta,\gamma_\eta$ are not effective: the base $D$ produced in Section~\ref{sec:block}
+is astronomically large and we use Weyl's equidistribution theorem without a rate. The
+constant $166/125$ is not claimed to be optimal. The result says nothing uniform when
+$h/n\to0$ or $h/n\to1$.
+
+\subsection{Organisation}
+Section~\ref{sec:trees} contains the tree constructions. Section~\ref{sec:outline} states the
+two propositions and deduces Theorem~\ref{thm:main}. Section~\ref{sec:cert} states the
+finite certificate. Sections~\ref{sec:block} and~\ref{sec:digits} prove the two
+propositions. Section~\ref{sec:prior} compares with the literature, and the appendix
+describes the computation.
+
+\subsection*{Notation}
+$\log_2$ is the binary logarithm, $\fr{x}=x-\lfloor x\rfloor$, $\ee(x)=\exp(2\pi\mathrm{i}x)$.
+For an integer $k\ge1$, $n(k)=\lfloor\log_2k\rfloor+1$ is its bit length. The set
+$P=\{2,3,5,7\}$ and the constants
+\[
+ a_2=1,\quad a_3=2,\quad a_5=3,\quad a_7=4
+\]
+are fixed throughout.
+
+\section{Trees for Mersenne numbers}\label{sec:trees}
+
+We use only $\cx(x+y)\le\cx(x)+\cx(y)$ and $\cx(xy)\le\cx(x)+\cx(y)$.
+
+\begin{lemma}[one digit]\label{lem:step}
+Let $p\in P$, $q\ge1$ and $0\le r<p$. Then $A(pq+r)\le A(q)+a_p+r$.
+\end{lemma}
+
+\begin{proof}
+Let $x=2^q$ and $R_p(x)=1+x+\dots+x^{p-1}$, so that $M_{pq}=M_q\cdot R_p(2^q)$. We use
+\[
+ R_2=1+x,\quad R_3=1+x(1+x),\quad R_5=1+x(1+x)(1+x^2),\quad R_7=1+x\bigl(1+x(1+x)\bigr)(1+x^3).
+\]
+The last two identities hold because $(1+x)(1+x^2)=R_4(x)$ and $R_3(x)(1+x^3)=R_6(x)$.
+Each occurrence of $x^j$ is written as $(1+1)^{jq}$ with $2jq$ leaves. In each formula the
+exponents $j$ of the occurring powers add up to $p-1$, and the number of further leaves $1$
+is $a_p$. Hence $\cx(R_p(2^q))\le 2q(p-1)+a_p$ and
+$\cx(M_{pq})\le\cx(M_q)+2q(p-1)+a_p$, i.e. $A(pq)\le A(q)+a_p$. Finally
+$M_{K+1}=(1+1)M_K+1$ adds three leaves, i.e. $A(K+1)\le A(K)+1$; apply this $r$ times.
+\end{proof}
+
+\begin{lemma}[Balodis bound]\label{lem:balodis}
+For $k\ge2$ with $n$ binary digits and weight $h$, $A(k)\le n+h-4=B(k)$. Moreover, if
+$A(q)\le B(q)-\sigma$ for some $q\ge2$, then $A(k)\le B(k)-\sigma$ for every $k$ whose binary
+expansion begins with that of $q$.
+\end{lemma}
+
+\begin{proof}
+$M_2=1+1+1$ and $M_3=(1+1)(1+1+1)+1$ give $A(2)\le-1$ and $A(3)\le0$, which is the claim
+for $n=2$. Appending a binary digit $b$ to $q\ge2$ gives $k=2q+b$, and
+Lemma~\ref{lem:step} with $p=2$ gives $A(k)\le A(q)+1+b$, while $B(k)=B(q)+1+b$.
+\end{proof}
+
+For a sequence $\varphi=(f_1,\dots,f_\ell)$ of elements of $P$ and an integer $N\ge0$ define
+the \emph{division run} $N_0=N$, $r_i=N_{i-1}\bmod f_i$, $N_i=\lfloor N_{i-1}/f_i\rfloor$
+and its cost and excess
+\[
+ \kappa(\varphi;N)=\sum_{i=1}^\ell\bigl(a_{f_i}+r_i\bigr),\qquad
+ \xi(\varphi;N)=\kappa(\varphi;N)-c\log_2(f_1\cdots f_\ell).
+\]
+
+\begin{lemma}[fixed block]\label{lem:block}
+Let $D=f_1\cdots f_\ell$ with all $f_i\in P$.
+\begin{enumerate}
+\item If $N\equiv u\pmod D$ then the runs of $\varphi$ on $N$ and on $u$ have the same
+remainders $r_1,\dots,r_\ell$; in particular $\kappa(\varphi;N)=\kappa(\varphi;u)$.
+\item For $q\ge1$ and $0\le u<D$, $A(Dq+u)\le A(q)+\kappa(\varphi;u)$. Consequently
+\[
+ A(Dq+u)\le A(q)+w_D(u),\qquad w_D(u):=\min_{\varphi}\kappa(\varphi;u),
+\]
+the minimum being over all orderings $\varphi$ of the prime factors of $D$ counted with
+multiplicity.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $F_i=f_1\cdots f_i$. If $N=u+Dt$, then $\lfloor N/F_i\rfloor=\lfloor u/F_i\rfloor+(D/F_i)t$
+and $f_{i+1}\mid D/F_i$, so both runs have the remainder $\lfloor u/F_i\rfloor\bmod f_{i+1}$
+at step $i+1$. This proves~(1). For~(2), the run on $N=Dq+u$ has
+$N_i=(D/F_i)q+\lfloor u/F_i\rfloor\ge q\ge1$ and $N_{i-1}=f_iN_i+r_i$; applying
+Lemma~\ref{lem:step} for $i=\ell,\ell-1,\dots,1$ gives
+$A(N_0)\le A(N_\ell)+\sum_i(a_{f_i}+r_i)$ with $N_\ell=q$.
+\end{proof}
+
+We shall also use the crude bound $A(q)\le q-2$ for $q\ge1$, which follows from $\cx(M_1)=1$
+and $q-1$ applications of $M_{K+1}=(1+1)M_K+1$.
+
+\section{Outline of the proof}\label{sec:outline}
+
+\begin{proposition}[a cheap fixed block]\label{prop:block}
+There are an integer $D$ whose prime factors lie in $P$ and which is divisible by $3$, and
+a real number $0<\tau<c$, such that
+\[
+ \overline{w}_D:=\frac1D\sum_{u=0}^{D-1}w_D(u)\ <\ \tau\log_2D .
+\]
+\end{proposition}
+
+\begin{proposition}[digits in a fixed base at prescribed binary weight]\label{prop:digits}
+Let $D\ge3$ be an integer that is not a power of $2$, let $\beta=\log_2D$, let
+$w\colon\{0,\dots,D-1\}\to\R$ have mean $\overline{w}$, and let $\tau$ satisfy
+$\overline{w}<\tau\beta$. For $k\ge1$ write $u_i(k)=\lfloor k/D^{i-1}\rfloor\bmod D$. For every
+$\eta\in(0,1/2]$ there are $C,\gamma>0$ such that for all $n\ge1$ and $h$ with
+$\eta\le h/n\le1-\eta$, with $t=\lfloor(n-1)/\beta\rfloor$,
+\[
+ \Prob_{k\in\Sl(n,h)}\Bigl(\sum_{i=1}^t w(u_i(k))\ge\tau\beta t\Bigr)\le C\e^{-\gamma n}.
+\]
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $D$, $\tau$ from Proposition~\ref{prop:block} and apply Proposition~\ref{prop:digits}
+with $w=w_D$. Let $k\in\Sl(n,h)$, $\beta=\log_2D$, $t=\lfloor(n-1)/\beta\rfloor$ and
+$q=\lfloor k/D^t\rfloor$. Since $D^t\le2^{n-1}\le k<2^n<2D^{t+1}$ we have $1\le q<2D$, and
+$k=D^tq+\sum_{i=1}^tu_i(k)D^{i-1}$. Applying Lemma~\ref{lem:block}(2) $t$ times (every
+intermediate quotient $\lfloor k/D^i\rfloor$ is $\ge q\ge1$) gives
+\[
+ A(k)\le A(q)+\sum_{i=1}^tw_D(u_i(k))< 2D+\sum_{i=1}^tw_D(u_i(k)).
+\]
+Outside the exceptional event of Proposition~\ref{prop:digits} the sum is $<\tau\beta t\le\tau n$,
+so $A(k)<2D+\tau n\le cn-4$ as soon as $(c-\tau)n\ge2D+4$. Thus for large $n$ the event
+$A(k)\ge cn-4$ is contained in the exceptional event; small $n$ are absorbed into $C_\eta$.
+\end{proof}
+
+\begin{proof}[Proof of Corollaries~\ref{cor:equality} and~\ref{cor:layer}]
+If $h\ge\frac{41}{125}n$ then $B(k)=n+h-4\ge cn-4$, so $A(k)=B(k)$ implies $A(k)\ge cn-4$.
+On $\Sl_r$, $\cx(M_k)\ge U(k)-2r/125$ is the same as $A(k)\ge 4r-4-2r/125=c\cdot3r-4$,
+and $E_r/\#\Sl_r$ is at most the probability of this event. Apply Theorem~\ref{thm:main}
+with $\eta=1/3$ and enlarge the constant for small $r$.
+\end{proof}
+
+The proof of Proposition~\ref{prop:block} rests on one finite computation
+(Lemma~\ref{lem:cert}); Proposition~\ref{prop:digits} is purely analytic. The reader should
+note that the two analytic routes mentioned in Remark~\ref{rem:routes} share this same
+computational premise; they are not independent confirmations of it.
+
+\section{The finite certificate}\label{sec:cert}
+
+Let $m=20160=2^6\cdot3^2\cdot5\cdot7$. For $s\in\{0,\dots,m-1\}$ and $p\in P$ put
+\[
+ y_j(s,p)=\Bigl\lfloor\frac{s+jm}{p}\Bigr\rfloor=\Bigl\lfloor\frac sp\Bigr\rfloor+j\frac mp\qquad(0\le j<p),
+\]
+the $p$ \emph{successors} of $s$; they are distinct elements of $\{0,\dots,m-1\}$. The point is
+the following identity: if $N=s+mZ$ with $Z\ge0$, then $N\bmod p=s\bmod p$ and
+\begin{equation}\label{eq:lift}
+ \Bigl\lfloor\frac Np\Bigr\rfloor=y_J(s,p)+mZ',\qquad J=Z\bmod p,\quad Z'=\lfloor Z/p\rfloor .
+\end{equation}
+Define the \emph{step excess} $g(s,p)=a_p+(s\bmod p)-c\log_2p$.
+
+\begin{lemma}[certificate; computer-verified]\label{lem:cert}
+There are a function $d\colon\{0,\dots,m-1\}\to P$ and a function
+$V\colon\{0,\dots,m-1\}\to\frac1{10^6}\Z$ with $\max V-\min V<8$ such that for every $s$,
+with $p=d(s)$,
+\begin{equation}\label{eq:drift}
+ g(s,p)+\frac1p\sum_{j=0}^{p-1}V\bigl(y_j(s,p)\bigr)-V(s)\ \le\ -\frac1{2000}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Verification]
+$V=v/10^6$ for an explicit integer vector $v$ with $\max v-\min v=7\,459\,621$. Multiplying
+\eqref{eq:drift} by $10^6p$ turns it into $N(s,p)\le 10^6pc\log_2p$ with an integer
+$N(s,p)$; for an integer $N$ this is equivalent to
+$N\le\lfloor\log_2(p^{1\,328\,000\,p})\rfloor$, which is computed exactly as a bit length.
+All $20160$ states pass, with $d(s)$ the smallest admissible prime. The appendix gives the
+generation of $v$, two independent implementations, digests and tampered controls.
+\end{proof}
+
+\begin{remark}
+The vector $v$ was found by $30$ rounds of a rounded value iteration (Appendix~\ref{app:comp}).
+How $v$ was found plays no role in the proof; only~\eqref{eq:drift} and the oscillation bound
+are used.
+\end{remark}
+
+Consider the Markov chain $(X_i)$ on $\{0,\dots,m-1\}$ that moves from $s$ to
+$y_J(s,d(s))$ with $J$ uniform on $\{0,\dots,d(s)-1\}$.
+
+\begin{lemma}[telescoping]\label{lem:telescope}
+For every initial law and every $T\ge1$,
+$\Ex\sum_{i<T}g(X_i,d(X_i))\le -T/2000+\osc V<-T/2000+8$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:drift}, $\Ex[V(X_{i+1})\mid X_0,\dots,X_i]-V(X_i)\le-\frac1{2000}-g(X_i,d(X_i))$.
+Sum over $i<T$ and take expectations.
+\end{proof}
+
+\section{Proof of Proposition~\ref{prop:block}: from an adaptive rule to a fixed block}\label{sec:block}
+
+The adaptive rule ``divide by $d(N\bmod m)$'' has a negative mean excess by
+Lemma~\ref{lem:telescope}, but its divisors depend on $N$, while
+Lemma~\ref{lem:block} needs a fixed base $D$. We fix in advance how many times each prime is
+used, by running the rule on a uniformly random integer in long independent cycles.
+
+\subsection{Cycles} Fix $T_0=10^5$ and the \emph{flush} sequence
+$\phi=(2,2,2,2,2,2,3,3,5,7)$, whose product is $m$. A \emph{cycle} on an integer $N\ge0$ is the
+division run of the following sequence of $T_0+10$ primes, chosen as we go: for
+$i=1,\dots,T_0$ divide by $p_i=d(N_{i-1}\bmod m)$; then divide by the ten entries of $\phi$.
+The \emph{record} of a cycle is $(s_0;J_1,\dots,J_{T_0})$ where $s_0=N\bmod m$ and $J_i$ is the
+index with $N_i\bmod m=y_{J_i}(N_{i-1}\bmod m,p_i)$; by~\eqref{eq:lift} the states
+$X_i=N_i\bmod m$, the primes $p_i$, all remainders of the cycle (those of the flush depend
+only on $X_{T_0}$, since $\phi$ consists of divisors of $m$) and hence the cycle's excess $Y$ and
+the numbers $X_p$ of divisions by each $p\in P$ are functions of the record. After the flush
+the number equals $\lfloor N_{T_0}/m\rfloor$.
+
+\begin{lemma}[hidden quotient]\label{lem:hidden}
+Let $\Lambda\ge1$ be divisible by $m\cdot210^{T_0}$ (hence by $m\prod_{i\le T_0}p_i$ for every
+possible record), and let $N$ be uniform on $\{0,\dots,\Lambda-1\}$. Then the record has the
+law
+\[
+ \Prob\bigl(s_0=\sigma,J_1=j_1,\dots,J_{T_0}=j_{T_0}\bigr)=\frac1m\prod_{i=1}^{T_0}\frac1{p_i},
+\]
+where the $p_i$ are determined by $(\sigma,j_1,\dots)$; and conditionally on the record, the
+number after the cycle is uniform on $\{0,\dots,\Lambda/(m\prod_ip_i)-1\}$.
+\end{lemma}
+
+\begin{proof}
+Write $N=s_0+mZ$; since $m\mid\Lambda$, $s_0$ is uniform and independent of $Z$, which is
+uniform on $\{0,\dots,\Lambda/m-1\}$. Inductively, given the record up to step $i-1$, the
+current number is $X_{i-1}+mZ$ with $Z$ uniform on an interval $\{0,\dots,L-1\}$ with
+$p_i\mid L$; by~\eqref{eq:lift} the pair $(J_i,Z')=(Z\bmod p_i,\lfloor Z/p_i\rfloor)$ is
+uniform on $\{0,\dots,p_i-1\}\times\{0,\dots,L/p_i-1\}$. After $T_0$ steps the number is
+$X_{T_0}+mZ$ and the flush returns exactly $Z$.
+\end{proof}
+
+\subsection{Independent cycles}
+Let $K=10^{24}$, $b=T_0+10$, $E=2K(b+1)+10$ and $\Pi=210^{E}$. Let $Z_0$ be uniform on
+$\{0,\dots,\Pi-1\}$ and run $K$ consecutive cycles starting from $Z_0$. Each prime is used at
+most $T_0+6$ times per cycle. Before cycle $\nu\le K$ the remaining range is $\Pi$ divided by
+the primes used so far, so it contains each prime at least $E-(K-1)(T_0+6)\ge T_0+6$ times, and
+Lemma~\ref{lem:hidden} applies to every cycle conditionally on the records of the previous
+ones. As the law in Lemma~\ref{lem:hidden} does not depend on $\Lambda$,
+\emph{the records of the $K$ cycles are independent and identically distributed}. Let
+$(Y_\nu,(X_{\nu,p})_{p\in P})$, $\nu=1,\dots,K$, be the excess and the prime counts of cycle $\nu$.
+
+\begin{lemma}\label{lem:cycle}
+$\Ex Y_\nu<-5$, $|Y_\nu|\le10b$ and $0\le X_{\nu,p}\le b$.
+\end{lemma}
+
+\begin{proof}
+In a cycle the state $X_0=s_0$ is uniform and, by Lemma~\ref{lem:hidden}, given the past each
+$J_i$ is uniform; so the states of the adaptive part follow the chain of
+Lemma~\ref{lem:telescope}, and the excess of step $i$ is $g(X_{i-1},p_i)$ because
+$p_i\mid m$. Hence the adaptive part has mean excess $<-T_0/2000+8=-42$. A flush step by $p$
+costs at most $a_p+p-1$, so the flush costs at most $6\cdot2+2\cdot4+7+10=37$ and its excess
+is $<37$. Thus $\Ex Y_\nu<-5$. Every step has $0\le a_p+r\le10$ and $0<c\log_2p<4$, so each
+step excess lies in $(-4,10]$, which gives $|Y_\nu|\le10b$.
+\end{proof}
+
+Let $\mu_p=\Ex X_{1,p}$ and put
+\[
+ e_p=\bigl\lceil K(\mu_p+\tfrac1{100})\bigr\rceil,\qquad D=\prod_{p\in P}p^{e_p}.
+\]
+This $D$ is fixed: it depends only on the law of one record. As $\mu_3\ge2$, $3\mid D$; also
+$e_p\le K(b+1)\le E$, so $D\mid\Pi$, and $Z_0\bmod D$ is uniform on $\{0,\dots,D-1\}$.
+
+\subsection{The good event and a bound by Chebyshev's inequality}
+Let $G$ be the event that $\sum_\nu Y_\nu\le-4K$ and $|\sum_\nu X_{\nu,p}-K\mu_p|\le K/100$ for all
+$p\in P$. Since $\sum_\nu Y_\nu>-4K$ forces $\sum_\nu(Y_\nu-\Ex Y_\nu)>K$, Chebyshev's
+inequality and Lemma~\ref{lem:cycle} give
+\[
+ \Prob(G^c)\le\frac{(10b)^2}{K}+4\cdot\frac{b^2}{K}\cdot100^2=\frac{40100\,b^2}{K}
+ =\frac{40108020401}{10^{20}}<5\cdot10^{-10}.
+\]
+
+\subsection{An ordering for every outcome}
+For each outcome $Z_0$ we define an ordering $\psi(Z_0)$ of the multiset of prime factors of
+$D$:
+\begin{itemize}
+\item on $G$: the primes used by the $K$ cycles, in the order used, followed by the
+$e_p-\sum_\nu X_{\nu,p}\in[0,\,2K/100+1]$ remaining copies of each $p$ in increasing order;
+\item on $G^c$: all prime factors of $D$ in increasing order.
+\end{itemize}
+On $G$ the run of $\psi(Z_0)$ on $Z_0$ begins with the $K$ cycles, so its excess is at most
+$\sum_\nu Y_\nu+4\cdot10\,(2K/100+1)\le-4K+K=-3K$. On $G^c$ it has at most
+$\sum_pe_p\le4K(b+1)$ steps and excess at most $40K(b+1)$.
+Let $u=Z_0\bmod D$. By Lemma~\ref{lem:block}(1) the run of $\psi(Z_0)$ on $u$ has the same
+remainders as on $Z_0$, hence
+\[
+ w_D(u)-c\log_2D\ \le\ \kappa(\psi(Z_0);u)-c\log_2D\ =\ \xi(\psi(Z_0);Z_0).
+\]
+Averaging over $Z_0$, and using that $u$ is uniform on $\{0,\dots,D-1\}$,
+\[
+ \frac{\overline w_D-c\log_2D}{K}\ \le\ -3\Prob(G)+40(b+1)\Prob(G^c)
+ \ \le\ -3+(3+40(b+1))\frac{40100b^2}{K}\ <\ -2 .
+\]
+(The exact value of the middle bound is $-299839550150542962357/10^{20}$.)
+Finally $\log_2D\le\log_2 7\sum_pe_p<12K(b+1)$, so $2K/\log_2D>1/(6(b+1))>10^{-6}$ and
+$\overline w_D<(c-10^{-6})\log_2D$. This proves Proposition~\ref{prop:block} with
+$\tau=c-10^{-6}$. \qed
+
+\begin{remark}\label{rem:routes}
+The same conclusion can be reached without cycles: run the Markov chain of
+Lemma~\ref{lem:telescope} for $t$ steps, use that $15$ choices $J=0$ lead to state $0$ (since
+$2^{15}>m$) to get geometric mixing and a second-moment bound for the prime counts, fix quotas
+$\lceil t\pi_p+u^2\rceil$ in advance, and pay for the rare quota overflows. This quota route
+was used first, with weaker certificates giving the constants $1.329$ and $1.3289$; it also
+works with Lemma~\ref{lem:cert}. Both routes use the \emph{same} finite input. We chose the
+cycle argument because it needs only independence and Chebyshev's inequality.
+\end{remark}
+
+\section{Proof of Proposition~\ref{prop:digits}: digits at prescribed binary weight}\label{sec:digits}
+
+Fix $D,w,\overline w,\tau,\eta$ as in the proposition. Since $D\ge3$ is not a power of $2$,
+$\beta=\log_2D>1$ is irrational.
+
+\subsection{Product measures} Let $\mu_\varrho$ be the law of independent bits
+$X_0,\dots,X_{n-1}$ with $\Prob(X_j=1)=\varrho\in[\eta,1-\eta]$, and $Z=\sum_j2^jX_j$. Conditioned on
+$X_{n-1}=1$ and $\sum_jX_j=h$, $Z$ is uniform on $\Sl(n,h)$. For $\varrho=h/n$ the probability of
+this condition is
+\[
+ \frac hn\binom nh\varrho^h(1-\varrho)^{n-h}\ \ge\ \frac{\eta}{n+1},
+\]
+because $h$ is a mode of the binomial law $\mathrm{Bin}(n,h/n)$ (the ratio of consecutive
+masses, $(n-j)\varrho/((j+1)(1-\varrho))$, is $>1$ at $j=h-1$ and $<1$ at $j=h$). Hence it suffices
+to prove a bound $C'\e^{-\gamma'n}$ under $\mu_\varrho$, uniformly in $\varrho\in[\eta,1-\eta]$, and
+to absorb the factor $(n+1)/\eta$.
+
+Note that $u_i(Z)=\lfloor D\fr{Z/D^i}\rfloor$ for $i\ge1$.
+
+\subsection{Exponential tilt and a trigonometric majorant}
+Let $f(x)=w(\lfloor D\fr x\rfloor)-\tau\beta$, a $1$-periodic step function with
+$\int_0^1f=\overline w-\tau\beta<0$. For small $\lambda>0$ the function $F=\e^{\lambda f}$
+satisfies $\int_0^1F<1$ (its derivative in $\lambda$ at $0$ is $\int f<0$). Fix such $\lambda$.
+Replacing $F$ near each of its finitely many jumps (including the point $0$ of the circle) by
+a linear ramp up to the larger value, we get a continuous $1$-periodic $F^+\ge F$ with
+$\int F^+<1$. By Fej\'er's theorem the Fej\'er means of $F^+$ converge uniformly to $F^+$;
+adding a small constant we obtain a real trigonometric polynomial
+\[
+ \mathcal P(x)=\sum_{|\ell|\le L_0}\alpha_\ell\,\ee(\ell x)\ \ge\ F(x)>0,\qquad \alpha_0<1 .
+\]
+Fix $\varepsilon>0$ with $\varrho_*:=\alpha_0+3\varepsilon<1$, and an integer $R\ge1$ such that
+$|\mathcal P(x)-\mathcal P(x')|\le\varepsilon$ whenever $|x-x'|\le2^{-R}$. Let
+$\kappa_\eta=(1-\eta)^2+\eta^2<1$, and fix an integer $Q\ge1$ with
+\[
+ \frac2{\ln2}\,\kappa_\eta^{Q/2}\sum_{\ell\ne0}|\alpha_\ell|\le\varepsilon .
+\]
+Put $L=R+Q$ and $\Lambda_F=\max(1,\sup F)$.
+
+\subsection{Conditioning on the higher bits}
+Let $m_i=\lfloor i\beta\rfloor$ and $\theta_i=2^{m_i}/D^i=2^{-\fr{i\beta}}\in(\tfrac12,1]$; note
+$m_{i+1}\ge m_i+1$ and $m_i\ge i$. Let $\mathcal F_a$ be the $\sigma$-algebra generated by the
+bits at positions $\ge a$. Call $i\le t$ \emph{inner} if $m_i\ge R$ and $m_i+Q\le n$; fewer
+than $L$ indices $i\le t$ are not inner. For inner $i$ let
+\[
+ z_i=\frac{2^{m_i-R}\lfloor Z/2^{m_i-R}\rfloor}{D^i},\qquad W_i=\mathcal P(z_i)+\varepsilon .
+\]
+Then $0\le Z/D^i-z_i<2^{m_i-R}/D^i\le2^{-R}$, so $0<F(Z/D^i)\le\mathcal P(Z/D^i)\le W_i$, and $W_i$
+is $\mathcal F_{m_i-R}$-measurable.
+
+\begin{lemma}\label{lem:cond}
+For inner $i$ and every $\varrho\in[\eta,1-\eta]$,
+\[
+ \Ex_\varrho\bigl[W_i\mid\mathcal F_{m_i+Q}\bigr]\le b_i:=\alpha_0+\varepsilon+\sum_{\ell\ne0}|\alpha_\ell|\,G_\ell(\theta_i),\qquad
+ G_\ell(y)=\prod_{v=0}^{Q-1}\bigl|1-\eta+\eta\,\ee(\ell2^vy)\bigr| .
+\]
+\end{lemma}
+
+\begin{proof}
+Given $\mathcal F_{m_i+Q}$, $z_i$ equals a known number plus $\sum2^jX_j/D^i$ over the free
+positions $m_i-R\le j<m_i+Q$, whose bits are independent. Hence
+$|\Ex[\ee(\ell z_i)\mid\mathcal F_{m_i+Q}]|=\prod_j|1-\varrho+\varrho\,\ee(\ell2^j/D^i)|$. Keep only
+$j=m_i+v$, $0\le v<Q$, where $2^j/D^i=2^v\theta_i$, and bound the other factors by $1$. Finally
+$|1-\varrho+\varrho\,\ee(y)|^2=1-4\varrho(1-\varrho)\sin^2(\pi y)$ is decreasing in $\varrho(1-\varrho)$,
+and $\varrho(1-\varrho)\ge\eta(1-\eta)$.
+\end{proof}
+
+\subsection{Averages of the bounds}
+Split the inner indices into the $L$ classes $I_\gamma=\{i \text{ inner}: i\equiv\gamma\bmod L\}$. Each
+$I_\gamma$ is an initial segment, starting at a point independent of $n$, of an arithmetic
+progression with difference $L$, and $|I_\gamma|\ge n/(\beta L)-O(1)$. Since $L\beta$ is irrational,
+$\fr{i\beta}$ is equidistributed along each class (Weyl~\cite{Weyl1916},
+\cite[Ch.~1]{KuipersNiederreiter1974}), and $x\mapsto G_\ell(2^{-x})$ is continuous on $[0,1]$,
+so the average of $G_\ell(\theta_i)$ over $I_\gamma$ tends to
+\[
+ \int_0^1G_\ell(2^{-x})\,dx=\frac1{\ln2}\int_{1/2}^1G_\ell(y)\frac{dy}y\le\frac2{\ln2}\int_0^1G_\ell
+ \le\frac2{\ln2}\Bigl(\int_0^1G_\ell^2\Bigr)^{1/2}=\frac2{\ln2}\,\kappa_\eta^{Q/2}.
+\]
+For the last equality expand $\prod_v(1-\eta+\eta\,\ee(\ell2^vy))$: distinct $0/1$ vectors
+$(\sigma_v)$ give distinct frequencies $\ell\sum_v\sigma_v2^v$, so Parseval's identity gives
+$\prod_v((1-\eta)^2+\eta^2)$. By the choice of $Q$, the average of $b_i$ over $I_\gamma$ is at most
+$\alpha_0+3\varepsilon=\varrho_*$ for all $n\ge n_0$, where $n_0$ does not depend on $\varrho$.
+
+\subsection{Products along a class}
+Fix a class $I=I_\gamma$. If $i<i'$ are in $I$ then $i'-i\ge L$ and $m_{i'}-R\ge m_i+L-R=m_i+Q$, so
+$W_{i'}$ is $\mathcal F_{m_i+Q}$-measurable. Let $i_1<i_2<\dots$ be the elements of $I$ and
+$H_\nu=\prod_{\nu'>\nu}W_{i_{\nu'}}\ge0$. By Lemma~\ref{lem:cond},
+$\Ex[W_{i_\nu}H_\nu]=\Ex[H_\nu\,\Ex(W_{i_\nu}\mid\mathcal F_{m_{i_\nu}+Q})]\le b_{i_\nu}\Ex H_\nu$, and by
+induction and the AM--GM inequality
+\[
+ \Ex_\varrho\prod_{i\in I}W_i\le\prod_{i\in I}b_i\le\varrho_*^{\,|I|}\qquad(n\ge n_0).
+\]
+
+\subsection{Conclusion}
+If $\sum_{i\le t}w(u_i(Z))\ge\tau\beta t$ then $\prod_{i\le t}F(Z/D^i)=\exp(\lambda\sum_{i\le t}f(Z/D^i))\ge1$.
+At most $L$ factors belong to non-inner indices, each $\le\Lambda_F$, so
+$\prod_{i\text{ inner}}F(Z/D^i)\ge\Lambda_F^{-L}$ and some class satisfies
+$\prod_{i\in I_\gamma}W_i\ge\prod_{i\in I_\gamma}F(Z/D^i)\ge\Lambda_F^{-1}$. By Markov's inequality,
+\[
+ \Prob_\varrho\Bigl(\sum_{i\le t}w(u_i)\ge\tau\beta t\Bigr)\le L\,\Lambda_F\,\varrho_*^{\,n/(\beta L)-O(1)},
+\]
+uniformly in $\varrho\in[\eta,1-\eta]$ for $n\ge n_0$. Together with the change of measure this
+proves Proposition~\ref{prop:digits}. No independence between digits was used. \qed
+
+\begin{remark}\label{rem:shmerkin}
+Proposition~\ref{prop:digits} can also be derived from Shmerkin's
+theorem~\cite[Thm.~1.11, (1.6)]{Shmerkin2019}: tilt the digit law in base $D$ by
+$\e^{\pm a(w-\overline w)}$, consider the projections $X-tY$ of the product of a Bernoulli
+measure in base $2$ and the tilted measure in base $D$, check the separation condition of
+\cite[Def.~1.10]{Shmerkin2019} for almost every parameter, and use that the conclusion is uniform
+in the parameter; a compactness argument handles $\varrho$. Glasscock, Moreira and
+Richter~\cite[Thms.~2.15--2.16]{GMR2024} treat the case of uniform digit weights, and
+Hochman's proof of Host's theorem~\cite{Hochman2021} uses conditional Fourier coefficients in
+a similar way. A qualitative version (probability $\to1$, no rate) follows from the digit
+discrepancy estimates of de la Bret\`eche, Stoll and Tenenbaum~\cite{BSTenenbaum2019}. We do
+not claim novelty for Proposition~\ref{prop:digits}.
+\end{remark}
+
+\begin{remark}\label{rem:weight1}
+The argument says nothing about $h=1$, i.e.\ $k=2^j$. For these exponents the project's
+computations give $\cx(M_{2^j})=2^{j+1}+j-2$ for $1\le j\le6$, which is the Balodis value;
+whether this holds for all $j$ is open.
+\end{remark}
+
+\section{Relation to earlier work}\label{sec:prior}
+
+\emph{Binary construction.} Lemmas~\ref{lem:step} (for $p=2,3$) and~\ref{lem:balodis} are
+contained in~\cite[Thm.~8, Cor.~2]{Iraids2012}; the cases $p=5,7$ are elementary identities
+for $R_p$.
+
+\emph{Fixed bases and orderings.} Building $bN+r$ from $N$ with a residue-dependent cost, and
+minimising over the order of prime factors of a fixed base, is used for $\cx(N)$
+in~\cite[Props.~8, 9, 12]{AriasDeReyna2014}, \cite[(7)--(9)]{Cordwell2019} and
+\cite[Thms.~3--4]{Amano2022}. Those costs are costs of trees for the integer, not for $M_k$.
+Re-pricing the two bases with published digit sums in~\cite[proofs of Thms.~3 and~4]{Amano2022}
+for the exponent gives about $1.4715$ and $1.4585$ per bit, both above $4/3$; the project's
+review also excluded all $527$ bases $2^a3^b$ with $1\le a+b\le31$ under this re-pricing.
+
+\emph{Residue-dependent rules.} Steinerberger~\cite{Steinerberger2014}, Shriver~\cite{Shriver2015}
+and Amano~\cite[Thm.~9]{Amano2022} analyse adaptive rules for $\cx(N)$ through stationary
+averages and obtain bounds for almost all $N$ (natural or logarithmic density). Our
+Lemma~\ref{lem:cert} is of this type, but for the exponent of a Mersenne number. What we need
+in addition is Proposition~\ref{prop:block}: the layers $\Sl(n,h)$ are exponentially thin, so a
+density statement over all integers says nothing about them, and the digits of $k$ in a base
+$D$ are not uniform on $\Sl(n,h)$.
+
+\emph{Digits in two bases.} See Remark~\ref{rem:shmerkin}. Results of Mauduit and
+S\'ark\"ozy~\cite[Thm.~2]{MauduitSarkozy1997} give exponential equidistribution modulo a fixed
+odd modulus on integers with fixed binary digit sum, but only for moduli up to
+$\exp(O(\sqrt{r}))$, not for $D^j$ with $j$ of order $r$.
+
+\emph{General upper bounds.} Bounds $\cx(N)\le\alpha\log_3N$ for all
+$N$~\cite{Zelinsky2022} give, for $N=M_k$, a coefficient of $k$ larger than $2$, so they say
+nothing about $A(k)$.
+
+We have not searched MathSciNet or zbMATH systematically, and the novelty of
+Proposition~\ref{prop:block} and Theorem~\ref{thm:main} has not been confirmed by experts.
+
+\appendix
+\section{The computation}\label{app:comp}
+
+\subsection*{Generation of $v$} Let $L_p=\lfloor1000\log_2p\rfloor=(1000,1584,2321,2807)$
+for $p=2,3,5,7$. Starting from $v_0=0$,
+\[
+ v_{i+1}(s)=\min_{p\in P}\Bigl[10^6\bigl(a_p+(s\bmod p)\bigr)-1328L_p
+ +\Bigl\lceil\frac1p\sum_{j<p}v_i(y_j(s,p))\Bigr\rceil\Bigr],
+\]
+and $v=v_{30}$. The resulting vector has minimum $-2\,790\,721$, maximum $4\,668\,900$ and
+SHA-256 digest (decimal integers, one per line, LF-terminated, states $0$ to $20159$)
+\begin{center}\small\texttt{dd1a01d78493f6a5f631cb5eb42087c87ef26d096b45fc96aa408aa257209be4}.\end{center}
+
+\subsection*{Checks}
+Two independently written Python programs (standard library only, exact integer and
+rational arithmetic, no floating point) regenerate $v$, obtain the same digest and verify
+Lemma~\ref{lem:cert}; they also check every numerical constant of Section~\ref{sec:block}
+with exact rationals. Tampered vectors are rejected: the zero vector fails at state $1$; raising
+one entry so that the span reaches $8\cdot10^6$ fails the oscillation test; lowering $v(20000)$
+by $10^6$ fails~\eqref{eq:drift} at state $20000$. A third program builds the trees of
+Lemmas~\ref{lem:step}--\ref{lem:block} for several thousand cases, evaluates them exactly and
+counts their leaves. The run takes a few seconds on a laptop.
+
+\subsection*{Availability}
+Code, tests and instructions: \texttt{papers/mersenne-binary-weight/code/} in the repository
+\url{https://github.com/Polik9000/integer-complexity-lab}. [Before submission: archive a
+tagged release with a persistent identifier.]
+
+\section*{Use of AI tools}
+The research behind this draft, the proofs, the computer programs and this text were produced
+with substantial use of AI systems (Anthropic Claude models in Claude Code and Claude Chat;
+OpenAI ChatGPT as a reviewer), under the direction of the project lead. Several independent AI
+sessions re-derived and audited the arguments and the computation. No human mathematician has
+checked the proofs yet. Before any submission, the human author(s) must reconstruct every
+proof, verify every citation against the source, rewrite the text in their own words where a
+journal requires it, and take full responsibility for its content. A detailed record is in
+\texttt{papers/mersenne-binary-weight/AI-USE.md}.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

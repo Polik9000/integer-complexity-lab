@@ -1,0 +1,120 @@
+verified blobs 21
+sha256 e3e8e0d67356f1aacda1e4719d6e2b322ce439df897ea4279b02f2a7f4d29caa
+states 20160 actions [(2, 15498), (3, 2875), (5, 1317), (7, 470)] span 74655
+max A -6615 at 10146 min D2 gap 178 at 16667
+u 142426845298291000000000 quota inequality OK
+r 882 max at weight 46, floor(10^12 * bound) 40000422896
+r 883 max at weight 46, floor(10^12 * bound) 39999177210
+wall_s 1.3502 cpu_s 1.3491 maxrss_Linux_KiB 17944
+Before patch: D2 mutation accepted
+After patch: unchanged CSV, 5 controls, 74655/79999/shift accepted, 80000/1031476 rejected for potential span
+CSV 153704 e3e8e0d67356f1aacda1e4719d6e2b322ce439df897ea4279b02f2a7f4d29caa
+potential -28668 45987 counts [(2, 15498), (3, 2875), (5, 1317), (7, 470)]
+maximum, state, direct gap, state -6615 10146 24 16667
+histories 669 [(1, 765), (2, 327), (3, 193), (4, 605)]
+u 142426845298291000000000
+rejected ('BLOCK (2)', 1)
+rejected length
+rejected actions
+rejected span
+rejected span
+zero indegree 382 first 23 wide span 1031476
+wall_s 2.2437 cpu_s 2.2436 maxrss_Linux_KiB 27628
+{
+  "states": 20160,
+  "actions": {
+    "2": 15498,
+    "3": 2875,
+    "5": 1317,
+    "7": 470
+  },
+  "h_min": -28668,
+  "h_max": 45987,
+  "drift_denominator": 2100000,
+  "max_numerator": -6615,
+  "first_worst": 10146,
+  "csv_sha256": "e3e8e0d67356f1aacda1e4719d6e2b322ce439df897ea4279b02f2a7f4d29caa",
+  "rejected_controls": 4,
+  "python": "3.12.16",
+  "cpu_s": 0.636,
+  "wall_s": 0.6362,
+  "maxrss_linux_KiB": 14840
+}
+states=20160 min_integer_gap=24 first=16667
+cpu_us=225414 wall_us=80578 maxrss_KiB=50952
+{
+  "transition_trees": 272,
+  "prefix_tests": {
+    "parsed": 93,
+    "strict": 87,
+    "binary_from_63": 260,
+    "via_42": 259
+  },
+  "density": {
+    "sums": {
+      "96": 945,
+      "192": 2161,
+      "9216": 176545,
+      "1769472": 52526047
+    },
+    "log_floor_10000": 207548,
+    "moments_and_digest": true
+  },
+  "coupling": {
+    "starts": [
+      0,
+      1,
+      105,
+      110,
+      210,
+      637,
+      10146,
+      16667,
+      20159
+    ],
+    "inputs": 1890,
+    "histories": 669,
+    "divisions": {
+      "1": 765,
+      "2": 327,
+      "3": 193,
+      "4": 605
+    }
+  },
+  "python": "3.12.16",
+  "cpu_s": 0.696,
+  "wall_s": 0.6967,
+  "maxrss_linux_KiB": 21060
+}
+test_carries (test_barrier.BarrierTest.test_carries) ... ok
+test_constants (test_barrier.BarrierTest.test_constants) ... ok
+test_minimum_triples_for_any_saving (test_barrier.BarrierTest.test_minimum_triples_for_any_saving) ... ok
+test_seed_requirements (test_barrier.BarrierTest.test_seed_requirements) ... ok
+test_digits (test_construct.ConstructionTest.test_digits) ... ok
+test_initial_increments (test_construct.ConstructionTest.test_initial_increments) ... ok
+test_minima_in_grammar (test_construct.ConstructionTest.test_minima_in_grammar) ... ok
+test_sizes (test_construct.ConstructionTest.test_sizes) ... ok
+test_tampering (test_construct.ConstructionTest.test_tampering) ... ok
+test_projection_and_tail (test_transfer.TransferTest.test_projection_and_tail) ... ok
+test_same_residue (test_transfer.TransferTest.test_same_residue) ... ok
+test_short_suffixes (test_transfer.TransferTest.test_short_suffixes) ... ok
+test_slice_ratio (test_transfer.TransferTest.test_slice_ratio) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.755s
+
+OK
+groups 4095 mixed words 11718 truncations 33984
+wall_s 0.8780 cpu_s 0.8714 maxrss_Linux_KiB 13036
+verified 52 seeds, 272 trees, 93 prefix costs
+EXP-0009 [945, 2161, 176545, 52526047] moments, histograms, digest OK
+r 3 unresolved 3 first strict budgets 0..6 [[0, 0, 0, 0, 0, 0, 0], [19, 6, 0, 0, 0, 0, 0]]
+r 4 unresolved 13 first strict budgets 0..6 [[0, 16, 6, 1, 0, 0, 0], [115, 32, 1, 4, 0, 0, 0]]
+r 5 unresolved 62 first strict budgets 0..6 [[0, 120, 65, 10, 4, 0, 0], [707, 189, 12, 30, 1, 0, 0]]
+r 6 unresolved 293 first strict budgets 0..6 [[0, 974, 458, 84, 47, 19, 0], [4406, 1148, 94, 222, 13, 1, 11]]
+7382 rows and 14764 values checked 05aa0e56950a8ca53236b29bee671406ba7159bfd230625a7acca78dc46d8ae9
+scaled floors at 882, 883, 1000 [40000422896, 39999177210, 39871248937]
+projection 2479710 52376 remaining 9037492703911616748410162715472499081323823867510512475908358016
+risk 8984322910661959380657148691061857622073072282330637174675919136/232066203043628532565045340531182604896544238770765380550355483363 first r for this bound 883
+wall_s 19.3138 cpu_s 19.2731 maxrss_Linux_KiB 162208
+PASS wall_s 42.0951 cpu_s 42.0094 max_child_rss_Linux_KiB 162208

@@ -62,6 +62,8 @@ def check(h, action):
     require(len(h) == len(action) == M, "wrong dimensions")
     require(all(type(u) is int for u in h), "nonintegral potential")
     require(all(type(p) is int and p in RADICES for p in action), "bad action")
+    # BLOCK (3) uses a telescoping error below 8, invariant under translation.
+    require(max(h) - min(h) < 8 * SCALE, "potential span")
     additions = {2: 1, 3: 2, 5: 3, 7: 4}
     for p in RADICES:
         require(M % p == 0 and 2 <= p < 8, "invalid multiplier")
@@ -81,8 +83,12 @@ def check(h, action):
 
 def controls(h, action):
     # A globally constant potential fails at the state M - 1 for every action.
+    # State 23 has no incoming edge in the canonical policy. Raising its
+    # potential preserves every local drift inequality but breaks the span.
+    wide = list(h)
+    wide[23] += 1000000
     mutations = [([0] * M, action), (h, action[:-1]), (h, [1] + action[1:]),
-                 ([h[0] - 1000000] + h[1:], action)]
+                 ([h[0] - 1000000] + h[1:], action), (wide, action)]
     for bad in mutations:
         try:
             check(*bad)

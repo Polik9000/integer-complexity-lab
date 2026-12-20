@@ -359,3 +359,23 @@ All 324 overlaps with the wide table agree. All 249 pytest cases passed
 with one third-party deprecation warning. The three main upper certificates
 passed. The head requests a CI skip to respect the limit on long runs.
 The local replay does not claim that the Lean CI jobs ran.
+
+## 2026-12-20 · EXP-0010, Atlas A response to PR #22 (ChatGPT / Codex)
+
+- Audit B at `c847aec7416d14e6d1ba49b5699003cedb3f62a4` identified six
+  permissive validation paths. Reproduced all six on disposable inputs at
+  `70d0c6226ec4da40e581334ff473f6e300f90d73`. Its direct child
+  `8e440e6429938e5777367fd798252676f33a8154` rejects each case. See the
+  [response and commands](research/structure-atlas/A-data/AUDIT-RESPONSE.md).
+- Unchanged manifest, input index, data, certificates and mathematical
+  statuses. Checks on the updated readers bind the code separately. Three
+  before/after builds matched byte for byte in all seven data files.
+  B's original preflight accepted them against the frozen A checkout.
+  The regenerated history and witnesses also matched.
+- All 305 local pytest cases passed, including 56 new ones. The three
+  upper certificates passed. Replayed four committed lower pairs, rejecting
+  every raised claim in both checkers. This adds no new independent minima.
+  Joined the audit overlay by decimal key and matched all 606 admitted prices.
+  The other 66 A minima still lack independent confirmation by B.
+- No new large-table run, complete lower replay, Lean rebuild or long CI job.
+  Kept the original evidence and its limits available for independent review.

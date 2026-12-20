@@ -60,13 +60,24 @@ Samostatné ověření R-0101 a kontrolních rodin trvalo 34,891 CPU s.
 | `400m/flags.bin` | `23bdb7fc4629f11e4819d9a1fa60b17201bf6135fd0b581c87454177505d01f7` |
 
 Všechny zbývající otisky, výstupní počty podle tabulek a původní měření
-jsou v [MANIFEST.json](MANIFEST.json). `files` popisuje soubory v repozitáři,
-`runs` vygenerovatelné soubory mimo Git. Hodnota `fnv1a` je text původního
-programu se specifickou inicializací, pro identitu se používá SHA-256.
+jsou v [MANIFEST.json](MANIFEST.json). `files` popisuje soubory auditované
+revize `70d0c62`, `runs` vygenerovatelné soubory mimo Git. Otisky změněných
+ověřovačů jsou [vedeny odděleně](AUDIT-RESPONSE.md).
+
+Historický text `fnv1a` v poli `cost` označuje výstup původního C programu.
+Jeho 64bitová rekurence XOR a násobení začíná hodnotou `1469598103934665603`.
+Pro FNV-1a uvádí [RFC 9923, oddíl 5, tabulka 2](https://www.rfc-editor.org/rfc/rfc9923.html#section-5)
+počáteční hodnotu `14695981039346656037`. Pro bajty 1 až 10 000 v `p1/cost.bin`
+vychází postupně `ca0955af104cbfb2` a `c09273c0f26a8924`. Identitu určuje
+SHA-256 celého souboru včetně bajtu 0. Původní program i jeho popisek zůstávají zachovány.
 V Git jsou pouze kód, dokumentace, manifest a malé textové výřezy.
 Přenositelný postup [obnovy](README.md) nevyžaduje uloženou binární tabulku.
 
 ## Řídká data
+
+Následující počty popisují výsledky A. Oponentura B nezávisle potvrdila
+606 z 672 minim. Pro další analýzu použij [omezení po oponentuře](AUDIT-RESPONSE.md)
+a [tabulku po jednotlivých číslech](https://github.com/Polik9000/integer-complexity-lab/blob/c847aec7416d14e6d1ba49b5699003cedb3f62a4/research/structure-atlas/B-audit/sparse-status.csv).
 
 [sparse.csv](sparse.csv) obsahuje **739 odlišných hodnot nad 1**.
 Z toho 672 má přesnou cenu, 671 má jen dílčí seznam optimálních

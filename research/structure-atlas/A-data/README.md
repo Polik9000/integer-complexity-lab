@@ -2,6 +2,12 @@
 
 [Zjištění](REPORT.md) · [Přesné pokrytí](COVERAGE.md) · [Definice a důkaz úplnosti](SCHEMA.md) · [Manifest](MANIFEST.json) · [Prameny](SOURCES.md)
 
+**Po oponentuře B** platí [omezení analytického použití a postup ověření oprav](AUDIT-RESPONSE.md).
+Původní auditované vydání má revizi
+[`70d0c62`](https://github.com/Polik9000/integer-complexity-lab/tree/70d0c6226ec4da40e581334ff473f6e300f90d73/research/structure-atlas/A-data).
+Tato verze nástrojů kontroluje stejné datové otisky. Pro nezávisle potvrzená
+řídká minima použij výběr 606 záznamů podle [rozhodnutí B](https://github.com/Polik9000/integer-complexity-lab/blob/c847aec7416d14e6d1ba49b5699003cedb3f62a4/research/structure-atlas/B-audit/AUDITED-RANGES.md).
+
 Pro jedno $n$ vrací atlas cenu, jeden výraz, doložené optimální kořeny, vlastnosti a původ dokladu.
 V tabulce [sample.csv](sample.csv) je prvních 100 čísel včetně výrazů a všech kořenů.
 [sparse.csv](sparse.csv) je index řídkých případů. [wide-sample.jsonl](wide-sample.jsonl)
@@ -25,6 +31,13 @@ s alespoň 2 GB volného místa mimo checkouty. Každý krok je jednovláknový.
 Pracovní soubory ukládej mimo Git. Například na samostatný lokální svazek
 s kontrolním součtem u každého objektu. Binární pole lze číst přes `mmap`.
 
+## Před prvním dotazem
+
+Pracuj s důvěryhodným checkoutem a uzavřenou kopií dat, kterou od kontroly
+do posledního čtení nikdo nemění. Adresář musí nést jméno běhu z manifestu.
+Nejprve ověř samotné vydání a po sestavení předej `release.py` i adresář
+s daty. To platí i pro přímé SQL a vlastní čtečky nad `mmap`.
+
 ```bash
 set -eu
 A=research/structure-atlas/A-data
@@ -34,19 +47,27 @@ export LC_ALL=C.UTF-8 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 ulimit -v 1950000
 python3 "$A/release.py"
 python3 "$A/atlas.py" build "$WORK/p1" --limit 10000
+python3 "$A/release.py" "$WORK/p1"
+python3 "$A/atlas.py" check "$WORK/p1"
 python3 "$A/atlas.py" query "$WORK/p1" 10
 python3 "$A/atlas.py" csv "$WORK/p1" --size 100 > "$WORK/sample.csv"
 cmp "$A/sample.csv" "$WORK/sample.csv"
-python3 "$A/atlas.py" check "$WORK/p1"
 ```
 
 `build` spustí původní C generátor, sestaví databázi, uzavře ji a projde ji
 celou znovu jen pro čtení. Dokončený adresář obsahuje `run.json`.
-`check` opakuje kontrolu a porovnává otisky vůči tomuto místnímu souboru.
-Pro kontrolu vůči verzi z GitHubu slouží `release.py`. U cizí verze SQLite nebo
-odlišné matematické knihovny se může lišit binární obraz a zaokrouhlení defektu.
-Porovnej i logické výsledky, počty, C tabulku a výpisy. Časy a RSS jsou měření
-konkrétního běhu a při nové kontrole se neporovnávají.
+`check` porovná rozsah, režim archivu a seed s parametry běhu, cenovým
+polem a metadaty databáze. Projde obsah i definice tabulek a obou pohledů.
+Příkazy pro čtení znovu ověří deklarované parametry a SHA-256 všech
+datových souborů vůči původnímu manifestu. Samotné přepsání `run.json`
+nestačí. Časy, RSS a verze SQLite popisují prostředí konkrétního běhu.
+
+Vlastní rozsahy a sestavy s jinou knihovnou SQLite či jiným zaokrouhlením
+mohou mít odlišné bajty. Pro samostatnou logickou kontrolu takové databáze
+zvol nové jméno mimo seznam běhů, například `vlastni`, a přidej `--local`
+k `atlas.py check`, `query`, `csv` nebo `compare`. Každé takové čtení
+projde celou databázi. Výstup nemá identitu auditovaného vydání. Pro názvy
+z manifestu se kontrola shody vynucuje i s `--local`.
 
 ## Reprodukce dalších hustých tabulek
 
@@ -87,9 +108,11 @@ Referenční výřez má 1 318 řádků. Viz [licenční poznámky](SOURCES.md).
 
 ```bash
 python3 "$A/compact.py" "$WORK/checkcompact" 10000
+python3 "$A/release.py" "$WORK/checkcompact" "$WORK/1m"
 for d in 10m 100m 400m
 do
   python3 "$A/compact.py" "$WORK/$d" "$(printf '%s000000' "${d%m}")"
+  python3 "$A/release.py" "$WORK/$d"
   python3 "$A/wide.py" "$WORK/$d" "$WORK/1m" > "$WORK/$d-cross.json"
 done
 for n in 193707721 353942782 353942783
@@ -98,12 +121,14 @@ do
 done > "$WORK/wide-sample.jsonl"
 cmp "$A/wide-sample.jsonl" "$WORK/wide-sample.jsonl"
 python3 "$A/controls.py" "$WORK/400m" > "$WORK/prime-check.json"
-python3 "$A/release.py" "$WORK/checkcompact" "$WORK/10m" "$WORK/100m" "$WORK/400m"
 ```
 
-`compact.py` ověřuje rekurenci a každý příznak při výrobě. `wide.py` ověří
-otisky souborů, poté buď dopočte úplné kořeny a výraz jediného čísla, nebo
+`compact.py` ověřuje rekurenci a každý příznak při výrobě. `wide.py` pracuje
+s pojmenovanými běhy z vydání. Po kontrole celých polí buď dopočte
+úplné kořeny a výraz jediného čísla, nebo
 srovná tabulku s adresářem husté vrstvy a literárními kontrolami.
+Samotná funkce `wide.single` předpokládá ověřená pole. Přezkoušení
+jednoho výrazu nezachytí chybu ceny jiného operandu, která může skrýt shodu.
 `controls.py` potřebuje cenu a příznaky nejméně do 353 942 783.
 Nekomprimované datové soubory lze mezi stroji přenést po bezeztrátové kompresi.
 Při obnově porovnávej otisky rozbalených bajtů.
@@ -113,14 +138,17 @@ Při obnově porovnávej otisky rozbalených bajtů.
 ```bash
 python3 "$A/sparse.py" > "$WORK/sparse.csv"
 cmp "$A/sparse.csv" "$WORK/sparse.csv"
+python3 "$A/release.py" "$WORK/400m"
 python3 "$A/sparse.py" "$WORK/400m" > "$WORK/sparse-cross.json"
 python3 "$A/atlas.py" build "$WORK/combined" --limit 10000 --archive
+python3 "$A/release.py" "$WORK/combined"
 python3 "$A/atlas.py" query "$WORK/combined" 147573952589676412927
 python3 "$A/atlas.py" query "$WORK/combined" 340282366920938463463374607431768211455
-python3 "$A/release.py" "$WORK/combined"
 ```
 
-První dotaz je $M_{67}$. Druhý je $M_{128}$ a vrací pouze meze a horní výraz.
+První dotaz ukazuje původní záznam A pro $M_{67}$. Oponentura B nepotvrdila
+nezávisle jeho minimum ani úplnost kořenů. Druhý dotaz je $M_{128}$
+a vrací pouze meze a horní výraz.
 `--archive` lze spojit i s jiným `--limit`. V překryvu se kontroluje kompatibilita
 a přednost má úplný řádek DP. Volba `--archive` přehrává horní výrazy a ověřuje
 konzistenci uloženého protokolu s manifestem. K ověření samotné dolní meze

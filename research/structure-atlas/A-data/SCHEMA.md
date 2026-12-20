@@ -63,6 +63,12 @@ $C(n)-3\log_3 n$ pro přesnou cenu, jinak NULL. Zobrazení se zaokrouhluje
 z binary64 na devět desetinných míst, bez záruky poslední cifry. Pro přesné
 porovnání $\delta(x)<\delta(y)$ lze porovnat $3^{C(x)}y^3<3^{C(y)}x^3$.
 Pro $\delta(n)<1$ se užívá $3^{C(n)-1}<n^3$.
+V auditovaném běhu `1m` se zobrazení ve dvou případech liší od zaokrouhlení
+skutečného defektu na devět míst. U $517634$ je uloženo `4.071882747`
+(nejbližší `4.071882746`), u $813086$ je uloženo `4.838776780`
+(nejbližší `4.838776779`). Viz [intervalová kontrola B](https://github.com/Polik9000/integer-complexity-lab/blob/c847aec7416d14e6d1ba49b5699003cedb3f62a4/research/structure-atlas/B-audit/check_database.py).
+Pro rozhodování o pořadí a mezích používej celočíselné vztahy výše.
+
 `triple_gap` je $C(3n)-C(n)-3$, tedy nekladné číslo. Nula dokládá jednu
 rovnost. Stabilita požaduje $C(3^k n)=C(n)+3k$ pro každé celé $k\ge1$.
 
@@ -75,7 +81,9 @@ Jde o vlastní odvození a kontrolu implementace v rozsahu `COMPUTATIONALLY VERI
 
 1. Přípustný konečný strom je list 1 nebo součet či součin dvou stromů. Každý
    podstrom optimálního stromu je optimální, protože levnější náhrada by při
-   zachování hodnoty zlevnila i celý strom. Násobení jedničkou lze odstranit.
+   zachování hodnoty zlevnila i celý strom. Náhrada konkrétního podstromu
+   $1\cdot E$ výrazem $E$ odebere jeden list. Hodnota $e$ výrazu i minimum
+   $C(e)$ zůstávají stejné.
    Tedy pro $n\ge2$ jsou obě ramena menší než $n$. Po uspořádání $a\le b$
    jsou kandidáty všechny součty $a+b=n$ a součiny $ab=n$ s $a\ge2$ u součinu.
    Jejich ceny jsou $C(a)+C(b)$. Každá se realizuje spojením optimálních stromů,

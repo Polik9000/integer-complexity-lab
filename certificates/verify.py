@@ -12,33 +12,56 @@ Exit code 0 iff every certificate verifies.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from algorithms.expression import ExpressionError, evaluate  # noqa: E402
+from algorithms.expression import evaluate  # noqa: E402
 
 REQUIRED = ("id", "n", "ones", "expression")
 
 
+def _unique(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"duplicate JSON key {key!r}")
+        obj[key] = value
+    return obj
+
+
+def _invalid_constant(token):
+    raise ValueError(f"invalid JSON number {token}")
+
+
 def verify(path: Path) -> tuple[bool, str]:
     try:
-        c = json.loads(path.read_text())
-    except Exception as e:  # noqa: BLE001
+        c = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique,
+                       parse_constant=_invalid_constant)
+    except (OSError, ValueError, RecursionError) as e:
         return False, f"unreadable JSON: {e}"
+    if not isinstance(c, dict):
+        return False, "expected a JSON object"
     missing = [k for k in REQUIRED if k not in c]
     if missing:
         return False, f"missing keys {missing}"
+    if not isinstance(c["n"], str) or not re.fullmatch(r"[1-9][0-9]*", c["n"]):
+        return False, "n must be a canonical positive decimal string"
+    if type(c["ones"]) is not int or c["ones"] <= 0:
+        return False, "ones must be a positive JSON integer"
+    if not isinstance(c["expression"], str):
+        return False, "expression must be a string"
     try:
+        n = int(c["n"])
         ev = evaluate(c["expression"])
-    except ExpressionError as e:
-        return False, f"bad expression: {e}"
-    n = int(c["n"])
+    except (ValueError, RecursionError) as e:
+        return False, f"bad value or expression: {e}"
     if ev.value != n:
         return False, f"evaluates to {ev.value}, not {n}"
-    if ev.ones != int(c["ones"]):
+    if ev.ones != c["ones"]:
         return False, f"has {ev.ones} ones, certificate says {c['ones']}"
     return True, f"||{c.get('n_form', n)}|| <= {ev.ones}"
 

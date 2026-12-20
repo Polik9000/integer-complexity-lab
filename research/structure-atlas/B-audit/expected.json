@@ -1,0 +1,212 @@
+{
+  "by_leaves": {
+    "compared_rows": 20000,
+    "distinct_values": 52599,
+    "largest_value": 177147,
+    "max_leaves": 33
+  },
+  "checked_upper_bounds": {
+    "10278600694": 72,
+    "353942783": 63
+  },
+  "full": {
+    "categories": {
+      "add": 4001,
+      "both": 3354,
+      "leaf": 1,
+      "mul": 12644
+    },
+    "factor_pairs": 80659,
+    "flags": {
+      "add_roots": 8269,
+      "add_without_one": 0,
+      "can_add": 7355,
+      "can_add_one": 7355,
+      "can_multiply": 15998,
+      "mul_roots": 63198,
+      "must_add_one": 3451,
+      "prime_can_add_one": 2262,
+      "prime_must_add_one": 1809,
+      "primes": 2262
+    },
+    "limit": 20000,
+    "max_cost": 33,
+    "max_root_rows": [
+      15120
+    ],
+    "max_small_addend": 3,
+    "nonleaf_roots": 71467,
+    "ordered_trees": 45281831446506,
+    "root_histogram": {
+      "0": 1,
+      "1": 6990,
+      "10": 40,
+      "11": 608,
+      "12": 19,
+      "13": 80,
+      "14": 86,
+      "15": 191,
+      "16": 7,
+      "17": 135,
+      "18": 1,
+      "19": 76,
+      "2": 3730,
+      "20": 18,
+      "21": 5,
+      "22": 5,
+      "23": 96,
+      "24": 4,
+      "26": 12,
+      "27": 9,
+      "29": 18,
+      "3": 3322,
+      "31": 11,
+      "35": 7,
+      "39": 1,
+      "4": 983,
+      "5": 1632,
+      "6": 229,
+      "7": 1056,
+      "8": 334,
+      "9": 294
+    },
+    "solid_only_lost": 914,
+    "sum_pairs": 100000000,
+    "threshold_equality": 0,
+    "witnesses": 71468,
+    "wrong_exponent_first": [
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        23,
+        2
+      ],
+      [
+        29,
+        2
+      ]
+    ],
+    "wrong_exponent_lost": 22,
+    "wrong_exponent_lost_rows": 22
+  },
+  "jsonl": {
+    "bytes": 7045189,
+    "sha256": "efa3fb56d43b4df43ffc9c9503ec3d7697c753970d94ad691993f4ae445b8fa1"
+  },
+  "prefix": {
+    "categories": {
+      "add": 2055,
+      "both": 1615,
+      "leaf": 1,
+      "mul": 6329
+    },
+    "factor_pairs": 36884,
+    "flags": {
+      "add_roots": 4129,
+      "add_without_one": 0,
+      "can_add": 3670,
+      "can_add_one": 3670,
+      "can_multiply": 7944,
+      "mul_roots": 29910,
+      "must_add_one": 1775,
+      "prime_can_add_one": 1229,
+      "prime_must_add_one": 987,
+      "primes": 1229
+    },
+    "limit": 10000,
+    "max_cost": 30,
+    "max_root_rows": [
+      7560
+    ],
+    "max_small_addend": 3,
+    "nonleaf_roots": 34039,
+    "ordered_trees": 3648878810602,
+    "root_histogram": {
+      "0": 1,
+      "1": 3569,
+      "10": 19,
+      "11": 299,
+      "12": 6,
+      "13": 38,
+      "14": 40,
+      "15": 84,
+      "16": 2,
+      "17": 64,
+      "19": 27,
+      "2": 1902,
+      "20": 8,
+      "21": 1,
+      "22": 3,
+      "23": 35,
+      "24": 2,
+      "26": 3,
+      "27": 2,
+      "29": 3,
+      "3": 1664,
+      "31": 1,
+      "4": 482,
+      "5": 825,
+      "6": 111,
+      "7": 502,
+      "8": 170,
+      "9": 137
+    },
+    "solid_only_lost": 459,
+    "sum_pairs": 25000000,
+    "threshold_equality": 0,
+    "witnesses": 34040,
+    "wrong_exponent_first": [
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        23,
+        2
+      ],
+      [
+        29,
+        2
+      ]
+    ],
+    "wrong_exponent_lost": 19,
+    "wrong_exponent_lost_rows": 19
+  },
+  "sources": {
+    "b_file_hashes_matched": [
+      "A005245",
+      "A195101",
+      "A210659",
+      "A213923"
+    ],
+    "external_terms": {
+      "A005245": 79,
+      "A005421": 33,
+      "A005520": 33,
+      "A195101": 64,
+      "A210659": 87,
+      "A213923": 78,
+      "A244743": 6,
+      "Ekhad": 8000
+    },
+    "first_10000_solids_end": 15837
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "A005245": {
+    "count": 79,
+    "sha256": "66ac2624caf49a7fba80589959efe5182d573bcd124c7d31b368f8f0348921df",
+    "start": 1
+  },
+  "A005421": {
+    "count": 33,
+    "sha256": "21ecf27bd854cc62364e6623ee1ac78b3dd28d63395b26ac4848a178abfc12f0",
+    "start": 1
+  },
+  "A005520": {
+    "count": 33,
+    "sha256": "63d917f3d91db387f3328d8be451c2fdb694a882a44d0a78d6d5d64e48750338",
+    "start": 1
+  },
+  "A195101": {
+    "count": 64,
+    "sha256": "eaa7c81e64fd493d8b634c26717db328566bf8b49907b6d886f7dfaf75806635",
+    "start": 1
+  },
+  "A210659": {
+    "count": 87,
+    "sha256": "454fbbb034beb9ecae27e2e0097637436c5a8fa46053b626bee07141b2347484",
+    "start": 1
+  },
+  "A213923": {
+    "count": 78,
+    "sha256": "9519f2330b2e872e01c27bb62d9d7e5a1334911d75e0db014e4a6fbf75c10652",
+    "start": 1
+  },
+  "A244743": {
+    "count": 6,
+    "sha256": "bf80734d6455370a633ad57a524cecaec0ba45085ba45ffd2ba3c6eaf0e05905",
+    "start": 0
+  },
+  "Ekhad": {
+    "count": 8000,
+    "sha256": "a559508ca0e28547e4542ece212c0090c4c9baff0a00356058e576cf698d62e6",
+    "start": 1
+  }
+}

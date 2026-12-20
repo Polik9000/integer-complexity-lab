@@ -7,7 +7,7 @@ ulimit -t 600
 ref="$(cd "$(dirname "$0")" && pwd)"
 run=$(mktemp -d "$W/replay.XXXXXXXX")
 echo "Replay in $run"
-cp "$ref"/*.py "$ref"/wide.cpp "$run/"
+cp "$ref"/*.py "$ref"/*.cpp "$run/"
 mkdir "$run/data"
 cd "$run"
 python3 dense.py train > data/dense-train.json
@@ -15,6 +15,7 @@ python3 calibration.py > data/calibration.json
 python3 dense.py test > data/dense-test.json
 python3 wide.py low
 python3 wide.py high
+python3 joint.py > data/joint.txt
 for p in train test wide-low wide-high; do
     python3 compare.py "$p"
 done > data/baselines.jsonl

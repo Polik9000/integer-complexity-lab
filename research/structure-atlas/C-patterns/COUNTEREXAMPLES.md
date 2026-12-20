@@ -10,7 +10,7 @@
 | 4. Every strict tripling saving at a product-admitting input comes from some child | 299 at cost 19. Sole product $13\cdot23$. Costs at 39 and 69 are 11 and 14, exactly three more than 8 and 11. Yet 897 costs 21 by a forced increment. First solid input is 2,987. | $2\le n\le333333$, all product children, $3n\le10^6$ |
 | 5. Divisor lattice | 230 at cost 17. The factors 2 and 5 tie, 10 costs one too much as a cut. Equivalently 115 and 46 tie, 23 fails. | 2 through one million, all cuts, complementary pairs and singleton cases automatic |
 | 6. No square saving between two solids | $34^2=1156$ at cost 21 versus 22. Neither endpoint admits a sum. At 289 a tight increment lets $4\cdot289$ beat the two copies. | $2\le n\le1000$ with $n^2\le10^6$ |
-| 8. Every optimal product at $2^a+1$ isolates $2^b+1$, $b\mid a$, $b<a$ | $a=9$, 513. The split $19\cdot27$ costs $9+9=18$. Neither factor is 3 or 9. There are also smaller factors 3 and 9 at other roots. | $1\le a\le19$ in the complete database |
+| 8. Every optimal root product at $2^a+1$ isolates $2^b+1$, $b\mid a$, $b<a$ | $a=9$, 513. The split $19\cdot27$ costs $9+9=18$. Neither factor is 3 or 9. There are also smaller factors 3 and 9 at other roots. | $1\le a\le19$ in the complete database |
 
 Prediction 7 is about a comparison of means. Its positive pooled sign does not imply a universal rule, and minimum counterexample terminology does not apply. See [measurements](MEASUREMENTS.md). The first strict failure of an increment **at a sum optimum even when a cheaper product exists** is a different predicate (A189123). The known example 21,080,618 admits only product roots at its actual optimum.
 

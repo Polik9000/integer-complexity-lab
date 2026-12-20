@@ -326,3 +326,36 @@ Documentation only; no computation, no status change in RESULTS.md.
   the Selfridge-only run covers k ≤ 61 (EXP-0003); and that the certificate is emitted by `ExactSearch` through a hook
   (`gen_table_free_cert.py`), so the generator is not separate from the solver (it stays untrusted).
 - Flattened package regenerated with `review-packages/flatten.py` (same include list).
+
+## 2026-12-20 · EXP-0010, Structure Atlas A (ChatGPT / Codex)
+
+The lead requested an independent implementation on `research/structure-atlas-a-data`.
+Base `3a50deaf2c1aec8e7ec9f1bcbda14746d18ff2e8`.
+[Experiment](experiments/EXP-0010-structure-atlas-a/README.md) ·
+[Report](research/structure-atlas/A-data/REPORT.md) ·
+[Manifest](research/structure-atlas/A-data/MANIFEST.json).
+
+- Retained the original cost generator. Enumerated all tight roots through
+  one million (4,275,220), compared to unpruned DP through 10,000 and verified
+  cardinalities separately. Reproduced the 100M and 400M byte digests.
+  The large layer stores costs and flags. Segmented sieving checked the
+  first exceptional prime in R-0101, including all earlier primes.
+- Preserved historical upper witnesses and lower-check provenance separately.
+  The open PR 13 and 15 inputs are pinned. The second snapshot of H was
+  inspected for changed inputs only. Finite results are `COMPUTATIONALLY VERIFIED`.
+  No change to RESULTS, questions, hypotheses, other branches or the manuscript.
+- A session break left 15 completed lower checks and an incomplete M69 file.
+  Kept the completed ledger, verified the seven ranked body hashes against PR 13
+  and restarted M69. Fresh offline reproduction uses the uninterrupted driver.
+  A deletion test initially tripped the foreign-key guard first. Keeping a
+  legal literal while removing all splits now tests the coverage guard directly.
+  The full UL-IMCS dataset and the historical large proof streams were not
+  imported. No full Lean build or new M128 search.
+
+Final checks for this branch. All 66 pinned proofs (58 targets) passed,
+and all 66 raised copies were rejected. The sparse index has 672 exact
+values above one, 348 of them above 400 million, plus 67 bound-only rows.
+All 324 overlaps with the wide table agree. All 249 pytest cases passed
+with one third-party deprecation warning. The three main upper certificates
+passed. The head requests a CI skip to respect the limit on long runs.
+The local replay does not claim that the Lean CI jobs ran.

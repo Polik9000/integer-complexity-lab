@@ -1,0 +1,740 @@
+n,c_exact,upper_bound,lower_bound,root_scope,known_roots,basis
+2,2,2,2,PARTIAL,1,witnesses.jsonl:1 m20 + lower.jsonl#m20
+3,3,3,3,PARTIAL,1,witnesses.jsonl:1 m20 + lower.jsonl#m20
+4,4,4,4,PARTIAL,2,witnesses.jsonl:5 m24 + lower.jsonl#m24
+5,5,5,5,PARTIAL,1,witnesses.jsonl:5 m24 + lower.jsonl#m24
+6,5,5,5,PARTIAL,1,witnesses.jsonl:1 m20 + lower.jsonl#m20
+7,6,6,6,PARTIAL,1,witnesses.jsonl:1 m20 + lower.jsonl#m20
+8,6,6,6,PARTIAL,1,witnesses.jsonl:5 m24 + lower.jsonl#m24
+9,6,6,6,PARTIAL,1,witnesses.jsonl:1 m20 + lower.jsonl#m20
+10,7,7,7,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+11,8,8,8,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+12,7,7,7,PARTIAL,1,witnesses.jsonl:5 m24 + lower.jsonl#m24
+13,8,8,8,PARTIAL,1,witnesses.jsonl:5 m24 + lower.jsonl#m24
+15,8,8,8,PARTIAL,1,witnesses.jsonl:6 m25 + lower.jsonl#m25
+16,8,8,8,PARTIAL,1,witnesses.jsonl:5 m24 + lower.jsonl#m24
+17,9,9,9,PARTIAL,1,witnesses.jsonl:13 m32 + lower.jsonl#m32
+18,8,8,8,PARTIAL,1,witnesses.jsonl:1 m20 + lower.jsonl#m20
+19,9,9,9,PARTIAL,1,witnesses.jsonl:1 m20 + lower.jsonl#m20
+21,9,9,9,PARTIAL,1,witnesses.jsonl:16 m35 + lower.jsonl#m35
+25,10,10,10,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+27,9,9,9,PARTIAL,1,witnesses.jsonl:6 m25 + lower.jsonl#m25
+30,10,10,10,PARTIAL,1,witnesses.jsonl:6 m25 + lower.jsonl#m25
+31,11,11,11,PARTIAL,1,witnesses.jsonl:6 m25 + lower.jsonl#m25
+32,10,10,10,PARTIAL,1,witnesses.jsonl:5 m24 + lower.jsonl#m24
+33,11,11,11,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+36,10,10,10,PARTIAL,1,witnesses.jsonl:1 m20 + lower.jsonl#m20
+37,11,11,11,PARTIAL,1,witnesses.jsonl:17 m36 + lower.jsonl#m36
+42,11,11,11,PARTIAL,1,witnesses.jsonl:16 m35 + lower.jsonl#m35
+43,12,12,12,PARTIAL,1,witnesses.jsonl:16 m35 + lower.jsonl#m35
+45,11,11,11,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+51,12,12,12,PARTIAL,1,witnesses.jsonl:56 f69 + lower.jsonl#f69
+54,11,11,11,PARTIAL,1,witnesses.jsonl:6 m25 + lower.jsonl#m25
+55,12,12,12,PARTIAL,1,witnesses.jsonl:6 m25 + lower.jsonl#m25
+57,12,12,12,PARTIAL,1,witnesses.jsonl:8 m27 + lower.jsonl#m27
+60,12,12,12,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+63,12,12,12,PARTIAL,1,witnesses.jsonl:16 m35 + lower.jsonl#m35
+64,12,12,12,PARTIAL,1,witnesses.jsonl:5 m24 + lower.jsonl#m24
+66,13,13,13,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+67,14,14,14,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+72,12,12,12,PARTIAL,1,witnesses.jsonl:1 m20 + lower.jsonl#m20
+73,13,13,13,PARTIAL,1,witnesses.jsonl:1 m20 + lower.jsonl#m20
+75,13,13,13,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+81,12,12,12,PARTIAL,1,witnesses.jsonl:6 m25 + lower.jsonl#m25
+82,13,13,13,PARTIAL,1,witnesses.jsonl:6 m25 + lower.jsonl#m25
+85,14,14,14,PARTIAL,1,lower.jsonl#m64 + complement mask 1
+93,14,14,14,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+108,13,13,13,PARTIAL,1,witnesses.jsonl:17 m36 + lower.jsonl#m36
+109,14,14,14,PARTIAL,1,witnesses.jsonl:17 m36 + lower.jsonl#m36
+120,14,14,14,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+126,14,14,14,PARTIAL,1,witnesses.jsonl:16 m35 + lower.jsonl#m35
+127,15,15,15,PARTIAL,1,witnesses.jsonl:16 m35 + lower.jsonl#m35
+128,14,14,14,PARTIAL,1,witnesses.jsonl:5 m24 + lower.jsonl#m24
+135,14,14,14,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+162,14,14,14,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+171,15,15,15,PARTIAL,1,witnesses.jsonl:8 m27 + lower.jsonl#m27
+216,15,15,15,PARTIAL,1,witnesses.jsonl:18 m37 + lower.jsonl#m37
+217,16,16,16,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+225,16,16,16,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+240,16,16,16,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+241,17,17,17,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+243,15,15,15,PARTIAL,1,witnesses.jsonl:18 m37 + lower.jsonl#m37
+244,16,16,16,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+246,16,16,16,PARTIAL,1,witnesses.jsonl:17 m36 + lower.jsonl#m36
+255,17,17,17,PARTIAL,1,witnesses.jsonl:57 m67 + lower.jsonl#m67
+256,16,16,16,PARTIAL,1,witnesses.jsonl:5 m24 + lower.jsonl#m24
+257,17,17,17,PARTIAL,1,witnesses.jsonl:13 m32 + lower.jsonl#m32
+279,17,17,17,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+324,16,16,16,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+325,17,17,17,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+327,17,17,17,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+405,17,17,17,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+432,17,17,17,PARTIAL,1,witnesses.jsonl:18 m37 + lower.jsonl#m37
+486,17,17,17,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+487,18,18,18,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+512,18,18,18,PARTIAL,1,witnesses.jsonl:5 m24 + lower.jsonl#m24
+513,18,18,18,PARTIAL,1,witnesses.jsonl:8 m27 + lower.jsonl#m27
+675,19,19,19,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+729,18,18,18,PARTIAL,1,witnesses.jsonl:18 m37 + lower.jsonl#m37
+730,19,19,19,PARTIAL,1,witnesses.jsonl:18 m37 + lower.jsonl#m37
+738,19,19,19,PARTIAL,1,witnesses.jsonl:17 m36 + lower.jsonl#m36
+771,20,20,20,PARTIAL,1,lower.jsonl#m64 + complement mask 6
+810,19,19,19,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+811,20,20,20,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+837,20,20,20,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+864,19,19,19,PARTIAL,1,witnesses.jsonl:18 m37 + lower.jsonl#m37
+972,19,19,19,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+981,20,20,20,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+1024,20,20,20,PARTIAL,1,witnesses.jsonl:5 m24 + lower.jsonl#m24
+1026,20,20,20,PARTIAL,1,witnesses.jsonl:8 m27 + lower.jsonl#m27
+1215,20,20,20,PARTIAL,1,witnesses.jsonl:60 p + lower.jsonl#p
+1285,22,22,22,PARTIAL,1,lower.jsonl#m64 + complement mask 5
+1387,22,22,22,PARTIAL,1,witnesses.jsonl:1 m20 + lower.jsonl#m20
+1458,20,20,20,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+1459,21,21,21,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+1461,21,21,21,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+1620,21,21,21,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+1728,21,21,21,PARTIAL,1,witnesses.jsonl:18 m37 + lower.jsonl#m37
+1729,22,22,22,PARTIAL,1,witnesses.jsonl:18 m37 + lower.jsonl#m37
+1944,21,21,21,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+1945,22,22,22,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+2025,22,22,22,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+2048,22,22,22,PARTIAL,1,witnesses.jsonl:5 m24 + lower.jsonl#m24
+2052,22,22,22,PARTIAL,1,witnesses.jsonl:8 m27 + lower.jsonl#m27
+2187,21,21,21,PARTIAL,1,witnesses.jsonl:21 m40 + lower.jsonl#m40
+2214,22,22,22,PARTIAL,1,witnesses.jsonl:17 m36 + lower.jsonl#m36
+2511,23,23,23,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+2922,23,23,23,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+2943,23,23,23,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+3240,23,23,23,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+3241,24,24,24,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+3645,23,23,23,PARTIAL,1,witnesses.jsonl:60 p + lower.jsonl#p
+3855,25,25,25,PARTIAL,1,lower.jsonl#m64 + complement mask 4
+4096,24,24,24,PARTIAL,1,witnesses.jsonl:5 m24 + lower.jsonl#m24
+4097,25,25,25,PARTIAL,1,witnesses.jsonl:5 m24 + lower.jsonl#m24
+4104,24,24,24,PARTIAL,1,witnesses.jsonl:8 m27 + lower.jsonl#m27
+4161,25,25,25,PARTIAL,1,witnesses.jsonl:2 m21 + lower.jsonl#m21
+4369,26,26,26,PARTIAL,1,lower.jsonl#m64 + complement mask 3
+4374,23,23,23,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+4377,24,24,24,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+4510,25,25,25,PARTIAL,1,witnesses.jsonl:6 m25 + lower.jsonl#m25
+5844,25,25,25,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+6075,25,25,25,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+6561,24,24,24,PARTIAL,1,witnesses.jsonl:21 m40 + lower.jsonl#m40
+6642,25,25,25,PARTIAL,1,witnesses.jsonl:17 m36 + lower.jsonl#m36
+6643,26,26,26,PARTIAL,1,witnesses.jsonl:17 m36 + lower.jsonl#m36
+7290,25,25,25,PARTIAL,1,witnesses.jsonl:60 p + lower.jsonl#p
+7291,26,26,26,PARTIAL,1,witnesses.jsonl:60 p + lower.jsonl#p
+7533,26,26,26,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+8192,26,26,26,PARTIAL,1,witnesses.jsonl:13 m32 + lower.jsonl#m32
+8208,26,26,26,PARTIAL,1,witnesses.jsonl:8 m27 + lower.jsonl#m27
+8748,25,25,25,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+8749,26,26,26,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+8754,26,26,26,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+8829,26,26,26,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+9709,28,28,28,PARTIAL,1,witnesses.jsonl:1 m20 + lower.jsonl#m20
+11688,27,27,27,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+12150,27,27,27,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+12483,28,28,28,PARTIAL,1,witnesses.jsonl:2 m21 + lower.jsonl#m21
+13107,29,29,29,PARTIAL,1,lower.jsonl#m64 + complement mask 2
+16384,28,28,28,PARTIAL,1,witnesses.jsonl:13 m32 + lower.jsonl#m32
+16385,29,29,29,PARTIAL,1,witnesses.jsonl:16 m35 + lower.jsonl#m35
+16416,28,28,28,PARTIAL,1,witnesses.jsonl:8 m27 + lower.jsonl#m27
+17508,28,28,28,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+19683,27,27,27,PARTIAL,1,witnesses.jsonl:21 m40 + lower.jsonl#m40
+19684,28,28,28,PARTIAL,1,witnesses.jsonl:21 m40 + lower.jsonl#m40
+21845,31,31,31,PARTIAL,1,lower.jsonl#m64 + complement mask 1
+22550,30,30,30,PARTIAL,1,witnesses.jsonl:6 m25 + lower.jsonl#m25
+22599,29,29,29,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+23376,29,29,29,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+23377,30,30,30,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+24300,29,29,29,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+24301,30,30,30,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+26487,29,29,29,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+29127,31,31,31,PARTIAL,1,witnesses.jsonl:1 m20 + lower.jsonl#m20
+32768,30,30,30,PARTIAL,1,witnesses.jsonl:13 m32 + lower.jsonl#m32
+32832,30,30,30,PARTIAL,1,witnesses.jsonl:8 m27 + lower.jsonl#m27
+35016,30,30,30,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+35017,31,31,31,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+37449,31,31,31,PARTIAL,1,witnesses.jsonl:2 m21 + lower.jsonl#m21
+42133,32,32,32,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+45198,31,31,31,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+45199,32,32,32,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+52974,31,31,31,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+53261,33,33,33,PARTIAL,1,witnesses.jsonl:5 m24 + lower.jsonl#m24
+65535,34,34,34,PARTIAL,1,witnesses.jsonl:57 m67 + lower.jsonl#m67
+65536,32,32,32,PARTIAL,1,witnesses.jsonl:13 m32 + lower.jsonl#m32
+65537,33,33,33,PARTIAL,1,witnesses.jsonl:13 m32 + lower.jsonl#m32
+65664,32,32,32,PARTIAL,1,witnesses.jsonl:8 m27 + lower.jsonl#m27
+67650,33,33,33,PARTIAL,1,witnesses.jsonl:6 m25 + lower.jsonl#m25
+74898,33,33,33,PARTIAL,1,witnesses.jsonl:2 m21 + lower.jsonl#m21
+87381,34,34,34,PARTIAL,1,witnesses.jsonl:1 m20 + lower.jsonl#m20
+105948,33,33,33,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+126399,35,35,35,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+131070,36,36,36,PARTIAL,1,witnesses.jsonl:58 m68 + lower.jsonl#m68
+131071,37,37,37,PARTIAL,1,witnesses.jsonl:58 m68 + lower.jsonl#m68
+131072,34,34,34,PARTIAL,1,witnesses.jsonl:20 m39 + lower.jsonl#m39
+131073,35,35,35,PARTIAL,1,witnesses.jsonl:58 m68 + lower.jsonl#m68
+131328,34,34,34,PARTIAL,1,witnesses.jsonl:8 m27 + lower.jsonl#m27
+135300,35,35,35,PARTIAL,1,witnesses.jsonl:6 m25 + lower.jsonl#m25
+149796,35,35,35,PARTIAL,1,witnesses.jsonl:2 m21 + lower.jsonl#m21
+174762,36,36,36,PARTIAL,1,witnesses.jsonl:1 m20 + lower.jsonl#m20
+196611,36,36,36,PARTIAL,1,lower.jsonl#m64 + complement mask 14
+211896,35,35,35,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+262144,36,36,36,PARTIAL,1,witnesses.jsonl:20 m39 + lower.jsonl#m39
+262145,37,37,37,PARTIAL,1,witnesses.jsonl:20 m39 + lower.jsonl#m39
+262656,36,36,36,PARTIAL,1,witnesses.jsonl:8 m27 + lower.jsonl#m27
+262657,37,37,37,PARTIAL,1,witnesses.jsonl:8 m27 + lower.jsonl#m27
+266305,38,38,38,PARTIAL,1,witnesses.jsonl:11 m30 + lower.jsonl#m30
+270600,37,37,37,PARTIAL,1,witnesses.jsonl:6 m25 + lower.jsonl#m25
+299592,37,37,37,PARTIAL,1,witnesses.jsonl:2 m21 + lower.jsonl#m21
+299593,38,38,38,PARTIAL,1,witnesses.jsonl:2 m21 + lower.jsonl#m21
+327685,38,38,38,PARTIAL,1,lower.jsonl#m64 + complement mask 13
+349524,38,38,38,PARTIAL,1,witnesses.jsonl:1 m20 + lower.jsonl#m20
+349525,39,39,39,PARTIAL,1,witnesses.jsonl:1 m20 + lower.jsonl#m20
+372827,39,39,39,PARTIAL,1,witnesses.jsonl:5 m24 + lower.jsonl#m24
+379197,38,38,38,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+423792,37,37,37,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+423793,38,38,38,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+524288,38,38,38,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+524290,39,39,39,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+532610,40,40,40,PARTIAL,1,witnesses.jsonl:11 m30 + lower.jsonl#m30
+541200,39,39,39,PARTIAL,1,witnesses.jsonl:6 m25 + lower.jsonl#m25
+597862,39,39,39,PARTIAL,1,witnesses.jsonl:60 p + lower.jsonl#p
+597863,40,40,40,PARTIAL,1,witnesses.jsonl:60 p + lower.jsonl#p
+699050,41,41,41,PARTIAL,1,witnesses.jsonl:3 m22 + lower.jsonl#m22
+704555,41,41,41,PARTIAL,1,witnesses.jsonl:16 m35 + lower.jsonl#m35
+724087,40,40,40,PARTIAL,1,witnesses.jsonl:17 m36 + lower.jsonl#m36
+983055,41,41,41,PARTIAL,1,lower.jsonl#m64 + complement mask 12
+1048575,42,42,42,PARTIAL,1,witnesses.jsonl:1 m20 + lower.jsonl#m20
+1048576,40,40,40,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+1048577,41,41,41,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+1048580,41,41,41,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+1065220,42,42,42,PARTIAL,1,witnesses.jsonl:11 m30 + lower.jsonl#m30
+1082400,41,41,41,PARTIAL,1,witnesses.jsonl:6 m25 + lower.jsonl#m25
+1082401,42,42,42,PARTIAL,1,witnesses.jsonl:6 m25 + lower.jsonl#m25
+1114129,42,42,42,PARTIAL,1,lower.jsonl#m64 + complement mask 11
+1118481,42,42,42,PARTIAL,1,witnesses.jsonl:9 m28 + lower.jsonl#m28
+1137591,41,41,41,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+1262170,41,41,41,PARTIAL,1,witnesses.jsonl:18 m37 + lower.jsonl#m37
+1398100,43,43,43,PARTIAL,1,witnesses.jsonl:3 m22 + lower.jsonl#m22
+1398101,44,44,44,PARTIAL,1,witnesses.jsonl:3 m22 + lower.jsonl#m22
+1793589,43,43,43,PARTIAL,1,witnesses.jsonl:60 p + lower.jsonl#p
+1793590,44,44,44,PARTIAL,1,witnesses.jsonl:60 p + lower.jsonl#p
+1864135,44,44,44,PARTIAL,1,witnesses.jsonl:5 m24 + lower.jsonl#m24
+2097151,44,44,44,PARTIAL,1,witnesses.jsonl:2 m21 + lower.jsonl#m21
+2097152,42,42,42,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+2097154,43,43,43,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+2097160,43,43,43,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+2113665,44,44,44,PARTIAL,1,witnesses.jsonl:16 m35 + lower.jsonl#m35
+2130440,44,44,44,PARTIAL,1,witnesses.jsonl:11 m30 + lower.jsonl#m30
+2145556,42,42,42,PARTIAL,1,witnesses.jsonl:21 m40 + lower.jsonl#m40
+2236962,44,44,44,PARTIAL,1,witnesses.jsonl:9 m28 + lower.jsonl#m28
+2275182,43,43,43,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+2275183,44,44,44,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+2871394,44,44,44,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+3342387,45,45,45,PARTIAL,1,lower.jsonl#m64 + complement mask 10
+4194303,47,47,47,PARTIAL,1,witnesses.jsonl:3 m22 + lower.jsonl#m22
+4194304,44,44,44,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+4194308,45,45,45,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+4194320,45,45,45,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+4227330,46,46,46,PARTIAL,1,witnesses.jsonl:16 m35 + lower.jsonl#m35
+4260880,46,46,46,PARTIAL,1,witnesses.jsonl:11 m30 + lower.jsonl#m30
+4473924,46,46,46,PARTIAL,1,witnesses.jsonl:9 m28 + lower.jsonl#m28
+4980755,46,46,46,PARTIAL,1,witnesses.jsonl:26 m45 + lower.jsonl#m45
+5380770,47,47,47,PARTIAL,1,witnesses.jsonl:60 p + lower.jsonl#p
+5570645,47,47,47,PARTIAL,1,lower.jsonl#m64 + complement mask 9
+5592405,47,47,47,PARTIAL,1,witnesses.jsonl:5 m24 + lower.jsonl#m24
+8388606,49,49,49,PARTIAL,1,witnesses.jsonl:4 m23 + lower.jsonl#m23
+8388607,50,50,50,PARTIAL,1,witnesses.jsonl:4 m23 + lower.jsonl#m23
+8388608,46,46,46,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+8388616,47,47,47,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+8388640,47,47,47,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+8454660,48,48,48,PARTIAL,1,witnesses.jsonl:16 m35 + lower.jsonl#m35
+8521760,48,48,48,PARTIAL,1,witnesses.jsonl:11 m30 + lower.jsonl#m30
+8947848,48,48,48,PARTIAL,1,witnesses.jsonl:9 m28 + lower.jsonl#m28
+11184810,49,49,49,PARTIAL,1,witnesses.jsonl:7 m26 + lower.jsonl#m26
+14369320,47,47,47,PARTIAL,1,witnesses.jsonl:23 m42 + lower.jsonl#m42
+14942265,49,49,49,PARTIAL,1,witnesses.jsonl:26 m45 + lower.jsonl#m45
+16142310,50,50,50,PARTIAL,1,witnesses.jsonl:60 p + lower.jsonl#p
+16711935,50,50,50,PARTIAL,1,lower.jsonl#m64 + complement mask 8
+16777215,50,50,50,PARTIAL,1,witnesses.jsonl:5 m24 + lower.jsonl#m24
+16777216,48,48,48,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+16777217,49,49,49,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+16777232,49,49,49,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+16777280,49,49,49,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+16843009,50,50,50,PARTIAL,1,witnesses.jsonl:13 m32 + lower.jsonl#m32
+16909320,50,50,50,PARTIAL,1,witnesses.jsonl:16 m35 + lower.jsonl#m35
+17043520,50,50,50,PARTIAL,1,witnesses.jsonl:11 m30 + lower.jsonl#m30
+17043521,51,51,51,PARTIAL,1,witnesses.jsonl:11 m30 + lower.jsonl#m30
+17895696,50,50,50,PARTIAL,1,witnesses.jsonl:9 m28 + lower.jsonl#m28
+17895697,51,51,51,PARTIAL,1,witnesses.jsonl:9 m28 + lower.jsonl#m28
+19136585,50,50,50,PARTIAL,1,witnesses.jsonl:20 m39 + lower.jsonl#m39
+19173961,50,50,50,PARTIAL,1,witnesses.jsonl:8 m27 + lower.jsonl#m27
+22369620,51,51,51,PARTIAL,1,witnesses.jsonl:7 m26 + lower.jsonl#m26
+22369621,52,52,52,PARTIAL,1,witnesses.jsonl:7 m26 + lower.jsonl#m26
+26791219,51,51,51,PARTIAL,1,witnesses.jsonl:17 m36 + lower.jsonl#m36
+33554431,53,53,53,PARTIAL,1,witnesses.jsonl:6 m25 + lower.jsonl#m25
+33554432,50,50,50,PARTIAL,1,witnesses.jsonl:45 m64 + lower.jsonl#m64
+33554464,51,51,51,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+33554560,51,51,51,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+33818640,52,52,52,PARTIAL,1,witnesses.jsonl:16 m35 + lower.jsonl#m35
+36656389,52,52,52,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+44826795,52,52,52,PARTIAL,1,witnesses.jsonl:26 m45 + lower.jsonl#m45
+47265445,52,52,52,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+48426930,53,53,53,PARTIAL,1,witnesses.jsonl:60 p + lower.jsonl#p
+50529027,53,53,53,PARTIAL,1,lower.jsonl#m64 + complement mask 6
+51130563,54,54,54,PARTIAL,1,witnesses.jsonl:14 m33 + lower.jsonl#m33
+67108863,55,55,55,PARTIAL,1,witnesses.jsonl:7 m26 + lower.jsonl#m26
+67108864,52,52,52,PARTIAL,1,witnesses.jsonl:45 m64 + lower.jsonl#m64
+67108928,53,53,53,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+67109120,53,53,53,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+67637280,54,54,54,PARTIAL,1,witnesses.jsonl:16 m35 + lower.jsonl#m35
+84215045,55,55,55,PARTIAL,1,lower.jsonl#m64 + complement mask 5
+89478485,56,56,56,PARTIAL,1,witnesses.jsonl:9 m28 + lower.jsonl#m28
+96853860,55,55,55,PARTIAL,1,witnesses.jsonl:60 p + lower.jsonl#p
+109969167,55,55,55,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+119304647,57,57,57,PARTIAL,1,witnesses.jsonl:11 m30 + lower.jsonl#m30
+134217727,56,56,56,PARTIAL,1,witnesses.jsonl:8 m27 + lower.jsonl#m27
+134217728,54,54,54,PARTIAL,1,witnesses.jsonl:45 m64 + lower.jsonl#m64
+134217856,55,55,55,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+134218240,55,55,55,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+134480385,55,55,55,PARTIAL,1,witnesses.jsonl:26 m45 + lower.jsonl#m45
+135274560,56,56,56,PARTIAL,1,witnesses.jsonl:16 m35 + lower.jsonl#m35
+137576530,55,55,55,PARTIAL,1,witnesses.jsonl:18 m37 + lower.jsonl#m37
+153391689,57,57,57,PARTIAL,1,witnesses.jsonl:14 m33 + lower.jsonl#m33
+156625588,55,55,55,PARTIAL,1,witnesses.jsonl:21 m40 + lower.jsonl#m40
+157926670,56,56,56,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+193707720,57,57,57,PARTIAL,1,witnesses.jsonl:60 p + lower.jsonl#p
+193707721,58,58,58,PARTIAL,1,witnesses.jsonl:60 p + lower.jsonl#p
+204525373,56,56,56,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+252645135,58,58,58,PARTIAL,1,lower.jsonl#m64 + complement mask 4
+268435455,59,59,59,PARTIAL,1,witnesses.jsonl:9 m28 + lower.jsonl#m28
+268435456,56,56,56,PARTIAL,1,witnesses.jsonl:45 m64 + lower.jsonl#m64
+268435712,57,57,57,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+268436480,57,57,57,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+268960770,57,57,57,PARTIAL,1,witnesses.jsonl:26 m45 + lower.jsonl#m45
+270549120,58,58,58,PARTIAL,1,witnesses.jsonl:16 m35 + lower.jsonl#m35
+270549121,59,59,59,PARTIAL,1,witnesses.jsonl:16 m35 + lower.jsonl#m35
+286331153,59,59,59,PARTIAL,2,witnesses.jsonl:13 m32 + lower.jsonl#m32
+306783378,59,59,59,PARTIAL,1,witnesses.jsonl:14 m33 + lower.jsonl#m33
+315853340,58,58,58,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+329907501,58,58,58,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+330858115,58,58,58,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+357913941,60,60,60,PARTIAL,1,witnesses.jsonl:11 m30 + lower.jsonl#m30
+363595115,59,59,59,PARTIAL,1,witnesses.jsonl:20 m39 + lower.jsonl#m39
+509033161,60,60,60,PARTIAL,1,witnesses.jsonl:17 m36 + lower.jsonl#m36
+536870910,61,61,61,PARTIAL,1,witnesses.jsonl:10 m29 + lower.jsonl#m29
+536870911,62,62,62,PARTIAL,1,witnesses.jsonl:10 m29 + lower.jsonl#m29
+536870912,58,58,58,PARTIAL,1,witnesses.jsonl:45 m64 + lower.jsonl#m64
+536871424,59,59,59,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+536872960,59,59,59,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+537921540,59,59,59,PARTIAL,1,witnesses.jsonl:26 m45 + lower.jsonl#m45
+613566756,61,61,61,PARTIAL,1,witnesses.jsonl:14 m33 + lower.jsonl#m33
+631706680,60,60,60,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+631706681,61,61,61,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+858993459,62,62,62,PARTIAL,1,lower.jsonl#m64 + complement mask 2
+989722503,61,61,61,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+1073741823,63,63,63,PARTIAL,1,witnesses.jsonl:11 m30 + lower.jsonl#m30
+1073741824,60,60,60,PARTIAL,1,witnesses.jsonl:45 m64 + lower.jsonl#m64
+1073742848,61,61,61,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+1073745920,61,61,61,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+1075843080,61,61,61,PARTIAL,1,witnesses.jsonl:26 m45 + lower.jsonl#m45
+1090785345,62,62,62,PARTIAL,1,witnesses.jsonl:20 m39 + lower.jsonl#m39
+1227133512,63,63,63,PARTIAL,1,witnesses.jsonl:14 m33 + lower.jsonl#m33
+1227133513,64,64,64,PARTIAL,1,witnesses.jsonl:14 m33 + lower.jsonl#m33
+1431655765,64,64,64,PARTIAL,2,witnesses.jsonl:13 m32 + lower.jsonl#m32
+1566255880,61,61,61,PARTIAL,1,witnesses.jsonl:23 m42 + lower.jsonl#m42
+1654290575,63,63,63,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+1979445006,63,63,63,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+2036132644,63,63,63,PARTIAL,1,witnesses.jsonl:21 m40 + lower.jsonl#m40
+2147483646,65,65,65,PARTIAL,1,witnesses.jsonl:12 m31 + lower.jsonl#m31
+2147483647,66,66,66,PARTIAL,1,witnesses.jsonl:12 m31 + lower.jsonl#m31
+2147483648,62,62,62,PARTIAL,1,witnesses.jsonl:45 m64 + lower.jsonl#m64
+2147485696,63,63,63,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+2147491840,63,63,63,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+2151686160,63,63,63,PARTIAL,1,witnesses.jsonl:26 m45 + lower.jsonl#m45
+2545165805,65,65,65,PARTIAL,1,witnesses.jsonl:17 m36 + lower.jsonl#m36
+2863311530,66,66,66,PARTIAL,1,witnesses.jsonl:15 m34 + lower.jsonl#m34
+3272356035,65,65,65,PARTIAL,1,witnesses.jsonl:20 m39 + lower.jsonl#m39
+3707764957,64,64,64,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+3958890012,65,65,65,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+4294967295,67,67,67,PARTIAL,2,witnesses.jsonl:13 m32 + lower.jsonl#m32
+4294967296,64,64,64,PARTIAL,1,witnesses.jsonl:45 m64 + lower.jsonl#m64
+4294967297,65,65,65,PARTIAL,1,witnesses.jsonl:45 m64 + lower.jsonl#m64
+4294971392,65,65,65,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+4294983680,65,65,65,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+4303372320,65,65,65,PARTIAL,1,witnesses.jsonl:26 m45 + lower.jsonl#m45
+4962871725,66,66,66,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+5090331610,66,66,66,PARTIAL,1,witnesses.jsonl:18 m37 + lower.jsonl#m37
+5726623060,68,68,68,PARTIAL,1,witnesses.jsonl:15 m34 + lower.jsonl#m34
+5726623061,69,69,69,PARTIAL,1,witnesses.jsonl:15 m34 + lower.jsonl#m34
+6108397932,66,66,66,PARTIAL,1,witnesses.jsonl:21 m40 + lower.jsonl#m40
+7635497415,68,68,68,PARTIAL,1,witnesses.jsonl:17 m36 + lower.jsonl#m36
+7917780024,67,67,67,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+8589934590,69,69,69,PARTIAL,1,witnesses.jsonl:57 m67 + lower.jsonl#m67
+8589934591,70,70,70,PARTIAL,2,witnesses.jsonl:14 m33 + lower.jsonl#m33
+8589934592,66,66,66,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+8589934593,67,67,67,PARTIAL,1,witnesses.jsonl:57 m67 + lower.jsonl#m67
+8589942784,67,67,67,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+8589967360,67,67,67,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+8606744640,67,67,67,PARTIAL,1,witnesses.jsonl:26 m45 + lower.jsonl#m45
+9817068105,68,68,68,PARTIAL,1,witnesses.jsonl:20 m39 + lower.jsonl#m39
+12884901891,68,68,68,PARTIAL,1,lower.jsonl#m64 + complement mask 30
+14888615175,69,69,69,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+15270994830,69,69,69,PARTIAL,1,witnesses.jsonl:18 m37 + lower.jsonl#m37
+15835560048,69,69,69,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+15835560049,70,70,70,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+17179869183,72,72,72,PARTIAL,2,witnesses.jsonl:15 m34 + lower.jsonl#m34
+17179869184,68,68,68,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+17179869185,69,69,69,PARTIAL,1,witnesses.jsonl:58 m68 + lower.jsonl#m68
+17179885568,69,69,69,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+17179934720,69,69,69,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+17213489280,69,69,69,PARTIAL,1,witnesses.jsonl:26 m45 + lower.jsonl#m45
+18325193796,69,69,69,PARTIAL,1,witnesses.jsonl:21 m40 + lower.jsonl#m40
+19634136210,70,70,70,PARTIAL,1,witnesses.jsonl:20 m39 + lower.jsonl#m39
+20361326440,69,69,69,PARTIAL,1,witnesses.jsonl:23 m42 + lower.jsonl#m42
+21474836485,70,70,70,PARTIAL,1,lower.jsonl#m64 + complement mask 29
+22906492245,71,71,71,PARTIAL,1,witnesses.jsonl:17 m36 + lower.jsonl#m36
+29777230350,71,71,71,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+29777230351,72,72,72,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+34359738367,74,74,74,PARTIAL,1,witnesses.jsonl:16 m35 + lower.jsonl#m35
+34359738368,70,70,70,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+34359771136,71,71,71,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+34359869440,71,71,71,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+34426978560,71,71,71,PARTIAL,1,witnesses.jsonl:26 m45 + lower.jsonl#m45
+36650387592,71,71,71,PARTIAL,1,witnesses.jsonl:21 m40 + lower.jsonl#m40
+39268272420,72,72,72,PARTIAL,1,witnesses.jsonl:20 m39 + lower.jsonl#m39
+40722652880,71,71,71,PARTIAL,1,witnesses.jsonl:23 m42 + lower.jsonl#m42
+42324347627,75,75,75,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+45812984490,72,72,72,PARTIAL,1,witnesses.jsonl:18 m37 + lower.jsonl#m37
+52563020861,73,73,73,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+64424509455,73,73,73,PARTIAL,1,lower.jsonl#m64 + complement mask 28
+68719476735,74,74,74,PARTIAL,1,witnesses.jsonl:17 m36 + lower.jsonl#m36
+68719476736,72,72,72,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+68719542272,73,73,73,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+68719738880,73,73,73,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+68719738881,74,74,74,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+68736258049,74,74,74,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+68853957120,73,73,73,PARTIAL,1,witnesses.jsonl:26 m45 + lower.jsonl#m45
+68853957121,74,74,74,PARTIAL,1,witnesses.jsonl:26 m45 + lower.jsonl#m45
+73014444049,74,74,74,PARTIAL,1,lower.jsonl#m64 + complement mask 27
+73300775184,73,73,73,PARTIAL,1,witnesses.jsonl:21 m40 + lower.jsonl#m40
+73300775185,74,74,74,PARTIAL,1,witnesses.jsonl:21 m40 + lower.jsonl#m40
+78536544840,74,74,74,PARTIAL,1,witnesses.jsonl:20 m39 + lower.jsonl#m39
+78536544841,75,75,75,PARTIAL,1,witnesses.jsonl:20 m39 + lower.jsonl#m39
+81445305760,73,73,73,PARTIAL,1,witnesses.jsonl:23 m42 + lower.jsonl#m42
+81445305761,74,74,74,PARTIAL,1,witnesses.jsonl:23 m42 + lower.jsonl#m42
+91625968980,74,74,74,PARTIAL,1,witnesses.jsonl:19 m38 + lower.jsonl#m38
+91625968981,75,75,75,PARTIAL,1,witnesses.jsonl:19 m38 + lower.jsonl#m38
+126973042881,78,78,78,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+137438953470,75,75,75,PARTIAL,1,witnesses.jsonl:18 m37 + lower.jsonl#m37
+137438953471,76,76,76,PARTIAL,1,witnesses.jsonl:18 m37 + lower.jsonl#m37
+137438953472,74,74,74,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+137439084544,75,75,75,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+137472516098,76,76,76,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+146601550370,76,76,76,PARTIAL,1,witnesses.jsonl:25 m44 + lower.jsonl#m44
+219043332147,77,77,77,PARTIAL,1,lower.jsonl#m64 + complement mask 26
+244335917283,77,77,77,PARTIAL,1,witnesses.jsonl:23 m42 + lower.jsonl#m42
+274877906943,78,78,78,PARTIAL,1,witnesses.jsonl:19 m38 + lower.jsonl#m38
+274877906944,76,76,76,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+274878169088,77,77,77,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+274945032196,78,78,78,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+293203100740,78,78,78,PARTIAL,1,witnesses.jsonl:25 m44 + lower.jsonl#m44
+365072220245,79,79,79,PARTIAL,1,lower.jsonl#m64 + complement mask 25
+366503875925,79,79,79,PARTIAL,1,witnesses.jsonl:21 m40 + lower.jsonl#m40
+367941146027,79,79,79,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+380919128643,81,81,81,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+488671834566,79,79,79,PARTIAL,1,witnesses.jsonl:23 m42 + lower.jsonl#m42
+488671834567,80,80,80,PARTIAL,1,witnesses.jsonl:23 m42 + lower.jsonl#m42
+549755813887,81,81,81,PARTIAL,1,witnesses.jsonl:20 m39 + lower.jsonl#m39
+549755813888,78,78,78,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+549756338176,79,79,79,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+549890064392,80,80,80,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+586406201480,80,80,80,PARTIAL,1,witnesses.jsonl:25 m44 + lower.jsonl#m44
+761838257286,83,83,83,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+761838257287,84,84,84,PARTIAL,1,witnesses.jsonl:61 q + lower.jsonl#q
+893571354637,81,81,81,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+1095216660735,82,82,82,PARTIAL,1,lower.jsonl#m64 + complement mask 24
+1099511627775,82,82,82,PARTIAL,1,witnesses.jsonl:21 m40 + lower.jsonl#m40
+1099511627776,80,80,80,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+1099512676352,81,81,81,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+1099512676353,82,82,82,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+1099780128784,82,82,82,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+1103806595329,82,82,82,PARTIAL,1,lower.jsonl#m64 + complement mask 23
+1103823438081,82,82,82,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+1172812402960,82,82,82,PARTIAL,1,witnesses.jsonl:25 m44 + lower.jsonl#m44
+1172812402961,83,83,83,PARTIAL,1,witnesses.jsonl:25 m44 + lower.jsonl#m44
+1305675038739,83,83,83,PARTIAL,1,witnesses.jsonl:44 m63 + lower.jsonl#m63
+1466015503701,83,83,83,PARTIAL,1,witnesses.jsonl:23 m42 + lower.jsonl#m42
+2199023255550,84,84,84,PARTIAL,1,witnesses.jsonl:22 m41 + lower.jsonl#m41
+2199023255551,85,85,85,PARTIAL,1,witnesses.jsonl:22 m41 + lower.jsonl#m41
+2199023255552,82,82,82,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+2199560257568,84,84,84,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+2207646876162,84,84,84,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+3311419785987,85,85,85,PARTIAL,1,lower.jsonl#m64 + complement mask 22
+3917025116217,86,86,86,PARTIAL,1,witnesses.jsonl:44 m63 + lower.jsonl#m63
+4398046511103,86,86,86,PARTIAL,1,witnesses.jsonl:23 m42 + lower.jsonl#m42
+4398046511104,84,84,84,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+4399120515136,86,86,86,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+4415293752324,86,86,86,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+4467856773185,86,86,86,PARTIAL,1,witnesses.jsonl:32 m51 + lower.jsonl#m51
+5016540938313,87,87,87,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+5026338869833,87,87,87,PARTIAL,1,witnesses.jsonl:26 m45 + lower.jsonl#m45
+5519032976645,87,87,87,PARTIAL,1,lower.jsonl#m64 + complement mask 21
+5864062014805,88,88,88,PARTIAL,1,witnesses.jsonl:25 m44 + lower.jsonl#m44
+6254999482459,87,87,87,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+8796093022206,88,88,88,PARTIAL,1,witnesses.jsonl:24 m43 + lower.jsonl#m43
+8796093022207,89,89,89,PARTIAL,1,witnesses.jsonl:24 m43 + lower.jsonl#m43
+8796093022208,86,86,86,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+8798241030272,88,88,88,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+8830587504648,88,88,88,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+9677599864075,89,89,89,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+11728124029610,90,90,90,PARTIAL,1,witnesses.jsonl:27 m46 + lower.jsonl#m46
+11751075348651,89,89,89,PARTIAL,1,witnesses.jsonl:44 m63 + lower.jsonl#m63
+13403570319555,89,89,89,PARTIAL,1,witnesses.jsonl:32 m51 + lower.jsonl#m51
+16557098929935,90,90,90,PARTIAL,1,lower.jsonl#m64 + complement mask 20
+17592186044415,91,91,91,PARTIAL,1,witnesses.jsonl:25 m44 + lower.jsonl#m44
+17592186044416,88,88,88,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+17596482060544,90,90,90,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+17661175009296,90,90,90,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+18764712120593,91,91,91,PARTIAL,1,lower.jsonl#m64 + complement mask 19
+18764998447377,90,90,90,PARTIAL,1,witnesses.jsonl:33 m52 + lower.jsonl#m52
+23456248059220,92,92,92,PARTIAL,1,witnesses.jsonl:27 m46 + lower.jsonl#m46
+23456248059221,93,93,93,PARTIAL,1,witnesses.jsonl:27 m46 + lower.jsonl#m46
+31274997412295,92,92,92,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+35184372088831,93,93,93,PARTIAL,1,witnesses.jsonl:26 m45 + lower.jsonl#m45
+35184372088832,90,90,90,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+35192964121088,92,92,92,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+35253226045953,92,92,92,PARTIAL,1,witnesses.jsonl:44 m63 + lower.jsonl#m63
+35322350018592,92,92,92,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+37529996894754,92,92,92,PARTIAL,1,witnesses.jsonl:33 m52 + lower.jsonl#m52
+40210710958665,92,92,92,PARTIAL,1,witnesses.jsonl:32 m51 + lower.jsonl#m51
+56294136361779,94,94,94,PARTIAL,1,lower.jsonl#m64 + complement mask 18
+70368744177663,96,96,96,PARTIAL,1,witnesses.jsonl:27 m46 + lower.jsonl#m46
+70368744177664,92,92,92,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+70385928242176,94,94,94,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+70506452091906,94,94,94,PARTIAL,1,witnesses.jsonl:44 m63 + lower.jsonl#m63
+70644700037184,94,94,94,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+75059993789508,94,94,94,PARTIAL,1,witnesses.jsonl:33 m52 + lower.jsonl#m52
+80421421917330,94,94,94,PARTIAL,1,witnesses.jsonl:32 m51 + lower.jsonl#m51
+90160039460946,95,95,95,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+93823560602965,96,96,96,PARTIAL,1,lower.jsonl#m64 + complement mask 17
+93824992236885,95,95,95,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+95314277827947,96,96,96,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+140737488355326,98,98,98,PARTIAL,1,witnesses.jsonl:28 m47 + lower.jsonl#m47
+140737488355327,99,99,99,PARTIAL,1,witnesses.jsonl:28 m47 + lower.jsonl#m47
+140737488355328,94,94,94,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+140771856484352,96,96,96,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+141012904183812,96,96,96,PARTIAL,1,witnesses.jsonl:44 m63 + lower.jsonl#m63
+141289400074368,96,96,96,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+150119987579016,96,96,96,PARTIAL,1,witnesses.jsonl:33 m52 + lower.jsonl#m52
+160842843834660,96,96,96,PARTIAL,1,witnesses.jsonl:32 m51 + lower.jsonl#m51
+187649984473770,97,97,97,PARTIAL,1,witnesses.jsonl:31 m50 + lower.jsonl#m50
+281470681808895,99,99,99,PARTIAL,1,lower.jsonl#m64 + complement mask 16
+281474976710655,98,98,98,PARTIAL,1,witnesses.jsonl:29 m48 + lower.jsonl#m48
+281474976710656,96,96,96,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+281479271743489,98,98,98,PARTIAL,1,witnesses.jsonl:45 m64 + lower.jsonl#m64
+281543712968704,98,98,98,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+281543712968705,99,99,99,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+282025808367624,98,98,98,PARTIAL,1,witnesses.jsonl:44 m63 + lower.jsonl#m63
+282578800148736,98,98,98,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+282578800148737,99,99,99,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+285942833483841,99,99,99,PARTIAL,1,witnesses.jsonl:38 m57 + lower.jsonl#m57
+300239975158032,98,98,98,PARTIAL,1,witnesses.jsonl:33 m52 + lower.jsonl#m52
+300239975158033,99,99,99,PARTIAL,1,witnesses.jsonl:33 m52 + lower.jsonl#m52
+321685687669320,98,98,98,PARTIAL,1,witnesses.jsonl:32 m51 + lower.jsonl#m51
+321685687669321,99,99,99,PARTIAL,1,witnesses.jsonl:32 m51 + lower.jsonl#m51
+375299968947540,99,99,99,PARTIAL,1,witnesses.jsonl:31 m50 + lower.jsonl#m50
+375299968947541,100,100,100,PARTIAL,1,witnesses.jsonl:31 m50 + lower.jsonl#m50
+562949953421310,100,100,100,PARTIAL,1,witnesses.jsonl:30 m49 + lower.jsonl#m49
+562949953421311,101,101,101,PARTIAL,1,witnesses.jsonl:30 m49 + lower.jsonl#m49
+562949953421312,98,98,98,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+564051616735248,100,100,100,PARTIAL,1,witnesses.jsonl:44 m63 + lower.jsonl#m63
+667199944795629,102,102,102,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+844437815230467,101,101,101,PARTIAL,1,lower.jsonl#m64 + complement mask 14
+857828500451523,102,102,102,PARTIAL,1,witnesses.jsonl:38 m57 + lower.jsonl#m57
+1125899906842623,103,103,103,PARTIAL,1,witnesses.jsonl:31 m50 + lower.jsonl#m50
+1125899906842624,100,100,100,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+1128103233470496,102,102,102,PARTIAL,1,witnesses.jsonl:44 m63 + lower.jsonl#m63
+1407396358717445,103,103,103,PARTIAL,1,lower.jsonl#m64 + complement mask 13
+1501199875790165,104,104,104,PARTIAL,1,witnesses.jsonl:33 m52 + lower.jsonl#m52
+2001599834386887,105,105,105,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+2251799813685247,105,105,105,PARTIAL,1,witnesses.jsonl:32 m51 + lower.jsonl#m51
+2251799813685248,102,102,102,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+2256206466940992,104,104,104,PARTIAL,1,witnesses.jsonl:44 m63 + lower.jsonl#m63
+2361334366834300,105,105,105,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+2573485501354569,105,105,105,PARTIAL,1,witnesses.jsonl:38 m57 + lower.jsonl#m57
+3660068268593165,107,107,107,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+4222189076152335,106,106,106,PARTIAL,1,lower.jsonl#m64 + complement mask 12
+4503599627370495,107,107,107,PARTIAL,1,witnesses.jsonl:33 m52 + lower.jsonl#m52
+4503599627370496,104,104,104,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+4512412933881984,106,106,106,PARTIAL,1,witnesses.jsonl:44 m63 + lower.jsonl#m63
+4785147619639313,107,107,107,PARTIAL,1,lower.jsonl#m64 + complement mask 11
+4803839602528529,108,108,108,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+4958802170352030,107,107,107,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+5146971002709138,107,107,107,PARTIAL,1,witnesses.jsonl:38 m57 + lower.jsonl#m57
+6004799503160661,108,108,108,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+9007199254740990,109,109,109,PARTIAL,1,witnesses.jsonl:34 m53 + lower.jsonl#m53
+9007199254740991,110,110,110,PARTIAL,1,witnesses.jsonl:34 m53 + lower.jsonl#m53
+9007199254740992,106,106,106,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+9024825867763968,108,108,108,PARTIAL,1,witnesses.jsonl:44 m63 + lower.jsonl#m63
+10293942005418276,109,109,109,PARTIAL,1,witnesses.jsonl:38 m57 + lower.jsonl#m57
+14355442858917939,110,110,110,PARTIAL,1,lower.jsonl#m64 + complement mask 10
+18014398509481983,111,111,111,PARTIAL,1,witnesses.jsonl:35 m54 + lower.jsonl#m54
+18014398509481984,108,108,108,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+18049651735527936,110,110,110,PARTIAL,1,witnesses.jsonl:44 m63 + lower.jsonl#m63
+18049651735527937,111,111,111,PARTIAL,1,witnesses.jsonl:44 m63 + lower.jsonl#m63
+18300341342965825,112,112,112,PARTIAL,1,witnesses.jsonl:47 m66 + lower.jsonl#m66
+20587884010836552,111,111,111,PARTIAL,1,witnesses.jsonl:38 m57 + lower.jsonl#m57
+20587884010836553,112,112,112,PARTIAL,1,witnesses.jsonl:38 m57 + lower.jsonl#m57
+23925738098196565,112,112,112,PARTIAL,1,lower.jsonl#m64 + complement mask 9
+24019198012642645,113,113,113,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+24794010851760150,112,112,112,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+25620477880152155,113,113,113,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+36028797018963967,114,114,114,PARTIAL,1,witnesses.jsonl:36 m55 + lower.jsonl#m55
+36028797018963968,110,110,110,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+36600682685931650,114,114,114,PARTIAL,1,witnesses.jsonl:47 m66 + lower.jsonl#m66
+48038396025285290,115,115,115,PARTIAL,1,witnesses.jsonl:39 m58 + lower.jsonl#m58
+71777214294589695,115,115,115,PARTIAL,1,lower.jsonl#m64 + complement mask 8
+72057594037927935,116,116,116,PARTIAL,1,witnesses.jsonl:37 m56 + lower.jsonl#m56
+72057594037927936,112,112,112,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+72340172838076673,115,115,115,PARTIAL,2,witnesses.jsonl:45 m64 + lower.jsonl#m64
+73201365371863300,116,116,116,PARTIAL,1,witnesses.jsonl:47 m66 + lower.jsonl#m66
+74382032555280450,115,115,115,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+96076792050570580,117,117,117,PARTIAL,1,witnesses.jsonl:39 m58 + lower.jsonl#m58
+96076792050570581,118,118,118,PARTIAL,1,witnesses.jsonl:39 m58 + lower.jsonl#m58
+128102389400760775,118,118,118,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+144115188075855871,118,118,118,PARTIAL,1,witnesses.jsonl:38 m57 + lower.jsonl#m57
+144115188075855872,114,114,114,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+146402730743726600,118,118,118,PARTIAL,1,witnesses.jsonl:47 m66 + lower.jsonl#m66
+148764065110560900,117,117,117,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+217020518514230019,118,118,118,PARTIAL,1,lower.jsonl#m64 + complement mask 6
+288230376151711743,121,121,121,PARTIAL,1,witnesses.jsonl:39 m58 + lower.jsonl#m58
+288230376151711744,116,116,116,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+292805461487453200,120,120,120,PARTIAL,1,witnesses.jsonl:47 m66 + lower.jsonl#m66
+297528130221121800,119,119,119,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+361700864190383365,120,120,120,PARTIAL,1,lower.jsonl#m64 + complement mask 5
+384307168202282325,121,121,121,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+512409557603043100,121,121,121,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+576460752303423486,123,123,123,PARTIAL,1,witnesses.jsonl:40 m59 + lower.jsonl#m59
+576460752303423487,124,124,124,PARTIAL,1,witnesses.jsonl:40 m59 + lower.jsonl#m59
+576460752303423488,118,118,118,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+585610922974906400,122,122,122,PARTIAL,1,witnesses.jsonl:47 m66 + lower.jsonl#m66
+595056260442243600,121,121,121,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+1085102592571150095,123,123,123,PARTIAL,1,lower.jsonl#m64 + complement mask 4
+1152921504606846975,124,124,124,PARTIAL,1,witnesses.jsonl:41 m60 + lower.jsonl#m60
+1152921504606846976,120,120,120,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+1171221845949812800,124,124,124,PARTIAL,1,witnesses.jsonl:47 m66 + lower.jsonl#m66
+1171221845949812801,125,125,125,PARTIAL,1,witnesses.jsonl:47 m66 + lower.jsonl#m66
+1190112520884487200,123,123,123,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+1190112520884487201,124,124,124,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+1229782938247303441,124,124,124,PARTIAL,2,witnesses.jsonl:45 m64 + lower.jsonl#m64
+1317624576693539401,124,124,124,PARTIAL,1,witnesses.jsonl:44 m63 + lower.jsonl#m63
+1537228672809129300,124,124,124,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+1537228672809129301,125,125,125,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+2305843009213693950,126,126,126,PARTIAL,1,witnesses.jsonl:42 m61 + lower.jsonl#m61
+2305843009213693951,127,127,127,PARTIAL,1,witnesses.jsonl:42 m61 + lower.jsonl#m61
+2305843009213693952,122,122,122,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+2459565876494606882,126,126,126,PARTIAL,1,witnesses.jsonl:49 m68 + lower.jsonl#m68
+3513665537849438403,128,128,128,PARTIAL,1,witnesses.jsonl:50 m69 + lower.jsonl#m69
+3689348814741910323,127,127,127,PARTIAL,1,lower.jsonl#m64 + complement mask 2
+4611686018427387903,128,128,128,PARTIAL,1,witnesses.jsonl:43 m62 + lower.jsonl#m62
+4611686018427387904,124,124,124,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+4919131752989213764,128,128,128,PARTIAL,1,witnesses.jsonl:49 m68 + lower.jsonl#m68
+6148914691236517205,129,129,129,PARTIAL,2,witnesses.jsonl:45 m64 + lower.jsonl#m64
+8198552921648689607,131,131,131,PARTIAL,1,witnesses.jsonl:47 m66 + lower.jsonl#m66
+9223372036854775807,130,130,130,PARTIAL,1,witnesses.jsonl:44 m63 + lower.jsonl#m63
+9223372036854775808,126,126,126,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+9838263505978427528,130,130,130,PARTIAL,1,witnesses.jsonl:49 m68 + lower.jsonl#m68
+10540996613548315209,131,131,131,PARTIAL,1,witnesses.jsonl:50 m69 + lower.jsonl#m69
+18446744073709551615,132,132,132,PARTIAL,31,lower.jsonl#m64 + complement mask 63
+18446744073709551616,128,128,128,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+18446744073709551617,129,129,129,PARTIAL,1,witnesses.jsonl:51 f64 + lower.jsonl#f64
+19676527011956855056,132,132,132,PARTIAL,1,witnesses.jsonl:49 m68 + lower.jsonl#m68
+19676527011956855057,133,133,133,PARTIAL,1,witnesses.jsonl:49 m68 + lower.jsonl#m68
+21081993227096630418,133,133,133,PARTIAL,1,witnesses.jsonl:50 m69 + lower.jsonl#m69
+24595658764946068821,134,134,134,PARTIAL,1,witnesses.jsonl:47 m66 + lower.jsonl#m66
+36893488147419103231,135,135,135,PARTIAL,1,witnesses.jsonl:46 m65 + lower.jsonl#m65
+42163986454193260836,135,135,135,PARTIAL,1,witnesses.jsonl:50 m69 + lower.jsonl#m69
+55340232221128654851,132,132,132,PARTIAL,1,witnesses.jsonl:52 f65 + lower.jsonl#f65
+73786976294838206463,137,137,137,PARTIAL,2,witnesses.jsonl:47 m66 + lower.jsonl#m66
+84327972908386521672,137,137,137,PARTIAL,1,witnesses.jsonl:50 m69 + lower.jsonl#m69
+84327972908386521673,138,138,138,PARTIAL,1,witnesses.jsonl:50 m69 + lower.jsonl#m69
+92233720368547758085,134,134,134,PARTIAL,1,witnesses.jsonl:53 f66 + lower.jsonl#f66
+98382635059784275285,138,138,138,PARTIAL,1,witnesses.jsonl:49 m68 + lower.jsonl#m68
+147573952589676412926,139,139,139,PARTIAL,1,witnesses.jsonl:48 m67 + lower.jsonl#m67
+147573952589676412927,140,140,140,ALL,1,"witnesses.jsonl:57 m67 + lower.jsonl#m67 + nonunit replay m67, p, q"
+276701161105643274255,137,137,137,PARTIAL,1,witnesses.jsonl:54 f67 + lower.jsonl#f67
+295147905179352825855,141,141,141,PARTIAL,2,witnesses.jsonl:58 m68 + lower.jsonl#m68
+313594649253062377489,138,138,138,PARTIAL,1,witnesses.jsonl:55 f68 + lower.jsonl#f68
+590295810358705651710,143,143,143,PARTIAL,1,witnesses.jsonl:59 m69 + lower.jsonl#m69
+590295810358705651711,144,144,144,PARTIAL,2,witnesses.jsonl:59 m69 + lower.jsonl#m69
+940783947759187132467,141,141,141,PARTIAL,1,witnesses.jsonl:56 f69 + lower.jsonl#f69
+1180591620717411303423,,145,133,UNKNOWN,0,witnesses.jsonl:62 m70
+2361183241434822606847,,148,135,UNKNOWN,0,witnesses.jsonl:63 m71
+4722366482869645213695,,147,137,UNKNOWN,0,witnesses.jsonl:64 m72
+9444732965739290427391,,150,139,UNKNOWN,0,witnesses.jsonl:65 m73
+18889465931478580854783,,151,141,UNKNOWN,0,witnesses.jsonl:66 m74
+37778931862957161709567,,154,142,UNKNOWN,0,witnesses.jsonl:67 m75
+75557863725914323419135,,155,144,UNKNOWN,0,witnesses.jsonl:68 m76
+151115727451828646838271,,158,146,UNKNOWN,0,witnesses.jsonl:69 m77
+302231454903657293676543,,160,148,UNKNOWN,0,witnesses.jsonl:70 m78
+604462909807314587353087,,163,150,UNKNOWN,0,witnesses.jsonl:71 m79
+1208925819614629174706175,,163,152,UNKNOWN,0,witnesses.jsonl:72 m80
+2417851639229258349412351,,166,154,UNKNOWN,0,witnesses.jsonl:73 m81
+4835703278458516698824703,,168,156,UNKNOWN,0,witnesses.jsonl:74 m82
+9671406556917033397649407,,171,158,UNKNOWN,0,witnesses.jsonl:75 m83
+19342813113834066795298815,,171,159,UNKNOWN,0,witnesses.jsonl:76 m84
+38685626227668133590597631,,174,161,UNKNOWN,0,witnesses.jsonl:77 m85
+77371252455336267181195263,,176,163,UNKNOWN,0,witnesses.jsonl:78 m86
+154742504910672534362390527,,179,165,UNKNOWN,0,witnesses.jsonl:79 m87
+309485009821345068724781055,,180,167,UNKNOWN,0,witnesses.jsonl:80 m88
+618970019642690137449562111,,183,169,UNKNOWN,0,witnesses.jsonl:81 m89
+1237940039285380274899124223,,184,171,UNKNOWN,0,witnesses.jsonl:82 m90
+2475880078570760549798248447,,187,173,UNKNOWN,0,witnesses.jsonl:83 m91
+4951760157141521099596496895,,189,175,UNKNOWN,0,witnesses.jsonl:84 m92
+9903520314283042199192993791,,192,177,UNKNOWN,0,witnesses.jsonl:85 m93
+19807040628566084398385987583,,194,178,UNKNOWN,0,witnesses.jsonl:86 m94
+39614081257132168796771975167,,197,180,UNKNOWN,0,witnesses.jsonl:87 m95
+79228162514264337593543950335,,195,182,UNKNOWN,0,witnesses.jsonl:88 m96
+158456325028528675187087900671,,198,184,UNKNOWN,0,witnesses.jsonl:89 m97
+316912650057057350374175801343,,200,186,UNKNOWN,0,witnesses.jsonl:90 m98
+633825300114114700748351602687,,203,188,UNKNOWN,0,witnesses.jsonl:91 m99
+1267650600228229401496703205375,,204,190,UNKNOWN,0,witnesses.jsonl:92 m100
+2535301200456458802993406410751,,207,192,UNKNOWN,0,witnesses.jsonl:93 m101
+5070602400912917605986812821503,,208,194,UNKNOWN,0,witnesses.jsonl:94 m102
+10141204801825835211973625643007,,211,195,UNKNOWN,0,witnesses.jsonl:95 m103
+20282409603651670423947251286015,,212,197,UNKNOWN,0,witnesses.jsonl:96 m104
+40564819207303340847894502572031,,215,199,UNKNOWN,0,witnesses.jsonl:97 m105
+81129638414606681695789005144063,,217,201,UNKNOWN,0,witnesses.jsonl:98 m106
+162259276829213363391578010288127,,220,203,UNKNOWN,0,witnesses.jsonl:99 m107
+324518553658426726783156020576255,,220,205,UNKNOWN,0,witnesses.jsonl:100 m108
+649037107316853453566312041152511,,223,207,UNKNOWN,0,witnesses.jsonl:101 m109
+1298074214633706907132624082305023,,225,209,UNKNOWN,0,witnesses.jsonl:102 m110
+2596148429267413814265248164610047,,226,211,UNKNOWN,0,witnesses.jsonl:103 m111
+5192296858534827628530496329220095,,229,212,UNKNOWN,0,witnesses.jsonl:104 m112
+10384593717069655257060992658440191,,232,214,UNKNOWN,0,witnesses.jsonl:105 m113
+20769187434139310514121985316880383,,232,216,UNKNOWN,0,witnesses.jsonl:106 m114
+41538374868278621028243970633760767,,235,218,UNKNOWN,0,witnesses.jsonl:107 m115
+83076749736557242056487941267521535,,238,220,UNKNOWN,0,witnesses.jsonl:108 m116
+166153499473114484112975882535043071,,239,222,UNKNOWN,0,witnesses.jsonl:109 m117
+332306998946228968225951765070086143,,242,224,UNKNOWN,0,witnesses.jsonl:110 m118
+664613997892457936451903530140172287,,245,226,UNKNOWN,0,witnesses.jsonl:111 m119
+1329227995784915872903807060280344575,,244,228,UNKNOWN,0,witnesses.jsonl:112 m120
+2658455991569831745807614120560689151,,247,230,UNKNOWN,0,witnesses.jsonl:113 m121
+5316911983139663491615228241121378303,,250,231,UNKNOWN,0,witnesses.jsonl:114 m122
+10633823966279326983230456482242756607,,251,233,UNKNOWN,0,witnesses.jsonl:115 m123
+21267647932558653966460912964485513215,,253,235,UNKNOWN,0,witnesses.jsonl:116 m124
+42535295865117307932921825928971026431,,256,237,UNKNOWN,0,witnesses.jsonl:117 m125
+85070591730234615865843651857942052863,,256,239,UNKNOWN,0,witnesses.jsonl:118 m126
+170141183460469231731687303715884105727,,259,241,UNKNOWN,0,witnesses.jsonl:119 m127
+340282366920938463463374607431768211455,,261,243,UNKNOWN,0,witnesses.jsonl:120 m128
+1606938044258990275541962092341162602522202993782792835301375,,405,379,UNKNOWN,0,witnesses.jsonl:121 m200
+231584178474632390847141970017375815706539969331281128078915168015826259279871,,521,487,UNKNOWN,0,witnesses.jsonl:122 m257
+6703903964971298549787012499102923063739682910296196688861780721860882015036773488400937149083451713845015929093243025426876941405973284973216824503042047,,1030,968,UNKNOWN,0,witnesses.jsonl:123 m511
+13407807929942597099574024998205846127479365820592393377723561443721764030073546976801874298166903427690031858186486050853753882811946569946433649006084095,,1031,970,UNKNOWN,0,witnesses.jsonl:124 m512
+1339385758982834151185531311325002263201756014631917009304687985462938813906170153116497973519619822659493341146941433531483931607115392554498072196837321850491820971853028873177634325632796392734744272769130809372947742658424845944895692993259632864321399559710817770957553728956578048354650708508671,,2004,1888,UNKNOWN,0,witnesses.jsonl:125 m997
+179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137215,,2056,1939,UNKNOWN,0,witnesses.jsonl:126 m1024
+7704974668338538956812590763251770010100389163426276214630686146622813973156903003024387696152428022310428133230661873696832551753638010286113775345432348995359153119874238036096143186185277010630621347042099849766920141850142420807323001465434115045209323370942188511583227131734148456718338107853872867947081168506066403966113322922364370702470821389037685884971095480759388492753138617074551246849102286511884594850173439349555576122355853534794735339458772476012021466424660732680596614295704680316371570248760389789353846852386712703279382030103072484861279043062503243600206012393224751518620456125988863,,4062,3835,UNKNOWN,0,witnesses.jsonl:127 m2026
+522194440706576253345876355358312191289982124523691890192116741641976953985778728424413405967498779170445053357219631418993786719092896803631618043925682638972978488271854999170180795067191859157214035005927973113188159419698856372836167342172293308748403954352901852035642024370059304557233988891799014503343469488440893892973452815095130470299789726716411734651513348221529512507986199933857107770846917779942645743159118957217248367043905936319748237550094520674504208530837546834166925275516486044134775384991808184705966507606898412918594045916828375610659246423184062775112999150206172392431297837246097308511903252956622805412865917690043804311051417135098849101156584508839003337597742539960818209685142687562392007453579567729991395256699805775897135553415567045292136442139895777424891477161767258532611634530697452993846501061481697843891439474220308003706472837459911525285821188577408160690315522951458068463354171428220365223949985950890732881736611925133626529949897998045399734600887312408859224933727829625089164535236559716582775403784110923285873186648442456409760158728501220463308455437074192539205964902261490928669488824051563042951500651206733594863336608245755565801460390869016718045121902354170201577095167,,8202,7751,UNKNOWN,0,witnesses.jsonl:128 m4095

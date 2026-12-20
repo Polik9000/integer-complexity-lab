@@ -1,0 +1,1483 @@
+{
+  "schema": "icl-atlas/1",
+  "experiment": "EXP-0010",
+  "date": "2026-12-20",
+  "branch": "research/structure-atlas-a-data",
+  "commits": {
+    "base": "3a50deaf2c1aec8e7ec9f1bcbda14746d18ff2e8",
+    "plan": "71f672301fd8819eddce401e0f9aa5508b2db4d5",
+    "replay": "766e4c9b33a6d27616c1ebf3331bc426383a335f",
+    "dense_generation": "1291dc979c69ba24f76752288ff674ad8e2de7e6",
+    "compact_audit_archive": "faa91aa86d409db6c4bee04da61f0752ea20f468",
+    "extra_controls_and_recheck": "40a1069ab649f3967e8bf3f5f09b0f99a4579734"
+  },
+  "revisions": {
+    "main": "3a50deaf2c1aec8e7ec9f1bcbda14746d18ff2e8",
+    "ps": [
+      {
+        "pr_number": 13,
+        "state": "open",
+        "merged": false,
+        "sha": "536c5ddab793c271b338a2e0a3aad023664e9319"
+      },
+      {
+        "pr_number": 14,
+        "state": "open",
+        "merged": false,
+        "sha": "5209806eee480e0d86f4a0b855612caebd8df7e5"
+      },
+      {
+        "pr_number": 15,
+        "state": "open",
+        "merged": false,
+        "sha": "8bdfa203a14f51c1e2320ca29714ac12f4453423"
+      },
+      {
+        "pr_number": 16,
+        "state": "open",
+        "merged": false,
+        "sha": "8554515335f5cca3c240f685e500edfce37fe4ac"
+      },
+      {
+        "pr_number": 17,
+        "state": "open",
+        "merged": false,
+        "sha": "62d59f0ca8ad8e1309e49e47d6f2b5e417a49604"
+      },
+      {
+        "pr_number": 18,
+        "state": "open",
+        "merged": false,
+        "sha": "37443ea0081981b8ca0da8f75f552d6c7bb72b74"
+      },
+      {
+        "pr_number": 19,
+        "state": "open",
+        "merged": false,
+        "sha": "9edd72d4a732219da6d35b44003027412c3e71e7"
+      },
+      {
+        "pr_number": 20,
+        "state": "open",
+        "merged": false,
+        "sha": "0f276e0eabd538b04821437118bcf3e26bb43d51"
+      }
+    ]
+  },
+  "data_pins": "inputs.json",
+  "previous_H": "84f51d136e502f2efa60099ff1bc3a503fc63273",
+  "files": {
+    "archive.py": {
+      "bytes": 6508,
+      "sha256": "ae03ca3dbddbc6b2a8dce0d14fa30d4cbc44dbec27e5d258164c45a06165661f"
+    },
+    "atlas.py": {
+      "bytes": 14056,
+      "sha256": "4a56ac39d1a211915afc9aefe13a16ebed454370dbc869ebb4d9f78a38d16844"
+    },
+    "audit.py": {
+      "bytes": 10354,
+      "sha256": "e2c7af46809c756a3848be1150c67b436d2d6da875b0cd6e86332658262b9e6d"
+    },
+    "bindings.py": {
+      "bytes": 1871,
+      "sha256": "72920c4f754349217e8367c17f39a90017d71f1ece5f2c02bc97bd224f46bcb2"
+    },
+    "citations.json": {
+      "bytes": 911,
+      "sha256": "7038c284f2507b8155a296940b5db160bc5f6198f80e261f1c71e687b07fa1f0"
+    },
+    "compact.c": {
+      "bytes": 3326,
+      "sha256": "0616f1d3ccaeb0b5690dcb680bedbcbd4aa54185212336f9bebf707ec34177c9"
+    },
+    "compact.py": {
+      "bytes": 2137,
+      "sha256": "969e45e244b8b6932ced3068187a33636520c9bd5f421d4f97ab864d16578f6c"
+    },
+    "controls.py": {
+      "bytes": 2453,
+      "sha256": "e8cf5a7186a38fbad2d6882ca52f63a45d87d48a2ff3004d4ac718356652d623"
+    },
+    "core.py": {
+      "bytes": 7416,
+      "sha256": "3da464b54b16728620232e2822b8a06ac360aaf0bdd3867bc7d212a483918f96"
+    },
+    "history.jsonl": {
+      "bytes": 26912,
+      "sha256": "4cda03ef968ba695a870acb2845645d775bcd6876b490349794ef4447fac3056",
+      "rows": 100
+    },
+    "inputs.json": {
+      "bytes": 8612,
+      "sha256": "f40383a641b2e3b5b8650e115d6f9e4381542709b60f880962bcd5127337d96b"
+    },
+    "inventory.py": {
+      "bytes": 2025,
+      "sha256": "09989ea9dd2451e4103f51c933b3a10d1a920ef9fb8a048bdb5cfc8d74c08e56"
+    },
+    "lower.jsonl": {
+      "bytes": 15258,
+      "sha256": "63fa8fa1ff2b78a514b3a31a01c26974a21783fdadd60b2ea1920856647445e1",
+      "rows": 66
+    },
+    "proof-files.jsonl": {
+      "bytes": 18166,
+      "sha256": "4b546bb603776aaddef3f4cda0a689f9928c9a03b1f0f788df47f1cca90dc099",
+      "rows": 132
+    },
+    "release.py": {
+      "bytes": 1642,
+      "sha256": "d76b2890c98266a942de67e71a643758daa74c173e95f1ccc36d8c13e4295b1a"
+    },
+    "replay.py": {
+      "bytes": 5896,
+      "sha256": "c11cd6a8d5e7b9e8e9357c01ae755c04fa1ac7a0a0e7ad746717396b856b0962"
+    },
+    "sample.csv": {
+      "bytes": 27885,
+      "sha256": "e284176572fcdb270f32f0b3bbbe1be15fb6766a1423c77f9801116da19707b0",
+      "rows": 100
+    },
+    "schema.sql": {
+      "bytes": 3056,
+      "sha256": "92012c5fc2b9933ac44fd781720e4b4c1cf4b89f997965f5739e22c37b2c5910"
+    },
+    "sparse.csv": {
+      "bytes": 55230,
+      "sha256": "6a2f9d6cded5c8168c5b85dbd76996d1d7688fff54ef0a9a1d3181a40fd61057",
+      "rows": 739
+    },
+    "sparse.py": {
+      "bytes": 1978,
+      "sha256": "397529271a50492db41fe2e7a5f2c474aa8fd9f0aa97535a54e459b5a5e762ce"
+    },
+    "wide-sample.jsonl": {
+      "bytes": 1674,
+      "sha256": "26b2e8151dd9c8b9d51ab1a0e6f1181a6279f27ab7d965881ef41872008d6ed2",
+      "rows": 3
+    },
+    "wide.py": {
+      "bytes": 3718,
+      "sha256": "0d6b3dc60e8ae96f005b25694db4090f57df6cd8d9649222b9a87a22b058d92d"
+    },
+    "witnesses.jsonl": {
+      "bytes": 47962,
+      "sha256": "70bb8aeb4d8e46b9d42431b1d7eb531563679ec02e4a4d773b3561c344abc91b",
+      "rows": 128
+    },
+    "../../../tests/test_structure_atlas.py": {
+      "bytes": 10951,
+      "sha256": "13e88b1bd47cd0c2e98aaf8c2838a794a96d9109da1e61f8e6d4fc9a7020486f"
+    }
+  },
+  "reproducibility": {
+    "instructions": "README.md",
+    "formats": "SCHEMA.md",
+    "inventory": "SOURCES.md",
+    "digests": "SHA-256 of exact bytes. JSONL and CSV use UTF-8 LF. Binary tables include index 0.",
+    "metadata": "run.json hashes identify measured runs only. Runtime, RSS, compression headers and SQLite serialization may vary. Compare released data hashes separately.",
+    "seed": 20261220,
+    "factorizer_seed": 12345,
+    "unpruned_through": 10000,
+    "artifacts": "Small tracked files only. Regenerate runs and proofs under WORK outside the repository."
+  },
+  "status": "COMPUTATIONALLY VERIFIED",
+  "status_scope": "Local finite checks only. Historical status stays with the source. When c_exact is null only bounds are certified.",
+  "scope": {
+    "all_roots_and_features": [
+      1,
+      1000000
+    ],
+    "cost_and_flags": [
+      1,
+      400000000
+    ],
+    "flags_by_weight": {
+      "1": "root_add_possible",
+      "2": "root_mul_possible",
+      "4": "plus_one",
+      "8": "plus_one_required"
+    },
+    "pairs_materialized_through": 1000000,
+    "no_formal_rebuild": true,
+    "interval_ends_inclusive": true,
+    "sparse_excluding_leaf": {
+      "distinct": 739,
+      "exact": 672,
+      "stored_roots": 714,
+      "root_scope": {
+        "PARTIAL": 671,
+        "ALL": 1,
+        "UNKNOWN": 67
+      },
+      "above_dense": 532,
+      "above_compact": 415,
+      "exact_above_compact": 348,
+      "factored": 673
+    }
+  },
+  "runs": {
+    "p1": {
+      "N": 10000,
+      "archive": false,
+      "built": {
+        "child_peak_KiB": 18688,
+        "cpu_s": 1.785,
+        "elapsed_s": 5.112,
+        "self_peak_KiB": 20224
+      },
+      "check": {
+        "dense": {
+          "add": 4129,
+          "add-only": 2055,
+          "both": 1615,
+          "leaf": 1,
+          "max_cost": 30,
+          "max_roots": 31,
+          "mul": 29910,
+          "mul-only": 6329,
+          "plus_one": 3670,
+          "required": 1775,
+          "triple_drop": 62
+        },
+        "expanded": 10000,
+        "rows": {
+          "evidence": 1,
+          "expressions": 10000,
+          "features": 10000,
+          "metadata": 3,
+          "neighbours": 10000,
+          "numbers": 10000,
+          "root_splits": 34039,
+          "sources": 8,
+          "symbolic_families": 5
+        },
+        "unpruned": 10000
+      },
+      "cost": "N=10000 max=30 fnv1a=ca0955af104cbfb2",
+      "files": {
+        "atlas.sqlite": {
+          "bytes": 2494464,
+          "sha256": "caf8a8fe967d4bf0e9d3aa3c6ca882c1bea4019819e6dae0161b348c66b9e11d"
+        },
+        "cost.bin": {
+          "bytes": 10001,
+          "sha256": "2c4128360b76ebefc791eed126db0db6022c7fe333246b5534a6ad2e71ad9184"
+        }
+      },
+      "seed": 20261220,
+      "sqlite": "3.55.0",
+      "total": {
+        "child_peak_KiB": 18688,
+        "cpu_s": 16.245,
+        "elapsed_s": 36.096,
+        "self_peak_KiB": 26112
+      },
+      "measured_run_json": {
+        "bytes": 876,
+        "sha256": "7c88f5fff8933f3dfa4c9ed08f073baef556f27c01353e7847693f62abaa74fd"
+      },
+      "command": "python3 \"$A/atlas.py\" build \"$WORK/p1\" --limit 10000"
+    },
+    "p2": {
+      "N": 10000,
+      "archive": false,
+      "built": {
+        "child_peak_KiB": 18816,
+        "cpu_s": 1.435,
+        "elapsed_s": 2.753,
+        "self_peak_KiB": 20224
+      },
+      "check": {
+        "dense": {
+          "add": 4129,
+          "add-only": 2055,
+          "both": 1615,
+          "leaf": 1,
+          "max_cost": 30,
+          "max_roots": 31,
+          "mul": 29910,
+          "mul-only": 6329,
+          "plus_one": 3670,
+          "required": 1775,
+          "triple_drop": 62
+        },
+        "expanded": 10000,
+        "rows": {
+          "evidence": 1,
+          "expressions": 10000,
+          "features": 10000,
+          "metadata": 3,
+          "neighbours": 10000,
+          "numbers": 10000,
+          "root_splits": 34039,
+          "sources": 8,
+          "symbolic_families": 5
+        },
+        "unpruned": 10000
+      },
+      "cost": "N=10000 max=30 fnv1a=ca0955af104cbfb2",
+      "files": {
+        "atlas.sqlite": {
+          "bytes": 2494464,
+          "sha256": "caf8a8fe967d4bf0e9d3aa3c6ca882c1bea4019819e6dae0161b348c66b9e11d"
+        },
+        "cost.bin": {
+          "bytes": 10001,
+          "sha256": "2c4128360b76ebefc791eed126db0db6022c7fe333246b5534a6ad2e71ad9184"
+        }
+      },
+      "seed": 20261220,
+      "sqlite": "3.55.0",
+      "total": {
+        "child_peak_KiB": 18816,
+        "cpu_s": 18.182,
+        "elapsed_s": 40.682,
+        "self_peak_KiB": 26112
+      },
+      "measured_run_json": {
+        "bytes": 876,
+        "sha256": "c4d36c6a92c2448b5db140ce70fb47fe015ec1713c59c3e34d23836721e83f1e"
+      },
+      "command": "python3 \"$A/atlas.py\" build \"$WORK/p2\" --limit 10000"
+    },
+    "100k": {
+      "N": 100000,
+      "archive": false,
+      "built": {
+        "child_peak_KiB": 18688,
+        "cpu_s": 13.354,
+        "elapsed_s": 33.782,
+        "self_peak_KiB": 48508
+      },
+      "check": {
+        "dense": {
+          "add": 41017,
+          "add-only": 19364,
+          "both": 17219,
+          "leaf": 1,
+          "max_cost": 39,
+          "max_roots": 63,
+          "mul": 349314,
+          "mul-only": 63416,
+          "plus_one": 36583,
+          "required": 16873,
+          "triple_drop": 810
+        },
+        "expanded": 10114,
+        "rows": {
+          "evidence": 1,
+          "expressions": 100000,
+          "features": 100000,
+          "metadata": 3,
+          "neighbours": 100000,
+          "numbers": 100000,
+          "root_splits": 390331,
+          "sources": 8,
+          "symbolic_families": 5
+        },
+        "unpruned": 10000
+      },
+      "cost": "N=100000 max=39 fnv1a=4561d9d314660ab0",
+      "files": {
+        "atlas.sqlite": {
+          "bytes": 27373568,
+          "sha256": "e463d5a95182b30fa32a2a7b20002ee33e430b3fed33b98574d1d039199b96e5"
+        },
+        "cost.bin": {
+          "bytes": 100001,
+          "sha256": "bfc39f735a044e6f1902ffceca07bbcb215dee709a73b470e6ba53f66de55c3b"
+        }
+      },
+      "seed": 20261220,
+      "sqlite": "3.55.0",
+      "total": {
+        "child_peak_KiB": 18688,
+        "cpu_s": 35.181,
+        "elapsed_s": 100.591,
+        "self_peak_KiB": 48508
+      },
+      "measured_run_json": {
+        "bytes": 896,
+        "sha256": "a167f34079b0478d91b71030e48104bca8318e96fafecc13340db8dcf8afda57"
+      },
+      "command": "python3 \"$A/atlas.py\" build \"$WORK/100k\" --limit 100000"
+    },
+    "1m": {
+      "N": 1000000,
+      "archive": false,
+      "built": {
+        "child_peak_KiB": 18816,
+        "cpu_s": 148.59,
+        "elapsed_s": 428.687,
+        "self_peak_KiB": 76948
+      },
+      "check": {
+        "dense": {
+          "add": 411198,
+          "add-only": 186464,
+          "both": 180049,
+          "leaf": 1,
+          "max_cost": 46,
+          "max_roots": 111,
+          "mul": 3864022,
+          "mul-only": 633486,
+          "plus_one": 366513,
+          "required": 162944,
+          "triple_drop": 9802
+        },
+        "expanded": 10129,
+        "rows": {
+          "evidence": 1,
+          "expressions": 1000000,
+          "features": 1000000,
+          "metadata": 3,
+          "neighbours": 1000000,
+          "numbers": 1000000,
+          "root_splits": 4275220,
+          "sources": 8,
+          "symbolic_families": 5
+        },
+        "unpruned": 10000
+      },
+      "cost": "N=1000000 max=46 fnv1a=32d2bc10a05d6245",
+      "files": {
+        "atlas.sqlite": {
+          "bytes": 300163072,
+          "sha256": "ef94b0d92bb12d2f9a7462a3dbd12327f86c44b018fb8f01f6036d9671be8950"
+        },
+        "cost.bin": {
+          "bytes": 1000001,
+          "sha256": "8b01d94156e7ffb802e42b058e449a2b2126b2cf4285fa144f7b123738036f58"
+        }
+      },
+      "seed": 20261220,
+      "sqlite": "3.55.0",
+      "total": {
+        "child_peak_KiB": 18816,
+        "cpu_s": 278.508,
+        "elapsed_s": 891.001,
+        "self_peak_KiB": 76948
+      },
+      "measured_run_json": {
+        "bytes": 916,
+        "sha256": "0c97db1f6d89bc471e9617f9cd0767aeff0b0e4b96109a8aa9c7836af4ad4ec9"
+      },
+      "command": "python3 \"$A/atlas.py\" build \"$WORK/1m\" --limit 1000000"
+    },
+    "checkcompact": {
+      "N": 10000,
+      "built": {
+        "child_peak_KiB": 18688,
+        "cpu_s": 0.463,
+        "elapsed_s": 1.005,
+        "self_peak_KiB": 14848
+      },
+      "controls": 16,
+      "cost": "N=10000 max=30 fnv1a=ca0955af104cbfb2",
+      "files": {
+        "controls.json": {
+          "bytes": 927,
+          "sha256": "845d08dd3ffd244c105d2b142cf3557b7c5a35a1aef300e5f5fcce494509b5c7"
+        },
+        "cost.bin": {
+          "bytes": 10001,
+          "sha256": "2c4128360b76ebefc791eed126db0db6022c7fe333246b5534a6ad2e71ad9184"
+        },
+        "flags.bin": {
+          "bytes": 10001,
+          "sha256": "26238bb1afee3fca01621d2a3b7a9c8890fda3f72b0fee126adcf2647006f1b9"
+        }
+      },
+      "statistics": {
+        "add": 4129,
+        "add-only": 2055,
+        "both": 1615,
+        "defect_lt_one": 132,
+        "leaf": 1,
+        "mul": 29910,
+        "mul-only": 6329,
+        "plus_one": 3670,
+        "required": 1775,
+        "triple_drop": 62
+      },
+      "total": {
+        "child_peak_KiB": 19968,
+        "cpu_s": 0.762,
+        "elapsed_s": 2.188,
+        "self_peak_KiB": 14976
+      },
+      "measured_run_json": {
+        "bytes": 730,
+        "sha256": "f2a48a1f960351f9cba3d18f4bb37e5eb2ae2885db6188dc37dede13b15d40c7"
+      },
+      "command": "python3 \"$A/compact.py\" \"$WORK/checkcompact\" 10000"
+    },
+    "10m": {
+      "N": 10000000,
+      "built": {
+        "child_peak_KiB": 18816,
+        "cpu_s": 1.765,
+        "elapsed_s": 4.594,
+        "self_peak_KiB": 14848
+      },
+      "controls": 26,
+      "cost": "N=10000000 max=53 fnv1a=6c0f2756a7d9fee7",
+      "files": {
+        "controls.json": {
+          "bytes": 2488,
+          "sha256": "979591b5614b2bde07984821fa97eef01c22a1bc31cf292e08fcb7e63d91e95b"
+        },
+        "cost.bin": {
+          "bytes": 10000001,
+          "sha256": "78bb15e65ac01059a0dbbdb8d70b66ee38c3bf46aec42b2cd573b8ccea6e88ae"
+        },
+        "flags.bin": {
+          "bytes": 10000001,
+          "sha256": "6aa47ab42f1c5e1340d299b511f0a9b4645caaea8d68220ab45163c0775802bf"
+        }
+      },
+      "statistics": {
+        "add": 4118167,
+        "add-only": 1826055,
+        "both": 1840333,
+        "defect_lt_one": 302,
+        "leaf": 1,
+        "mul": 41382588,
+        "mul-only": 6333611,
+        "plus_one": 3666388,
+        "required": 1597870,
+        "triple_drop": 114322
+      },
+      "total": {
+        "child_peak_KiB": 20096,
+        "cpu_s": 3.86,
+        "elapsed_s": 10.89,
+        "self_peak_KiB": 22320
+      },
+      "measured_run_json": {
+        "bytes": 767,
+        "sha256": "57497c8175e13a999efd2769b00e8206ce860743dadfcf15cd1a83092652c661"
+      },
+      "command": "python3 \"$A/compact.py\" \"$WORK/10m\" 10000000",
+      "compare_to_dense": {
+        "compact_end": 10000000,
+        "cost_sha256": "78bb15e65ac01059a0dbbdb8d70b66ee38c3bf46aec42b2cd573b8ccea6e88ae",
+        "defect_lt_one": 302,
+        "matching_dense": 1000000,
+        "powers_plus_one_through": 23
+      },
+      "compare_file": {
+        "bytes": 180,
+        "sha256": "d268ea273615aa9962e4f45509ae564b3032e1a954b7209a870c213102dc3b66"
+      }
+    },
+    "100m": {
+      "N": 100000000,
+      "built": {
+        "child_peak_KiB": 98176,
+        "cpu_s": 18.587,
+        "elapsed_s": 57.564,
+        "self_peak_KiB": 14848
+      },
+      "controls": 29,
+      "cost": "N=100000000 max=60 fnv1a=c6401247399ae242",
+      "files": {
+        "controls.json": {
+          "bytes": 3118,
+          "sha256": "af238330f9684d276520efb4bee2391b9c3dc5dc36cb25c0350e6012601aa8f7"
+        },
+        "cost.bin": {
+          "bytes": 100000001,
+          "sha256": "34dbc4da4f105ff7cc01942a6d7b491efba5bceee44bbad87fb0540e461b38f6"
+        },
+        "flags.bin": {
+          "bytes": 100000001,
+          "sha256": "bb4bfab2113bb884e0b6a3937897452a900eb7b786dcad40897fcaa6a6771c53"
+        }
+      },
+      "statistics": {
+        "add": 41318575,
+        "add-only": 18033632,
+        "both": 18691858,
+        "defect_lt_one": 368,
+        "leaf": 1,
+        "mul": 433193442,
+        "mul-only": 63274509,
+        "plus_one": 36725490,
+        "required": 15802086,
+        "triple_drop": 1295404
+      },
+      "total": {
+        "child_peak_KiB": 195840,
+        "cpu_s": 46.302,
+        "elapsed_s": 145.2,
+        "self_peak_KiB": 29488
+      },
+      "measured_run_json": {
+        "bytes": 784,
+        "sha256": "a92eab4a5daaff3a53198fc9eac5171e6358f1ccafe6eae5f9cfe08cf8c01d55"
+      },
+      "command": "python3 \"$A/compact.py\" \"$WORK/100m\" 100000000",
+      "compare_to_dense": {
+        "compact_end": 100000000,
+        "cost_sha256": "34dbc4da4f105ff7cc01942a6d7b491efba5bceee44bbad87fb0540e461b38f6",
+        "defect_lt_one": 368,
+        "matching_dense": 1000000,
+        "powers_plus_one_through": 26
+      },
+      "compare_file": {
+        "bytes": 181,
+        "sha256": "60a4589c3b8842decc7ae158d24e0bd27c3f8b4f6178df19cf6d9ad0dac515e7"
+      }
+    },
+    "400m": {
+      "N": 400000000,
+      "built": {
+        "child_peak_KiB": 391168,
+        "cpu_s": 109.506,
+        "elapsed_s": 403.695,
+        "self_peak_KiB": 14848
+      },
+      "controls": 34,
+      "cost": "N=400000000 max=65 fnv1a=4c3e0497732259af",
+      "files": {
+        "controls.json": {
+          "bytes": 4229,
+          "sha256": "470ea791b7a7c31e406505d79ea5dbf969d6db900d4e3c17499d72183750d35d"
+        },
+        "cost.bin": {
+          "bytes": 400000001,
+          "sha256": "939a78d3ddf819c042cbbb386b7f46f1dd4177639947d5708e9f41e42ef7bc6f"
+        },
+        "flags.bin": {
+          "bytes": 400000001,
+          "sha256": "23bdb7fc4629f11e4819d9a1fa60b17201bf6135fd0b581c87454177505d01f7"
+        }
+      },
+      "statistics": {
+        "add": 165552810,
+        "add-only": 71744768,
+        "both": 75271189,
+        "defect_lt_one": 420,
+        "leaf": 1,
+        "mul": 1769233715,
+        "mul-only": 252984042,
+        "plus_one": 147015951,
+        "required": 62899509,
+        "triple_drop": 5489673
+      },
+      "total": {
+        "child_peak_KiB": 781824,
+        "cpu_s": 251.269,
+        "elapsed_s": 749.599,
+        "self_peak_KiB": 49968
+      },
+      "measured_run_json": {
+        "bytes": 794,
+        "sha256": "e4928bdbdc607e827fb7c12c1649a8bfd3330889934b39b41d002e7c2ad77223"
+      },
+      "command": "python3 \"$A/compact.py\" \"$WORK/400m\" 400000000",
+      "compare_to_dense": {
+        "compact_end": 400000000,
+        "cost_sha256": "939a78d3ddf819c042cbbb386b7f46f1dd4177639947d5708e9f41e42ef7bc6f",
+        "defect_lt_one": 420,
+        "matching_dense": 1000000,
+        "powers_plus_one_through": 28
+      },
+      "compare_file": {
+        "bytes": 181,
+        "sha256": "187e8235c2ac4ab36bbe556bace1b7e5e42a9c1d1eb548f7f30e861c4d07f6b5"
+      }
+    },
+    "combined": {
+      "N": 10000,
+      "archive": true,
+      "built": {
+        "child_peak_KiB": 18816,
+        "cpu_s": 2.691,
+        "elapsed_s": 2.671,
+        "self_peak_KiB": 22784
+      },
+      "check": {
+        "dense": {
+          "add": 4129,
+          "add-only": 2055,
+          "both": 1615,
+          "leaf": 1,
+          "max_cost": 30,
+          "max_roots": 31,
+          "mul": 29910,
+          "mul-only": 6329,
+          "plus_one": 3670,
+          "required": 1775,
+          "triple_drop": 62
+        },
+        "expanded": 10605,
+        "rows": {
+          "evidence": 740,
+          "expressions": 10605,
+          "features": 10605,
+          "metadata": 3,
+          "neighbours": 10605,
+          "numbers": 10605,
+          "root_splits": 34618,
+          "sources": 12,
+          "symbolic_families": 5
+        },
+        "unpruned": 10000
+      },
+      "cost": "N=10000 max=30 fnv1a=ca0955af104cbfb2",
+      "files": {
+        "atlas.sqlite": {
+          "bytes": 2953216,
+          "sha256": "6aaf0c1217e177a1d5acfb104d01dcf8686ae54b9ab57d3ded0b4cf91ef19824"
+        },
+        "cost.bin": {
+          "bytes": 10001,
+          "sha256": "2c4128360b76ebefc791eed126db0db6022c7fe333246b5534a6ad2e71ad9184"
+        }
+      },
+      "seed": 20261220,
+      "sqlite": "3.55.0",
+      "total": {
+        "child_peak_KiB": 18816,
+        "cpu_s": 20.641,
+        "elapsed_s": 20.897,
+        "self_peak_KiB": 29916
+      },
+      "measured_run_json": {
+        "bytes": 878,
+        "sha256": "a33779e9b2fa36b666a853a5afbcdd314aed0fa5cf3b98f6544077f70814791c"
+      },
+      "command": "python3 \"$A/atlas.py\" build \"$WORK/combined\" --limit 10000 --archive"
+    }
+  },
+  "verification": {
+    "pilot_equal": [
+      "cost.bin",
+      "atlas.sqlite"
+    ],
+    "oeis_prefix": {
+      "pairs": 1318,
+      "sha256": "b15d37d687d9faed96fa5e01b08e28fb781ded3ebdb013f86ab1cfbc9a0308d0"
+    },
+    "precomputed_powers_control": "C(2^j+1) = 2j + int(j not in (3,9)) for 1<=j<=28",
+    "R-0101": {
+      "cost_sha256": "939a78d3ddf819c042cbbb386b7f46f1dd4177639947d5708e9f41e42ef7bc6f",
+      "result": {
+        "first_exception": "353942783",
+        "last_prime": "353942783",
+        "mersenne": {
+          "m10": 22,
+          "m11": 25,
+          "m12": 25,
+          "m13": 28,
+          "m14": 30,
+          "m15": 32,
+          "m16": 34,
+          "m17": 37,
+          "m18": 37,
+          "m19": 40,
+          "m2": 3,
+          "m20": 42,
+          "m21": 44,
+          "m22": 47,
+          "m23": 50,
+          "m24": 50,
+          "m25": 53,
+          "m26": 55,
+          "m27": 56,
+          "m28": 59,
+          "m3": 6,
+          "m4": 8,
+          "m5": 11,
+          "m6": 12,
+          "m7": 15,
+          "m8": 17,
+          "m9": 19
+        },
+        "primes": 19003808,
+        "smooth_checked": 280
+      },
+      "total": {
+        "child_peak_KiB": 0,
+        "cpu_s": 34.891,
+        "elapsed_s": 69.872,
+        "self_peak_KiB": 713732
+      }
+    },
+    "prime_check_measured_json": {
+      "bytes": 519,
+      "sha256": "ac0e03470931015da9ea7245acbe0f45f09e266171d759058b86781304129168"
+    },
+    "catalogue": {
+      "history_rows": 100,
+      "witnesses": 128,
+      "plain": 61,
+      "recipes": 67,
+      "cpu_s": 4.321,
+      "byte_identical_repeat_cpu_s": 5.062
+    },
+    "python_lean_inputs": {
+      "count": 522,
+      "sha256": "e015a98a8b1159f97dd28e7dea2cb45048cdc456272351ae57694a01b8418263"
+    },
+    "EXP-0005": {
+      "accepted": 4,
+      "rejected": 35,
+      "checked_v2_and_strict_with_pins": 4,
+      "trusted_prefix": 2000,
+      "prefix_sha256": "08a4522f04e1d611d1760cb5478d04ab682b2b9818f438683cfbd1e44e7d515b"
+    },
+    "proof_segments": [
+      {
+        "last": "m68",
+        "completed": 15,
+        "cpu_s": 793.341,
+        "elapsed_s": 1826.36,
+        "self_peak_KiB": 438332,
+        "child_peak_KiB": 28828,
+        "measured_log": {
+          "bytes": 681,
+          "sha256": "e570bb4fcee8240450d9faa9c389bffdc82eb30edc4a92a78f774066b78525a3"
+        },
+        "columns": [
+          "method",
+          "tag",
+          "cumulative_cpu_s",
+          "cumulative_wall_s",
+          "maxrss_KiB",
+          "child_maxrss_KiB"
+        ],
+        "checkpoints": [
+          [
+            "committed/v2+strict",
+            "m20",
+            0.621,
+            0.516,
+            12372,
+            12372
+          ],
+          [
+            "committed/v2+strict",
+            "m24",
+            1.274,
+            1.169,
+            12500,
+            12500
+          ],
+          [
+            "committed/v2+strict",
+            "m30",
+            3.457,
+            3.351,
+            13340,
+            13340
+          ],
+          [
+            "committed/v2+strict",
+            "m40",
+            18.979,
+            19.147,
+            16912,
+            16912
+          ],
+          [
+            "legacy/v2+strict",
+            "p",
+            19.952,
+            20.13,
+            16912,
+            16912
+          ],
+          [
+            "legacy/v2+strict",
+            "q",
+            37.748,
+            46.8,
+            17948,
+            17948
+          ],
+          [
+            "legacy/v2+strict",
+            "m40",
+            58.318,
+            102.11,
+            17948,
+            17948
+          ],
+          [
+            "legacy/v2+strict",
+            "m50",
+            172.33,
+            361.856,
+            28828,
+            28828
+          ],
+          [
+            "rank/cover",
+            "p",
+            213.222,
+            448.672,
+            438332,
+            28828
+          ],
+          [
+            "rank/cover",
+            "q",
+            214.157,
+            450.571,
+            438332,
+            28828
+          ],
+          [
+            "rank/cover",
+            "m40",
+            214.927,
+            452.159,
+            438332,
+            28828
+          ],
+          [
+            "rank/cover",
+            "m50",
+            217.483,
+            458.132,
+            438332,
+            28828
+          ],
+          [
+            "rank/cover",
+            "m61",
+            285.961,
+            662.535,
+            438332,
+            28828
+          ],
+          [
+            "rank/cover",
+            "m67",
+            611.797,
+            1621.782,
+            438332,
+            28828
+          ],
+          [
+            "rank/cover",
+            "m68",
+            793.341,
+            1826.36,
+            438332,
+            28828
+          ]
+        ]
+      },
+      {
+        "last": "m66",
+        "completed": 51,
+        "cpu_s": 1623.262,
+        "elapsed_s": 2079.972,
+        "self_peak_KiB": 433528,
+        "child_peak_KiB": 0,
+        "measured_log": {
+          "bytes": 2036,
+          "sha256": "cf766c461016254596903b1e22144e5898b448057c402a66365d91a6eee8acda"
+        },
+        "columns": [
+          "method",
+          "tag",
+          "cumulative_cpu_s",
+          "cumulative_wall_s",
+          "maxrss_KiB",
+          "child_maxrss_KiB"
+        ],
+        "checkpoints": [
+          [
+            "rank/cover",
+            "m69",
+            534.431,
+            598.249,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "f64",
+            538.971,
+            603.726,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "f65",
+            545.205,
+            618.845,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "f66",
+            552.876,
+            638.521,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "f67",
+            563.93,
+            666.091,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "f68",
+            572.732,
+            692.558,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "f69",
+            584.019,
+            726.849,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m20",
+            584.793,
+            729.169,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m21",
+            585.54,
+            731.41,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m22",
+            586.393,
+            733.987,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m23",
+            587.385,
+            737.204,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m24",
+            588.182,
+            739.638,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m25",
+            589.212,
+            742.751,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m26",
+            590.061,
+            745.346,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m27",
+            590.769,
+            747.489,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m28",
+            591.586,
+            750.004,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m29",
+            592.358,
+            752.322,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m30",
+            593.068,
+            754.453,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m31",
+            593.74,
+            756.473,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m32",
+            594.507,
+            758.773,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m33",
+            595.531,
+            761.85,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m34",
+            596.5,
+            764.75,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m35",
+            597.202,
+            766.861,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m36",
+            598.156,
+            769.735,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m37",
+            598.915,
+            772.015,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m38",
+            599.856,
+            774.91,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m39",
+            601.347,
+            779.391,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m41",
+            602.26,
+            782.131,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m42",
+            603.352,
+            785.411,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m43",
+            604.295,
+            788.288,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m44",
+            605.875,
+            793.2,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m45",
+            607.531,
+            798.257,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m46",
+            610.137,
+            806.186,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m47",
+            614.091,
+            818.497,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m48",
+            615.484,
+            822.757,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m49",
+            618.079,
+            830.787,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m51",
+            621.578,
+            841.451,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m52",
+            626.088,
+            855.171,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m53",
+            630.691,
+            869.107,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m54",
+            635.861,
+            884.709,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m55",
+            642.725,
+            905.37,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m56",
+            659.98,
+            957.724,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m57",
+            671.658,
+            993.083,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m58",
+            696.148,
+            1050.085,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m59",
+            722.021,
+            1102.022,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m60",
+            775.043,
+            1206.791,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m62",
+            847.669,
+            1285.066,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m63",
+            927.554,
+            1365.747,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m64",
+            1073.468,
+            1516.912,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m65",
+            1343.661,
+            1798.63,
+            433528,
+            0
+          ],
+          [
+            "rank/cover",
+            "m66",
+            1623.262,
+            2079.972,
+            433528,
+            0
+          ]
+        ]
+      }
+    ],
+    "dense_recheck": {
+      "self_peak_KiB": 34812,
+      "cpu_s": 249.943,
+      "elapsed_s": 703.442,
+      "rc": 0
+    },
+    "lower": {
+      "width": 16384,
+      "max_budget": 144,
+      "uncompressed": "proof-files.jsonl includes headers, lower.jsonl hashes omit headers",
+      "rows": 66,
+      "unique_targets": 58,
+      "methods": {
+        "committed/v2+strict": 4,
+        "legacy/v2+strict": 4,
+        "rank/cover": 58
+      },
+      "total_records_across_proofs": 1274378,
+      "raised_rejected": 66,
+      "seed_sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2",
+      "proof_folder_bytes_this_run": 39182284,
+      "first_segment_last_target": "m68",
+      "continued_from": "m69",
+      "checkpoint_prefix_sha256": "335471315dbad46313fda9ba19dbef44a7cf2acbcb83f7ed8994fe12c445f337"
+    },
+    "sparse_overlap": {
+      "N": 400000000,
+      "cost_sha256": "939a78d3ddf819c042cbbb386b7f46f1dd4177639947d5708e9f41e42ef7bc6f",
+      "exact": 324,
+      "keys": 324,
+      "roots": 326
+    },
+    "sparse_overlap_json": {
+      "bytes": 132,
+      "sha256": "5fff2048f48fe7052b216cf46612d40b7e8e88a1668cd2eae7e9f04baaa994af"
+    },
+    "timed_test_runs": [
+      {
+        "self_peak_KiB": 47400,
+        "cpu_s": 115.066,
+        "elapsed_s": 348.278,
+        "rc": 0,
+        "summary": "245 passed, 1 warning in 335.28s (0:05:35)"
+      },
+      {
+        "self_peak_KiB": 48256,
+        "cpu_s": 90.586,
+        "elapsed_s": 92.719,
+        "rc": 0,
+        "summary": "249 passed, 1 warning in 90.50s (0:01:30)"
+      }
+    ]
+  },
+  "environment": {
+    "system": "Debian GNU/Linux 13 x86_64",
+    "processor": "Intel Xeon Platinum 8370C @ 2.80GHz",
+    "python": "3.12.16",
+    "gcc": "14.2.0",
+    "c_flags": "-O3 -std=gnu11",
+    "sqlite": "3.55.0",
+    "pytest": "9.2.0"
+  },
+  "budget": {
+    "cpu_limit_s": 5400,
+    "cores": 1,
+    "ram_limit_MiB": 2048,
+    "per_process_AS_limit_KiB": 1950000,
+    "measurement": "Resource usage per process including finished children. Wall times overlap on the same core. RSS values in KiB are high-water marks, not simultaneous sums.",
+    "timed_subtotal_cpu_s": 3587.422,
+    "excluded_from_subtotal": [
+      "early test runs",
+      "aborted partial target before resumption",
+      "auxiliary validations, exports, hashing, probes and packaging"
+    ]
+  }
+}

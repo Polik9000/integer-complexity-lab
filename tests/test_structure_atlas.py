@@ -189,6 +189,7 @@ def test_wide():
     with pytest.raises(ValueError):
         single(c, flags, 10)
 
+
 def test_boundary_of_missing_roots(database):
     db, path, c = database
     # Keep a valid literal and no dangling key. The missing roots alone must fail.
@@ -206,3 +207,74 @@ def test_control_sieve():
         trial = [n for n in range(2, end+1) if all(n % d for d in range(2, n))]
         for step in (1, 17, 1000):
             assert list(primes_to(end, step)) == trial
+
+
+def test_pinned_archive():
+    from archive import read, check_lower
+    history = read(HERE/"history.jsonl")
+    rows = read(HERE/"lower.jsonl")
+    assert len(check_lower(rows, history)) == 58
+    with pytest.raises(ValueError, match="missing proof"):
+        check_lower(rows[:-1], history)
+    with pytest.raises(ValueError, match="conflict"):
+        check_lower(rows + rows[:1], history)
+    forged = [{**r, "gt": 144} if r["tag"] == "m69" else r for r in rows]
+    with pytest.raises(ValueError):
+        check_lower(forged, history)
+    weak = [{**r, "min_nonunit": 140} if r["tag"] == "m67" else r for r in rows]
+    with pytest.raises(ValueError):
+        check_lower(weak, history)
+
+
+def test_mixed_database(tmp_path):
+    from archive import load_checked, mersenne
+    from sparse import compare
+    data = load_checked()
+    c = bytes(complexity_table(100))
+    path = tmp_path / "cost.bin"
+    path.write_bytes(c)
+    assert compare(data, c)["keys"] > 0
+    with sqlite3.connect(":memory:") as db:
+        atlas.populate(db, path, c, data)
+        atlas.check_data(db, path, c, data)
+        assert atlas.query(db, 10)["number"]["root_scope"] == "ALL"
+        special = atlas.query(db, mersenne(67))["number"]
+        assert special["plus_one_required"] == 1 and special["c_prev"] == 139
+        assert special["category"] == "add-only"
+        for k, price in [(68, 141), (69, 144)]:
+            row = atlas.query(db, mersenne(k))["number"]
+            assert row["c_exact"] == price and row["category"] is None
+            assert row["root_scope"] == "PARTIAL" and row["add_count"] is None
+        bound = atlas.query(db, mersenne(128))
+        row = bound["number"]
+        assert row["root_scope"] == "UNKNOWN" and row["upper_bound"] == 261
+        assert row["c_exact"] is row["c_prev"] is row["triple_gap"] is row["defect"] is None
+        assert row["primality"] == "unknown" and not bound["roots"]
+        assert bound["expression"].count("1") == 261
+        assert atlas.query(db, 193707721)["number"]["primality"] == "prime"
+    db.close()
+
+
+def test_release_index():
+    from release import verify
+    verify([])
+
+
+def test_fermat_masks_and_historical_range():
+    from math import prod
+    from archive import load_checked, mersenne
+    data = load_checked()
+    for mask in range(1, 70):
+        factors = [2**(1 << i)+1 for i in range(7) if mask & (1 << i)]
+        row = data[prod(factors)]
+        assert row["exact"] and row["cost"] == 2*mask + mask.bit_count()
+    matches = []
+    for k in range(20, 70):
+        row = data[mersenne(k)]
+        assert row["exact"]
+        ub = 2*k+k.bit_length()+k.bit_count()-4
+        assert row["cost"] <= ub
+        if row["cost"] == ub:
+            matches.append(k)
+    assert matches == [32, 33, 34, 64, 65, 66, 67, 68, 69]
+    assert sum(not row["exact"] for row in data.values()) == 67

@@ -172,3 +172,30 @@ V CSV označuje prázdné pole SQL NULL, `roots` je JSON pole pětic
   Pro každý prvočíselný dělitel $r$ čísla $p$ tím má $a$ modulo $r$ řád
   $p-1$, takže $p-1\le r-1$ a $r=p$. Bez svědka se běh zastaví. Rozklady
   nad zvolenou hranicí se nevyžadují. Výsledný součin se ověřuje přesně.
+
+## Přenosné výřezy a čtení důkazů
+
+- `sample.csv` je výřez z `p1`. Sousedé se hledají v celé původní databázi.
+  Sloupce cen se načítají jako celá čísla s přípustnou hodnotou NULL.
+  V CSV prázdný řetězec u těchto sloupců znamená NULL.
+- `sparse.csv` obsahuje jeden řádek na hodnotu archivu nad 1 v numerickém pořadí,
+  včetně případů překrytých později hustou vrstvou. `known_roots` je počet
+  **uložených** dokladů různých kořenů. Nula v rozsahu `UNKNOWN` neříká nic
+  o skutečném počtu. `basis` odkazuje na jeden doklad ceny, připojené kořeny
+  jsou sjednocením přes všechna optimální svědectví v dané verzi.
+  `witnesses.jsonl:i` znamená řádek od jedné, `lower.jsonl#t` všechny protokoly
+  s `tag=t`. U odvozených masek se výraz znovu sestaví funkcí `fermat` a ověří
+  v celém součinu pro $M_{64}$. Pro zobrazení konkrétních párů použij
+  `atlas.py query` nad databází s připojeným archivem.
+- `wide-sample.jsonl` udává `scope_on_demand` pro vypsanou hodnotu,
+  `cost_sha256` pro celou vstupní tabulku a stejné pětice kořenů jako CSV.
+- `proof-files.jsonl` uvádí soubory v pořadí `lower.jsonl`, vždy originál a
+  zvýšený nárok. `raw_bytes` a `raw_sha256` zahrnují celou rozbalenou
+  hlavičku, tělo i koncový LF. Čtyři původní `k*.jsonl.gz` jsou verzované
+  v `lean-cert/data/certs`, ostatní soubory vznikají v pracovním adresáři.
+- `MANIFEST.json` má samostatné skupiny `files`, `runs` a `verification`.
+  Uvádí i hlavní verze programů, časování, počty a rozpočtové výluky.
+  Obsah samotného manifestu se váže k revizi Git. Odkazy v `files`
+  jsou relativní k adresáři manifestu. Jiné schéma vyžaduje novou verzi.
+  `run.json` obsahuje parametry a kontrolní součty konkrétního sestavení.
+  Výstup generovaný z nových zdrojů nemá automaticky status tohoto vydání.

@@ -42,3 +42,22 @@ extraction that garbled some formulas · ○ not read yet (cited by others).
 | Board-M61 | GitHub `math-market/integer-complexity-m61` ("Problem Market" board), main @ `394bec0`, created 2026-08-07. Apache-2.0. | ✅ (cloned 2026-11-25) | Task: an expression for 2^61−1 with < 150 ones. Baseline 150 (Horner, base 32767). "Floor 116" = ⌈3 log₃ N⌉. |
 | Board-M61-PR4 | Same repo, pull request #4 by GitHub user `Prev56`, commit `0995202` (2026-10-02), CI re-trigger `6b79a63` (2026-11-01). | ✅ expression re-verified | **Open, not merged** as of 2026-11-25. Gives a 127-ones expression and no method. We couldn't see CI results or review comments (no API access to that repo). |
 | Cody-42834 | MathWorks Cody Problem 42834, "Integer complexity (Large numbers)", by Peng Liu. | ◐ | Unrelated scoring-by-runtime challenge. The test cases load through JavaScript and we couldn't read them. No link to 2^61−1 found. |
+
+## 2026-12-20 · EXP-0010 source checks
+
+See [Atlas A sources and access limits](research/structure-atlas/A-data/SOURCES.md)
+for exact links and the separation between published statements and finite replay.
+
+- Iraids2012, Table 3, `Corollary 2` and Observation 2 checked at the source.
+  All 39 reported excesses compared. The zero-index misprint matters.
+- AltmanZelinsky2012, Theorem 1.6 and Definition 2.3, and Altman2018,
+  Theorem 1.6 checked at the cited locations. The finite comparisons use integer tests.
+- [OEIS A005245](https://oeis.org/A005245) and Hasler's b-file, 1,318 consecutive
+  entries read and compared. The UL-IMCS wiki advertises interactive data to
+  $10^{12}$. No corresponding bulk dataset was obtained.
+- Bibliographic correction to Wang2012 above. The author is **Venecia Wang**.
+  See [OEIS references](https://oeis.org/A005245/internal) and
+  [bibliography item 629](https://ftp.math.utah.edu/pub/tex/bib/jnumbertheory2010.pdf#page=140),
+  J. Number Theory 133(2), 391–397 (2013), [DOI](https://doi.org/10.1016/j.jnt.2012.08.003).
+  Metadata checked, article text unavailable here. The minimum over primes
+  in the atlas was checked independently by sieve.

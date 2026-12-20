@@ -1,0 +1,17 @@
+{
+  "sources": {
+    "selfridge": "research/proof-exact-search.md, Lemmas 1-2 and RESULTS R-0008",
+    "altman": "https://arxiv.org/abs/1606.03635 (abstract)",
+    "iraids": "https://arxiv.org/abs/1203.6462 (Cor. 2, Table 3, Observation 2)",
+    "oeis": "https://oeis.org/A005245/b005245.txt (M. F. Hasler, external comparison only)",
+    "ul": "https://expmath.lumii.lv/wiki/index.php/Integer_Complexity (interactive, no import)",
+    "h3": "hypotheses/H-0003-iraids-observation2-all-j.md"
+  },
+  "families": [
+    ["lower","n >= 1: n^3 <= 3^C(n)","FORMALLY VERIFIED","selfridge"],
+    ["threes","j >= 1: C(3^j) = 3j","PROVEN","selfridge"],
+    ["smooth","0 <= a <= 48, b >= 0, a+b > 0: C(2^a 3^b) = 2a+3b","LITERATURE","altman"],
+    ["binary","k >= 2: C(2^k-1) <= 2k + floor(log2 k) + popcount(k) - 3","LITERATURE","iraids"],
+    ["fermat_masks","j >= 1: C(2^(2^j)-1) = 2^(j+1)+j-2","CONJECTURE","h3"]
+  ]
+}

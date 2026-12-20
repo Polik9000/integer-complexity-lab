@@ -188,3 +188,21 @@ def test_wide():
     flags[10] = 3
     with pytest.raises(ValueError):
         single(c, flags, 10)
+
+def test_boundary_of_missing_roots(database):
+    db, path, c = database
+    # Keep a valid literal and no dangling key. The missing roots alone must fail.
+    text = atlas.render(db, 11)
+    db.execute("UPDATE expressions SET kind='upper',op=NULL,a=NULL,b=NULL,literal=? WHERE n='11'",
+               (text,))
+    db.execute("DELETE FROM root_splits WHERE n='11'")
+    with pytest.raises(ValueError, match="root coverage"):
+        atlas.check_data(db, path, c, {})
+
+
+def test_control_sieve():
+    from controls import primes_to
+    for end in (1, 2, 4, 9, 29, 49, 997):
+        trial = [n for n in range(2, end+1) if all(n % d for d in range(2, n))]
+        for step in (1, 17, 1000):
+            assert list(primes_to(end, step)) == trial

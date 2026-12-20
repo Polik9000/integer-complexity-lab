@@ -181,9 +181,14 @@ def check_data(db, cpath, c, archive):
                 roots.append((op, a, b, x, y))
             next_key, group = next(groups, (None, None))
         require(len(set(roots)) == len(roots), ("duplicate", n))
+        require(bool(roots) == (exact is not None and n != 1), ("root coverage", n))
         require(rep == (key, *representative(n, u, roots, archive)), ("representative", n))
         if n <= end:
             require(len(roots) == total[n], ("missing root", n))
+            if n in archive:
+                r = archive[n]
+                require(exact <= r["cost"] and set(r["roots"]) <= set(roots),
+                        ("archive disagrees with DP", n))
             if n in pilot:
                 require(pilot[n] == (exact, sorted(r[:3] for r in roots)), ("reference", n))
             pairs = [] if feat[1] == "1" else [tuple(map(int, item.split("^")))

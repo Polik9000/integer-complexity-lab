@@ -6,14 +6,15 @@ are optional.
 
 ## Getting the code at a fixed revision
 
-The manuscript is on an unmerged pull request (#20). The revision whose code the numbers below
-refer to is recorded in [../README.md](../README.md) ("Revision").
+The manuscript is on an unmerged pull request (#20). The frozen revision is given in
+[../README.md](../README.md) ("Revision") and in the PR description.
 
 ```bash
 git clone https://github.com/Polik9000/integer-complexity-lab
 cd integer-complexity-lab
 git fetch origin refs/pull/20/head
-git checkout <recorded revision>
+git checkout --detach FETCH_HEAD
+git rev-parse HEAD        # compare with the frozen revision
 ```
 
 ## What to run (from the repository root)
@@ -41,7 +42,7 @@ cd papers/mersenne-binary-weight/manuscript && latexmk -pdf main.tex
    2656000, 6314490, 15417602, 26097171 for $p=2,3,5,7$.
 3. Rejects 4 tampered copies; checks the constants of §5 (flush cost 37, Chebyshev bound
    40108020401/10^20, mean bound −299839550150542962357/10^20 < −2, supply,
-   $1/(6(b+1))=1/600066<10^{-6}$, $\tau=c-10^{-6}>0$, the corollary thresholds).
+   $1/(6(b+1))=1/600066>10^{-6}$, $\tau=c-10^{-6}>0$, the corollary thresholds).
 4. Recomputes the worked example of the proof ($s=1590$, $p=2$: drift $-538/10^6$).
 
 Reference run (20 Dec 2026, Linux x86-64 container, CPython 3.13.18, 7.9 s): all 20,160 states

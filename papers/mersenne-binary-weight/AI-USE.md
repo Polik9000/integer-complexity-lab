@@ -1,7 +1,7 @@
 # Record of AI use for this manuscript
 
 Kept so that any submission can state, honestly and in detail, how the result was obtained.
-Journals differ in what they allow (see [JOURNALS.md](JOURNALS.md)). Revision 2, 20 Dec 2026.
+Journals differ in what they allow (see [JOURNALS.md](JOURNALS.md)). Revision 3, 20 Dec 2026.
 
 Only what is documented is stated here. Where the source of a statement is the project lead's
 account rather than a file in the repository, this is said.
@@ -20,11 +20,13 @@ account rather than a file in the repository, this is said.
 | H (PR #20, rev. 1, 19 Dec) | Claude Opus 5.5 in Claude Code (session link in commit trailers) | this manuscript, second verifier `code/verify_drift.py`, `code/trees.py`, integration of the checker fix, Czech guide, dossier | writing + program + check |
 | Internal review of rev. 1 | ChatGPT (lead's account; file not in the repository) | list of corrections | check |
 | H rev. 2 (20 Dec) | Claude Opus 5.5 in Claude Code | this revision; see [REVIEW-RESPONSE.md](REVIEW-RESPONSE.md) | writing + program + check |
+| Internal review of rev. 2 | ChatGPT (lead's account; file not in the repository) | follow-up list of corrections | check |
+| H rev. 3 (20 Dec) | Claude Opus 5.5 in Claude Code | this revision; see REVIEW-RESPONSE.md §7 | writing + program + check |
 | Human mathematical review | **not done** | – | – |
 
-Exact model versions for the ChatGPT conversations are not recorded in the repository. The
-project lead chose the research question, relayed prompts between stages and decided what to
-keep; no human has checked the proofs.
+Exact model versions for the ChatGPT conversations are not recorded in the repository. According
+to the project lead, they chose the research question, relayed prompts between stages and decided
+what to keep; Git does not record these steps. No human has checked the proofs.
 
 Which parts were checked by whom:
 
@@ -38,7 +40,7 @@ Which parts were checked by whom:
 - Correctness in the sense of a human referee. AI checks may share blind spots.
 - Novelty. A literature search is not a priority check (status `UNVERIFIED`).
 - Bibliographic accuracy beyond the entries checked against publisher or Crossref records in
-  revision 2 (see REVIEW-RESPONSE.md, item B).
+  revisions 2 and 3 (see REVIEW-RESPONSE.md, section 3 "Literatura a originalita").
 
 ## Draft disclosure for a journal (adapt to its policy; not to be used as is)
 

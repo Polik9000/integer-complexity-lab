@@ -1,6 +1,8 @@
 """Run the manuscript's reproduction package (papers/mersenne-binary-weight/code)."""
 
 import runpy
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -24,11 +26,22 @@ class Package(unittest.TestCase):
                          {2: 2656000, 3: 6314490, 5: 15417602, 7: 26097171})
         self.assertEqual(report["states_with_exactly_1_2_3_4_admissible_primes"],
                          [15290, 4639, 231, 0])
+        self.assertEqual(report["smallest_admissible_prime_counts"],
+                         {2: 15841, 3: 2659, 5: 1217, 7: 443})
+        self.assertEqual(report["smallest_slack_below_margin"], ["38", 1590, 2])
+        self.assertEqual(report["min_max"], [-2790721, 4668900])
         ex = mod["example"](v)
         self.assertEqual((ex["v(s)"], ex["successors"], ex["v(successors)"]),
                          (-229948, [795, 10875], [-86734, 281762]))
         self.assertEqual(ex["drift_times_S"], "-538")
         mod["budget"]()
+
+    def test_trees_under_optimisation(self):
+        # Run trees.py as a separate process with -O: asserts would be stripped,
+        # explicit checks must still run and print the same count.
+        out = subprocess.run([sys.executable, "-I", "-O", str(CODE / "trees.py")],
+                             capture_output=True, text=True, check=True).stdout
+        self.assertIn("PASS: 197956 checks (195120 remainder-transfer comparisons)", out)
 
     def test_trees_checks_are_not_asserts(self):
         mod = runpy.run_path(str(CODE / "trees.py"))

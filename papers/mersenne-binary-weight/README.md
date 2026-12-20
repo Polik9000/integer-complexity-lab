@@ -1,16 +1,17 @@
 # Manuscript H · Integer complexity of Mersenne numbers with exponents of prescribed binary weight
 
-**Draft, revision 2 (20 Dec 2026). Not peer reviewed, not submitted, not published. Novelty
+**Draft, revision 3 (20 Dec 2026). Not peer reviewed, not submitted, not published. Novelty
 `UNVERIFIED`.** Written with substantial AI assistance ([AI-USE.md](AI-USE.md)).
 
 ## Revision
 
 * Revision 1: commit `84f51d136e502f2efa60099ff1bc3a503fc63273` (19 Dec 2026).
-* Revision 2: answers the internal review of revision 1; see [REVIEW-RESPONSE.md](REVIEW-RESPONSE.md).
-  Code and manuscript of revision 2 first appear in commit
-  `62b6dd778803c4d7975b61169640532ac2317a4f`; the following documentation commit does not change
-  `code/` or any mathematical statement (it adjusts wording, the bibliography and the
-  documents). The final head of PR #20 is given in the PR description.
+* Revision 2: commit `0f276e0eabd538b04821437118bcf3e26bb43d51`; answers the internal review of
+  revision 1.
+* Revision 3 (frozen revision for review): see the line below and the PR description; answers the
+  follow-up internal review of revision 2. Both reviews are answered point by point in
+  [REVIEW-RESPONSE.md](REVIEW-RESPONSE.md).
+* Frozen revision: given in the PR description.
 
 | File | What |
 |---|---|

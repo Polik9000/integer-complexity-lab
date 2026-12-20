@@ -1,6 +1,7 @@
 % Integer Complexity of Mersenne Numbers with Exponents of Prescribed Binary Weight
-% DRAFT prepared with AI assistance (see Section 1.7 "Methodology and use of AI").
+% DRAFT prepared with AI assistance (see Section 1.6 "Methodology and use of AI").
 % Not peer reviewed, not submitted, not published. Novelty status: UNVERIFIED.
+% Revision 3 (20 Dec 2026): incorporates the follow-up internal review of 0f276e0.
 % Revision 2 (20 Dec 2026): incorporates the internal review "Oponentura PR #20" of 84f51d1;
 % see ../REVIEW-RESPONSE.md.
 \documentclass[11pt,a4paper]{amsart}
@@ -36,7 +37,7 @@
 
 \title[Mersenne numbers with exponents of prescribed binary weight]{\texorpdfstring{Integer complexity of Mersenne numbers\\with exponents of prescribed binary weight}{Integer complexity of Mersenne numbers with exponents of prescribed binary weight}}
 \author{[Author(s) to be decided by the project lead]}
-\date{Draft, revision 2 of 20 December 2026. Not peer reviewed.}
+\date{Draft, revision 3 of 20 December 2026. Not peer reviewed.}
 
 \begin{document}
 
@@ -82,9 +83,11 @@ it is sequence A005245 of the OEIS. It satisfies $\cx(1)=1$ and, for $N\ge2$,
 \]
 an empty minimum being $+\infty$. Moreover $\cx(N)\ge3\log_3 N$ for all $N\ge1$, a bound
 attributed to Selfridge (see~\cite{Guy1986} and~\cite{AltmanZelinsky2012}). Upper bounds
-of the form $\cx(N)\le\alpha\ln N$, valid for all $N>1$ or for a set of $N$ of density one,
-have been obtained with mixed-radix and residue-dependent
-constructions~\cite{Steinerberger2014,Shriver2015,Cordwell2019,Amano2022,Zelinsky2022,KonyaginOganesyan2026};
+of the form $\cx(N)\le\alpha\ln N$ for all $N>1$ have been obtained with mixed-radix
+constructions~\cite{Zelinsky2022,KonyaginOganesyan2026}; Steinerberger~\cite{Steinerberger2014}
+introduced residue-dependent algorithms, and bounds of this form on sets of $N$ of
+logarithmic density one were proved by Shriver~\cite{Shriver2015} and
+Amano~\cite[Thm.~9]{Amano2022}; see Section~\ref{sec:prior} for details;
 exact values are computed by the algorithms of~\cite{AriasDeReyna2014,Cordwell2019,He2024}.
 
 \subsection{Mersenne numbers}
@@ -171,17 +174,21 @@ we give an elementary self-contained proof.
 
 What we believe is new, subject to expert confirmation, is
 (i)~a residue-dependent division rule for the \emph{exponent} $k$, with step costs coming from
-trees for $M_k$ (not for $k$), together with a potential function certifying that each step
-costs at most $c\log_2p-\tfrac1{2000}$ for the prime $p$ divided by, once the change of potential
-is taken into account (Lemma~\ref{lem:cert});
+trees for $M_k$ (not for $k$), together with a potential function certifying that, in every state, the conditional expected
+cost of the next step, including the increment of the potential, is at most
+$c\log_2p-\tfrac1{2000}$ for the prime $p$ divided by (Lemma~\ref{lem:cert}; a single
+transition may cost more);
 (ii)~the proof that such an adaptive rule yields one \emph{fixed} mixed-radix block $D$ whose
 optimal digit costs have mean below $c\log_2D$ (Proposition~\ref{prop:block}); we prove this
 for the specific rule at hand and do not formulate a general transfer theorem; and
-(iii)~the resulting statement that the Balodis bound is exponentially rare on the layers
-above (Theorem~\ref{thm:main} and its corollaries). Any earlier realisable digit cost
+(iii)~the resulting statement that \emph{equality} in the Balodis bound (the bound itself
+holds for every $k\ge2$) is attained only on an exponentially small proportion of each layer
+with $\max(\eta,\tfrac{41}{125})\le h/n\le1-\eta$ (Theorem~\ref{thm:main} and its
+corollaries). Any earlier realisable digit cost
 $w$ with $A(Dq+u)\le A(q)+w(u)$ for a fixed $D$ with an odd prime factor and mean below
 $\tfrac43\log_2D$ would, together with Proposition~\ref{prop:digits}, already give the
-qualitative statement on $\Sl(3r,r)$. A search of the literature listed in
+qualitative statement on $\Sl(3r,r)$, though not by itself the quantitative statement with
+$166/125$. A search of the literature listed in
 Section~\ref{sec:prior} found no earlier statement of (ii) or (iii) and no such block; this
 is not a proof of priority.
 
@@ -207,8 +214,8 @@ checker; E synthesised A and D2 at $1.3289$ and kept D1 separate as unaudited; F
 at $166/125$, both for the original cycle argument and for A's quota argument; G searched the
 literature. The present manuscript, the second verification program
 (\texttt{verify\_drift.py}), the tree checks and the integration of the checker correction were
-prepared with Claude Opus 5.5 in Claude Code; this revision incorporates an internal review of
-the first draft made with ChatGPT. Exact model versions for the earlier conversations are not
+prepared with Claude Opus 5.5 in Claude Code; this revision incorporates two internal reviews
+made with ChatGPT, of the first and of the second draft. Exact model versions for the earlier conversations are not
 recorded in the repository. No external human mathematical review is documented for this
 revision. Before any submission the human author(s) must check every proof, reference and
 computation and take responsibility for them.
@@ -388,6 +395,8 @@ separately written implementations, digests and tampered controls.
 For instance, for $s=1590$ and $p=2$: $v(1590)=-229948$, the successors $795$ and $10875$
 have $v=-86734$ and $281762$, and the left-hand side of~\eqref{eq:drift} equals
 $\bigl(10^6-1\,328\,000\log_2 2+(-86734+281762)/2+229948\bigr)/10^6=-538/10^6\le-500/10^6$.
+The bound concerns the mean over the successors: the two transitions separately give
+$-0.184786$ and $+0.183710$.
 
 \begin{remark}
 The vector $v$ was found by $30$ rounds of a rounded value iteration (Appendix~\ref{app:comp}).
@@ -528,11 +537,13 @@ $\tau=c-10^{-6}>0$. \qed
 
 \begin{remark}\label{rem:routes}
 The same conclusion can be reached without cycles (route~A). Run the chain of
-Lemma~\ref{lem:telescope} for $t$ steps; since $2^{15}>m$, fifteen choices $J=0$ lead to state
-$0$, so every row of $Q^{15}$ has mass at least $\xi=7^{-15}$ at $0$, which gives a unique
+Lemma~\ref{lem:telescope} for $t$ steps, and let $Q$ be its transition matrix on
+$\{0,\dots,m-1\}$ (from $s$ to $y_j(s,d(s))$ with probability $1/d(s)$). Since $2^{15}>m$,
+fifteen choices $J=0$ lead to state $0$, so every row of $Q^{15}$ has mass at least $\xi=7^{-15}$ at $0$, which gives a unique
 stationary law $\pi$, geometric mixing and, for $\pi_p=\pi\{s:d(s)=p\}$ and the number $N_p$
 of divisions by $p$, the bound $\Ex(N_p-t\pi_p)^2\le t(1+30/\xi)$. With
-$u=10^9(1+30/\xi)$, $t=u^3$ and quotas $\lceil t\pi_p+u^2\rceil$ fixed in advance, one pays
+$u=10^9(1+30/\xi)$, $t=u^3$, quotas $\lceil t\pi_p+u^2\rceil$ fixed in advance and
+$D=m\prod_pp^{\lceil t\pi_p+u^2\rceil}$, one pays
 for the rare quota overflows as above. This route was used first, with weaker certificates
 giving the constants $1.329$ and $1.3289$; with Lemma~\ref{lem:cert} it gives $166/125$ (the
 precise version is in audit~F, \S3, in the repository). Both routes use the \emph{same} finite
@@ -657,13 +668,14 @@ theorem~\cite[Defs.~1.9--1.10, Thm.~1.11, (1.6)]{Shmerkin2019}: tilt the digit l
 by $\e^{\pm a(w-\overline w)}$, consider the projections $X-sY$ of the product of a Bernoulli
 measure in base $2$ and the tilted measure in base $D$, check the separation condition of
 \cite[Def.~1.10]{Shmerkin2019} for almost every parameter, use that the conclusion is uniform
-in the parameter, and handle $\varrho$ by compactness. This derivation is not written out in a
-published source; the project's literature review (stage~G, \texttt{SOURCES.md} \S3) records
+in the parameter, and handle $\varrho$ by compactness. We did not find this derivation
+written out in the sources we checked (Section~\ref{sec:prior}); the project's literature review (stage~G, \texttt{SOURCES.md} \S3) records
 it step by step. Glasscock, Moreira and Richter~\cite[Thms.~2.15--2.16]{GMR2024} prove uniform
 projection estimates for uniformly weighted allowed digits, which does not cover tilted weights.
 Hochman's proof of Host's theorem~\cite{Hochman2022} uses conditional Fourier coefficients in a
 similar way. Under the product law $\mu_\varrho$ (not at exact weight), a qualitative version
-(probability tending to $1$, no rate) follows from the discrepancy estimates of de la Bret\`eche,
+(the probability of the good event tends to $1$, that of the exceptions to $0$, with no rate)
+follows from the discrepancy estimates of de la Bret\`eche,
 Stoll and Tenenbaum~\cite[\S2.1, (2.5), (2.8)]{BSTenenbaum2019}; passing to exact weight needs
 an additional argument, since an $o(1)$ bound cannot simply be divided by the probability
 $\asymp n^{-1/2}$ of the weight condition. We do not claim novelty for
@@ -687,7 +699,8 @@ for $R_p$.
 \emph{Fixed bases and orderings.} Building $bN+r$ from $N$ with a residue-dependent cost, and
 minimising over the order of prime factors of a fixed base, is used for $\cx(N)$
 in~\cite[Props.~8, 9, 12]{AriasDeReyna2014}, \cite[(7)--(9)]{Cordwell2019} and
-\cite[Thms.~3--4]{Amano2022}. Those costs are costs of trees for the integer, not for $M_k$;
+\cite[Thms.~3--4]{Amano2022} (Amano's Theorem~3 concerns a bounded auxiliary function $f$,
+his Theorem~4 integer complexity itself). Those costs are costs of trees for the integer, not for $M_k$;
 the change of cost for the exponent has to be justified separately, as in
 Lemmas~\ref{lem:step}--\ref{lem:block}. Re-pricing for the exponent the two bases with published
 digit sums in~\cite[proofs of Thms.~3 and~4]{Amano2022} (fixed part $a+2b+3c$ instead of
@@ -703,7 +716,7 @@ Our Lemma~\ref{lem:cert} is of this type, but for the exponent of a Mersenne num
 in addition is Proposition~\ref{prop:block}. A density-one statement over all exponents says
 nothing about a prescribed sequence of layers: layers with $h/n$ bounded away from $\tfrac12$,
 such as $h/n=\tfrac13$, are exponentially thin, and even the largest layer has relative size
-$\binom{n-1}{n/2-1}/2^{n-1}\sim\sqrt{2/(\pi n)}\to0$. Moreover the digits of $k$ in a base $D$
+$\binom{n-1}{\lfloor(n-1)/2\rfloor}/2^{n-1}\sim\sqrt{2/(\pi n)}\to0$ (for example $6/16$ for $n=5$). Moreover the digits of $k$ in a base $D$
 need not be uniform on $\Sl(n,h)$; for even $D$ the lowest digit is odd with probability
 $(h-1)/(n-1)$.
 
@@ -717,8 +730,8 @@ even moduli nor $D^j$ with $j$ of order $n$.
 $\cx(N)\le\frac{41}{\ln55296}\ln N$ for $N>1$, and Konyagin and
 Oganesyan~\cite{KonyaginOganesyan2026} give bounds with leading coefficient about $3.236$
 on $\ln N$. For $N=M_k$ the coefficient of $k$ is $\frac{41\ln2}{\ln55296}>2$, respectively
-about $3.236\ln2>2$, so after subtracting $2k$ a positive linear term remains and these bounds
-say nothing about $A(k)$.
+about $3.236\ln2>2$, so after subtracting $2k$ these bounds still leave an upper bound of order $k$
+for $A(k)$, whereas the Balodis bound is of order $\log k$; they say nothing about $A(k)$.
 
 We have not searched MathSciNet or zbMATH systematically, and the novelty of
 Proposition~\ref{prop:block} and Theorem~\ref{thm:main} has not been confirmed by experts.
@@ -743,8 +756,9 @@ Lemma~\ref{lem:cert}. They differ in the choice rule they report: one takes the 
 admissible prime; the other (audit~F) minimises a rounded, more conservative score and breaks
 ties by the smaller prime, and also checks that stronger rounded condition. Both choices satisfy
 the exact inequality; the proof only needs one admissible prime per state, and the two rules
-give different functions $d$ and hence possibly a different base $D$. Both programs check
-every numerical constant of Section~\ref{sec:block} with exact rationals. Tampered vectors are
+give different functions $d$ and hence possibly a different base $D$. Both programs check the
+numerical constants of the cycle argument of Section~\ref{sec:block} with exact rationals;
+the quota constants of Remark~\ref{rem:routes} are checked only by the program of audit~F. Tampered vectors are
 rejected: the zero vector fails at state $1$; raising one entry so that the span reaches
 $8\cdot10^6$ fails the span test; lowering $v(20000)$ by $10^6$ fails~\eqref{eq:drift} at state
 $20000$. A third program builds the trees of Lemmas~\ref{lem:step}--\ref{lem:block} for several
@@ -753,8 +767,10 @@ division runs on $u$ and on $Dq+u$ directly, for all orderings of the prime fact
 $D\in\{12,30,84,630\}$ and all $u<D$. The runs take a few seconds.
 
 \subsection*{Availability}
-Code, tests and instructions are in the directory \path{papers/mersenne-binary-weight/code/} of
-the repository \url{https://github.com/Polik9000/integer-complexity-lab}, at the revision of
+The first program and the tree checks are in the directory
+\path{papers/mersenne-binary-weight/code/}, the program of audit~F in
+\path{research/sparse-exponents/F-d1-audit/} and the tests in \path{tests/}, all in the
+repository \url{https://github.com/Polik9000/integer-complexity-lab}, at the revision of
 pull request~20 recorded in \path{papers/mersenne-binary-weight/README.md}.
 [Before submission: archive a tagged release with a persistent identifier.]
 

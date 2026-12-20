@@ -9,7 +9,7 @@ this file is a plan, and none of its steps has been carried out on the PRs thems
 |---|---|---|---|
 | #13 | `536c5dd` research/mersenne-root-certificates | main | EXP-0009 (M68, M69, M67 roots) |
 | #14 | `5209806` …-a-literature | #13 | A: quota route, certificate 1.329 |
-| #15 | `8bdfa20` …-b-constructions | #13 | B: constructions, finite bound $r\ge883$ |
+| #15 | `8bdfa20` …-b-constructions | #13 | B: constructions, finite bound for $r\ge1000$ (refined to $r\ge883$ by D2) |
 | #16 | `8554515` …-d-referee | #13 | D1 blind derivation + D2 audit |
 | #17 | `62d59f0` …-e-synthesis | #13 | E: synthesis, checker patch (as a file, not applied) |
 | #18 | `37443ea` …-f-d1-audit | #13 | F: audit of 166/125 |
@@ -33,16 +33,20 @@ Use **"Create a merge commit"**, not squash or rebase: the research notes cite e
 0. **Before merging #14**, put the checker fix on #14's branch, so that `main` never holds A's
    checker without the span test:
    ```bash
-   git fetch origin research/sparse-exponents-a-literature
+   git fetch origin research/sparse-exponents-a-literature research/sparse-exponents-h-manuscript
    git checkout research/sparse-exponents-a-literature
-   git cherry-pick -x c7d64ecf6ba4e065575720e7f0d81f38ae840feb
+   git cherry-pick -x c7d64ecf6ba4e065575720e7f0d81f38ae840feb   # reachable via the #20 branch
+   python3 -m pytest -q tests/test_sparse_block_certificate_span.py   # expect 4 passed
    git push origin research/sparse-exponents-a-literature
    ```
    Rehearsed in a scratch worktree on 20 Dec 2026: the cherry-pick applies cleanly to `5209806`
-   and the 4 span tests pass. It was **not** pushed. Later, when #20 is merged, git sees the same
-   change on both sides and merges it without conflict; do not apply the patch a third time.
+   and the 4 span tests pass. It was **not** pushed. The original A head `5209806` stays in
+   history for replay. When #20 is merged later, git normally sees the same change on both sides;
+   this was not tested against a future `main`, so check the result. Do not apply the patch a
+   third time.
 1. Merge **#13** into main.
-2. Retarget **#14, #15, #16, #17, #18** to `main` (Edit → base), wait for CI, merge each.
+2. Retarget **#14, #15, #16, #17, #18** to `main` (Edit → base). After each retarget check that
+   the PR's file list still shows only its own stage, wait for CI, merge.
    Expect the `RESEARCH_LOG.md` conflict on whichever of #18/#19 comes second; keep both entries.
 3. Retarget **#19** to `main` (after #17 is merged), CI, merge.
 4. Retarget **#20** to `main`; its diff then shrinks to `papers/`, the checker fix (already present
@@ -59,10 +63,12 @@ reviews would be harder to follow.
 - After the last merge: `python3 -I papers/mersenne-binary-weight/code/verify_drift.py`,
   `python3 -I papers/mersenne-binary-weight/code/trees.py`,
   `python3 -I research/sparse-exponents/F-d1-audit/verify.py`, and
-  `python3 -m pytest -q tests/test_sparse_block_certificate_span.py`.
+  `python3 -m pytest -q tests/test_sparse_block_certificate_span.py`, and
+  `cd papers/mersenne-binary-weight/manuscript && latexmk -pdf main.tex`.
 
 ## After merging
 - Update `RESULTS.md`/`RESEARCH_QUESTIONS.md` for RQ-9 only after the lead decides how to label the
-  theorem (suggested: `PROVEN` as an implication from a `COMPUTATIONALLY VERIFIED` finite input,
-  with the note "AI checks only, no human review yet").
+  theorem. Consistent with [README.md](README.md): do not use `PROVEN` before a human has checked
+  the proof; until then record "proof written in the manuscript, from a `COMPUTATIONALLY VERIFIED`
+  finite input, checked by AI only".
 - Do not change the CLAUDE.md status rules for this.

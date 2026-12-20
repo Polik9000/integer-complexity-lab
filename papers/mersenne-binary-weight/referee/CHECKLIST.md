@@ -8,7 +8,8 @@ Nothing below has been done yet unless ticked. Order matters. Revision 2, 20 Dec
 - [ ] Rewrite the 60-second summary (guide §10) in your own words.
 
 ## Stage 2 · Independent human check of the mathematics (before any submission)
-- [ ] One mathematician reads §5 (Prop. 3.1) in full. Candidate areas: integer complexity of
+- [ ] One mathematician reads §5 (Prop. 3.1) in full, and one (possibly the same) reads all of
+      §6 (Prop. 3.2), including the uniformity in the parameter $\varrho$ and how it feeds into §3. Candidate areas: integer complexity of
       Mersenne numbers and Balodis-type bounds; for §6, digit distribution of integers with
       fixed binary weight. Names are kept outside this public file.
 - [ ] Ask the questions of DOSSIER §3 explicitly, the priority question first.

@@ -4,7 +4,7 @@ Tento text je pro tebe, Tobiáši. Cílem je, abys každému kroku důkazu rozum
 dokážeš vysvětlit matematikovi **vlastními slovy** a odpovědět na doplňující otázky. Rukopis
 ([main.tex](../manuscript/main.tex), [PDF](../manuscript/main.pdf)) je anglicky a stručný. Tady je
 totéž pomaleji, s příklady a s cvičeními, která si můžeš sám přepočítat.
-Verze: revize 2 rukopisu (20. 12. 2026).
+Verze: revize 3 rukopisu (20. 12. 2026).
 
 > **Proč na tom záleží.** Matematici chtějí mluvit s člověkem, který výsledku rozumí. Než článek
 > komukoli pošleš, měl bys umět bez papíru říct: co věta tvrdí, pro které vrstvy platí, proč je
@@ -19,11 +19,13 @@ ho zatím nezkontroloval.** Originalita je `UNVERIFIED`.
 
 ## 0. Mapa v jedné větě
 
-Ukážeme, že u skoro všech exponentů $k$ s danou délkou $n$ a daným počtem jedniček $h$ ve
-dvojkovém zápisu existuje zápis čísla $2^k-1$ **levnější alespoň o pevný podíl $n$**, než zaručuje
-známá mez. Rovnost ve známé (Balodisově) mezi je proto na vrstvách s
-$\tfrac{41}{125}\le h/n\le1-\eta$ exponenciálně vzácná. Na řidších vrstvách ($h/n<41/125$) věta
-o rovnosti nic neříká. Uděláme to tak, že
+Ukážeme, že na vrstvách s $\tfrac{41}{125}\le h/n\le1-\eta$ (exponenty $k$ délky $n$ s $h$
+jedničkami) existuje u skoro všech $k$ zápis čísla $2^k-1$ **levnější**, než zaručuje známá
+(Balodisova) mez; rovnost v této mezi je tam tedy exponenciálně vzácná. Z důkazu plyne i lineární
+úspora: mimo výjimky je rozdíl meze a skutečného přebytku větší než $(c-\tau)n-(2D+4)$, kde
+$c-\tau=10^{-6}$, takže pro dost velká $n$ aspoň $n/(2\cdot10^6)$. (Na hranici $h/n=41/125$ dává
+samotná formulace věty jen ostré zlepšení; lineární úspora je z této silnější meze.) Na řidších
+vrstvách ($h/n<41/125$) věta o rovnosti nic neříká. Uděláme to tak, že
 
 1. najdeme **lepší pravidlo**, jak číst exponent $k$ (dělit ho 2, 3, 5 nebo 7 podle zbytku), a
    počítačem ověříme, že je v průměru levné (**certifikát**, §4);
@@ -140,7 +142,10 @@ přes náhodný exponent, ne záruka pro každý jednotlivý exponent.
 **Příklad (ověř si ho).** Stav $s=1590$, $p=2$: $s\bmod2=0$, $v(1590)=-229948$, následníci
 $795$ a $10875$ s hodnotami $-86734$ a $281762$. Levá strana krát $10^6$:
 $10^6\cdot(1+0)-1\,328\,000+\tfrac{-86734+281762}{2}+229948=-538$, tedy $-538/10^6\le-500/10^6$.
-Tohle je nejtěsnější stav celé tabulky (rezerva jen $38/10^6$).
+Tohle je nejtěsnější stav celé tabulky (rezerva jen $38/10^6$). **Pozor:** nerovnost platí pro
+**průměr** přes následníky, ne pro každý přechod zvlášť. Přechod do 795 dává
+$-0{,}328-0{,}086734+0{,}229948=-0{,}184786$, ale přechod do 10875 dává
+$-0{,}328+0{,}281762+0{,}229948=+0{,}183710$; teprve průměr je $-0{,}000538$.
 
 **Jak se ověřuje.** Nerovnost se vynásobí $10^6\cdot p$, aby byla čísla celá:
 $p\bigl(10^6(a_p+s\bmod p)-v(s)+500\bigr)+\sum_j v(y_j)\le\lfloor\log_2 p^{1328000p}\rfloor$.
@@ -285,7 +290,8 @@ neudělal. Rozhodne až odborník.
 * Konstanta 1,328 není optimální (optimalizační úloha není vyřešená; už samotná rezerva
   $\tau<c$ by ve složení dovolila i koeficient mezi $\tau$ a $c$) a hranice, od které věta
   platí, není spočítaná.
-* Odhady nejsou stejnoměrné, když $h/n\to0$ nebo $h/n\to1$ (konstanty závisí na $\eta$).
+* Důkaz nezajišťuje stejnoměrnost u krajních hustot, tj. když $h/n\to0$ nebo $h/n\to1$
+  (konstanty závisí na $\eta$).
 
 ## 10. Jak to říct matematikovi za 60 sekund (tvými slovy, toto je jen kostra)
 
@@ -294,8 +300,8 @@ neudělal. Rozhodne až odborník.
 2. Ukazujeme, že na vrstvě s podílem jedniček mezi $41/125$ a $1-\eta$ je tato mez dosažena jen
    u exponenciálně malého podílu exponentů; například pro exponenty s $3r$ bity a $r$ jedničkami
    skoro vždy ušetříme víc než $2r/125$.
-3. Klíč: pravidlo „děl exponent 2/3/5/7 podle zbytku“ má počítačem ověřenou průměrnou cenu
-   $1{,}328$ na bit; převedeme ho na jeden pevný smíšený základ a pak použijeme rozložení cifer
+3. Klíč: pravidlo „děl exponent 2/3/5/7 podle zbytku“ má počítačem ověřenou horní mez
+   průměrné ceny $1{,}328$ na bit; převedeme ho na jeden pevný smíšený základ a pak použijeme rozložení cifer
    v tomto základu na exponentech s pevnou váhou (to plyne ze Shmerkina).
 4. Nové je hlavně to převedení a aplikace na Mersennova čísla; chci vědět, jestli to už někdo
    neudělal, a jestli je správný krok s cykly.

@@ -172,11 +172,11 @@ def budget() -> dict:
     # the completion and the final digit base D need.
     E = 2 * K * (b + 1) + 10
     need(K * (T0 + 6) + 6 <= E and ceil(K * (b + Fraction(1, 100))) <= K * (b + 1), "supply")
-    # Thresholds of the corollaries.
     # Section 5 end: tau = c - 10^-6 > 0 and the extra 1/(6(b+1)) term.
     need(6 * (b + 1) < 10**6 and Fraction(1, 6 * (b + 1)) == Fraction(1, 600066),
-         "1/(6(b+1)) < 10^-6")
+         "6(b+1) < 10^6, i.e. 1/(6(b+1)) = 1/600066 > 10^-6")
     need(C > Fraction(1, 10**6), "tau = c - 10^-6 > 0")
+    # Thresholds of the corollaries.
     need(C - 1 == Fraction(41, 125) and 4 - 3 * C == Fraction(2, 125), "corollaries")
     return {"p_bad_bound": str(bad), "mean_gap_over_K_bound": str(mean)}
 

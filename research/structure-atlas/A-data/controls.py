@@ -1,14 +1,13 @@
 """Independent finite checks for the historical controls in R-0100, R-0101 and R-0200."""
 from math import isqrt
 from pathlib import Path
-import json
 import mmap
 import sys
 import time
 
-from atlas import measure, metadata, prime_set
-from core import HERE, encode, natural, require
-from replay import read
+from atlas import measure, prime_set
+from core import encode, natural, require
+from snapshot import COMPACT, decode, pinned, preflight
 
 
 def primes_to(top, block=1 << 20):
@@ -48,7 +47,7 @@ def verify(c, flags):
             j += 1
     # Compare historical claims only after the independent table is available.
     small = {}
-    for r in read(HERE / "history.jsonl"):
+    for r in map(decode, pinned("history.jsonl").splitlines()):
         n = natural(r["n"])
         if r["source"] == "main" and n < len(c):
             require(r["value"] == c[n], ("M", n))
@@ -59,9 +58,7 @@ def verify(c, flags):
 
 def run(folder):
     start = time.monotonic()
-    info = json.loads((folder/"run.json").read_text())
-    for name in ("cost.bin", "flags.bin"):
-        require(metadata(folder/name) == info["files"][name], name)
+    info = preflight(folder, COMPACT)
     with (folder/"cost.bin").open("rb") as f, (folder/"flags.bin").open("rb") as g, \
             mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as c, \
             mmap.mmap(g.fileno(), 0, access=mmap.ACCESS_READ) as flags:

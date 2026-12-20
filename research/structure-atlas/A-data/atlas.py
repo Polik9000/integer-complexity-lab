@@ -16,7 +16,9 @@ from core import (C_SRC, CV, HERE, LIM, arithmetic, build_table, counts, digest,
                   factors, natural, parse, reference, related, require, root_info,
                   selfridge_floor, sieve, splits, validate_factors)
 
-SCHEMA = (HERE / "schema.sql").read_text()
+from snapshot import SQL, closed, match, metadata, pinned, preflight, same
+
+SCHEMA = pinned("schema.sql").decode()
 SEED = 20261220
 BASE = "3a50deaf2c1aec8e7ec9f1bcbda14746d18ff2e8"
 TABLES = ("metadata", "sources", "symbolic_families", "evidence", "numbers", "features",
@@ -106,9 +108,37 @@ def populate(db, cpath, c, archive):
     db.commit()
 
 
-def connection(out):
-    db = sqlite3.connect((out / "atlas.sqlite").resolve().as_uri() + "?mode=ro", uri=True)
-    require(db.execute("PRAGMA user_version").fetchone() == (1,), "schema version")
+def check_schema(db):
+    def definitions(conn):
+        sql = "SELECT type,name,tbl_name,sql FROM sqlite_schema ORDER BY type,name"
+        return [tuple(row) for row in conn.execute(sql)]
+
+    require(db.execute("PRAGMA user_version").fetchone()[0] == 1, "schema version")
+    reference = sqlite3.connect(":memory:")
+    try:
+        reference.executescript(SCHEMA)
+        require(definitions(db) == definitions(reference), "schema definitions")
+    finally:
+        reference.close()
+
+
+def _open(out):
+    closed(out)
+    uri = (out / "atlas.sqlite").resolve().as_uri()
+    return sqlite3.connect(uri + "?mode=ro&immutable=1", uri=True)
+
+
+def connection(out, *, local=False):
+    if local:
+        check(out, local=True)
+    else:
+        preflight(out, SQL)
+    db = _open(out)
+    try:
+        check_schema(db)
+    except Exception:
+        db.close()
+        raise
     return db
 
 
@@ -138,6 +168,7 @@ def prime_set(limit):
 
 def check_data(db, cpath, c, archive):
     """Streaming certificate of equality by inclusion and independently counted cardinality."""
+    check_schema(db)
     require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "integrity")
     require(db.execute("PRAGMA foreign_key_check").fetchone() is None, "foreign key")
     for table, rows in provenance(cpath, archive).items():
@@ -217,21 +248,31 @@ def check_data(db, cpath, c, archive):
             "rows": {t: db.execute(f"SELECT count(*) FROM {t}").fetchone()[0] for t in TABLES}}
 
 
-def check(out, *, expected=None):
+def _validate(out, info):
     cpath = out / "cost.bin"
     c = cpath.read_bytes()
     require(1 < len(c) <= 1_000_001, "dense size")
-    db = connection(out)
+    require(type(info.get("N")) is int and info["N"] == len(c)-1, "N")
+    require(type(info.get("seed")) is int and info["seed"] == SEED, "seed")
+    require(type(info.get("archive")) is bool, "archive")
+    db = _open(out)
     try:
-        archived = dict(db.execute("SELECT * FROM metadata"))["archive"] == "1"
-        result = check_data(db, cpath, c, archive_rows(archived))
-        if expected is not None:
-            require(result == expected["check"], "counts")
-            for name in ("cost.bin", "atlas.sqlite"):
-                require(digest(out / name) == expected["files"][name]["sha256"], name)
-        return result
+        # check_data also compares metadata.limit, schema and all sources.
+        meta = dict(db.execute("SELECT * FROM metadata"))
+        require(meta.get("archive") == str(int(info["archive"])), "archive")
+        require(meta.get("limit") == str(info["N"]), "N")
+        return check_data(db, cpath, c, archive_rows(info["archive"]))
     finally:
         db.close()
+
+
+def check(out, *, expected=None, local=False):
+    info = preflight(out, SQL, local=local or expected is not None)
+    if expected is not None:
+        match(info, expected)
+    result = _validate(out, info)
+    require(same(result, info.get("check")), "counts")
+    return result
 
 
 def measure(t0):
@@ -240,10 +281,6 @@ def measure(t0):
     return {"cpu_s": round(a.ru_utime+a.ru_stime+b.ru_utime+b.ru_stime, 3),
             "elapsed_s": round(time.monotonic()-t0, 3), "self_peak_KiB": a.ru_maxrss,
             "child_peak_KiB": b.ru_maxrss}
-
-
-def metadata(path):
-    return {"bytes": path.stat().st_size, "sha256": digest(path)}
 
 
 def build(out, limit, archived=False):
@@ -262,7 +299,7 @@ def build(out, limit, archived=False):
     finally:
         db.close()
     info["built"] = measure(t0)
-    info["check"] = check(out)
+    info["check"] = _validate(out, info)
     info["files"] = {name: metadata(out / name) for name in ("atlas.sqlite", "cost.bin")}
     info["total"] = measure(t0)
     (out / "run.json").write_text(encode(info)+"\n")
@@ -270,6 +307,8 @@ def build(out, limit, archived=False):
 
 
 def query(db, n):
+    """Query a prevalidated connection or a trusted in-memory test fixture."""
+    check_schema(db)
     db.row_factory = sqlite3.Row
     key = str(n)
     row = db.execute("SELECT * FROM atlas WHERE n=?", (key,)).fetchone()
@@ -282,6 +321,7 @@ def query(db, n):
 
 
 def export(db, size):
+    check_schema(db)
     require(1 <= size <= 1_000_000, "export size")
     db.row_factory = sqlite3.Row
     writer = csv.writer(sys.stdout, lineterminator="\n")
@@ -305,6 +345,9 @@ def main():
         if name == "build":
             sub.add_argument("--limit", type=int, required=True)
             sub.add_argument("--archive", action="store_true")
+        else:
+            sub.add_argument("--local", action="store_true",
+                             help="fully recheck an unpublished dense build")
         if name == "query":
             sub.add_argument("n", type=natural)
         if name == "csv":
@@ -316,8 +359,12 @@ def main():
     if opt.cmd == "build":
         report = build(out, opt.limit, opt.archive)
     elif opt.cmd == "check":
-        report = check(out, expected=json.loads((out / "run.json").read_text()))
+        report = check(out, local=opt.local)
     elif opt.cmd == "compare":
+        if opt.local:
+            check(out, local=True)
+        else:
+            preflight(out, SQL)
         c = (out / "cost.bin").read_bytes()
         rows = opt.bfile.read_text().splitlines()
         require(0 < len(rows) < len(c), "comparison range")
@@ -325,7 +372,7 @@ def main():
             require(list(map(int, line.split())) == [i, c[i]], ("OEIS mismatch", i))
         report = dict(pairs=len(rows), sha256=digest(opt.bfile))
     else:
-        db = connection(out)
+        db = connection(out, local=opt.local)
         try:
             if opt.cmd == "csv":
                 return export(db, opt.size)

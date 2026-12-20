@@ -1,13 +1,13 @@
 """Reconstruct the sparse layer from the release ledger, never from solver labels."""
 from functools import cache
 import hashlib
-import json
 from math import gcd, isqrt
 
-from core import (HERE, digest, natural, parse, require, selfridge_floor,
+from core import (HERE, digest, encode, natural, parse, require, selfridge_floor,
                   validate_factors)
 from algorithms.exact_single import factorize
 from replay import read
+from snapshot import manifest
 
 
 def mersenne(k):
@@ -95,6 +95,11 @@ def check_lower(rows, history):
     for r in history:
         if r["source"] == "main" and r["tag"] in tags:
             require(pins[r["tag"]] == (natural(r["n"]), r["value"]), ("main conflict", r))
+    # Nonarchived rank records have no historical body to compare to here.
+    # Bind the complete canonical ledger, including their recorded hashes.
+    raw = "".join(encode(r) + "\n" for r in rows).encode()
+    require(hashlib.sha256(raw).hexdigest() == manifest()["files"]["lower.jsonl"]["sha256"],
+            "lower ledger digest")
     return pins
 
 
@@ -157,8 +162,8 @@ def reconstruct(rows, pins):
 
 def load_checked():
     # Digest binding to a reviewed checkout is essential. This is not a new proof replay.
-    manifest = json.loads((HERE/"MANIFEST.json").read_text())
+    frozen = manifest()
     for name in ("history.jsonl", "witnesses.jsonl", "lower.jsonl", "inputs.json"):
-        require(digest(HERE/name) == manifest["files"][name]["sha256"], ("unsealed data", name))
+        require(digest(HERE/name) == frozen["files"][name]["sha256"], ("unsealed data", name))
     pins = check_lower(read(HERE/"lower.jsonl"), read(HERE/"history.jsonl"))
     return reconstruct(read(HERE/"witnesses.jsonl"), pins)

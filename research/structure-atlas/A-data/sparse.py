@@ -1,13 +1,12 @@
 """CSV index of all archived values above 1. Optional cross-check against a compact run."""
 import csv
-import json
 import mmap
 from pathlib import Path
 import sys
 
 from archive import load_checked
-from atlas import metadata
 from core import encode, require, selfridge_floor, splits
+from snapshot import preflight
 
 
 def export(data, out):
@@ -38,9 +37,8 @@ def compare(data, c):
 
 
 def cross(data, folder):
-    run = json.loads((folder/"run.json").read_text())
+    run = preflight(folder)
     path = folder / "cost.bin"
-    require(metadata(path) == run["files"]["cost.bin"], "cost")
     with path.open("rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as c:
         require(run["N"]+1 == len(c), "size")
         return dict(compare(data, c), N=run["N"], cost_sha256=run["files"]["cost.bin"]["sha256"])

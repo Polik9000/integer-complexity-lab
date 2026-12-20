@@ -1,12 +1,12 @@
 """Read a compact release, derive selected roots or compare with the dense layer."""
-import json
 import mmap
 from pathlib import Path
 import sys
 
 from archive import verified_factors
-from atlas import connection, metadata
+from atlas import connection
 from core import arithmetic, encode, natural, parse, require, root_info, splits
+from snapshot import COMPACT, preflight
 
 
 def near_lower(top):
@@ -33,6 +33,7 @@ def flags_of(summary):
 
 
 def single(c, flags, n):
+    """Reconstruct equalities on prevalidated arrays. This cannot prove their prices."""
     require(1 <= n < len(c), "outside compact layer")
     pairs = verified_factors(n)
     roots = list(splits(n, c, pairs))
@@ -81,9 +82,7 @@ def compare(c, flags, run, dense):
 
 
 def inspect(out, arg):
-    run = json.loads((out/"run.json").read_text())
-    for name in ("cost.bin", "flags.bin", "controls.json"):
-        require(metadata(out/name) == run["files"][name], ("digest", name))
+    run = preflight(out, COMPACT)
     with (out/"cost.bin").open("rb") as a, (out/"flags.bin").open("rb") as b, \
             mmap.mmap(a.fileno(), 0, access=mmap.ACCESS_READ) as c, \
             mmap.mmap(b.fileno(), 0, access=mmap.ACCESS_READ) as flags:

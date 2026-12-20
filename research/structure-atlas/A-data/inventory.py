@@ -1,12 +1,12 @@
 """Verify the mapping from the proof ledger to all original and raised files."""
 import gzip
 import hashlib
-import json
 from pathlib import Path
 import sys
 
-from core import HERE, ROOT, encode, require
+from core import ROOT, encode, require
 from replay import SEED, read
+from snapshot import decode, pinned
 
 
 def paths(folder, r):
@@ -19,19 +19,19 @@ def paths(folder, r):
 
 
 def inventory(folder):
-    require((folder/"lower.jsonl").read_bytes() == (HERE/"lower.jsonl").read_bytes(),
+    require((folder/"lower.jsonl").read_bytes() == pinned("lower.jsonl"),
             "not the released ledger")
     require((folder/"one.bin").read_bytes() == bytes([0, 1]), "seed")
     for r in read(folder/"lower.jsonl"):
         for raised, path in enumerate(paths(folder, r)):
             raw = gzip.decompress(path.read_bytes())
             header, data = raw.split(b"\n", 1)
-            h = json.loads(header)
+            h = decode(header)
             require((h["target"], h["claim_gt"], h["table"]["sha256"]) ==
                     (r["n"], r["gt"]+raised, SEED), path)
             require(data.count(b"\n") == r["records"]+1, path)
             end = data.rsplit(b"\n", 3)
-            claim = json.loads(end[-3])
+            claim = decode(end[-3])
             require((claim["m"], claim["j"]) == (int(r["n"]), r["gt"]+raised), path)
             if not raised:
                 require(hashlib.sha256(data).hexdigest() == r["body_sha256"], path)

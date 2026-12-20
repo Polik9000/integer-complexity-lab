@@ -1,0 +1,19 @@
+{
+  "atlas": "70d0c6226ec4da40e581334ff473f6e300f90d73",
+  "checksum_p1_legacy": "ca0955af104cbfb2",
+  "checksum_p1_standard": "c09273c0f26a8924",
+  "new_proof_sha256": "e56d12fd6326b08ef195dde50a58c0dc115d8f45f82148b0f9bda4567cc414f3",
+  "proof_steps": 202207,
+  "rebuilt": 22,
+  "release_files": 24,
+  "sparse_admission": {
+    "B-certificate": 187,
+    "DP": 324,
+    "bounds": 67,
+    "panel": 19,
+    "parent": 76,
+    "protocol": 66
+  },
+  "sparse_index_sha256": "82405efac4b6ab255eafa19f2282365aca6f81d222802de543b6f42aaeb75509",
+  "table3_matches": 39
+}

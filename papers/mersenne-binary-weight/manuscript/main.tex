@@ -382,7 +382,7 @@ minus one, and is $2656000$, $6314490$, $15417602$, $26097171$ for $p=2,3,5,7$. 
 for every state at least one $p\in P$ satisfies this inequality; we let $d(s)$ be the smallest
 such $p$. All $20160$ states have one (in fact $15290$, $4639$ and $231$ states have exactly
 one, two and three admissible primes). The appendix gives the generation of $v$, two
-independent implementations, digests and tampered controls.
+separately written implementations, digests and tampered controls.
 \end{proof}
 
 For instance, for $s=1590$ and $p=2$: $v(1590)=-229948$, the successors $795$ and $10875$
@@ -726,7 +726,7 @@ Proposition~\ref{prop:block} and Theorem~\ref{thm:main} has not been confirmed b
 \appendix
 \section{The computation}\label{app:comp}
 
-\subsection*{Generation of $v$} Let $L_p=\lfloor1000\log_2p\rfloor=(1000,1584,2321,2807)$
+\subsection*{\texorpdfstring{Generation of $v$}{Generation of v}} Let $L_p=\lfloor1000\log_2p\rfloor=(1000,1584,2321,2807)$
 for $p=2,3,5,7$. Starting from $v_0=0$,
 \[
  v_{i+1}(s)=\min_{p\in P}\Bigl[10^6\bigl(a_p+(s\bmod p)\bigr)-1328L_p
@@ -737,7 +737,7 @@ SHA-256 digest (decimal integers, one per line, LF-terminated, states $0$ to $20
 \begin{center}\small\texttt{dd1a01d78493f6a5f631cb5eb42087c87ef26d096b45fc96aa408aa257209be4}.\end{center}
 
 \subsection*{Checks}
-Two independently written Python programs (standard library only, exact integer and
+Two separately written Python programs (standard library only, exact integer and
 rational arithmetic, no floating point) regenerate $v$, obtain the same digest and verify
 Lemma~\ref{lem:cert}. They differ in the choice rule they report: one takes the smallest
 admissible prime; the other (audit~F) minimises a rounded, more conservative score and breaks
@@ -749,7 +749,8 @@ rejected: the zero vector fails at state $1$; raising one entry so that the span
 $8\cdot10^6$ fails the span test; lowering $v(20000)$ by $10^6$ fails~\eqref{eq:drift} at state
 $20000$. A third program builds the trees of Lemmas~\ref{lem:step}--\ref{lem:block} for several
 thousand cases, evaluates them exactly and counts their leaves, and compares the remainders of
-division runs on $u$ and on $Dq+u$ directly. The runs take a few seconds.
+division runs on $u$ and on $Dq+u$ directly, for all orderings of the prime factors of
+$D\in\{12,30,84,630\}$ and all $u<D$. The runs take a few seconds.
 
 \subsection*{Availability}
 Code, tests and instructions are in the directory \path{papers/mersenne-binary-weight/code/} of

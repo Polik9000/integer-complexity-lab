@@ -120,3 +120,71 @@ def test_cli_build_and_hash(tmp_path):
     assert info["files"]["cost.bin"]["sha256"] == hashlib.sha256(bytes(complexity_table(127))).hexdigest()
     leaf = atlas.build(tmp_path/"one", 1)
     assert leaf["check"]["rows"]["root_splits"] == 0
+
+
+@pytest.mark.skipif(not shutil.which("gcc"), reason="no C compiler")
+def test_compact(tmp_path):
+    import subprocess
+    from compact import run_check
+    cost, flags = tmp_path/"c", tmp_path/"f"
+    c = bytearray(complexity_table(1000))
+    cost.write_bytes(c)
+    info = run_check(cost, flags)
+    b = flags.read_bytes()
+    assert len(b) == len(c)
+    assert b[0] == b[1] == 0
+    add = mul = 0
+    for n, value, roots in reference(1000):
+        a = sum(r[0] == "+" for r in roots)
+        m = len(roots)-a
+        unit = ("+", 1, n-1) in roots
+        assert b[n] == (a > 0) + 2*(m > 0) + 4*unit + 8*(unit and len(roots) == 1)
+        add += a
+        mul += m
+    assert (add, mul) == (info["add"], info["mul"])
+    c[10] += 1
+    cost.write_bytes(c)
+    with pytest.raises(subprocess.CalledProcessError):
+        run_check(cost, flags)
+
+
+def test_archive_schema_and_conflict():
+    from archive import exact_tree, verified_factors, prime
+    data = {}
+    exact_tree(data, "(1+1)*(1+1)", 4, 4, "test")
+    assert len(data[2]["roots"]) == 1
+    with pytest.raises(ValueError, match="incompatible tree"):
+        exact_tree(data, "(1+1)*1", 2, 3, "contradiction")
+    assert verified_factors(2**67-1) == [(193707721, 1), (761838257287, 1)]
+    assert verified_factors(2**70+1) is None
+    assert not prime(65537*3)
+
+
+def test_archive_recipes():
+    from archive import expand, fermat, mersenne, multiply, read
+    seeds = {1: "1", 2: "1+1+1"}
+    rows = read(HERE / "witnesses.jsonl")
+    for row in rows:
+        if "steps" in row:
+            expr = expand(row, seeds)
+        else:
+            expr = row["expression"]
+            if row["tag"].startswith("m"):
+                seeds.setdefault(int(row["tag"][1:]), expr)
+        parse(expr, natural(row["n"]), row["cost"])
+    for mask in range(1, 63):
+        parse(multiply(fermat(mask), fermat(63-mask)), mersenne(64), 132)
+    with pytest.raises(ValueError):
+        expand({**rows[-1], "sha256": "0"*64}, seeds)
+
+
+def test_wide():
+    from wide import single, near_lower
+    c = bytes(complexity_table(1000))
+    assert near_lower(1000) == {n: c[n] for n in range(1, 1001) if 3**(c[n]-1) < n**3}
+    flags = bytearray(len(c))
+    flags[10] = 7
+    assert single(c, flags, 10)["roots"] == [["*", "2", "5", 2, 5], ["+", "1", "9", 1, 6]]
+    flags[10] = 3
+    with pytest.raises(ValueError):
+        single(c, flags, 10)

@@ -98,20 +98,24 @@ def check(v: list[int]) -> dict:
     lo, hi = min(v), max(v)
     need(hi - lo < 8 * S, "oscillation")                         # (C1)
     choice = []
+    n_admissible = []
     worst = None
     for s in range(M):
         ok = None
-        for p in PRIMES:                       # smallest admissible prime
+        count = 0
+        for p in PRIMES:
             ys = successors(s, p)
             need(all(0 <= y < M for y in ys), "successor range")
             need(all((s + j * M) % p == s % p for j in range(p)), "remainder")
             n = p * (S * (A[p] + s % p) - v[s] + SD) + sum(v[y] for y in ys)
             if n <= log_floor(p):              # (C2), exact
-                ok = p
-                slack = Fraction(log_floor(p) - n, p)   # >= 0, in units 1/S
-                break
+                count += 1
+                if ok is None:                 # report the smallest admissible prime
+                    ok = p
+                    slack = Fraction(log_floor(p) - n, p)   # >= 0, in units 1/S
         need(ok is not None, f"drift fails at state {s}")
         choice.append(ok)
+        n_admissible.append(count)
         if worst is None or slack < worst[0]:
             worst = (slack, s, ok)
     counts = {p: choice.count(p) for p in PRIMES}
@@ -119,9 +123,26 @@ def check(v: list[int]) -> dict:
         "states": M,
         "oscillation": f"{hi - lo}/{S}",
         "min_max": [lo, hi],
-        "choice_counts": counts,
+        "right_hand_sides": {p: log_floor(p) for p in PRIMES},
+        "smallest_admissible_prime_counts": counts,
+        "states_with_exactly_1_2_3_4_admissible_primes":
+            [n_admissible.count(k) for k in (1, 2, 3, 4)],
         "smallest_slack_below_margin": [str(worst[0]), worst[1], worst[2]],
     }
+
+
+def example(v: list[int], s: int = 1590) -> dict:
+    """The worked example of the proof of Lemma 4.1 (state s, prime 2), exact."""
+    p = 2
+    ys = successors(s, p)
+    lhs = A[p] + s % p - C * Fraction(log_floor(p), p * SC) \
+        + Fraction(sum(v[y] for y in ys), p * S) - Fraction(v[s], S)
+    # log_floor(2)/(2*SC) <= log2 2 = 1, so lhs is an upper bound of the true
+    # drift up to the rounding of c*log2 p, which is exact for p = 2.
+    need(log_floor(2) == 2 * SC, "c log2 2 is exact")
+    return {"state": s, "prime": p, "v(s)": v[s],
+            "successors": ys, "v(successors)": [v[y] for y in ys],
+            "drift_times_S": str(lhs * S)}
 
 
 def digest(v: list[int]) -> str:
@@ -135,7 +156,7 @@ def budget() -> dict:
     need(prod(flush) == M, "flush product")
     T0, K = 100_000, 10**24
     b = T0 + len(flush)
-    # Lemma 5.3: per-cycle mean excess.  -T0*delta + osc(V) + flush cost < -5.
+    # Lemma 5.2: per-cycle mean excess.  -T0*delta + osc(V) + flush cost < -5.
     flush_cost = sum(A[p] + p - 1 for p in flush)
     need(flush_cost == 37, "flush cost")
     need(-T0 * DELTA + 8 + flush_cost == -5, "cycle mean")
@@ -152,6 +173,10 @@ def budget() -> dict:
     E = 2 * K * (b + 1) + 10
     need(K * (T0 + 6) + 6 <= E and ceil(K * (b + Fraction(1, 100))) <= K * (b + 1), "supply")
     # Thresholds of the corollaries.
+    # Section 5 end: tau = c - 10^-6 > 0 and the extra 1/(6(b+1)) term.
+    need(6 * (b + 1) < 10**6 and Fraction(1, 6 * (b + 1)) == Fraction(1, 600066),
+         "1/(6(b+1)) < 10^-6")
+    need(C > Fraction(1, 10**6), "tau = c - 10^-6 > 0")
     need(C - 1 == Fraction(41, 125) and 4 - 3 * C == Fraction(2, 125), "corollaries")
     return {"p_bad_bound": str(bad), "mean_gap_over_K_bound": str(mean)}
 
@@ -182,6 +207,7 @@ def main() -> int:
     report["matches_F_digest"] = report["vector_sha256"] == F_DIGEST
     report["controls"] = controls(v)
     report["budget"] = budget()
+    report["example"] = example(v)
     print(json.dumps(report, indent=2))
     if not report["matches_F_digest"]:
         print("FAIL: vector differs from the audited one", file=sys.stderr)

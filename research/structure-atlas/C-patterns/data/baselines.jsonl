@@ -1,0 +1,4 @@
+{"N": 3096, "distinct": 3012, "offset": 1567, "offsetExcess": 2712, "sum": 89, "sumExcess": 23555, "ternary": 1011, "ternaryExcess": 4373}
+{"N": 640, "distinct": 640, "offset": 495, "offsetExcess": 211, "sum": 15, "sumExcess": 4684, "ternary": 337, "ternaryExcess": 580}
+{"N": 1040, "distinct": 1040, "offset": 886, "offsetExcess": 213, "sum": 23, "sumExcess": 7485, "ternary": 594, "ternaryExcess": 816}
+{"N": 1680, "distinct": 1680, "offset": 1536, "offsetExcess": 206, "sum": 39, "sumExcess": 11862, "ternary": 1119, "ternaryExcess": 1089}

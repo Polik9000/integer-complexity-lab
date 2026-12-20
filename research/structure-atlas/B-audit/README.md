@@ -1,4 +1,21 @@
-# Reproduce the Atlas B reference
+# Atlas B · Independent audit of EXP-0010
+
+**ACCEPT MINOR CORRECTIONS** for [Atlas A at the supplied revision](https://github.com/Polik9000/integer-complexity-lab/tree/70d0c6226ec4da40e581334ff473f6e300f90d73/research/structure-atlas/A-data).
+The [report](REPORT.md) explains the independent recomputation through
+400 million and the complete root check through one million.
+
+- Start phase C with [AUDITED-RANGES.md](AUDITED-RANGES.md) and
+  [sparse-status.csv](sparse-status.csv). Keep the key `n` as text.
+- See [EVIDENCE.md](EVIDENCE.md) for lower certificate coverage and
+  [CORRECTIONS.md](CORRECTIONS.md) for reproducible failures of local checks.
+- Use [REPLAY.md](REPLAY.md) for the combined run and
+  [SOURCES.md](SOURCES.md) for sources and version limits.
+
+## Frozen B1 calculation
+
+The following instructions concern the
+[B1 commit](https://github.com/Polik9000/integer-complexity-lab/tree/668ec4a171a84759e2afca6ad3adf82d15a5cb82/research/structure-atlas/B-audit).
+The current branch includes the subsequent audit.
 
 [Mathematical report](BLIND.md) · [Sources](SOURCES.md) · [Protocol](PROTOCOL.md)
 · [Expected summary](expected.json)
@@ -36,7 +53,7 @@ the operator and the two **values** in nondecreasing order. This file is
 a dense reference in B's format. Partial observations are handled separately
 by `check_observation`. No external schema was assumed.
 
-## Optional direct external comparison
+### Optional direct external comparison
 
 The normal offline replay compares to frozen, normalized **external** hashes.
 For a fresh term-by-term comparison supply a directory containing seven
@@ -71,7 +88,7 @@ size and digest. No local copy of the four supporting files was obtained.
 Different whitespace can affect a b-file fingerprint. Investigate drift
 separately instead of silently refreshing the expected files.
 
-## Experiment record
+### Experiment record
 
 20 December 2026 · Debian 13 x86-64, Intel Xeon Platinum 8370C at
 2.80 GHz as reported by the host, Python 3.12.16, one CPU, 2 GiB limit.

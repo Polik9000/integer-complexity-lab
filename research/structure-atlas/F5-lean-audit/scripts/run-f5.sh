@@ -158,17 +158,31 @@ for m in TargetCopy TargetSizeMul TargetNoMin TargetOneK TargetMod3; do
   want=1; [[ $m == TargetCopy ]] && want=0
   expect_scan $m $want --root F5Audit.TargetE --pin "F5Audit.TargetE=$TARGET_PIN"
 done
-# The vacuous substitution is accepted by every checker: only the pin catches it.
-python3 -I - "$work/neg" <<'PY'
+# All checkers on the four negative exports. Expected: the kernel replay without an axiom
+# policy accepts all four; nanoda, con-leche and con-ron reject the three axiom/sorry cases
+# and accept Vacuous (a statement substitution is not their business: only the pin sees it).
+printf '%-13s %-7s %-10s %-8s %s\n' source nanoda con-leche con-ron leanchecker
+for m in SorryProof AxiomCheat NativeDecide Vacuous; do
+  python3 -I - "$work/neg/$m.ndjson" "$work/neg/$m.json" <<'PY2'
 import json, sys
-from pathlib import Path
-w = Path(sys.argv[1])
-(w / "vac.json").write_text(json.dumps(dict(export_file_path=str(w / "Vacuous.ndjson"),
-    permitted_axioms=["propext", "Classical.choice", "Quot.sound"], unpermitted_axiom_hard_error=True,
-    nat_extension=True, string_extension=True, print_success_message=True)))
-PY
-nanoda_bin "$work/neg/vac.json" && con-leche --jobs=2 "$work/neg/Vacuous.ndjson" \
-  && echo "Vacuous: accepted by nanoda and con-leche (expected; statements are not their business)"
+json.dump(dict(export_file_path=sys.argv[1], permitted_axioms=["propext", "Classical.choice", "Quot.sound"],
+               unpermitted_axiom_hard_error=True, nat_extension=True, string_extension=True,
+               print_success_message=True), open(sys.argv[2], "w"))
+PY2
+  set +e
+  nanoda_bin "$work/neg/$m.json" > "$work/neg/$m.nanoda" 2>&1; n=$?
+  con-leche --jobs=2 "$work/neg/$m.ndjson" > "$work/neg/$m.con-leche" 2>&1; c=$?
+  con-ron --jobs=2 "$work/neg/$m.ndjson" > "$work/neg/$m.con-ron" 2>&1; r=$?
+  leanchecker --from-export "$work/neg/$m.ndjson" > "$work/neg/$m.leanchecker" 2>&1; l=$?
+  set -e
+  printf '%-13s %-7s %-10s %-8s %s\n' "$m" "$n" "$c" "$r" "$l"
+  if [[ $m == Vacuous ]]; then
+    [[ $n == 0 && $c == 0 && $r == 0 && $l == 0 ]] || fail "Vacuous: unexpected checker verdict"
+  else
+    [[ $n != 0 && $c != 0 && $r != 0 && $l == 0 ]] || fail "$m: unexpected checker verdict"
+  fi
+done
+echo "negative sources: every verdict as expected (Vacuous is caught by the pin alone)"
 
 if [[ "${F3PROTOCOL:-0}" == 1 ]]; then
   step "10. the authors' protocol on the extracted copy (FRESH=1)"

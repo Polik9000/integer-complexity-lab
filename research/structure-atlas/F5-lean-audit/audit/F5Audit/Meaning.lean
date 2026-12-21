@@ -5,7 +5,7 @@ import IntegerComplexity.Atlas.Results
 # F5 audit: the independent target follows from the audited theorems
 
 Only the *statements* of the audited declarations are used:
-`complexity_iff`, `exactC`, `fixed_family`, `characterization`, `actual`,
+`complexity_iff`, `Expr.eval_pos`, `fixed_family`, `characterization`, `actual`,
 `necessary`. Their proofs are whatever the kernel accepted.
 -/
 

@@ -326,3 +326,23 @@ Documentation only; no computation, no status change in RESULTS.md.
   the Selfridge-only run covers k ≤ 61 (EXP-0003); and that the certificate is emitted by `ExactSearch` through a hook
   (`gen_table_free_cert.py`), so the generator is not separate from the solver (it stays untrusted).
 - Flattened package regenerated with `review-packages/flatten.py` (same include list).
+
+## 2026-12-21: F5 — independent audit of the Lean proof of Theorem E (PR #29) (Claude Code)
+
+Branch `research/structure-atlas-f5-lean-audit`; report in `research/structure-atlas/F5-lean-audit/` (Czech). The audited
+formalization (PR #29, head `3d8bf16`) and the manuscript (PR #27, `6dfb0af`) were not modified; nobody was contacted.
+- **Verdict: accept.** An independent Init-only restatement `F5Audit.TargetE` (own formula syntax, integer drops, all three parts
+  of Theorem E plus well-definedness of the complexity) is proved from five theorems of PR #29 and `Expr.eval_pos`; `C` is shown to
+  be the true minimum (`isCx_iff`). Axioms: `propext`, `Classical.choice`, `Quot.sound` only.
+- **Reproduced, not adopted:** clean build from `git archive 3d8bf16` (25 jobs, no warnings), `leanchecker --fresh`, the authors'
+  `check-atlas.sh` (42/42, export SHA-256 `8750cbb8…` identical to theirs), nanoda and con-leche (and con-ron) on an own export
+  (SHA-256 `9ec24585…`, identical in two fresh runs). Full protocol: `scripts/run-f5.sh`, 7 min 18 s on 4 vCPU.
+- **Regression tests:** 7 export mutations × 5 checks, 4 negative Lean sources, 5 variants of the target; every verdict as
+  expected. All external checkers accept a statement substitution (`Vacuous`); only the pinned structural fingerprint of the
+  statement rejects it. `leanchecker --from-export` accepts `sorry`/extra axioms (no axiom policy).
+- **Findings (none blocking):** statement not pinned in the export seen by external checkers (F5-01); authors' source scan covers
+  only `Atlas/*.lean` and seven words (F5-02); `leanchecker` is not an external verifier (F5-03); checker independence overstated
+  in general terms — con-ron is not independent of con-leche, all share the exporter and distribution, con-leche's meta-theorems
+  are `UNVERIFIED` (F5-04). Scope for the article: Theorem E, Theorem A for C (qualitative), §5, (4), §9 formally verified;
+  grammar I, sharp constants of §2, explicit onset and the s = C classification are not.
+- No change to `RESULTS.md`: the formalization is not yet on `main`; statuses are recommended in `SCOPE.md`.

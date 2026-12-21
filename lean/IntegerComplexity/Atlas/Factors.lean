@@ -109,19 +109,19 @@ theorem seed (b H : Nat) (hu : ¬3 ∣ b) :
 /-- All operations before the first full multiplier are summarized by w.
 The charge includes every shift before it, but excludes v itself. -/
 def Full (a b z : Nat) := ∃ r v y w q : Nat,
-    0 < y ∧ b = 3^(r+v)*a*y+w ∧ L a v+s y+q ≤ z ∧ C w ≤ 3*r+q
+    0 < y ∧ b = 3^(r+v)*a*y+w ∧ L a v+s y+q ≤ z ∧ C w ≤ 3*r+q ∧ (w = 0 ∨ 0 < q)
 
 theorem Full.plus (h : Full a b z) (hx : 0 < x) : Full a (x+b) (C x+z) := by
-  obtain ⟨r,v,y,w,q,hy,he,hz,hw⟩ := h
-  refine ⟨r,v,y,x+w,C x+q,hy,by omega,by omega,?_⟩
+  obtain ⟨r,v,y,w,q,hy,he,hz,hw,hq⟩ := h
+  refine ⟨r,v,y,x+w,C x+q,hy,by omega,by omega,?_,.inr (by have := cp hx; omega)⟩
   by_cases e : w = 0
   · rw [e,Nat.add_zero]; omega
   have := ca hx (show 0 < w by omega)
   omega
 
 theorem Full.times (h : Full a b z) (i p : Nat) : Full a (3^i*b) (p+z) := by
-  obtain ⟨r,v,y,w,q,hy,he,hz,hw⟩ := h
-  refine ⟨i+r,v,y,3^i*w,q,hy,?_,by omega,?_⟩
+  obtain ⟨r,v,y,w,q,hy,he,hz,hw,hq⟩ := h
+  refine ⟨i+r,v,y,3^i*w,q,hy,?_,by omega,?_,by rcases hq with h | h; simp [h]; omega⟩
   · rw [he,Nat.mul_add,Nat.add_assoc i,Nat.pow_add 3 i]; ac_rfl
   · by_cases e : w = 0
     · rw [e,Nat.mul_zero]; rw [e] at hw; omega

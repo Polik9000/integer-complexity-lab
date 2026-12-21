@@ -238,3 +238,92 @@ $$
 Protože $v\le r\le j-h$, je tato cena nejméně druhou možností v (4). Započtení $v$ do horního patra odečtů by chybně zlevnilo tuto mez o $3v$.
 
 **Od bodové rovnosti k nekonečnému konci.** Levá strana je pro každé $k$ konstantní od $V=V(C(a)+C(b))$. Na pravé straně od indexu $K(a)$ běžné ceny $C(3^v a)$ rostou po třech. Průběžné minimum je tedy konstantní nejpozději od $j=h+K(a)$. Porovnejme jen $0\le j\le\max\{V,h+K(a)\}$ a vezměme maximum příslušných prahů pro $k$. Tím je (4) dokázáno v požadovaném pořadí kvantifikátorů. Tento postup by nefungoval s prahem $V$ závislým na $k$.
+
+## 7. Jak získat přesně předem zadaný seznam
+
+Pár $(q,f)$ vyjadřuje čekání $q\ge1$ kroků od předchozího poklesu, včetně kroku s úsporou $f\ge1$. Před prvním párem měříme od 0. Po posledním páru požadujeme samé nuly.
+
+**Účinek jedné operace.** Nechť $A_v=C(3^v a)$. Potom $A_v-A_{v-1}=3-d_v(a)$. Od posledního rekordu běžné ceny až do dalšího poklesu se $A_v$ zvyšuje po třech. Při dalším páru $(q,f)$ je změna od předchozího rekordu přesně $3q-f$. Jestliže u všech párů vstupního seznamu platí $f>3q$, každý konec čekání vytvoří nový přísný rekord a jinde rekord nevznikne. Po posledním poklesu $A_v$ už jen roste.
+
+Do okamžiku $h-1$ platí první možnost v (4). V $h$ je její náskok nad druhou možností
+
+$$
+ g=S-1-C(t)-\Delta(a). \tag{5}
+$$
+
+Pokud $g>0$, od $h$ rozhoduje druhá možnost, protože už se nezvýší. Přibude pár $(h,g)$ a **každý** starý pár se změní z $(q,f)$ na $(q,f-3q)$. Při $f=3q$ by přísný rekord nevznikl. To je důvod ostré nerovnosti.
+
+**Plán.** Číslujme požadované páry odzadu, chronologicky tedy $(h_R,G_R),\ldots,(h_1,G_1)$. Zvolme stabilní počáteční $a_0$. V kroku $i=1,\ldots,R$ vložíme velikost $g_i=G_i+3(R-i)h_i$. Indukční invariant po tomto kroku je čekání $h_l$ a velikost $G_l+3(R-i)h_l$ v pořadí $l=i,i-1,\ldots,1$. Před krokem $i$ je totiž pro každé $l<i$ velikost rovna $G_l+3(R-i+1)h_l>3h_l$. Vložení ubere přesně požadovaných $3h_l$ bez vynechání či posunu starých čekání vůči sobě. Tím
+
+$$
+ D_0^{\rm list}=0,\qquad
+ D_i^{\rm list}=\Delta(a_i)=\sum_{l=1}^i(G_l+3(R-i)h_l). \tag{6}
+$$
+
+V tomto a dalším oddíle budeme psát jen $D_i$ pro $D_i^{\rm list}$. Plán se týká úspor, neznáme a nepotřebujeme jednotlivé hodnoty $C(a_i)$. Například cílové poklesy 1 v druhém a 4 v pátém kroku nejprve vyžadují velikost 13 po třech krocích. Následující vložení ji zmenší o 9.
+
+## 8. Existují čísla, která plán uskuteční
+
+Předpokládejme $R>0$. Pro fixovaný seznam definujme $Q_R=1$, $Q_{i-1}=h_i+Q_i+3$, $H=\sum_i h_i$. Pro celé $m$ rostoucí do nekonečna položme $M=(2^R+2)m$ a $U_q=(3^q-1)/2$. Číslo $U_q$ má v trojkové soustavě $q$ jedniček.
+
+**Nejdříve pouze předpisy.** Budoucí vstup do kroku $i$ má mít na spodních $Q_{i-1}$ místech číslo $U_{Q_{i-1}}+\eta_i$ s $\eta_1=0$ a $\eta_i=1$ pro $i>1$. Pro $h=h_i$ jsou tudíž spodní $h$ místa $u_i=U_h+\eta_i$, kde $0<u_i<3^h$, i když $h=1$. Začněme $W_0=m+Q_0+1$. Rekurzivně zvolme jediné $\epsilon_i\in\{0,1,2\}$, pro které je celé
+
+$$
+ z_i=\frac{W_{i-1}-D_{i-1}-g_i-2(h_i+\epsilon_i)}3. \tag{7}
+$$
+
+Jednoznačnost plyne z invertibility 2 modulo 3. Zaveďme $p_i=h_i+Q_i$ a $r_i=3^{h_i}-u_i+\lambda_{\epsilon_i}3^{p_i}$ s $(\lambda_0,\lambda_1,\lambda_2)=(0,2,5)$. Každé $r_i$ je kladné, nedělitelné třemi a při změně $m$ má nejvýše tři možnosti. Formálně položme
+
+$$
+ S_i=W_{i-1}+1+s(r_i)-2(h_i+\epsilon_i),\qquad W_i=W_{i-1}+S_i. \tag{8}
+$$
+
+Zatím nebylo potřeba vybrat žádné $\ell$ nebo $k_i$ ani předpokládat neověřenou cifernou váhu. Pro pevný seznam je $W_i=2^i m+O(1)$ a $z_i=2^{i-1}m/3+O(1)$. Chyby jsou omezené i při střídání tříd $\epsilon_i$. Pro všechna dost velká $m$ máme kladné počty a
+
+$$
+ Q_0+H<z_1<\cdots<z_R<M-H .
+$$
+
+Platí to i pro poslední nerovnost, neboť $2^{R-1}/3<2^R+2$. Vezměme $t_i=3^{z_i}+r_i$. Podle §5 pro koeficient 1 lze zvětšit $m$ tak, aby všechna $t_i$ byla stabilní a $C(t_i)=3z_i+s(r_i)$. U každého $i$ jde o konečně mnoho pevných zbytků, jejichž prahy lze maximalizovat před poslední volbou $m$. Dosazením (7) a (8) pak
+
+$$
+ S_i-1-C(t_i)-D_{i-1}
+ =W_{i-1}-2(h_i+\epsilon_i)-3z_i-D_{i-1}=g_i.
+$$
+
+**Ověření číslic.** Fixujme takové $m$. Vezměme $c=U_{Q_0}+3^M U_m$ a $a_0=3^\ell+c$ s $\ell>M+m$. Potom $3\nmid c$, spodní blok je správný a $s(a_0)=W_0$. V kroku $i$ pro $a=a_{i-1}$ tvořme
+
+$$
+ b_i=(a+t_i)/3^{h_i},\qquad a_i=a3^{k_i}+b_i,\qquad
+ k_i>M+H,\quad 3^{k_i}>b_i .
+$$
+
+Počítejme nejprve s nutnými mezerami, bez předpokladu o cenách.
+
+1. Přičtení $3^h-u_i$ ke spodním $h$ pozicím zahájí přenos na jednotkách. V každé další ze spodních $h$ pozic je doplněk do dvojky a příchozí jednička, takže přenos pokračuje. V pozici $h$ se jednička změní na dvojku a přenos skončí. Celkem jich je $h$. Pozice $h,\ldots,h+Q_i-1$ proto po vydělení dávají právě $U_{Q_i}+1$.
+2. V oddělené trojici od $p_i$ do $p_i+2=Q_{i-1}-1$ jsou tři jedničky. V zápisu od nejvyšší pozice vedou součty $111_3+0$, $111_3+2_3$, $111_3+12_3$ postupně k $111_3,120_3,200_3$. Nastane tedy přesně $\epsilon_i$ dalších přenosů. Poslední nikdy neopustí blok. Pro $Q_i=1$ je začátek trojice právě o jednu pozici nad číslicí změněnou na 2, stále bez překryvu.
+3. V pozici $z_i$ je před přičtením nula. Původní horní část je od $M$ výše a kopie posunuté o $k_l$ začínají ještě výše. Na každé větvi výrazu mohou všechny následné dělicí posuny ubrat celkem nejvýše $H$. Horní části tudíž zůstávají od $M-H$ výše. Nízké změny zůstávají pod $Q_0$. Předchozí přidaná jednotka v poloze $z_l$, $l<i$, byla buď zkopírována nahoru, nebo zůstala nejvýše v $z_l<z_i$ a současně nad $Q_0$ díky $z_l>Q_0+H$. Toto rozdělení pozic se indukcí zachovává, protože předchozí dva typy přenosů končí v nízkém bloku. Nová jednotka tedy přenos nevyvolá.
+4. Výsledný součet je dělitelný $3^h$ a dělení nemění váhu. Přenos ubírá dvě jednotky, takže skutečně $s(b_i)=S_i$. Jelikož $3^{k_i}>b_i$, obě části $a_i$ se skládají bez přenosu a $s(a_i)=W_i$. Spodní blok zůstává $U_{Q_i}+1$, neboť $k_i>Q_i$. Zvlášť $b_i\equiv a_i\equiv2\pmod3$.
+
+**Současné splnění cenových podmínek.** Všechny $t_i,W_i,S_i$ jsou již pevné. Pro každý krok známe postačující práh z §6 s daty $(h_i,t_i,W_{i-1},S_i)$. Zvětšeme nejdříve $\ell$, aby $a_0$ bylo stabilní, překračovalo první práh a mělo $\gamma(a_0)>\sum_{l=1}^R S_l$. To umožňuje (3) pro nyní **pevné** $c$.
+
+Na začátku kroku $i$ je $a=a_{i-1}$ nad příslušným prahem a $\gamma(a)>\sum_{l=i}^R S_l$. Ze $t_i<a$ plyne $0<b_i<2a/3<a$. Pro dané $a,b_i$ volíme $k_i$ nad maximem těchto konečných požadavků.
+
+- Podmínky na počet míst a oddělení kopií z tohoto oddílu.
+- Práh (4), který již platí pro celou nekonečnou trajektorii.
+- Práh (2) s rezervou $\sum_{l>i}S_l$. Předpoklad je přesně zajištěn indukcí a $s(b_i)=S_i$.
+- Při $i<R$ též tak velké $k_i$, aby $a_i$ překročilo práh pro krok $i+1$. To lze, protože $a_i$ s $k_i$ roste a následující práh je předem pevný.
+
+Zvětšení $k_i$ žádný z předchozích požadavků neporuší. Podle §7 se nyní uskuteční (6) a zbude rezerva do dalšího kroku. Po $R$ krocích se člen $3(R-i)h_l$ vynuluje. Vzorec (4) dál nepřipouští žádné dodatečné rekordy. Pro pevné předchozí volby **každé** dost velké $k_R$ dává vyhovující $a_R$, přísně rostoucí s $k_R$.
+
+**Prázdný nosič.** Stačí $n=3^\ell+1$ pro dost velká $\ell$ podle §5. Dokonce pro každé $\ell\ge1$ dává striktní nerovnost $3\log_3(3^j n)>3(j+\ell)$ po zaokrouhlení dolní mez $3(j+\ell)+1$, dosaženou přímým výrazem. Číslo $1$ samo není příkladem nulového seznamu.
+
+Tím je E dokázána. Pro $(K,\Delta)$ je přesná množina možností $\{(0,0)\}\cup\mathbb Z_{>0}^2$. Nekonečně mnoha realizací lze dosáhnout vždy s $3\nmid n$. Počáteční cenu nelze zároveň libovolně fixovat, neboť omezená cena připouští jen konečně mnoho hodnot $n$.
+
+## 9. Počet prvočíselných dělitelů
+
+Po fixování všech parametrů kromě posledního exponentu je k dispozici celý konec rodiny $N_k=a3^k+b$ s $3\nmid b$. Pro nulový seznam použijme $a=b=1$. V každé nekonečné aritmetické posloupnosti přípustných $k$ s kladným krokem se vyskytuje nekonečně mnoho různých prvočíselných dělitelů napříč členy. Jinak označme jejich konečnou množinu $P$, zvolme index $k_0$ v této posloupnosti a pro každé $p\in P$ položme $e_p=\nu_p(N_{k_0})$, případně 0. Všechna $p$ jsou odlišná od 3.
+
+Násobení třemi permutuje invertibilní třídy modulo $m=p^{e_p+1}$. Vynásobením všech těchto tříd a zkrácením jejich invertibilního součinu dostaneme $3^{\varphi(m)}\equiv1\pmod m$. Stačí tedy zvolit podposloupnost s počátkem $k_0$ a krokem násobným původnímu kroku i všem periodám $\varphi(p^{e_p+1})$. Každá valuace zůstane přesně $e_p$, i pokud původně byla nulová. To by nutilo $N_k$ zůstat konstantní.
+
+Zvolme proto nový prvočíselný dělitel některého členu. Zúžením na další podposloupnost s krokem navíc násobným $p-1$ udržíme tohoto dělitele i všechny předchozí. Platí to i pro $p=2$. Po každém pevném počtu opakování zbývá nekonečně mnoho členů. Tento závěr nevynucuje prvočíselnost žádného vstupu.

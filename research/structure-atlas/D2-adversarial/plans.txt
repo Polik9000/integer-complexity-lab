@@ -1,0 +1,4 @@
+trit arithmetic cross-checks 15625
+record plans length <=7 16384
+digit trials 3102 {'epsilon 1': 3506, 'steps': 11667, 'epsilon 0': 3866, 'even a and t': 2990, 'epsilon 2': 4295}
+tie, subcritical, long waits, asymmetric, repeated and symmetric lists passed

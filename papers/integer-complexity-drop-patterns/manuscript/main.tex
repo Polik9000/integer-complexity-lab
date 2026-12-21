@@ -41,7 +41,7 @@
 \newcommand{\Cs}{C_*}
 \newcommand{\dd}{\delta_*}
 \newcommand{\DOI}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
-\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}}
 \newcommand{\step}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\ep}{\varepsilon}
@@ -106,8 +106,8 @@ $a,b,k_0$ with $3\nmid b$ such that
 \end{theorem}
 
 The family consists of distinct integers coprime to three. A single
-threshold works even for steps $j$ that grow with $k$. The starting
-cost is free. We prescribe all the differences.
+threshold works even for steps $j$ that grow with $k$. We prescribe all the
+differences and leave the starting cost unspecified.
 
 Write $\Cs(n)=\min_{j\ge0} L_j(n)$ for the \emph{stable complexity},
 $K(n)$ for the least minimizing index and $\Delta(n)=C(n)-\Cs(n)$
@@ -124,9 +124,9 @@ $\{(0,0)\}\cup\Z_{>0}^2$. Every pair occurs infinitely often.
 Both coordinates can be arbitrarily large on the same input.
 \end{corollary}
 \begin{proof}
-Use the zero sequence or prescribe just $d_h=G>0$ with all other
-entries zero. By \eqref{eq:stats} this gives $(h,G)$. Take $h=G$
-for the last assertion. The same identities exclude all other pairs.
+The zero sequence gives $(0,0)$ and a sole drop $d_h=G>0$ gives
+$(h,G)$. Take $h=G$ for simultaneous growth. Equation~\eqref{eq:stats}
+excludes all other pairs.
 \end{proof}
 
 \subsection{Relation to earlier work}
@@ -463,7 +463,7 @@ Define the least excess of a proper factorization by
  \gamma(a)=\min_{\substack{d\mid a\\1<d<a}}
        \bigl(\Cs(d)+\Cs(a/d)-\Cs(a)\bigr).
 \end{equation}
-Every empty minimum below, including this one, is $+\infty$.
+We set the minimum of the empty set equal to $+\infty$.
 By \eqref{eq:stable}, $\gamma(a)\ge0$. If the first multiplier
 that is not a power of three is $3^v d$ with $1<d<a$ and $3\nmid d$,
 the path costs at least $\Cs(a)+\gamma(a)$. Indeed the multiplier
@@ -517,10 +517,11 @@ This is possible since $3\nmid c$. We have $3\nmid a$ and
 \]
 Let $N=a3^k+b$. By \eqref{eq:all} it suffices to compare paths
 for $F(a,3^j b)$ at all $j$. Those using only powers of three as
-multipliers have minimum $C(a)+G+2$. A first multiplier involving
-a proper divisor of $a$ costs too much together with its continuation.
+multipliers have minimum $C(a)+G+2$. Consider the first multiplier
+that is not a power of three. If its part coprime to three is a proper
+divisor of $a$, it costs too much together with its continuation.
 
-The remaining possibility is a first multiplier $a3^v$. For $j<h$
+It remains to consider $a3^v$ as this multiplier. For $j<h$
 even the initial offset $3^j b$ is less than $a$. For $j\ge h$ there
 must be at least one preceding subtraction, since
 $a\nmid 3^{j-h}(a+1)$ and division by powers of three alone cannot
@@ -894,6 +895,7 @@ $k_R$ work with the same $a_{R-1}$ and $b_R$, and $3\nmid b_R$.
 Taking $a=a_{R-1}$ and $b=b_R$ proves \eqref{eq:main}.
 \end{proof}
 
+\newpage
 \begin{example}[The two drops revisited]\label{ex:digits}
 In Example~\ref{ex:plan} we have $(h_1,G_1)=(3,4)$ and
 $(h_2,G_2)=(2,1)$. Then $(Q_0,Q_1,Q_2)=(12,6,1)$.
@@ -963,8 +965,9 @@ $\max_{n\le X}\min\{K(n),\Delta(n)\}$?
 The construction allows repeated increases of the exponents and
 does not attempt to minimize them.
 
+\newpage
 \section*{Provenance of this draft}
-\markright{References}
+\markright{Provenance and references}
 {\small
 The project lead initiated and directed the research and specified
 the questions and review process. Generative AI was used extensively,
@@ -979,6 +982,8 @@ independent human mathematical review.\par}
 
 \begingroup
 \small
+\raggedright
+\setlength{\itemsep}{.75ex}
 \bibliographystyle{amsplain}
 \bibliography{refs}
 \endgroup

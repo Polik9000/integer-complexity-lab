@@ -1,0 +1,13 @@
+# F5 audit project. It is built next to a pristine checkout of the audited
+# formalization (PR #29, 3d8bf168b33fd57cdf6f79aa94b84076b9866d49) placed in ../f3
+# by scripts/run-f5.sh. Nothing in the audited tree is modified.
+name = "F5Audit"
+version = "0.1.0"
+defaultTargets = ["F5Audit"]
+
+[[require]]
+name = "IntegerComplexity"
+path = "../f3/lean"
+
+[[lean_lib]]
+name = "F5Audit"

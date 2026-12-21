@@ -1,0 +1,447 @@
+
+=== 0. toolchain and inputs
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+lean         bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38
+lake         8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1
+leanchecker  12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6
+leanexport   f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074
+nanoda_bin   cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5
+con-leche    23a32522ea2c79f4ec8b48916272b37a423bda171e57cd83cfcf142eec50e621
+con-ron      60f4ca9fb9436c323789fa49aae33af6dcd1b9b54b43a66b461779ce79fd8eec
+Python 3.13.18
+audit sources: 8cb0a6f0cb9628ba8decba77eb786c55801f741e (F5 directory clean: 0 changes)
+workdir: $WORK
+
+=== 1. extract the audited commit (read only) and the audit project
+
+=== 2. source scan (comments stripped) of the audited module closure and of the audit
+$WORK/f3/lean/IntegerComplexity/Basic.lean:22: deriving
+lean_tokens: 17 files, 1 hits
+lean_tokens: 5 files, no flagged construct
+Target.lean imports only Init
+
+=== 3. clean build (F3 library and audit, warnings are errors)
+info: F5Audit: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [3/25] Built F5Audit.Target (394ms)
+✔ [4/25] Built IntegerComplexity.Basic (494ms)
+✔ [5/25] Built IntegerComplexity.PoC.Selfridge (488ms)
+✔ [6/25] Built IntegerComplexity.Atlas.Spec (306ms)
+✔ [7/25] Built IntegerComplexity.Atlas.Stable (632ms)
+✔ [8/25] Built IntegerComplexity.Atlas.Digits (955ms)
+✔ [9/25] Built IntegerComplexity.Atlas.Defect (1.0s)
+✔ [10/25] Built IntegerComplexity.Atlas.Separation (768ms)
+✔ [11/25] Built IntegerComplexity.Atlas.Affine (1.2s)
+✔ [12/25] Built IntegerComplexity.Atlas.Roots (1.1s)
+✔ [13/25] Built IntegerComplexity.Atlas.Factors (1.2s)
+✔ [14/25] Built IntegerComplexity.Atlas.Single (1.1s)
+✔ [15/25] Built IntegerComplexity.Atlas.Insert (1.1s)
+✔ [16/25] Built IntegerComplexity.Atlas.Plan (880ms)
+✔ [17/25] Built IntegerComplexity.Atlas.Blocks (759ms)
+✔ [18/25] Built IntegerComplexity.Atlas.Construction (2.3s)
+✔ [19/25] Built IntegerComplexity.Atlas.Primes (547ms)
+✔ [20/25] Built IntegerComplexity.Atlas.Results (392ms)
+✔ [21/25] Built F5Audit.Meaning (459ms)
+✔ [22/25] Built F5Audit.Content (409ms)
+✔ [23/25] Built F5Audit.Sharp (340ms)
+✔ [24/25] Built F5Audit (212ms)
+Build completed successfully (25 jobs).
+build: no warnings
+
+=== 4. #print axioms
+'F5Audit.targetCx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5Audit.targetSuff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5Audit.targetNec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5Audit.targetInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5Audit.audit_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5Audit.tripling_saves_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5Audit.no_constant_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5Audit.late_and_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5Audit.shifted_value_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5Audit.index_zero_artefact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5Audit.same_drops_two_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== 5. kernel replay: leanchecker on the audit modules, then --fresh on the whole closure
+replaying F5Audit
+replaying F5Audit.Sharp
+replaying F5Audit.Target
+replaying F5Audit.Meaning
+replaying F5Audit.Content
+replaying F5Audit with --fresh
+
+real	1m20.128s
+user	1m18.877s
+sys	0m0.471s
+
+=== 6. export, independent scan, statement fingerprint
+  450705 22630422 $WORK/f5.ndjson
+9ec24585585072bb764bb18a1c3939cbb1a3eb92e3eeb5b8bcd2bf8ffae55c60  $WORK/f5.ndjson
+export: {'name': 'lean4export', 'version': '3.1.0'}, 21608 names, 425699 exprs, 3637 declarations
+closure of ['F5Audit.audit_E', 'F5Audit.tripling_saves_two', 'F5Audit.no_constant_drop', 'F5Audit.late_and_large', 'F5Audit.shifted_value_false', 'F5Audit.index_zero_artefact', 'F5Audit.same_drops_two_exponents']: 3547 declarations {'axiom': 3, 'ctor': 170, 'def': 1194, 'inductType': 128, 'opaque': 2, 'quot': 4, 'rec': 40, 'thm': 2006}
+axioms in closure: ['Classical.choice', 'Quot.sound', 'propext']
+non-safe declarations in closure: none
+opaque declarations in closure: ['Lean.opaqueId', 'String.Internal.append']
+OK   type of F5Audit.audit_E is the constant F5Audit.TargetE
+OK   F5Audit.TargetE: closure of 140 declarations, none from IntegerComplexity; own: ['F5Audit.Fm', 'F5Audit.Fm.below', 'F5Audit.Fm.brecOn', 'F5Audit.Fm.brecOn.go', 'F5Audit.Fm.casesOn', 'F5Audit.Fm.prod', 'F5Audit.Fm.rec', 'F5Audit.Fm.size', 'F5Audit.Fm.size._f', 'F5Audit.Fm.sum', 'F5Audit.Fm.unit', 'F5Audit.Fm.val', 'F5Audit.Fm.val._f', 'F5Audit.Fm.val.match_1', 'F5Audit.IsCx', 'F5Audit.TargetCx', 'F5Audit.TargetE', 'F5Audit.TargetInf', 'F5Audit.TargetNec', 'F5Audit.TargetSuff']
+OK   fingerprint of F5Audit.TargetE matches the pin 992599118424ec853707edb684f39230eae0956267899bee332d1b6b7da6c70a
+---- F5Audit.Fm (inductType)
+  type : Sort(0+1)
+  ctor F5Audit.Fm.unit : F5Audit.Fm
+  ctor F5Audit.Fm.sum : (F5Audit.Fm → (F5Audit.Fm → F5Audit.Fm))
+  ctor F5Audit.Fm.prod : (F5Audit.Fm → (F5Audit.Fm → F5Audit.Fm))
+---- F5Audit.Fm.val (def)
+  type : (F5Audit.Fm → Nat)
+  value: (fun x._@.F5Audit.Target.1311571242._hygCtx._hyg.5 : F5Audit.Fm => (F5Audit.Fm.brecOn (fun x._@.F5Audit.Target.1311571242._hygCtx._hyg.5'' : F5Audit.Fm => Nat) x._@.F5Audit.Target.1311571242._hygCtx._hyg.5 F5Audit.Fm.val._f))
+---- F5Audit.Fm.size (def)
+  type : (F5Audit.Fm → Nat)
+  value: (fun x._@.F5Audit.Target.1687928787._hygCtx._hyg.5 : F5Audit.Fm => (F5Audit.Fm.brecOn (fun x._@.F5Audit.Target.1311571242._hygCtx._hyg.5 : F5Audit.Fm => Nat) x._@.F5Audit.Target.1687928787._hygCtx._hyg.5 F5Audit.Fm.size._f))
+---- F5Audit.IsCx (def)
+  type : (Nat → (Nat → Sort(0)))
+  value: (fun n : Nat => (fun c : Nat => ((∃ f : F5Audit.Fm, (((F5Audit.Fm.val f) = n) ∧ ((F5Audit.Fm.size f) = c))) ∧ (∀ (f : F5Audit.Fm), (((F5Audit.Fm.val f) = n) → (c ≤ (F5Audit.Fm.size f)))))))
+---- F5Audit.TargetCx (def)
+  type : Sort(0)
+  value: ((∀ (n : Nat), ((0 < n) → (∃ c : Nat, ((F5Audit.IsCx n c) ∧ (∀ (c' : Nat), ((F5Audit.IsCx n c') → (c' = c))))))) ∧ (∀ (c : Nat), ¬(F5Audit.IsCx 0 c)))
+---- F5Audit.TargetSuff (def)
+  type : Sort(0)
+  value: (∀ (d : (Nat → Int)), ((∀ (j : Nat), ((1 ≤ j) → (0 ≤ (d j)))) → ((∃ H : Nat, (∀ (j : Nat), ((H < j) → ((d j) = 0)))) → (∃ a : Nat, (∃ b : Nat, (∃ k₀ : Nat, ((0 < a) ∧ ((0 < b) ∧ ((0 < k₀) ∧ (¬(3 ∣ b) ∧ (∀ (k : Nat), ((k₀ ≤ k) → (∀ (j : Nat), ((1 ≤ j) → (∀ (c : Nat), (∀ (c' : Nat), ((F5Audit.IsCx ((3 ^ (j - 1)) * ((a * (3 ^ k)) + b)) c) → ((F5Audit.IsCx ((3 ^ j) * ((a * (3 ^ k)) + b)) c') → (((↑c + 3) - ↑c') = (d j))))))))))))))))))))
+---- F5Audit.TargetNec (def)
+  type : Sort(0)
+  value: (∀ (n : Nat), ((0 < n) → (∀ (c : (Nat → Nat)), ((∀ (j : Nat), (F5Audit.IsCx ((3 ^ j) * n) (c j))) → ((∀ (j : Nat), ((1 ≤ j) → (0 ≤ ((↑(c (j - 1)) + 3) - ↑(c j))))) ∧ (∃ H : Nat, (∀ (j : Nat), ((H < j) → (((↑(c (j - 1)) + 3) - ↑(c j)) = 0)))))))))
+---- F5Audit.TargetInf (def)
+  type : Sort(0)
+  value: (∀ (d : (Nat → Int)), ((∀ (j : Nat), ((1 ≤ j) → (0 ≤ (d j)))) → ((∃ H : Nat, (∀ (j : Nat), ((H < j) → ((d j) = 0)))) → (∀ (N : Nat), (∃ n : Nat, ((N < n) ∧ (¬(3 ∣ n) ∧ (∀ (j : Nat), ((1 ≤ j) → (∀ (c : Nat), (∀ (c' : Nat), ((F5Audit.IsCx ((3 ^ (j - 1)) * n) c) → ((F5Audit.IsCx ((3 ^ j) * n) c') → (((↑c + 3) - ↑c') = (d j)))))))))))))))
+---- F5Audit.TargetE (def)
+  type : Sort(0)
+  value: (F5Audit.TargetCx ∧ (F5Audit.TargetSuff ∧ (F5Audit.TargetNec ∧ F5Audit.TargetInf)))
+f5_scan: OK
+
+=== 7. external checkers on the export
+Checked 3637 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+Error: export file declares unpermitted axiom "Classical.choice"
+theorem F5Audit.audit_E : F5Audit.TargetE := _
+
+def F5Audit.TargetE :
+  Sort 0 :=
+  And F5Audit.TargetCx (And F5Audit.TargetSuff (And F5Audit.TargetNec F5Audit.TargetInf))
+
+def F5Audit.TargetCx :
+  Sort 0 :=
+  And
+    (forall (n : Nat),
+    LT.lt (OfNat.ofNat 0) n → Exists
+      (fun (c : Nat) => And (F5Audit.IsCx n c) (forall (c' : Nat), F5Audit.IsCx n c' → Eq c' c)))
+    (forall (c : Nat), Not (F5Audit.IsCx (OfNat.ofNat 0) c))
+
+def F5Audit.TargetSuff :
+  Sort 0 :=
+  forall (d : Nat → Int),
+  (forall (j : Nat), LE.le (OfNat.ofNat 1) j → LE.le (OfNat.ofNat 0) (d j)) → Exists
+      (fun (H : Nat) => forall (j : Nat), LT.lt H j → Eq (d j) (OfNat.ofNat 0)) →
+  Exists
+    (fun (a : Nat) =>
+    Exists
+      (fun (b : Nat) =>
+      Exists
+        (fun (k₀ : Nat) =>
+        And (LT.lt (OfNat.ofNat 0) a)
+          (And (LT.lt (OfNat.ofNat 0) b)
+            (And (LT.lt (OfNat.ofNat 0) k₀)
+              (And (Not (Dvd.dvd (OfNat.ofNat 3) b))
+                (forall (k : Nat),
+                LE.le k₀ k → (forall (j : Nat),
+                LE.le (OfNat.ofNat 1) j → (forall (c c' : Nat),
+                F5Audit.IsCx
+                    (HMul.hMul (HPow.hPow (OfNat.ofNat 3) (HSub.hSub j (OfNat.ofNat 1)))
+                      (HAdd.hAdd (HMul.hMul a (HPow.hPow (OfNat.ofNat 3) k)) b)) c →
+                F5Audit.IsCx
+                    (HMul.hMul (HPow.hPow (OfNat.ofNat 3) j)
+                      (HAdd.hAdd (HMul.hMul a (HPow.hPow (OfNat.ofNat 3) k)) b)) c' →
+                Eq (HSub.hSub (HAdd.hAdd (Nat.cast c) (OfNat.ofNat 3)) (Nat.cast c')) (d j))))))))))
+
+def F5Audit.TargetNec :
+  Sort 0 :=
+  forall (n : Nat),
+  LT.lt (OfNat.ofNat 0) n → (forall (c : Nat → Nat),
+  (forall (j : Nat), F5Audit.IsCx (HMul.hMul (HPow.hPow (OfNat.ofNat 3) j) n) (c j)) → And
+    (forall (j : Nat),
+    LE.le (OfNat.ofNat 1) j → LE.le (OfNat.ofNat 0)
+      (HSub.hSub (HAdd.hAdd (Nat.cast (c (HSub.hSub j (OfNat.ofNat 1)))) (OfNat.ofNat 3)) (Nat.cast (c j))))
+    (Exists
+      (fun (H : Nat) =>
+      forall (j : Nat),
+      LT.lt H j → Eq
+        (HSub.hSub (HAdd.hAdd (Nat.cast (c (HSub.hSub j (OfNat.ofNat 1)))) (OfNat.ofNat 3)) (Nat.cast (c j)))
+        (OfNat.ofNat 0))))
+
+def F5Audit.TargetInf :
+  Sort 0 :=
+  forall (d : Nat → Int),
+  (forall (j : Nat), LE.le (OfNat.ofNat 1) j → LE.le (OfNat.ofNat 0) (d j)) → Exists
+      (fun (H : Nat) => forall (j : Nat), LT.lt H j → Eq (d j) (OfNat.ofNat 0)) →
+  (forall (N : Nat),
+  Exists
+    (fun (n : Nat) =>
+    And (LT.lt N n)
+      (And (Not (Dvd.dvd (OfNat.ofNat 3) n))
+        (forall (j : Nat),
+        LE.le (OfNat.ofNat 1) j → (forall (c c' : Nat),
+        F5Audit.IsCx (HMul.hMul (HPow.hPow (OfNat.ofNat 3) (HSub.hSub j (OfNat.ofNat 1))) n) c →
+        F5Audit.IsCx (HMul.hMul (HPow.hPow (OfNat.ofNat 3) j) n) c' → Eq
+          (HSub.hSub (HAdd.hAdd (Nat.cast c) (OfNat.ofNat 3)) (Nat.cast c')) (d j))))))
+
+def F5Audit.IsCx (n a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  And
+    (Exists
+      (fun (f : F5Audit.Fm) => And (Eq (F5Audit.Fm.val f) n) (Eq (F5Audit.Fm.size f) a._@._internal._hyg.0)))
+    (forall (f : F5Audit.Fm), Eq (F5Audit.Fm.val f) n → LE.le a._@._internal._hyg.0 (F5Audit.Fm.size f))
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+Checked 3637 declarations with no errors
+con-leche: accepted 3337 declarations (--verified)
+con-ron: accepted 3337 declarations (--verified)
+Lean default kernel accepts the solution
+
+=== 8. tampered exports
+mutation     nanoda   con-leche  con-ron  leanchecker  f5_scan  verdict
+identity     0        0          0        0            0        expected
+swap-proof   101      1          1        1            0        expected
+retype       101      1          1        1            1        expected
+drop-lemma   101      1          1        1            1        expected
+size-two     101      1          1        1            1        expected
+axiom-cheat  1        2          2        0            1        expected
+sorry        1        2          2        0            1        expected
+--- first diagnostic line of each rejection
+swap-proof   nanoda       thread 'main' (6814) panicked at src/tc.rs:955:71:
+swap-proof   con-leche    con-leche: invalid: type mismatch in theorem F5Audit.audit_E [at theorem F5Audit.audit_E, fold position 3309] (--verified) t=6.2s
+swap-proof   con-ron      con-ron: rejected: type mismatch in theorem [at theorem F5Audit.audit_E, fold position 3309] (--verified) t=3.112s
+swap-proof   leanchecker  Lean default kernel rejects the solution: while replaying declaration 'F5Audit.audit_E':
+swap-proof   f5_scan      (accepted)
+retype       nanoda       thread 'main' (6831) panicked at src/tc.rs:955:71:
+retype       con-leche    con-leche: invalid: type mismatch in theorem F5Audit.audit_E [at theorem F5Audit.audit_E, fold position 3309] (--verified) t=6.7s
+retype       con-ron      con-ron: rejected: type mismatch in theorem [at theorem F5Audit.audit_E, fold position 3309] (--verified) t=3.444s
+retype       leanchecker  Lean default kernel rejects the solution: while replaying declaration 'F5Audit.audit_E':
+retype       f5_scan      FAIL type of F5Audit.audit_E is F5Audit.TargetCx, expected constant F5Audit.TargetE
+drop-lemma   nanoda       thread 'main' (6848) panicked at src/tc.rs:230:13:
+drop-lemma   con-leche    con-leche: invalid: unknown constant in value of F5Audit.isCx_C [at theorem F5Audit.isCx_C, fold position 1475] (--verified) t=1.0s
+drop-lemma   con-ron      con-ron: rejected: unknown constant [at theorem F5Audit.isCx_C, fold position 1475] (--verified) t=0.606s
+drop-lemma   leanchecker  Lean default kernel rejects the solution: while replaying declaration 'F5Audit.isCx_C':
+drop-lemma   f5_scan      FAIL: F5Audit.isCx_iff is referenced but not declared in the export
+size-two     nanoda       thread 'main' (6865) panicked at src/tc.rs:955:71:
+size-two     con-leche    con-leche: invalid: application type mismatch [at theorem F5Audit.toExpr_ones, fold position 1420] (--verified) t=1.1s
+size-two     con-ron      con-ron: rejected: application type mismatch [at theorem F5Audit.toExpr_ones, fold position 1420] (--verified) t=0.785s
+size-two     leanchecker  Lean default kernel rejects the solution: while replaying declaration 'F5Audit.ofExpr_size':
+size-two     f5_scan      FAIL fingerprint of F5Audit.TargetE is 3db85e8011cc605d62ee4430c3e1d7eb54b964cf6568903d43c76f7bce399a40, pinned 992599118424ec853707edb684f39230eae0956267899bee
+axiom-cheat  nanoda       Error: export file declares unpermitted axiom "F5Audit.cheat"
+axiom-cheat  con-leche    con-leche: not implemented yet: non-standard axiom (F5Audit.cheat) [at axiom F5Audit.cheat, fold position 3309] (--verified) t=0.9s
+axiom-cheat  con-ron      con-ron: declined: non-standard axiom [at axiom F5Audit.cheat, fold position 3309] (--verified) t=0.601s
+axiom-cheat  leanchecker  (accepted)
+axiom-cheat  f5_scan      FAIL axioms outside ['Classical.choice', 'Quot.sound', 'propext']: ['F5Audit.cheat']
+sorry        nanoda       Error: export file declares unpermitted axiom "sorryAx"
+sorry        con-leche    con-leche: not implemented yet: use of the sorryAx axiom in value of F5Audit.audit_E [at theorem F5Audit.audit_E, fold position 3310] (--verified) t=7.4s
+sorry        con-ron      con-ron: declined: use of the sorryAx axiom [at theorem F5Audit.audit_E, fold position 3310] (--verified) t=3.888s
+sorry        leanchecker  (accepted)
+sorry        f5_scan      FAIL axioms outside ['Classical.choice', 'Quot.sound', 'propext']: ['sorryAx']
+
+=== 9. negative Lean sources and altered copies of the target
+SorryProof     f5_scan exit 1 (expected 1)  FAIL axioms outside ['Classical.choice', 'Quot.sound', 'propext']: ['sorryAx']
+AxiomCheat     f5_scan exit 1 (expected 1)  FAIL axioms outside ['Classical.choice', 'Quot.sound', 'propext']: ['F5Neg.cheat']
+NativeDecide   f5_scan exit 1 (expected 1)  FAIL axioms outside ['Classical.choice', 'Quot.sound', 'propext']: ['F5Neg.bad._native.native_decide.ax_1_1']
+Vacuous        f5_scan exit 1 (expected 1)  FAIL fingerprint of F5Audit.TargetE is 05e17dbe57daf494f2a73d857f27139a0f96cfb490565cf57b87291aaba0cc78, pinne
+TargetCopy     f5_scan exit 0 (expected 0)  OK   fingerprint of F5Audit.TargetE matches the pin 992599118424ec853707edb684f39230eae0956267899bee332d1b6b7d
+TargetSizeMul  f5_scan exit 1 (expected 1)  FAIL fingerprint of F5Audit.TargetE is 49346f309a1bf3acc829d9785af2a3c6b39e748528b6ed3cfbf5bfc3f541a633, pinne
+TargetNoMin    f5_scan exit 1 (expected 1)  FAIL fingerprint of F5Audit.TargetE is 4c2c63f0cbad7771f8a7588becfe7678077259a3880fd86afe5cc6266b6998c1, pinne
+TargetOneK     f5_scan exit 1 (expected 1)  FAIL fingerprint of F5Audit.TargetE is 3adfae4bdda15ba46d9067171dbc4c34406d9673686f6b95da1e36bbda41040e, pinne
+TargetMod3     f5_scan exit 1 (expected 1)  FAIL fingerprint of F5Audit.TargetE is 59f7a1445fee84c7773a1fcb7be60749fedc9670c9fc59820639d825144936b8, pinne
+source        nanoda  con-leche  con-ron  leanchecker
+SorryProof    1       2          2        0
+AxiomCheat    1       2          2        0
+NativeDecide  1       2          2        0
+Vacuous       0       0          0        0
+negative sources: every verdict as expected (Vacuous is caught by the pin alone)
+
+=== 10. the authors' protocol on the extracted copy (FRESH=1)
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+✔ [19/24] Built IntegerComplexity.Certificates.M61 (479ms)
+✔ [20/24] Built IntegerComplexity.PoC.Checker (926ms)
+✔ [21/24] Built IntegerComplexity.PoC.CheckerTrie (494ms)
+✔ [22/24] Built IntegerComplexity.PoC.Examples.M10 (436ms)
+✔ [23/24] Built IntegerComplexity (267ms)
+Build completed successfully (24 jobs).
+'IntegerComplexity.Certificates.M61.upperBound_c_m61_ub127_icl_peel' does not depend on any axioms
+'IntegerComplexity.Certificates.M61.upperBound_c_m61_ub127_board_pr4' does not depend on any axioms
+'IntegerComplexity.upperBound_self' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Expr.selfridge' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.lowerBound_of_cube' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.theoremC' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.checkAll_sound' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.lowerBound_of_check' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.PoC.M10.exact' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.fixed_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.tree_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.many_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+IntegerComplexity.Atlas.fixed_family (d : Nat → Nat) (hd : ∃ H, ∀ (j : Nat), H < j → d j = 0) :
+  ∃ a b k₀,
+    0 < a ∧
+      0 < b ∧
+        0 < k₀ ∧
+          ¬3 ∣ b ∧
+            ∀ (k : Nat),
+              k₀ ≤ k → ∀ (j : Nat), 1 ≤ j → C (3 ^ (j - 1) * (a * 3 ^ k + b)) + 3 = C (3 ^ j * (a * 3 ^ k + b)) + d j
+IntegerComplexity.Atlas.tree_family (d : Nat → Nat) (hd : ∃ H, ∀ (j : Nat), H < j → d j = 0) :
+  ∃ a b k₀,
+    0 < a ∧
+      0 < b ∧
+        0 < k₀ ∧
+          ¬3 ∣ b ∧
+            ∀ (k : Nat),
+              k₀ ≤ k →
+                ∀ (j : Nat),
+                  1 ≤ j →
+                    have n := a * 3 ^ k + b;
+                    ∃ e f,
+                      e.eval = 3 ^ (j - 1) * n ∧
+                        f.eval = 3 ^ j * n ∧
+                          (∀ (x : Expr), x.eval = 3 ^ (j - 1) * n → e.ones ≤ x.ones) ∧
+                            (∀ (y : Expr), y.eval = 3 ^ j * n → f.ones ≤ y.ones) ∧ e.ones + 3 = f.ones + d j
+IntegerComplexity.Atlas.pair_iff (h G : Nat) :
+  (∀ (N : Nat), ∃ n, N < n ∧ ¬3 ∣ n ∧ K n = h ∧ Delta n = G) ↔ h = 0 ∧ G = 0 ∨ 0 < h ∧ 0 < G
+IntegerComplexity.Atlas.many_primes (d : Nat → Nat) (hd : FiniteSupport d) (r N : Nat) :
+  ∃ n, N < n ∧ ¬3 ∣ n ∧ Realizes n d ∧ Many n r
+'IntegerComplexity.Atlas.expression_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.complexity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.specification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.sep_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.sep_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.trajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.full_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.rich_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.theoremE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.fixed_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.tree_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.many_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK   IntegerComplexity.Atlas.expression_min: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.complexity_iff: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.specification: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.necessary: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.saving: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.defect: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.uniform: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.sep_add: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.sep_mul: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.affine: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.roots: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.trajectory: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.transfer: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.seed: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.single: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.pairs: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.unbounded: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.full_charge: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.insertion: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.records: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.prepend: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.encode: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.digits: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.targets: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.rich_step: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.construction: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.theoremE: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.fixed_family: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.tree_family: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.characterization: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.pair_iff: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.many_primes: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.theoremE: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.theoremE : IntegerComplexity.Atlas.TheoremE (pinned type)
+OK   IntegerComplexity.Expr: fingerprint 17029762661230171497
+OK   IntegerComplexity.Expr.eval: fingerprint 939525526333062341
+OK   IntegerComplexity.Expr.ones: fingerprint 13450841400373440362
+OK   IntegerComplexity.Atlas.tree_family: fingerprint 5057802628806358990
+OK   IntegerComplexity.Atlas.fixed_family: fingerprint 3991387968853293698
+OK   IntegerComplexity.Atlas.TheoremE: fingerprint 3581295113202535189
+OK   IntegerComplexity.Atlas.C: fingerprint 15312382772432414634
+OK   IntegerComplexity.Atlas.K: fingerprint 17515856178556165200
+OK   IntegerComplexity.Atlas.Delta: fingerprint 14448001563592356476
+axiom check: 42/42 OK
+IntegerComplexity.Atlas.Affine
+IntegerComplexity.Atlas.Blocks
+IntegerComplexity.Atlas.Construction
+IntegerComplexity.Atlas.Defect
+IntegerComplexity.Atlas.Digits
+IntegerComplexity.Atlas.Factors
+IntegerComplexity.Atlas.Insert
+IntegerComplexity.Atlas.Plan
+IntegerComplexity.Atlas.Primes
+IntegerComplexity.Atlas.Results
+IntegerComplexity.Atlas.Roots
+IntegerComplexity.Atlas.Separation
+IntegerComplexity.Atlas.Single
+IntegerComplexity.Atlas.Spec
+IntegerComplexity.Atlas.Stable
+IntegerComplexity.Basic
+IntegerComplexity.PoC.Selfridge
+replaying IntegerComplexity.PoC.Selfridge
+replaying IntegerComplexity.Basic
+replaying IntegerComplexity.Atlas.Stable
+replaying IntegerComplexity.Atlas.Spec
+replaying IntegerComplexity.Atlas.Single
+replaying IntegerComplexity.Atlas.Separation
+replaying IntegerComplexity.Atlas.Roots
+replaying IntegerComplexity.Atlas.Results
+replaying IntegerComplexity.Atlas.Primes
+replaying IntegerComplexity.Atlas.Plan
+replaying IntegerComplexity.Atlas.Insert
+replaying IntegerComplexity.Atlas.Factors
+replaying IntegerComplexity.Atlas.Digits
+replaying IntegerComplexity.Atlas.Defect
+replaying IntegerComplexity.Atlas.Construction
+replaying IntegerComplexity.Atlas.Blocks
+replaying IntegerComplexity.Atlas.Affine
+  516090 25887519 $TMP/export.ndjson
+8750cbb83577e33f965bdaba2cccdc03254f2b4e6051f9dd777fc537ecf59810  $TMP/export.ndjson
+axioms in export: ['Classical.choice', 'Quot.sound', 'propext']
+scan: OK
+Checked 3918 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+Error: export file declares unpermitted axiom "Classical.choice"
+Negative control passed.
+con-leche: accepted 3606 declarations (--verified)
+replaying IntegerComplexity.Atlas.Results with --fresh
+Atlas checks passed.
+
+=== done in 472s
+F5 checks passed.
+
+real	7m51.725s
+user	8m29.268s
+sys	0m26.805s

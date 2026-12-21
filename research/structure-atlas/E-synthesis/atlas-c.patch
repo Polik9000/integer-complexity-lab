@@ -1,0 +1,533 @@
+diff --git a/research/structure-atlas/C-patterns/COUNTEREXAMPLES.md b/research/structure-atlas/C-patterns/COUNTEREXAMPLES.md
+index bd20c21e90ccffd7f7c488b49d6674dba3963ded..4ca6a3b28cba3b81f9b7510a99139eabced52722 100644
+--- a/research/structure-atlas/C-patterns/COUNTEREXAMPLES.md
++++ b/research/structure-atlas/C-patterns/COUNTEREXAMPLES.md
+@@ -8,7 +8,7 @@
+ | 2. A tight sum with no increment always allows 2 or 3 | 126,483,083 at cost 59. Only sum adds 6. Also has the tight product with smaller factor 9,091. For the stronger requirement that every root add a nonunit, the first is Fuller's 353,942,783. | 2 through 400 million by flags, then every exceptional root re-enumerated |
+ | 3. No product tie at $3^a+2$ | $a=5$, 245 at cost 17. Smaller summands 1,2 and factors 5,7. Both $5\cdot49$ and $7\cdot35$ tie. | $2\le a\le18$, dense and individual wide checks |
+ | 4. Every strict tripling saving at a product-admitting input comes from some child | 299 at cost 19. Sole product $13\cdot23$. Costs at 39 and 69 are 11 and 14, exactly three more than 8 and 11. Yet 897 costs 21 by a forced increment. First solid input is 2,987. | $2\le n\le333333$, all product children, $3n\le10^6$ |
+-| 5. Divisor lattice | 230 at cost 17. The factors 2 and 5 tie, 10 costs one too much as a cut. Equivalently 115 and 46 tie, 23 fails. | 2 through one million, all cuts, complementary pairs and singleton cases automatic |
++| 5. Divisor lattice | 230 at cost 17. The factors 2 and 5 tie, 10 costs one too much as a cut. Equivalently 115 and 46 tie, 23 fails. | 2 through one million. The original scan with at least two product roots first fails at 230. The separate single-root check first fails at 3,772. The unrestricted minimum is therefore 230. |
+ | 6. No square saving between two solids | $34^2=1156$ at cost 21 versus 22. Neither endpoint admits a sum. At 289 a tight increment lets $4\cdot289$ beat the two copies. | $2\le n\le1000$ with $n^2\le10^6$ |
+ | 8. Every optimal root product at $2^a+1$ isolates $2^b+1$, $b\mid a$, $b<a$ | $a=9$, 513. The split $19\cdot27$ costs $9+9=18$. Neither factor is 3 or 9. There are also smaller factors 3 and 9 at other roots. | $1\le a\le19$ in the complete database |
+
+diff --git a/research/structure-atlas/C-patterns/MANIFEST.json b/research/structure-atlas/C-patterns/MANIFEST.json
+index cf2b460c49844a228471f92335ce39fb532d3f90..2fd899fa37a779d4fd3007a5f40014eedd1f22f7 100644
+--- a/research/structure-atlas/C-patterns/MANIFEST.json
++++ b/research/structure-atlas/C-patterns/MANIFEST.json
+@@ -69,8 +69,8 @@
+       "sha256": "32f6ebc819bcc2d8a59d5f12b1477c0f08cb69ab8df86cba83afabe0714fc97a"
+     },
+     "COUNTEREXAMPLES.md": {
+-      "bytes": 5877,
+-      "sha256": "e7125f0c8a18ba795bbb3c5008b2336c3a0aaff929abebefdfd75ffee283fbce"
++      "bytes": 5983,
++      "sha256": "5c480b83956ce659b3bae3f39bdfb80469fc1539f4c8e19098be152ec18cab69"
+     },
+     "DISCOVERY.md": {
+       "bytes": 4917,
+@@ -85,8 +85,8 @@
+       "sha256": "8b56c5cdedffa221df31ab31e42925df439eb715c43508ad5cc400002ce2249e"
+     },
+     "MEASUREMENTS.md": {
+-      "bytes": 16778,
+-      "sha256": "963a7ab42479cdf3fb76ea9bff804c1088f49f47b1189643c2f8e0a2108ad835"
++      "bytes": 17864,
++      "sha256": "83fd6ce43285ce7afba52479f9947e2b066c5fd2f9cd1980550f1e67c14fa504"
+     },
+     "NEXT.md": {
+       "bytes": 2029,
+@@ -121,8 +121,8 @@
+       "sha256": "d1794242555f93c6f447312d3f6298354b85570535b727a2e54112d32099aced"
+     },
+     "TRANSFER.md": {
+-      "bytes": 7548,
+-      "sha256": "ed2edd41f0de5df0734761a28517c27e5f220aa0bc1a177e50834a301153e51b"
++      "bytes": 7948,
++      "sha256": "8c9b058c098b11092ef00c1b6af5631e6e9be3b7a063960fc0a7ec84b5ef3d15"
+     },
+     "affine.py": {
+       "bytes": 1615,
+@@ -157,12 +157,12 @@
+       "sha256": "c31ca72273fbd2abb4b8117d6e08f60442c82501764b785298810bede3d62b59"
+     },
+     "data/dense-test.json": {
+-      "bytes": 13907,
+-      "sha256": "e436269052727b6a5875f39578a49b72a0e211acaff3973b1e690c89ba5d758f"
++      "bytes": 15070,
++      "sha256": "7266172a060243bd9625994847d3369ef3c01a9ddc9e83878d13c38fbdc94156"
+     },
+     "data/dense-train.json": {
+-      "bytes": 15496,
+-      "sha256": "5051a5da2090fc24e521f5bcc0460635f620e9070db58182e46b3c9856bf6251"
++      "bytes": 16386,
++      "sha256": "e0f45f215021af0978eea7f66e4167d22b4302fcd6de60518de930a836f08464"
+     },
+     "data/grid-high.json": {
+       "bytes": 4668,
+@@ -217,8 +217,8 @@
+       "sha256": "e2c53414285b4aca3cc8a6d25301ab2854fa3fc160f36a253f2483f1e5c53cbd"
+     },
+     "dense.py": {
+-      "bytes": 6970,
+-      "sha256": "92e90ac0dbcc5b2b7487ae3102a55ef25f7851225f69dc46412f4a5421131bd4"
++      "bytes": 7455,
++      "sha256": "6978772bd6470b13b35105369645734d723f32189d14ff219106abe0432cad01"
+     },
+     "joint.cpp": {
+       "bytes": 1343,
+@@ -265,16 +265,16 @@
+       "sha256": "fe3caddc227d25bfeef4ddc53d0f6f190f1586f1f79c0e3460c090a8ea041a61"
+     },
+     "tests/test_patterns.py": {
+-      "bytes": 4459,
+-      "sha256": "171dd062813d79264a2b35e93aebd437dbd824f375fdaebc1741bf7b94b5fb90"
++      "bytes": 5156,
++      "sha256": "b7063f738041166d92ab9ce413ef1727e17c38dd3bc6058de22dd50468822c5a"
+     },
+     "tests/test_trajectory.py": {
+       "bytes": 3785,
+       "sha256": "5b1e87fd2051cef56d00a7e4e89a186d1fb10fff92b7a22d9b6c2f580aa02977"
+     },
+     "validate.py": {
+-      "bytes": 5075,
+-      "sha256": "f160451b019d5bdf9d844fd531d8fda001352426f33fc55ce80c2ae6425e8a30"
++      "bytes": 5696,
++      "sha256": "70c65568c190083355b51ee1f42ecc50c47e05cbe97cc2e3050cec69c00418c4"
+     },
+     "verify_gate.py": {
+       "bytes": 1458,
+diff --git a/research/structure-atlas/C-patterns/MEASUREMENTS.md b/research/structure-atlas/C-patterns/MEASUREMENTS.md
+index df974b8570c7210c4ecc5c227f5e06a60d784565..b62e63ca43de90d01773b78625ce2fca79025b65 100644
+--- a/research/structure-atlas/C-patterns/MEASUREMENTS.md
++++ b/research/structure-atlas/C-patterns/MEASUREMENTS.md
+@@ -60,7 +60,23 @@ The two intervals contain 81,934 and 329,264 additive pairs, 723,568 and 3,140,4
+ | Same with solid input | 50/312 | 305/1,762 |
+ | Saving from a solid to a solid square | 97/253 | 172/312 |
+
+-The registered 90% comparison holds. Part of the contrast may reflect many more available cuts. No structural equivalence follows. In the tripling test, “unexplained” means each child of each product has zero one-step saving, so the optimizing route must change. The graph analysis assigns triples and squares by target. [Witnesses and counterexamples](COUNTEREXAMPLES.md)
++The two length subgroups in the table are conditional on at least two product roots. The registered 90% comparison holds. Part of the contrast may reflect many more available cuts. No structural equivalence follows. In the tripling test, “unexplained” means each child of each product has zero one-step saving, so the optimizing route must change. The graph analysis assigns triples and squares by target. [Witnesses and counterexamples](COUNTEREXAMPLES.md)
++
++### Post-audit supplement to the graph diagnostic
++
++The old event keys retain their original domain of at least two product roots. The new suffixes Zero, Single and All denote zero, one and unrestricted product counts. Only nonempty strata have event keys. Discovery is 2–200,000 and test is 200,001–1,000,000. These are retrospective counts.
++
++| Failures / eligible numbers | Discovery | Test |
++|---|---:|---:|
++| Zero product roots | 0/38,161 | 0/148,303 |
++| One product root | 183/53,823 | 930/210,670 |
++| One product root and no tight sum | 140/34,235 | 744/133,747 |
++| All inputs | 12,387/199,999 | 66,292/800,000 |
++| No tight sum | 9,959/126,886 | 52,185/506,600 |
++| Equal extremal lengths, all inputs | 8,813/196,333 | 44,110/777,294 |
++| Unequal extremal lengths, all inputs | 3,574/3,666 | 22,182/22,706 |
++
++Complementary divisors can fail even in a single product. See [the corrected criterion](TRANSFER.md). The first unrestricted failure is 230. The first single-product failure is 3,772.
+
+ ## Wide populations and local behavior
+
+diff --git a/research/structure-atlas/C-patterns/TRANSFER.md b/research/structure-atlas/C-patterns/TRANSFER.md
+index 58f05ef2071bdc25f65c9d00bb31e7e0926cd153..5bdfd8f21d26172a05d3ae7c8441f8e6503dd8a3 100644
+--- a/research/structure-atlas/C-patterns/TRANSFER.md
++++ b/research/structure-atlas/C-patterns/TRANSFER.md
+@@ -22,6 +22,8 @@ For $j<h$ use $3^j b<p$ and [A](RIGIDITY.md). At j=h we reach $p(3^{k+h}+1)+1$.
+
+ Let $T(n)$ include 1 and n and every divisor occurring on either side of a tight product. Complementation $d\mapsto n/d$ interchanges gcd and lcm, so failure of either closure is equivalent to failure of both. If a and b are in T with $a\mid b$ and both cuts refine a single good factorization this says nothing about unrelated cuts. Within any one common factorization the union and intersection of the chosen **factor positions** do give tight cuts by regrouping. They need not be the numerical lcm and gcd when factors share primes.
+
++**Correction after D1.** With no product root the endpoints alone are closed. With exactly one unordered product $x y=n$, $1<x\le y$, closure holds precisely when $\gcd(x,y)\in\{1,x\}$. Indeed the gcd is at most $x$ and all other pairs in $T=\{1,x,y,n\}$ are comparable. Complementation gives the lcm condition. At $3772=46\cdot82$ the only optimal product costs 25 and both 2 and 1886 are missing.
++
+ **PROVED using a published theorem and small exact costs.** At $N=230\cdot3^j$, $j\ge0$, both 2 and 5 belong to T, but 10 does not. Indeed $C(230)=17=2+15=5+12$, using 115 and 46, and $C(10)+C(23)=7+11=18$. These small values follow by the full recurrence, also tested in [stress.py](stress.py). The exact inequality $3^{17}107^3<3^{16}230^3$ shows $\delta(230)<\delta(107)$. By Altman's Theorem 8.2(1),(2), 230 and 23 are stable. Scaling the first two cuts gives the optimum since 230 is stable. The third cut costs exactly one more by stability of 23. Thus the failure persists, including when both original factorizations at j=0 have the same number of irreducibles. Minimality at 230 is computational, via the complete graph. The prior 4,838 example of Altman–Zelinsky shows nonunique factorization, which by itself does not imply this closure failure.
+
+ ## Short lower checks
+diff --git a/research/structure-atlas/C-patterns/data/dense-test.json b/research/structure-atlas/C-patterns/data/dense-test.json
+index 336d9d3c56eb957e2c09c9c7b040bf66af57c8e9..75cf041ae6a69c8794e02972ca26cc033bde226f 100644
+--- a/research/structure-atlas/C-patterns/data/dense-test.json
++++ b/research/structure-atlas/C-patterns/data/dense-test.json
+@@ -46,6 +46,37 @@
+     ]
+    ]
+   ],
++  "gcdHoleAll": [
++   66292,
++   800000,
++   [
++    200008,
++    38,
++    [
++     1
++    ],
++    [
++     2,
++     4,
++     8,
++     46,
++     92,
++     184
++    ]
++   ]
++  ],
++  "gcdHoleSingle": [
++   930,
++   210670,
++   [
++    200572,
++    37,
++    [],
++    [
++     82
++    ]
++   ]
++  ],
+   "gcdHoleSolid": [
+    51441,
+    372853,
+@@ -70,6 +101,47 @@
+     ]
+    ]
+   ],
++  "gcdHoleSolidAll": [
++   52185,
++   506600,
++   [
++    200010,
++    38,
++    [],
++    [
++     2,
++     3,
++     5,
++     6,
++     10,
++     15,
++     30,
++     113,
++     118,
++     226,
++     295,
++     339,
++     354
++    ]
++   ]
++  ],
++  "gcdHoleSolidSingle": [
++   744,
++   133747,
++   [
++    200572,
++    37,
++    [],
++    [
++     82
++    ]
++   ]
++  ],
++  "gcdHoleZero": [
++   0,
++   148303,
++   null
++  ],
+   "holeWithEqualLengths": [
+    43180,
+    418321,
+@@ -89,6 +161,42 @@
+     ]
+    ]
+   ],
++  "holeWithEqualLengthsAll": [
++   44110,
++   777294,
++   [
++    200008,
++    38,
++    [
++     1
++    ],
++    [
++     2,
++     4,
++     8,
++     46,
++     92,
++     184
++    ]
++   ]
++  ],
++  "holeWithEqualLengthsSingle": [
++   930,
++   210670,
++   [
++    200572,
++    37,
++    [],
++    [
++     82
++    ]
++   ]
++  ],
++  "holeWithEqualLengthsZero": [
++   0,
++   148303,
++   null
++  ],
+   "holeWithSpread": [
+    22182,
+    22706,
+@@ -109,6 +217,26 @@
+     ]
+    ]
+   ],
++  "holeWithSpreadAll": [
++   22182,
++   22706,
++   [
++    200013,
++    38,
++    [],
++    [
++     3,
++     11,
++     19,
++     29,
++     33,
++     57,
++     87,
++     121,
++     363
++    ]
++   ]
++  ],
+   "leastOver3": [
+    0,
+    293400,
+diff --git a/research/structure-atlas/C-patterns/data/dense-train.json b/research/structure-atlas/C-patterns/data/dense-train.json
+index 386e3e0adb6cd34f51470db6985674b502b99740..9c3d8290d12c5ce579a9fb58b4b627f9fb3599df 100644
+--- a/research/structure-atlas/C-patterns/data/dense-train.json
++++ b/research/structure-atlas/C-patterns/data/dense-train.json
+@@ -54,6 +54,31 @@
+     ]
+    ]
+   ],
++  "gcdHoleAll": [
++   12387,
++   199999,
++   [
++    230,
++    17,
++    [],
++    [
++     2,
++     5
++    ]
++   ]
++  ],
++  "gcdHoleSingle": [
++   183,
++   53823,
++   [
++    3772,
++    25,
++    [],
++    [
++     46
++    ]
++   ]
++  ],
+   "gcdHoleSolid": [
+    9819,
+    92651,
+@@ -67,6 +92,36 @@
+     ]
+    ]
+   ],
++  "gcdHoleSolidAll": [
++   9959,
++   126886,
++   [
++    230,
++    17,
++    [],
++    [
++     2,
++     5
++    ]
++   ]
++  ],
++  "gcdHoleSolidSingle": [
++   140,
++   34235,
++   [
++    3772,
++    25,
++    [],
++    [
++     46
++    ]
++   ]
++  ],
++  "gcdHoleZero": [
++   0,
++   38161,
++   null
++  ],
+   "holeWithEqualLengths": [
+    8630,
+    104349,
+@@ -80,6 +135,36 @@
+     ]
+    ]
+   ],
++  "holeWithEqualLengthsAll": [
++   8813,
++   196333,
++   [
++    230,
++    17,
++    [],
++    [
++     2,
++     5
++    ]
++   ]
++  ],
++  "holeWithEqualLengthsSingle": [
++   183,
++   53823,
++   [
++    3772,
++    25,
++    [],
++    [
++     46
++    ]
++   ]
++  ],
++  "holeWithEqualLengthsZero": [
++   0,
++   38161,
++   null
++  ],
+   "holeWithSpread": [
+    3574,
+    3666,
+@@ -95,6 +180,21 @@
+     ]
+    ]
+   ],
++  "holeWithSpreadAll": [
++   3574,
++   3666,
++   [
++    1794,
++    23,
++    [],
++    [
++     2,
++     3,
++     13,
++     39
++    ]
++   ]
++  ],
+   "leastOver3": [
+    0,
+    73113,
+diff --git a/research/structure-atlas/C-patterns/dense.py b/research/structure-atlas/C-patterns/dense.py
+index f980c2251db3727400bffe56e5aa1d84a25e32ee..c720e70688e45f7f3fa8166d7f91b8f1369088cc 100644
+--- a/research/structure-atlas/C-patterns/dense.py
++++ b/research/structure-atlas/C-patterns/dense.py
+@@ -33,6 +33,17 @@ def load(nmax):
+     return c, roots, data
+
+
++def gcd_hole(n, m):
++    """m contains all smaller factors of unordered tight products."""
++    if not m:
++        return False
++    if len(m) == 1:
++        x = m[0]
++        return gcd(x, n // x) not in (1, x)
++    divisors = {1, n, *m, *(n // x for x in m)}
++    return any(gcd(x, y) not in divisors for x in divisors for y in divisors)
++
++
+ def analyze(test):
+     lo, hi = (DISC + 1, 1_000_000) if test else (2, DISC)
+     c, roots, data = load(hi)
+@@ -113,13 +124,14 @@ def analyze(test):
+         event("nonUnit", n, a, 1 not in a)
+         event("lengthSpread", n, m, short[n] != long[n])
+         event("primeMiss", n, m, p not in m)
+-        if len(m) >= 2:
+-            S = {1, n, *m, *(n // x for x in m)}
+-            bad = any(gcd(x, y) not in S for x in S for y in S)
+-            event("gcdHole", n, True, bad)
+-            event("gcdHoleSolid", n, not a, bad)
+-            event("holeWithEqualLengths", n, short[n] == long[n], bad)
+-            event("holeWithSpread", n, short[n] != long[n], bad)
++        bad = gcd_hole(n, m)
++        # Keep the four historical >=2 counters on their registered domain.
++        # Add disjoint zero/single strata and the unconditional population.
++        for suffix in ("All", ("Zero", "Single", "")[min(len(m), 2)]):
++            event("gcdHole" + suffix, n, True, bad)
++            event("gcdHoleSolid" + suffix, n, not a, bad)
++            event("holeWithEqualLengths" + suffix, n, short[n] == long[n], bad)
++            event("holeWithSpread" + suffix, n, short[n] != long[n], bad)
+         if n % 3 == 0 and n >= 6:
+             u = n // 3
+             factors = roots[u][1]
+diff --git a/research/structure-atlas/C-patterns/tests/test_patterns.py b/research/structure-atlas/C-patterns/tests/test_patterns.py
+index e6a6308f0bd402cd38f0a85e0e5b842bc68ab623..e7e79751e2d22aa72f82cc0fcdcde1115fe5af0e 100644
+--- a/research/structure-atlas/C-patterns/tests/test_patterns.py
++++ b/research/structure-atlas/C-patterns/tests/test_patterns.py
+@@ -11,6 +11,7 @@ for key in ("A", "B", "W"):
+     os.environ.setdefault(key, str(HERE / "absent"))
+ from affine import make, restricted_costs, strip
+ from bounds import lower
++from dense import gcd_hole
+ from common import weight
+ from sparse import subsets, value
+ from wide import flags, splits
+@@ -41,6 +42,22 @@ class LocalChecks(unittest.TestCase):
+         self.assertEqual(self.r[230], ([], [2, 5]))
+         self.assertEqual(self.r[513], ([], [3, 9, 19]))
+
++    def test_single_product(self):
++        from math import gcd, lcm
++
++        c, roots = brute(3772)
++        self.assertEqual((c[3772], roots[3772][1]), (25, [46]))
++        self.assertEqual((gcd(46, 82), lcm(46, 82)), (2, 1886))
++        self.assertTrue(gcd_hole(3772, [46]))
++        for n in (3, 4, 6, 8):
++            self.assertFalse(gcd_hole(n, roots[n][1]))
++        self.assertEqual(roots[4][1], [2])
++        self.assertTrue(gcd_hole(230, [2, 5]))
++        for n in range(2, 3773):
++            cuts = roots[n][1]
++            ds = {1, n, *cuts, *(n // x for x in cuts)}
++            self.assertEqual(gcd_hole(n, cuts), any(lcm(x, y) not in ds for x in ds for y in ds))
++
+     def test_literal_lower(self):
+         self.assertEqual(lower(25), (9, 10))
+         for n in range(1, 2001):
+diff --git a/research/structure-atlas/C-patterns/validate.py b/research/structure-atlas/C-patterns/validate.py
+index 13029d33a85c3251452323ec9e8baff32ec8c9c5..aabfa31646d445ae0f17d98169e708e4118eb7ee 100644
+--- a/research/structure-atlas/C-patterns/validate.py
++++ b/research/structure-atlas/C-patterns/validate.py
+@@ -31,6 +31,16 @@ def main():
+         train["events"]["gcdHole"][2][0] == 230 and train["events"]["freshTriple"][2][0] == 299,
+         "first",
+     )
++    for panel, one, all_cases in ((train, [183, 53823], [12387, 199999]),
++                                  (test, [930, 210670], [66292, 800000])):
++        events = panel["events"]
++        need(events["gcdHoleSingle"][:2] == one, "single root")
++        need(events["gcdHoleAll"][:2] == all_cases, "all inputs")
++        need(events["gcdHoleZero"][0] == 0, "no product")
++        for i in range(2):
++            need(sum(events["gcdHole" + suffix][i] for suffix in ("Zero", "Single", ""))
++                 == all_cases[i], "partition")
++    need(train["events"]["gcdHoleSingle"][2] == [3772, 25, [], [46]], "single witness")
+     agg = Counter()
+     for part, size, left, right in [
+         ("low", 9_999_999, 2, 10_000_000),

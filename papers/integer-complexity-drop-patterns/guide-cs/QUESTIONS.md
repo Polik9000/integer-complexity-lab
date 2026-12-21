@@ -19,7 +19,7 @@ Navazuje na [průvodce](PRUVODCE.md) a [rukopis](../manuscript/main.pdf). Při p
 10. Uvažuj $a=10$, $b=12$. Vypiš všechny přípustné násobitele v (10) a pro $d=6$ odvoď výraz pro cenu dítěte po odečtení $3k$. Neurčuj minimum.
 11. Pro jediný pokles $h=2,G=2$ spočítej $B_0,c,s(c),s(b)$. Jaké jsou hodnoty $L_j-3(k+\ell)$ před druhým krokem a po něm? Která část výpočtu vyžaduje dost velké exponenty?
 12. Ověř v opačném pořadí operace na posunu 75 z části 9 průvodce. Proč se druhá odečtená trojka vrací jako devítka?
-13. Nechť $W=5,S=3$. Jakou nejmenší celočíselnou hodnotu $u$ by v části důkazu se $z>0$ dovolovala nerovnost $u>B+\lfloor WS/2\rfloor$? V čem spočívá spor s vahou cifer?
+13. Nechť $W=5,S=3$. Jakou nejmenší celočíselnou hodnotu $u$ by v části důkazu se $z>0$ dovolovala nerovnost $u>\beta+\lfloor WS/2\rfloor$? V čem spočívá spor s vahou cifer?
 14. Vyhodnoť $3^4A+3^2B+3^2C+3D$ Hornerovým schématem. Kolik trojek potřebuješ a co se stane, když poslední vynecháš? Zde $A,B,C,D$ označují hodnoty kladných částí výrazu.
 15. Pro dva poklesy z příkladu 7.2 vezmi pro zkoušku $d=30$. Spočítej $m,W_0,z_1,z_2,S_1,S_2$. Smíš už jen z těchto čísel vyhlásit konkrétní ověřenou realizaci?
 
@@ -29,7 +29,7 @@ Chceme přesně $2,1,3,0,0,\ldots$.
 
 16. Urči chronologické dvojice a pořadí stavby. Vypočti všechna $g_i$ a $D_i$. Vypiš seznam po každém vložení.
 17. Ověř přechod z druhé etapy do třetí výpočtem běžných cen v druhé etapě vzhledem ke počáteční ceně. Proč dvě přebírané hodnoty nezmizí?
-18. Urči $Q_0,Q_1,Q_2,Q_3$, $H$ a $M$. Pro $m=90$ spočítej první $S_i,W_i,\varepsilon_i,z_i$ a ověř (23) s formálním výrazem pro cenu $t_i$. Co ještě v úplném důkazu zbývá?
+18. Urči $Q_0,Q_1,Q_2,Q_3$, $J$ a $P$. Pro $m=90$ spočítej první $S_i,W_i,\varepsilon_i,z_i$ a ověř (23) s formálním výrazem pro cenu $t_i$. Co ještě v úplném důkazu zbývá?
 
 ## Řešení A–C
 
@@ -45,12 +45,12 @@ Chceme přesně $2,1,3,0,0,\ldots$.
 10. Povoleny jsou $2,3,6$. Činitelé 4 a 12 mají část nesoudělnou s trojkou rovnou 4 a ta nedělí 10. U $6=3\cdot2$ zbývá $5\cdot3^{k-1}+2$. Cena této větve po odečtení $3k$ je $F(5,2)-3$ pro velké $k$. K celé možnosti přičti $C(6)$.
 11. $B_0=13$, $c=116=(11022)_3$, $s(c)=6$, $s(b)=4$ při $\ell>4$. Hodnoty jsou 10 a 8, druhá už v kroku 2. Velké $\ell$ zajišťuje přesnou cenu, stabilitu a příplatek za rozklad $a$. Velké $k$ dává platnost rekurze pro všechna $j$.
 12. $1\cdot21=21$, pak $21+3=24$, $24\cdot3=72$, $72+3=75$. Druhá odečtená trojka se vrací před obnovením prvního dělení třemi, a tak je v původním měřítku $3\cdot3$.
-13. $B=1$, $\lfloor WS/2\rfloor=7$, takže $u\ge9$. Dostali bychom $s(az)\ge2u-2B\ge16$ a zároveň $s(az)\le15$. Zkoušíme pouze tuto nerovnost, nepředpokládáme existenci všech parametrů lemmatu.
+13. $\beta=1$, $\lfloor WS/2\rfloor=7$, takže $u\ge9$. Dostali bychom $s(az)\ge2u-2\beta\ge16$ a zároveň $s(az)\le15$. Zkoušíme pouze tuto nerovnost, nepředpokládáme existenci všech parametrů lemmatu.
 14. Výraz je $(((A\cdot3)\cdot3+(B+C))\cdot3+D)\cdot3$. Čtyři trojky stojí 12 jedniček nad cenu částí. Vynecháním poslední získáme jen třetinu požadované hodnoty.
 15. $m=90$, $W_0=104$, $z_1=27$, $z_2=62$, $S_1=102$, $S_2=205$. To kontroluje cifry. Nedokazuje stabilitu $t_i$ ani dostatečné $\gamma$ a prahy pro vložení.
 16. Časové pořadí je $(1,2),(1,1),(1,3)$. Začínáme poslední dvojicí. Dočasné velikosti jsou $g_1=9,g_2=4,g_3=2$. Seznamy velikostí po etapách jsou $(9)$, $(4,6)$, $(2,1,3)$. Všechny čekací doby jsou jedna. Součty $D_1,D_2,D_3$ jsou $9,10,6$.
 17. V druhé etapě jsou relativní běžné ceny $0,3-4,6-4-6$, tedy $0,-1,-4$. Druhé i třetí číslo tvoří nový rekord, postupně o 1 a 3. Vložení přidá dopředu 2.
-18. $Q_0=13,Q_1=9,Q_2=5,Q_3=1$, $H=3$, $M=10m$. Při $m=90$ je $W_0=105$, $S_1=105$, $W_1=210$. Zvolíme $\varepsilon_1=2$ a $z_1=(105-9-2-4)/3=30$. Formální cena je $3\cdot30+1+4=95$, takže $105-1-95-0=9$. Pro dokončení potřebujeme dostatečné $m$ pro skutečnou stabilitu všech přídavků, ověření cifer v dalších etapách a postupné volby $\ell,k_i$ jako v §7.3.
+18. $Q_0=13,Q_1=9,Q_2=5,Q_3=1$, $J=3$, $P=10m$. Při $m=90$ je $W_0=105$, $S_1=105$, $W_1=210$. Zvolíme $\varepsilon_1=2$ a $z_1=(105-9-2-4)/3=30$. Formální cena je $3\cdot30+1+4=95$, takže $105-1-95-0=9$. Pro dokončení potřebujeme dostatečné $m$ pro skutečnou stabilitu všech přídavků, ověření cifer v dalších etapách a postupné volby $\ell,k_i$ jako v §7.3.
 
 ## D. Co se může zeptat odborný recenzent
 
@@ -90,7 +90,7 @@ Při pevném cíli existují nejvýše tři nízké části pro každé $i$. Pol
 
 **Proč na místě $z_i$ nečeká cifra z mnohem dřívější kopie?**
 
-Rozliš části zkopírované vysokým posunem, spodní úpravy a dřívější jednotlivé prostřední cifry. Ukaž intervaly ohraničené $Q_0$, $z_i$ a $M-H$ v důkazu lemmatu 7.1. Zvlášť prověř $Q_i=h_i=1$.
+Rozliš části zkopírované vysokým posunem, spodní úpravy a dřívější jednotlivé prostřední cifry. Ukaž intervaly ohraničené $Q_0$, $z_i$ a $P-J_i$ v důkazu lemmatu 7.1. Zvlášť prověř $Q_i=h_i=1$.
 
 **Zaručuje výsledek realizaci na prvočíslech nebo kladnou hustotu?**
 
@@ -98,7 +98,29 @@ Ani jedno z něj nevyplývá. Výběr podposloupností zachovává už získané
 
 **Jakou část publikované otázky rukopis řeší a jaká je úloha AI?**
 
-Uveď přesný rozdíl mezi otázkou 2 a jejím číslováním 2.5 v preprintu. Rozliš neomezenost, horní meze a hustotu. Přiznej možný překryv s oznámenou prací o afinních rodinách. Odděl lidské vedení od generování a kontrol matematických argumentů v konverzacích s AI. Nepřisuzuj oponentuře předem výsledek.
+Uveď přesný rozdíl mezi otázkou 2 a jejím číslováním 2.5 v preprintu. Rozliš neomezenost, horní meze a hustotu. Přiznej možný překryv s oznámenou prací o afinních rodinách. Odděl lidské vedení od generování a kontrol matematických argumentů v konverzacích s AI. Uveď, že F1 posuzovala syntézu E, F5 formální důkaz F3 a lidská recenze rukopisu teprve čeká.
+
+## E. Zkontroluj důkaz i zápis v Leanu
+
+19. Pro $t=4,u=3,w=2$ vypočti $s(t3^u-w)$ přímo i doplňkem. Kterou část argumentu bys musel změnit při $w=0$?
+20. V příkladu se dvěma poklesy a $m=90$ použij $z_1=27,z_2=62$ a $h_1=3,h_2=2$. Na kterých místech jsou po druhé etapě obě původní prostřední jedničky v intervalu lemmatu 7.1? Kde je vysoká hranice?
+21. Dokázal jsi pro každé $j$ zvlášť, že od určitého $k$ výrok platí. Uveď jednoduchý výrok o $j,k$, u něhož tento postup nestačí. Co zachrání důkaz v článku?
+22. Jakou chybu uděláš, když v `IsCx` ponecháš jen existenci výrazu dané ceny? Co by se stalo, kdyby naopak vypadla podmínka existence?
+23. Proč ve F3 nevadí počítání v nezáporných číslech? Co kontroluje F5 samostatně a co přebírá?
+24. Která z následujících tvrzení jsou formálně pokryta? Pevná rodina pro všechny kroky, explicitní mez $V(D)$, přesný rozsah dvojic, prvenství, existence libovolně mnoha různých prvočinitelů jednoho svědka, prvočíselní svědci.
+25. Jak může kontrola důkazu projít při změně cíle? Proč nestačí ani kontrola otisku cíle? Jsou `con-leche` a `con-ron` dva nezávislé návrhy?
+26. Která veličina v součinové separaci Leanu je nejvýše $b$? Najdi pro $b=2$ zbytek modulo $3^b$ s ciferným součtem větším než $b$.
+
+### Řešení E
+
+19. $106=(10221)_3$ má součet 6. Druhou cestou $s(3)+6-s(1)=1+6-1=6$. Pro $w=0$ už $3^u-w$ nezapadá do $u$ míst a $s(w-1)$ není definován. Proto se nulový zbytek v důkazu vyloučí předem.
+20. $J_1=3,J_2=5$. Starší jednička je na $27-5=22$, novější na $62-2=60$. Interval je $[12,535)$, protože $P=6\cdot90=540$. Vysoké kopie se do výčtu nepočítají.
+21. Například $k\ge j$ nakonec platí pro každé pevné $j$. Společný práh by selhal při $j=k+1$. V článku je nezávislá mez $K\le V$. S její pomocí nejprve porovnáš konstanty pro každý $j>V$ se sloupcem $V$ a potom stačí konečné maximum prahů.
+22. Pouhou existencí lze šestce přisoudit cenu šest. Pouhou dolní mezí by prošla i nula. Proto jsou obě části důležité. `TargetCx` navíc vylučuje, že by další části platily jen proto, že na některém vstupu není žádná cena.
+23. Vztah $C(3^i n)+3=C(3^{i+1}n)+d_{i+1}$ nic nezaokrouhluje. Nezápornost skutečných rozdílů plyne z možnosti přinásobit trojku. Při výpočtu $L_i$ je prokázáno $C(3^i n)\ge3i$. F5 definuje vlastní stromy, minimum a rozdíly v celých číslech. Dokáže spojení s F3 a použije jeho důkaz.
+24. Pokryta jsou první, třetí a pátá tvrzení. Páté znamená pro každé $r$ alespoň $r$ různých prvočinitelů, přičemž svědek se s $r$ může měnit. Pro $V(D)$ existuje jiná, hrubší náhrada. Prvenství vyžaduje rešerši a prvočíselné realizace zůstávají otevřené.
+25. Slabší cíl může mít platný důkaz. Otisk sám zase nezjistí, že jsme ke stejnému cíli přiřadili jiný, nesprávný důkaz. Proto se provádějí obě kontroly. `con-ron` sdílí s `con-leche` návrh a pevná data, takže je jako nezávislé návrhy počítat nelze.
+26. Při $N=df$ je to za předpokladů separace nízká část součinu $l=d(f\bmod 3^b)$. Dokonce $l=b$, protože $l\equiv b\pmod{3^b}$ a $0\le l\le b<3^b$. Samotný zbytek může obecně být třeba $8=(22)_3$, jehož váha je 4. Rozliš zde dvě důkazové cesty. Rukopis sleduje jednotlivé přenosy.
 
 ## Poslední nácvik bez poznámek
 

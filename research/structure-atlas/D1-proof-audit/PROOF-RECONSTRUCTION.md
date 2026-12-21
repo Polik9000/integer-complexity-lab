@@ -4,7 +4,7 @@ Kontroluji [revizi 48f5a47](https://github.com/Polik9000/integer-complexity-lab/
 
 ## 1. Přesná úloha a základní odhady
 
-Výrazy jsou konečné binární stromy, list je jednička, vnitřní operace jsou sčítání a násobení. Cena je počet listů včetně všech opakování. $P=C$ dovoluje obě operace bez omezení, $P=I$ u každého součtu požaduje alespoň jeden operand hodnoty 1. V obou případech lze dosadit levnější podstrom stejné hodnoty a ušetřit i v celku. Součin s jedničkou nikdy není optimální. Těsný kořen znamená operaci dosahující minima, dvojici operandů bereme bez pořadí.
+Výrazy jsou konečné binární stromy, list je jednička, vnitřní operace jsou sčítání a násobení. Cena je počet listů včetně všech opakování. $P=C$ dovoluje obě operace bez omezení, $P=I$ u každého součtu požaduje alespoň jeden operand hodnoty 1. Pokud by v optimálním stromu existoval levnější podstrom stejné hodnoty, jeho dosazení by zlevnilo celek bez porušení pravidel. Součin s jedničkou nikdy není optimální. Těsný kořen znamená operaci dosahující minima, dvojici operandů bereme bez pořadí.
 
 Pišme $s=s_3$, $s(0)=0$, $\delta_P(x)=P(x)-3\log_3 x$, $e=2-3\log_3 2=\log_3(9/8)>0$. Záznam $P_*$ dále vždy označuje stabilní cenu ve stejné gramatice.
 
@@ -163,7 +163,7 @@ Pro libovolné pevné $c>0$ navíc $3^\ell+c$ nakonec stojí $3\ell+s(c)$ a je s
 
 Stačí vzít prahy pro $0\le j\le\max(V,h)$ podle §2 a §4. Pro všechna větší $j$ již křivka neklesá. Právě jeden pokles má tedy velikost $S-2=G$ v kroku $h$. Důkaz nepoužívá stabilitu 1, která by byla chybná. Přímá konstrukce se proto nesmí nahradit pouhým dosazením $t=1$ do (4).
 
-**Sousední rozdíly.** Platí $C(m-1)-C(m)\ge-1$ pro $m\ge2$ a rovnost nastává u $m=3^k+1$ pro $k\ge1$ logaritmickou mezí a přičtením 1. Pro $g\ge0$ vezměme $c=\sum_{i=0}^g3^i$, $a=3^\ell+c$ stabilní s $\ell>g$ a $\gamma(a)>g+1$. Při $m=a(3^k+1)$ pracujeme se zbytky $a-1$ a $a$. První nedovolí dělení celým $a$ a má váhu $g+1$. Druhý připouští dělení $a$ se zbytkovým stavem $(1,1)$, levnější cesta není možná podle (1), kladnosti zbytku a ceny prvního nečistého součinu. Posuny jsou $C(a)+g+1$ a $C(a)+1$. To pokrývá i $g=0$.
+**Sousední rozdíly.** Platí $C(m-1)-C(m)\ge-1$ pro $m\ge2$ a rovnost nastává u $m=3^k+1$ pro $k\ge1$ logaritmickou mezí a přičtením 1. Pro $g\ge0$ vezměme $c=\sum_{i=0}^g3^i$, $a=3^\ell+c$ stabilní s $\ell>g$ a $\gamma(a)>g+1$. Při $m=a(3^k+1)$ pracujeme se zbytky $a-1$ a $a$. První nedovolí dělení celým $a$ a má váhu $g+1$. Druhý připouští dělení $a$ se zbytkovým stavem $(1,1)$, levnější cesta není možná podle (1), kladnosti zbytku a ceny prvního dělení jiným číslem než mocninou 3. Posuny jsou $C(a)+g+1$ a $C(a)+1$. To pokrývá i $g=0$.
 
 ## 6. Vložení dalšího poklesu
 
@@ -409,3 +409,71 @@ Další podíl vznikne připsáním trojkové číslice. Od $u=6$ má tedy váhu
 Kdyby v $I$ byla cena v posunu pod $3\log_3 p+0{,}99m$, musí dojít na štítek obsahující $p$. Protože každý předchozí odečet je jednotka, dostáváme $w\le m$ a $s(y)\le m$. Z $0<w<t<p$ vychází $y=3^u+z$, $0<z<3^u$ a $pz=t3^u-w$. Pro $u\le3m^2$ odporuje dělitelnost výběru $p$. Pro $u>3m^2$ máme $2m^2\ge s(p)s(z)\ge s(pz)\ge2u-s(w-1)>2m^2$, neboť $s(w-1)\le w-1<m$. Spor je v obou případech. Pro pevné $p,t$ přejdeme opět konečným minimem ke stabilní ceně. V $C$ stačí přímý výraz za posun $C(p)+1+C(2m)$. Rozdíl stabilních cen je proto nejméně $0{,}01m-1-C(2m)\to\infty$.
 
 Toto je výrok o cenách. Za identifikace z §4.2 Ariase de Reyny rovnost kompaktů implikuje shodu stabilních cen pro všechna $n$, což D vylučuje. Konstrukce a axiomy druhého kompaktu nejsou v důkazu cen použity.
+
+## 12. Nezávislá kontrola malých stabilit D1
+
+**Vlastní doplněk D1, nikoli součást původního důkazu.** V [TRANSFER.md](https://github.com/Polik9000/integer-complexity-lab/blob/48f5a47259b9461bbab543cc8df6df4474949af7/research/structure-atlas/C-patterns/TRANSFER.md) a u malých koeficientů se C opírá o Altmanovu větu 8.2. Pro všechny potřebné případy stačí následující menší kontrola. Analytická redukce je `PROVEN`, konečné vstupy jsou `COMPUTATIONALLY VERIFIED`. Nereplikuji tak klasifikaci nejmenšího nestabilního defektu na všech přirozených číslech.
+
+**Pomocné tvrzení.** Jestliže $3\nmid y$, $\delta_C(y)<9/10$, pak $y<512$.
+
+Rozložme $y>1$ až na terminální faktory $w$ podél těsných součinů. Žádný faktor není dělitelný třemi. Všechny mají defekt menší než $9/10$ a těsný součet s menším operandem $x\le2\cdot3^{0{,}3}<3$. Pro $w\ge32$ by přírůstek defektu činil alespoň $1-3\log_3(32/31)>9/10$ pro $x=1$ nebo $2-3\log_3(32/30)>9/10$ pro $x=2$. Proto $w<32$.
+
+Ukážeme $w\le2^{\delta_C(w)/e}$. Pro 2 a 4 je rovnost. Pro $5\le w\le7$ a $x=1$ je přírůstek nejméně $1-3\log_3(5/4)>3e$, pro $8\le w<32$ nejméně $1-3\log_3(8/7)>5e$. Pro $w\ge5$ a $x=2$ je nejméně $2-3\log_3(5/3)>5e$. Tím jsou případy vyčerpány. Vynásobením a sečtením defektů máme $y\le2^{\delta_C(y)/e}<2^9$ díky $e>1/10$.
+
+**Redukce.** Nechť $\mathcal S=\{2,\ldots,106\}\cup\{115,230\}$. Obsahuje s každým prvkem i všechny jeho dělitele větší než jedna. Níže ověřuji, že na $\mathcal S$ je $\delta_C(n)<23/8$ a že žádné ztrojnásobení v řetězci do 512 nepřináší úsporu.
+
+Pro spor vezměme nejmenší nestabilní $n\in\mathcal S$. Nemůže být dělitelné třemi, neboť 3 je stabilní a jinak je $n/3$ stabilní z minimality. Uvažujme **první** úsporu v kroku $k\ge1$ a $m=3^k n$. Máme $m>512$ a $\delta_C(m)\le\delta_C(n)-1<15/8$. Těsný součin nemůže mít za činitel čistou kladnou mocninu 3, protože by úspora musela nastat dříve. Jinak by šlo o $3^i d$ a $3^{k-i}(n/d)$ s $1<d<n$. Obě jádra jsou stabilní z minimality a cena by byla $3k+C(d)+C(n/d)\ge3k+C(n)$. Zbývá těsný součet $m=x+y$ s $x\le y$.
+
+Podle §1 je $x\le 2\cdot 3^{5/8}<5$ a $3\log_3(m/y)\le3\log_3(513/509)<1/40$. Pro $x\ge2$ by přírůstek defektu byl větší než $2-1/40>15/8$. Tedy $x=1$ a $\delta_C(y)<15/8-1+1/40=9/10$. Přitom $y=m-1$ není dělitelné třemi. Pomocné tvrzení dává $y<512$ ve sporu s $m>512$. To je důvod, proč zde konečný test stačí.
+
+**Reprodukce.** Spustit v CPythonu 3.12 příkazem `python3 -` se vstupem níže, bez přepínače `-O`. Kód je celý součástí tohoto dokumentu. Všechny testy mezí používají celá čísla. Pro každé $n$ se zkoušejí všechny součty a všechny vlastní součiny bez prořezávání. Poslední dva řádky výstupu slouží i ke kontrolám v §11 a §13.
+
+```python
+from math import isqrt
+C = [0, 1]
+for n in range(2, 513):
+    sums = [C[x]+C[n-x] for x in range(1, n//2+1)]
+    prod = [C[x]+C[n//x] for x in range(2, isqrt(n)+1) if n%x == 0]
+    C.append(min(sums+prod))
+S = [*range(2, 107), 115, 230]
+checks = 0
+for n in S:
+    assert all(d in S for d in range(2,n) if n%d == 0)
+    assert 3**(8*C[n]) < 3**23 * n**24
+    m, cost = 3*n, C[n]+3
+    while m <= 512:
+        assert C[m] == cost
+        m, cost = 3*m, cost+3
+        checks += 1
+assert 3**19 > 2**30 and 513**120 < 3*509**120
+assert 32**30 < 3*31**30 and 32**3 < 3*30**3
+assert 3*4**3*8**3 > 5**3*9**3
+assert 3*7**3*8**5 > 8**3*9**5
+assert 9*3**3*8**5 > 5**3*9**5 and 27*8**5 > 8*9**5
+assert 3**17*107**3 < 3**16*230**3
+print(len(S), checks)
+print([(n,C[n]) for n in (10,23,46,53,71,73,79,107,115,230,321)])
+print([(u,divmod(79*3**u,73)) for u in range(7)])
+```
+
+Výstup na jednom CPU AMD EPYC 9V45, Debian 13, CPython 3.12.16, přibližně 0,02 s, bez datových souborů a bez vstupní tabulky.
+
+```text
+107 184
+[(10, 7), (23, 11), (46, 12), (53, 13), (71, 14), (73, 13), (79, 14), (107, 16), (115, 15), (230, 17), (321, 18)]
+[(0, (1, 6)), (1, (3, 18)), (2, (9, 54)), (3, (29, 16)), (4, (87, 48)), (5, (262, 71)), (6, (788, 67))]
+```
+
+Tedy 107 ověřovaných vstupů a 184 párů $(n,3^k n)$ s $k\ge1$. Dále $C(321)=18<19=C(107)+3$ skutečně dokládá nestabilitu 107. Pro menší vstupy $n>1$ je stabilita kontrolována v plném rozsahu. U libovolné jiné rodiny nelze z konečné shody vyvozovat totéž bez samostatné redukce.
+
+## 13. Přenosy a protipříklad k silnějšímu čtení
+
+**Stabilní prvočíslo.** Pro stabilní $p>3$ a $3^h\mid p+1$, $b=(p+1)/3^h$, $s(b)>2$, lze převzít výpočet v §5, protože $\gamma(p)=+\infty$. Před $h$ je $3^j b<p$, potom se musí před štítkem obsahujícím $p$ provést kladný odečet. Vyjdou posuny $C(p)+s(b)$ a $C(p)+2$. Není nutné $3\nmid b$, ale pak nelze požadovat $3\nmid n$. Příklady $p=23,71$ s $b=8$ mají $s(8)=4$ a čekání 1 a 2.
+
+**Rodina 230.** Původní porovnání $\delta_C(230)<\delta_C(107)$ je přesně $3^{17}107^3<3^{16}230^3$. Obě dotčené stability 230 a 23 jsou zajištěny také §12. U $230\cdot3^j$ je cena $17+3j$. Kořeny s 2 a 5 jí dosáhnou, protože $2+15=5+12=17$ a druhou část lze ztrojnásobovat. Kořen s 10 stojí $7+11+3j=18+3j$. Proto selhává uzavřenost na nejmenší společný násobek. Komplementární dělitelé $115\cdot3^j$ a $46\cdot3^j$ mají největší společný dělitel $23\cdot3^j$, jenž by určoval opět chybějící řez. Při $j=0$ mají oba rozklady délku dva i po úplném rozložení, protože $46=2\cdot23$ stojí součinem 13 a $115=5\cdot23$ součinem 16, vždy o jednu více než optimum.
+
+**Celočíselná dolní mez.** Pro $r=\lfloor\log_2(s(n)^{32})\rfloor$ dává §1 $32\delta_C(n)\ge re$. Umocněním se základem 3 a použitím $3^e=9/8$ získáme $3^{32C(n)}8^r\ge n^{96}9^r$. Neúspěch vyvrací rozpočet, úspěch sám neprokazuje existenci výrazu.
+
+**Masky.** Pro $F_i=2^{2^i}+1$ je $\prod_{i<j}F_i=2^{2^j}-1=F_j-2$ při $j\ge1$. Činitelé jsou navzájem nesoudělní, neboť jsou liché. U neprázdné masky $m$ stojí přímý součin $Q(m)$ nejvýše $U(m)=2m+s_2(m)$. Dosažení tohoto konkrétního rozpočtu jako minima na celé masce $2^j-1$ vynutí stejnou optimalitu na všech neprázdných podmaskách, jinak by šlo nalézt levnější celek. Existuje alespoň $(2^j-2)/2$ různých neorientovaných součinových řezů a z posledního faktoru vyplývá $C(2^r)=2r$ pro $1\le r\le2^{j-1}$. Je-li bit 0 vynechán, lze jakýkoli těsný činitel $d>1$ dané podmasky včetně samotného $Q(m)$ přeskupit s nevyužitou 3. Proto $C(3d)=C(d)+3$. Tvrzení jsou implikace pro pevné $j\ge1$ za hypotézy rovnosti, nikoli důkaz této hypotézy ani výrok o všech násobcích $3^k d$.
+
+**Protipříklad k vypuštění prahu pro $a$.** Pro $a=79,t=53,h=1,b=44$ jsou $a,t$ stabilní podle §12 a $s(b)=6$. Bez prahu pro $a$ by (4) dala přirážku 6 nad $C(79)$ pro všechna $j$. Ve skutečnosti jsou zbytky 44, 132, 396. Při 44 dává výsledek přímo A. Při 132 lze buď zůstat u 6, nebo před dělením 79 odečíst celkem 53, což stojí příliš mnoho. Při 396 dává $396=79\cdot5+1$ přirážku $1+s(5)=4$. Je i optimální. Kdyby cesta s celým 79 stála navíc nejvýše 3, předchozí odečty by stály nejvýše 2, protože $s(y)\ge1$. V zápisu §6 je proto $1\le w\le2$ a $u\in\{0,1\}$. Při $u=0$ je nejmenší kladný zbytek 53, při $u=1$ vyjde $w=1,y=5$ a už $s(y)=3$ kromě alespoň jednoho odečtu. Tím je přesně vysvětleno $6,6,4$ bez nutnosti věřit výstupu simulace rekurze. V tomto případě $a$ nesplňuje velikostní práh z §6, takže původní (4) zůstává nedotčena.

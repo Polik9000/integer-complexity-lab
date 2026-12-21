@@ -1,0 +1,1184 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage{microtype,booktabs,xcolor}
+\usepackage[textwidth=153mm,textheight=239mm,top=28mm,headheight=15pt,headsep=13pt,footskip=27pt]{geometry}
+\usepackage{fancyhdr,titlesec,needspace}
+\definecolor{ink}{HTML}{173950}
+\definecolor{link}{HTML}{115773}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={Prescribing Drop Patterns in Integer Complexity Under Multiplication by Three},
+  pdfsubject={Working manuscript for mathematical review},
+  pdfauthor={},pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfgentounicode\pdfgentounicode=1\fi
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\fancyhead[L]{\small\color{ink}\scshape Drop patterns in integer complexity}
+\fancyhead[R]{\small\color{ink}\nouppercase{\rightmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .3ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .5ex minus .2ex}{.7ex}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Cs}{C_*}
+\newcommand{\dd}{\delta_*}
+\newcommand{\DOI}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ep}{\varepsilon}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\small\color{ink}\scshape Working manuscript for mathematical review\par}
+  \vspace{8pt}
+  {\fontsize{17.5}{21}\selectfont\bfseries
+   Prescribing Drop Patterns in Integer Complexity\\
+   Under Multiplication by Three\par}
+  \vspace{6pt}
+  {\small 21 December 2026}
+\end{center}
+
+\begin{abstract}
+The integer complexity $C(n)$ is the least number of ones needed to
+express $n$ by addition and multiplication. The sequence $C(3^j n)-3j$
+is nonincreasing and eventually constant. We prove that its successive
+decreases can be prescribed arbitrarily among nonnegative integer
+sequences of finite support. For each prescription there are fixed
+positive integers $a,b$ with $3\nmid b$ such that every sufficiently
+large member of the family $a3^k+b$ realizes it, including the entire
+constant tail. In particular every positive pair of stabilization
+length and total decrease occurs infinitely often, even with just one
+strict decrease. This answers the unboundedness part of a question of
+Altman. The construction uses ternary digits to constrain optimal
+formulas and running minima of ordinary complexity to insert drops.
+A separate Lean proof verifies the realization theorem.
+\end{abstract}
+
+\section{The inverse problem}\label{sec:intro}
+
+A formula is a finite binary tree with leaves labelled $1$ and internal
+vertices labelled $+$ or $\times$. Its cost counts all leaves, including
+repetitions. Write $C(n)$ for the minimum cost of a formula of value
+$n\ge1$. Multiplying a formula by $1+1+1$ shows that
+$C(3n)\le C(n)+3$. The inequality can be strict. For example,
+$C(107)=16$ and $C(321)=18$ \cite[online version, p.~7]{AZ}.
+Thus the first tripling saves one leaf even though the cost increases.
+
+For $j\ge0$ put $L_j(n)=C(3^j n)-3j$. Its successive \emph{drops} are
+\begin{equation}\label{eq:drops}
+ d_j(n)=L_{j-1}(n)-L_j(n)=C(3^{j-1}n)+3-C(3^j n)
+ \qquad (j\ge1).
+\end{equation}
+The size bound $C(n)\ge3\log_3 n$, recalled below, gives
+$L_j(n)\ge3\log_3 n$. Hence $L_j(n)$ is a nonincreasing integer
+sequence with an attained minimum. This is the stabilization phenomenon
+of Altman and Zelinsky \cite[online version, Prop.~9(3) and Thm.~13]{AZ}.
+The inverse problem asks which sequences of drops actually occur.
+
+\begin{theorem}[Realization]\label{thm:main}
+A sequence $(d_j)_{j\ge1}$ occurs as $(d_j(n))_{j\ge1}$ if and only
+if it consists of nonnegative integers and has finite support.
+More precisely, for each such sequence there exist positive integers
+$a,b,k_0$ with $3\nmid b$ such that
+\begin{equation}\label{eq:main}
+  d_j(a3^k+b)=d_j
+  \qquad\text{for every } k\ge k_0 \text{ and every } j\ge1 .
+\end{equation}
+\end{theorem}
+
+The family consists of distinct integers coprime to three. A single
+threshold works even for steps $j$ that grow with $k$. We prescribe all the
+differences and leave the starting cost unspecified.
+
+Write $\Cs(n)=\min_{j\ge0} L_j(n)$ for the \emph{stable complexity},
+$K(n)$ for the least minimizing index and $\Delta(n)=C(n)-\Cs(n)$
+for the total saving. Call $n$ \emph{stable} if $K(n)=0$. Telescoping
+and first attainment give
+\begin{equation}\label{eq:stats}
+ \Delta(n)=\sum_{j\ge1}d_j(n),\qquad
+ K(n)=\max\bigl(\{0\}\cup\{j\ge1:d_j(n)>0\}\bigr).
+\end{equation}
+
+\begin{corollary}\label{cor:pairs}
+Even on integers coprime to three, the range of $(K,\Delta)$ is
+$\{(0,0)\}\cup\Z_{>0}^2$. Every pair occurs infinitely often.
+Both coordinates can be arbitrarily large on the same input.
+\end{corollary}
+\begin{proof}
+The zero sequence gives $(0,0)$ and a sole drop $d_h=G>0$ gives
+$(h,G)$. Take $h=G$ for simultaneous growth. Equation~\eqref{eq:stats}
+excludes all other pairs.
+\end{proof}
+
+\subsection{Relation to earlier work}
+Altman already tabulated drop patterns in his dissertation
+\cite[Questions 5.1.11 and 6.5.1, Tables 5.1 and 6.1]{Thesis}.
+Published Question~2 \cite[\S2.4, p.~10]{Alg}, numbered 2.5 in the
+preprint (v2, p.~8), asks about the natural density of unstable
+integers, explicit upper bounds, and whether $K$ and $\Delta$ can be
+arbitrarily large.
+His Theorem~2 and Algorithm~9 in \S6.3 address computation from a
+given input. Corollary~\ref{cor:pairs} answers the third part,
+even with both quantities large on the same input. Section~\ref{sec:bound}
+gives coarse upper bounds for the second part and explains an earlier
+effective route. The first part remains open here. Prescribing all
+the drops goes beyond the published question.
+
+Finite covers by low-defect polynomials are available for integers
+of bounded defect \cite[v2, Thm.~4.15]{WO}, with a refinement for
+leaders \cite[v1, Thm.~4.9]{BD}. In particular, expanding a fixed
+polynomial with nonnegative integer coefficients at powers of three
+bounds the ternary digit sum by the sum of the digit sums of its
+coefficients, even with an additional outer power of three.
+We give a direct quantitative argument so that the construction is
+self-contained.
+
+Altman and Arias de Reyna \cite[v6, Cor.~5.4 and 5.5]{SS} obtain
+eventual formulas for $b(a3^k+1)3^j$ under specified cost conditions.
+For example, their Corollary~5.4(1) gives
+$C((a3^k+1)3^j)=\Cs(a)+3k+3j+1$ for all large $k$ and all $j\ge0$.
+There is also a useful deduction for a pre-existing pattern.
+If $x>1$ and $\Delta(x)\le1$, then for all large $k$,
+\[
+ L_j\bigl(x(3^k+1)\bigr)=L_j(x)+3k+1\qquad(j\ge0).
+\]
+Indeed $\Cs(1)=0$, and for each $j<K(x)$ the number $b=3^j x$
+has $C(b)=\Cs(b)+1$. Apply their Corollary~5.5(1) with $a=1$
+at these finitely many indices. For the entire tail use
+Corollary~5.4(3) once, with $a=1$ and $b=x$. This argument copies
+a given pattern of total saving at most one. The inverse problem
+requires constructing a first witness with prescribed times and sizes.
+
+The same authors announce work on \emph{The Complexity of $q3^k+r$}
+\cite[v6, p.~6 and ref.~8]{SS}. Arias de Reyna
+\cite[\S5.2, pp.~11--12 and ref.~12]{Arias} expressly attributes
+the eventual equality $C(73\cdot3^k+79)=3k+19$ to that work.
+We treat this equality as previously announced. Its general setting
+may overlap substantially with our affine recurrence. We could not
+inspect a separate text of the announced work and make no priority
+claim for affine costs. The result proposed for review is the full
+inverse assertion \eqref{eq:main}.
+
+\subsection{How to prescribe a drop}
+At $N=a3^k+b$, a formula can construct the offset $b$ one ternary
+digit at a time. If $3^h b=a+t$, another option becomes available
+at step $h$, since
+\[
+ 3^h N=a(3^{k+h}+1)+t .
+\]
+We will make the second option cheaper by a prescribed amount and
+prove that no other formula improves it. The choice of $a$ will
+itself encode the later drops.
+
+Sections~\ref{sec:bound} and~\ref{sec:affine} control how long one
+must look and which final operations can be optimal.
+Section~\ref{sec:single} proves the single-drop case directly.
+Section~\ref{sec:insert} explains why the remaining drops are governed
+by records of $C(3^v a)$. Sections~\ref{sec:plan} and~\ref{sec:digits}
+compensate for the change in their sizes and construct the coefficients.
+The sufficient thresholds can be enormous, even for small offsets.
+The proof gives no practical procedure for finding small witnesses.
+Section~\ref{sec:formal} describes the separate machine-checked proof
+and the limits of its coverage.
+
+\needspace{17\baselineskip}
+\subsection{Notation at a glance}
+In particular, $k$ varies within the final family, $j$ counts
+triplings of one input, and $i$ indexes a stage of the construction.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbols & Meaning\\
+\midrule
+$C,\Cs,L_j,d_j$ & Formula cost, stable cost, normalized cost, drop\\
+$K,\Delta,\delta,\dd$ & First minimum index, total saving, defect, stable defect\\
+$s,\nu_3$ & Ternary digit sum, exponent of three\\
+$D,M(D),T(D),B(D),V(D)$ & Defect bound and the four cutoffs in \eqref{eq:cutoff}\\
+$F(a,b),\gamma(a),H$ & Eventual price less $3k$, least factor excess, allowed excess\\
+$h,t,W,S,\beta$ & Wait, stable addend, two digit weights or bounds, $\lceil S/3\rceil$\\
+$r,v,r_i$ & Total exponent removed, final share, earlier partial totals\\
+$R,h_i,G_i,g_i,D_i$ & Number of drops, wait, target, inserted size, stage saving\\
+$J_i,J,P,Q_i$ & Partial and total waits, high position, low block length\\
+$W_i,S_i,\rho_i,z_i$ & Weights of $a_i,b_i$, low part and unit position of $t_i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{A uniform bound on the first minimum}\label{sec:bound}
+
+Every subtree of an optimal formula is optimal, by substitution.
+A product by one can always be deleted at a saving. Call a sum or
+product \emph{tight} if the costs of its two operands sum to the cost
+of the result.
+
+The bound $n\le3^{C(n)/3}$ follows by induction. The values of
+$C$ at $1,2,3$ are $1,2,3$. Products multiply the bounds. For
+a sum $x+y$ with $2\le x\le y$ use $x+y\le xy$, and for $1+y$
+with $y\ge3$ use $1+1/y\le4/3<3^{1/3}$. Thus $C(3^r)=3r$ for
+$r\ge1$ by the matching product. In particular
+$\Cs(1)=0$ and $K(1)=1$. Omitting an initial segment of the sequence
+$L_j$ and multiplying two minimizing formulas respectively give
+\begin{equation}\label{eq:stable}
+ \Cs(3^r n)=\Cs(n)+3r\quad(r\ge0),\qquad
+ \Cs(xy)\le\Cs(x)+\Cs(y).
+\end{equation}
+
+Write $\nu_3(n)$ for the exponent of three in $n$ and $s(n)$ for
+the sum of its ternary digits, with $s(0)=0$. The weight $s$ counts
+unit powers of three in a positional representation. The cost $C$
+counts leaves of a formula. For instance $s(9)=1$ and $C(9)=6$.
+Carrying three copies
+of $3^i$ into one $3^{i+1}$ reduces the number of copies by two. Hence
+\[
+ s(x+y)\le s(x)+s(y),\qquad s(xy)\le s(x)s(y),\qquad s(3^r x)=s(x).
+\]
+We will also use the complement identity
+\begin{equation}\label{eq:complement}
+ s(3^v-x)=2v-s(x-1)\qquad(1\le x\le3^v),
+\end{equation}
+obtained by subtracting $x-1$ from a string of $v$ twos.
+
+Define the defect, stable defect and a positive constant by
+\[
+ \delta(n)=C(n)-3\log_3 n,\quad
+ \dd(n)=\Cs(n)-3\log_3 n,\quad
+ e=2-3\log_3 2=\log_3(9/8).
+\]
+
+\begin{lemma}[Digit bounds]\label{lem:digit}
+For $n\ge1$ we have $s(n)\le C(n)$ and
+\begin{equation}\label{eq:weight}
+ s(n)\le 2^{\dd(n)/e}\le 2^{\delta(n)/e}.
+\end{equation}
+Unless $n=3^r$ for some $r\ge1$, $\delta(n)\ge e$.
+At a tight sum $n=x+y$ with $x\le y$ we have $x\le2\cdot3^{\delta(n)/3}$.
+\end{lemma}
+\begin{proof}
+For ternary length $l\ge3$, $s(n)\le2l\le3(l-1)\le C(n)$.
+For $l=2$ use $s(3)=1$ and $C(n)\ge4$ for $n\ge4$.
+Length one is immediate.
+
+Prove the ordinary exponential estimate and the defect gap together
+by induction, starting at $1,2,3$. In a tight product the ordinary
+defects add, so submultiplicativity of $s$ suffices. If the product
+is not a power of three, at least one factor has the gap.
+For a tight sum $n=x+y\ge4$, $x\le y$, we have
+\[
+ \delta(n)-\delta(y)=C(x)-3\log_3(1+x/y)\ge e .
+\]
+Indeed for $x=1$ the gain is at least $1-3\log_3(4/3)=2e$,
+and for $x\ge2$ use $C(x)\ge2$. This proves the gap. If $x=1$,
+use $s(n)\le 2s(y)$. Otherwise we also have
+$\delta(n)-\delta(x)\ge e$. For $x=y=2$ this is equality, and
+in every other case with $x\ge2$ the difference is at least
+$3\log_3(xy/(x+y))\ge3\log_3(6/5)>e$.
+Thus each of $s(x),s(y)$ in this case is bounded by half of
+$2^{\delta(n)/e}$. Apply the ordinary estimate to $3^{K(n)}n$
+to get the stable estimate.
+
+Finally $xy\le3^{(C(x)+C(y))/3}=n3^{\delta(n)/3}$ and $y\ge n/2$
+give the claimed bound on $x$.
+\end{proof}
+
+For a real $D\ge0$ put
+\begin{equation}\label{eq:cutoff}
+\begin{aligned}
+ M(D)&=\lceil 2^{D/e}\rceil,& T(D)&=\lceil 2\cdot3^{D/3}\rceil,\\
+ B(D)&=\lceil\log_3 T(D)\rceil,&
+ V(D)&=\lfloor D/e\rfloor\bigl(B(D)+\lfloor M(D)/2\rfloor\bigr).
+\end{aligned}
+\end{equation}
+
+\begin{lemma}[First attainment]\label{lem:uniform}
+If $\delta(n)\le D$, then $K(n)\le V(D)$.
+\end{lemma}
+\begin{proof}
+Let $K=K(n)>0$ and $m=3^K n$, so $\delta(m)\le D$.
+If $m=3$, then $n=1$, $D\ge1$ and the bound holds. Suppose $m>3$.
+Repeatedly replace any factor admitting a tight product by its two
+factors. This terminates since both children are strictly smaller
+than their parent. No exposed factor can equal three. Regrouping all the others
+would give $C(m/3)\le C(m)-3$, contrary to first attainment at $K$.
+Higher powers of three split tightly. Hence each terminal factor
+$w$ has a tight sum and defect at least $e$. The defects add to
+$\delta(m)$, so there are at most $\lfloor D/e\rfloor$ factors,
+with multiplicity.
+
+A terminal factor can still be divisible by three. Write $w=x+y$
+tightly with $x\le y$. We have $x\le T(D)$ and $s(y)\le M(D)$,
+by the defect gain above for $w\ge4$ and directly for $w=2$.
+If $v=\nu_3(w)>B(D)$, the last $v$ digits of $y$ represent $3^v-x$.
+By \eqref{eq:complement},
+\[
+ M(D)\ge 2v-s(x-1)\ge 2v-2B(D).
+\]
+Thus $v\le B(D)+\lfloor M(D)/2\rfloor$ in all cases. Add over
+the factors and use $K\le\nu_3(m)$. The case $K=0$ is immediate.
+\end{proof}
+
+\step{Bounds from the input}
+Reading the binary expansion from the leading one costs at most
+three leaves per further bit. With
+$D_n=1+3\lfloor\log_2 n\rfloor-3\log_3 n$ we obtain
+\[
+  \Delta(n)\le\lfloor D_n\rfloor,\qquad K(n)\le V(D_n).
+\]
+The bounds are coarse. A different effective bound for $K$ can
+already be deduced from \cite[Thm.~6 and Lemma~1]{Alg}. When
+$K>0$, $m=3^K n$ has strictly smaller defect than $m/3$, so is
+a leader. A cover of leaders at a level above $\delta(n)$ represents
+$m$ directly by one of finitely many polynomials at powers of three.
+The cited valuation bound for each such polynomial with nonzero
+constant term then bounds $\nu_3(m)$, hence $K$.
+
+\section{Optimal formulas for affine families}\label{sec:affine}
+
+Fix $a,b\ge1$ and write $N=a3^k+b$. Throughout this section
+\emph{eventually} means for every sufficiently large integer $k$ with
+these parameters fixed. Direct construction gives $\delta(N)\le D$
+for $D=C(a)+C(b)$. A product close to optimal in \emph{stable}
+complexity will matter even if it is expensive in ordinary complexity.
+
+\needspace{10\baselineskip}
+\begin{lemma}[Separation]\label{lem:separate}
+Eventually the smaller operand in every tight sum for $N$ is at
+most $b$. Fix also $H\ge0$. Eventually every factorization
+$N=df$, $1<d\le f$, which is tight or satisfies
+\begin{equation}\label{eq:slack}
+ \Cs(d)+\Cs(f)\le\Cs(N)+H
+\end{equation}
+has $d\mid b$ and $d\mid a3^k$.
+\end{lemma}
+\begin{proof}
+For a tight sum $N=x+y$, $x\le y$, we have $x\le T(D)$.
+If $x>b$ and $3^k>T(D)$, the last $k$ digits of $y$ represent
+$3^k-(x-b)$. They have weight at least $2k-2B(D)$, whereas
+$s(y)\le M(D)$ by the sum estimate in Lemma~\ref{lem:digit}
+for $N\ge4$. This is impossible for large $k$.
+
+For a tight product, $\delta(d)+\delta(f)=\delta(N)$.
+Under \eqref{eq:slack}, $\dd(d)+\dd(f)\le\dd(N)+H$.
+In either case \eqref{eq:weight} gives $s(d)s(f)\le M'=M(D+H)$.
+Put $l=\lfloor\log_3 b\rfloor$ and take
+\begin{equation}\label{eq:width}
+ k>2(M'+l)+\log_3(a+b).
+\end{equation}
+Since $N\le(a+b)3^k$, this gives
+$k-M'-l>(k+\log_3(a+b))/2\ge\tfrac12\log_3 N$.
+Here is why carries cannot invalidate the separation.
+
+\step{1. Units}
+Expand the two factors in base three, counting a digit two as two
+copies of a unit power. Distribute the product. There are initially
+$s(d)s(f)\le M'$ units, including multiplicities.
+
+\step{2. Carries}
+Replace any three equal units by one at the next exponent until no
+such triple remains. Every replacement preserves value and removes
+two units from the count. At least one unit survives, so there are at
+most $\lfloor(M'-1)/2\rfloor$ replacements.
+
+\step{3. Displacement}
+Follow each initial unit into the parent that replaces its triple.
+Its exponent never decreases and rises by one only at such a
+replacement. The total rise is at most $M'$. Since $b<3^k$, every
+final exponent is at most $l$ or at least $k$. Hence every initial
+exponent is at most $l$ or at least $k-M'$.
+
+\step{4. Low total}
+A unit starting at or below $l$ ends below $k$, since $l+M'<k$.
+One starting at or above $k-M'$ cannot end at or below $l$.
+If these groups ever merged they would have a common final parent,
+which is impossible. The initial low units therefore have exactly
+the value of the final low digits, namely $b$.
+
+\step{5. Whole copies}
+Each unit $3^r$ of $f$ contributes a copy of $d3^r$ whose exponents
+span at most $\log_3 d\le\tfrac12\log_3 N$. The two initial groups
+are farther apart. Thus $b$ is a sum of whole copies of $d3^r$.
+It follows that $d\mid b$ and $d\mid N-b$, also when $d=f$.
+\end{proof}
+
+Define $F(a,0)=\Cs(a)$ for all $a\ge1$. For $b>0$, take $F(a,b)$
+to be the least of the following costs, keeping the operation as
+a label. The product label is $d=3^r u$ with $r\ge0$ and $3\nmid u$.
+\begin{equation}\label{eq:rec}
+\begin{array}{lll}
+ \text{Add }x &1\le x\le b& C(x)+F(a,b-x)\\[2pt]
+ \text{Multiply by }d &d\ge2,\ d\mid b,\ u\mid a
+                 & C(d)-3r+F(a/u,b/d).
+\end{array}
+\end{equation}
+The recursion terminates since the second argument decreases strictly.
+
+\begin{proposition}[Affine recurrence]\label{prop:affine}
+For fixed $a\ge1$ and $b\ge0$, eventually
+$C(a3^k+b)=3k+F(a,b)$.
+\end{proposition}
+\begin{proof}
+Induct on $b$ for all coefficients. At zero this is stabilization,
+with no assertion about operations. For $b>0$, Lemma~\ref{lem:separate}
+includes every optimal operation among the labels. Conversely for
+large $k$ every label gives a legal operation with the displayed
+operand the smaller one. In particular for a product the other operand is
+\[
+ N/d=(a/u)3^{k-r}+b/d .
+\]
+Apply the induction hypothesis to the other operand in each case.
+Take the maximum of the finitely many required thresholds, adding
+$r$ for each product child, and impose separation, $3^k>b$ and
+$N>b^2+2b$. Subtracting $3k$ gives exactly \eqref{eq:rec}.
+\end{proof}
+
+\step{Ties}
+For fixed $a,b>0$ the minimizing labels in \eqref{eq:rec} eventually
+give exactly the unordered optimal final operations. Indeed the proof
+prices all listed operations simultaneously. Each minimum is attained
+by taking optimal children, and any optimal formula must have such
+children. The realization argument needs only the price.
+
+\begin{corollary}[One threshold for all steps]\label{cor:all}
+For fixed $a,b\ge1$, put $V=V(C(a)+C(b))$. Eventually,
+simultaneously for all $j\ge0$,
+\begin{equation}\label{eq:all}
+ L_j(N)-3k=F(a,3^j b),\qquad
+ \Cs(N)-3k=\min_{0\le i\le V}F(a,3^i b).
+\end{equation}
+\end{corollary}
+\begin{proof}
+For each fixed $j$, the first equality follows at exponent $k+j$
+from Proposition~\ref{prop:affine}. By Lemma~\ref{lem:uniform}
+we have $K(N)\le V$ for every $k\ge1$. Now fix any $j>V$.
+Choose one $k$ large enough for the equalities at $j$ and at $V$.
+Since $L_j(N)=L_V(N)$, it follows that
+$F(a,3^j b)=F(a,3^V b)$. This identity no longer involves $k$.
+It holds for every $j>V$. It therefore suffices to take the maximum
+of the thresholds in $k$ for the finitely many steps $0,\ldots,V$.
+Both sides are constant thereafter, which also proves the minimum formula.
+\end{proof}
+
+\step{Size and scope of the threshold}
+For $a=1,b=17=(122)_3$ one may take $D=10$, since
+$17=2^4+1$ costs at most nine. Even at $H=0$, the right side of
+\eqref{eq:width} then exceeds $2^{91}$, since $(9/8)^9<3$ gives
+$e<1/9$. This is a sufficient condition, with no claim to sharpness.
+For $k=3$, $3^3+17=4(2\cdot5+1)$ costs at most twelve, so its
+price less $3\cdot3$ is at most three, below the eventual value
+$F(1,17)=s(17)=5$ proved next.
+
+The dependence on the fixed parameters matters. Indeed,
+$(3^m+1)^2=3^{2m}+2\cdot3^m+1$ costs at most $6m+2$ for $m\ge1$.
+Applying an onset uniform over all offsets to this moving offset
+would predict $6m+3$, by the formula for $F(1,b)$ below.
+
+\section{Factoring the coefficient}\label{sec:single}
+
+A \emph{path} from $(a,b)$ is a finite sequence of labels from
+\eqref{eq:rec} ending at offset zero. In a state $(A,B',p)$,
+$A$ is the current coefficient, $B'$ the offset, and $p$ the cumulative
+exponent of three removed by divisions. Start at $(a,b,0)$.
+With the admissibility conditions in \eqref{eq:rec} applied to
+$(A,B')$, the transitions and their charges are
+\[
+\begin{array}{lll}
+\text{add }x & (A,B'-x,p) & C(x)\\
+\text{multiply by }3^r u & (A/u,B'/(3^r u),p+r) & C(3^r u)-3r .
+\end{array}
+\]
+The cost of a path is the sum of its charges plus $\Cs(A)$ at the
+terminal state. The offset decreases at each transition, and at
+positive offset an addition is always available. Thus there are
+finitely many complete paths and at least one. Induction on the
+offset shows that $F(a,b)$ is their minimum cost. At zero this is
+the terminal rule. Otherwise group paths by their first label and
+use the minimum of each continuation in \eqref{eq:rec}.
+Subtraction and division here read a formula backwards. Its only
+operations are addition and multiplication.
+
+\begin{lemma}[Cost of a path]\label{lem:path}
+For all $a\ge1$, $b\ge0$,
+\begin{equation}\label{eq:path}
+ \Cs(a)\le F(a,b)\le\Cs(a)+s(b).
+\end{equation}
+The right side is the exact minimum over paths whose multipliers
+are all powers of three. In particular $F(1,b)=s(b)$.
+\end{lemma}
+\begin{proof}
+For the lower bound induct on $b$. Addition cannot lower the bound,
+and the product case follows from
+$C(3^r u)-3r\ge\Cs(u)$ and \eqref{eq:stable} applied to $u$ and $a/u$.
+If every multiplier is a power of three, the coefficient stays fixed.
+Such a division costs zero and preserves the digit sum. A subtraction
+from offset $b'$ can reduce that sum by at most $s(x)\le C(x)$,
+since $b'=(b'-x)+x$. Hence the path costs at least $\Cs(a)+s(b)$.
+To attain it, subtract units until the offset is divisible by three,
+divide by three if positive, and repeat until zero. This uses exactly
+$s(b)$ units. At coefficient one all multipliers are powers
+of three, and $\Cs(1)=0$.
+\end{proof}
+
+Define the least excess of a proper factorization by
+\begin{equation}\label{eq:gamma}
+ \gamma(a)=\min_{\substack{d\mid a\\1<d<a}}
+       \bigl(\Cs(d)+\Cs(a/d)-\Cs(a)\bigr).
+\end{equation}
+We set the minimum of the empty set equal to $+\infty$.
+By \eqref{eq:stable}, $\gamma(a)\ge0$. If the first multiplier
+that is not a power of three is $3^v d$ with $1<d<a$ and $3\nmid d$,
+the path costs at least $\Cs(a)+\gamma(a)$. Indeed the multiplier
+costs at least $\Cs(d)$, the remaining path at least $\Cs(a/d)$,
+and the preceding costs are nonnegative.
+
+\begin{lemma}[Preserving a lower bound on the excess]\label{lem:transfer}
+Let $0<b<a$, $3\nmid b$ and $H\ge0$. If
+$\gamma(a)>H+s(b)$, then $\gamma(a3^k+b)>H$ for all large $k$.
+Also for each fixed $c\ge1$, $3^\ell+c$ is eventually stable
+of cost $3\ell+s(c)$, and if $3\nmid c$ then
+\begin{equation}\label{eq:seed}
+ \lim_{\ell\to\infty}\gamma(3^\ell+c)=+\infty.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $N=a3^k+b$ has a proper split with excess at most $H$, its
+smaller factor $d>1$ eventually divides both $b$ and $a3^k$ by
+Lemma~\ref{lem:separate}. Hence $d\mid a$ since $3\nmid b$,
+and $d\le b<a$. For the finitely many possible $d$, apply
+\eqref{eq:all} and \eqref{eq:path} to $N/d=(a/d)3^k+b/d$ and $N$.
+Eventually
+\[
+ \Cs(N/d)\ge 3k+\Cs(a/d),\qquad
+ \Cs(N)\le 3k+\Cs(a)+s(b).
+\]
+Thus $\Cs(d)+\Cs(N/d)-\Cs(N)\ge\gamma(a)-s(b)>H$, a contradiction.
+This permits common factors of $a$ and $b$.
+
+For the last two assertions, use $F(1,3^j c)=s(c)$ in
+\eqref{eq:all}. If $3\nmid c$, a factorization of excess at most
+any fixed $H$ would eventually require a common divisor greater
+than one of $3^\ell$ and $c$. This proves \eqref{eq:seed}.
+\end{proof}
+
+\subsection{One prescribed drop}
+The following argument already gives every positive pair in
+Corollary~\ref{cor:pairs}. It uses only the seed assertion of
+Lemma~\ref{lem:transfer}.
+
+\begin{proposition}\label{prop:one}
+For any $h,G\ge1$ there is a family as in \eqref{eq:main} whose
+only positive drop has size $G$ at step $h$.
+\end{proposition}
+\begin{proof}
+Put $B_0=1+3+\cdots+3^G$, $c=3^h B_0-1$ and $a=3^\ell+c$.
+Fix $\ell>h+G$ so large that $a$ is stable and $\gamma(a)>G+2$.
+This is possible since $3\nmid c$. We have $3\nmid a$ and
+\[
+ b=(a+1)/3^h=3^{\ell-h}+B_0,\qquad 3\nmid b,\qquad s(b)=G+2.
+\]
+Let $N=a3^k+b$. By \eqref{eq:all} it suffices to compare paths
+for $F(a,3^j b)$ at all $j$. Those using only powers of three as
+multipliers have minimum $C(a)+G+2$. Consider the first multiplier
+that is not a power of three. If its part coprime to three is a proper
+divisor of $a$, it costs too much together with its continuation.
+
+It remains to consider $a3^v$ as this multiplier. For $j<h$
+even the initial offset $3^j b$ is less than $a$. For $j\ge h$ there
+must be a preceding subtraction. Indeed $3^h b=a+1$ gives
+$\gcd(a,b)=1$, and $3\nmid a$. Hence $a>1$ divides no $3^x b$ for
+$x\ge0$. Every offset reached from $3^j b$ by exact divisions by
+powers of three alone has this form, since $3\nmid b$. The multiplier costs $C(a)$ by stability,
+and the remaining positive offset at coefficient one costs at least
+one. The total is at least $C(a)+2$. Equality at $j=h$ follows from
+\[
+ 3^h N=a(3^{k+h}+1)+1 .
+\]
+Further triplings preserve this upper bound on the normalized cost.
+Thus $L_j(N)-3k$ equals $C(a)+G+2$ before $h$ and $C(a)+2$
+from $h$ onwards, for all sufficiently large $k$.
+\end{proof}
+
+\begin{example}\label{ex:one}
+For $h=G=2$, $B_0=13$, $c=116=(11022)_3$ and
+$b=3^{\ell-2}+13$. For large $\ell$ we have $C(a)=3\ell+6$.
+Fix such an $\ell$ satisfying the proposition. For all large $k$ the
+sequence $L_j(N)-3(k+\ell)$, starting at $j=0$, is
+$10,10,8,8,\ldots$. The smaller cost first becomes available at
+$9N=a(3^{k+2}+1)+1$.
+\end{example}
+
+\section{Inserting a new drop}\label{sec:insert}
+
+To retain later drops we must allow $a$ itself to be unstable. We
+replace the final unit of the last construction by a stable integer
+$t$. The one-drop proof stands separately because $1$ is unstable.
+The key point is that the minimum below involves the \emph{ordinary}
+cost $C(3^v a)$.
+
+\begin{lemma}[Insertion]\label{lem:insert}
+Let $h,t,W,S$ be positive integers, with $t$ stable. Put
+$\beta=\lceil S/3\rceil$. Suppose the positive integers $a,b$ satisfy
+\begin{equation}\label{eq:size}
+\begin{gathered}
+ 3^h b=a+t,\qquad 3\nmid a,\qquad s(a)\le W,\qquad
+ s(b)=S,\qquad \gamma(a)>S,\\
+ a>3^\beta,\qquad a\ge t\,3^{\beta+\lfloor WS/2\rfloor}.
+\end{gathered}
+\end{equation}
+For $N=a3^k+b$ and all sufficiently large $k$, simultaneously for
+all $j\ge0$,
+\begin{equation}\label{eq:insert}
+ L_j(N)-3k=
+ \min\left\{\Cs(a)+S,\quad
+      1+C(t)+\min_{0\le v\le j-h}C(3^v a)\right\}.
+\end{equation}
+In particular the second entry is infinite for $j<h$.
+\end{lemma}
+
+\begin{proof}
+\emph{Upper bounds.}
+By \eqref{eq:all} and Lemma~\ref{lem:path}, the first entry is
+attainable for all $j$. For any $v\ge0$ use
+\begin{equation}\label{eq:split}
+ 3^{h+v}N=(3^v a)(3^{k+h}+1)+3^v t .
+\end{equation}
+The second factor costs at most $3(k+h)+1$ and
+$C(3^v t)=C(t)+3v$. Subtract $3(k+h+v)$ from the cost of this
+construction. Further triplings give the same upper bound
+$C(3^v a)+1+C(t)$ for every $j\ge h+v$.
+
+\step{Reversing the path}
+Fix $j$ and consider any path for $F(a,3^j b)$ costing at most
+$\Cs(a)+S$. If it uses only powers of three as multipliers,
+Lemma~\ref{lem:path} suffices. Otherwise $\gamma(a)>S$ forces the
+first other multiplier to be $a3^v$. Since $S\ge1$, we have
+$\beta\ge1$ and \eqref{eq:size} gives $a\ge3t$. Thus $t<a$ and
+$a+t<2a$. Hence $j\ge h$, since for $j<h$ the initial offset would
+be at most $(a+t)/3<a$.
+
+Let $r$ be the sum of the exponents of three removed by all divisions
+up to and including this multiplier, so $r\ge v$. List the preceding
+subtractions as $x_i$, writing $r_i$ for the exponent removed before
+subtracting $x_i$. Let $y$ be the offset immediately after division
+by $a3^v$. An exact division of a positive offset leaves $y\ge1$.
+Before this multiplier, at every state $(a,B',p)$ we have
+\[
+ 3^j b=3^p B'+\sum_{\text{earlier }i}3^{r_i}x_i .
+\]
+This holds initially with an empty sum. Subtracting $x_i$ decreases
+$3^p B'$ by $3^p x_i$, which enters the sum with $r_i=p$.
+A pure division by $3^d$ replaces $(B',p)$ by $(B'/3^d,p+d)$
+and leaves $3^p B'$ unchanged. This proves the identity by induction.
+Immediately before the multiplier, $p=r-v$ and $B'=a3^v y$.
+No earlier $r_i$ exceeds this $p$. Using $3^h b=a+t$ gives
+\begin{equation}\label{eq:reverse}
+ 3^{j-h}(a+t)=a3^r y+\sum_i3^{r_i}x_i,\qquad
+ 0\le r_i\le r-v .
+\end{equation}
+If $r>j-h$, the first term on the right would already exceed the
+left side since $a+t<2a$. Put $u=j-h-r\ge0$ and
+\begin{equation}\label{eq:remainder}
+ w=(a+t)3^u-ay=\sum_i 3^{r_i-r}x_i.
+\end{equation}
+The first expression makes $w$ integral, the second nonnegative.
+If $w=0$, then $a\mid3^u t$ would give $a\mid t$, impossible
+since $3\nmid a$ and $0<t<a$. There is thus at least one subtraction.
+
+The multiplier costs at least $\Cs(a)$, and the remaining path at
+coefficient one costs at least $s(y)$. Consequently
+\begin{equation}\label{eq:budget}
+ \begin{aligned}
+ s(y)+\sum_i C(x_i)&\le S,\\
+ 1\le w\le\sum_i x_i&\le 3^{(\sum_i C(x_i))/3}
+          \le 3^{(S-s(y))/3}\le3^\beta<a .
+ \end{aligned}
+\end{equation}
+For the middle bound, add optimal formulas for \emph{all} the $x_i$
+and apply the size bound to that sum.
+
+\step{Forcing the quotient}
+Since $0<w<a$, $y$ is the quotient of $(a+t)3^u$ by $a$.
+Write $y=3^u+z$ with $0\le z<3^u$, using $t<a$. If $z>0$, then
+$t3^u=az+w>a$, so \eqref{eq:size} implies
+$u>\beta+\lfloor WS/2\rfloor$. In particular $3^u>w$, and
+$s(z)=s(y)-1$. The identity
+\[
+ az=t3^u-w=(t-1)3^u+(3^u-w)
+\]
+has disjoint upper and lower blocks because $0<w<3^u$. Their
+digit sums add, even if $t=1$ in this digit identity. In the lower
+block subtract $w-1$ from a string of $u$ twos. By \eqref{eq:complement},
+\[
+ s(az)=s(t-1)+2u-s(w-1).
+\]
+Since $w-1<3^\beta$ and $s(z)\le S$ by \eqref{eq:budget}, we get
+\[
+ WS\ge s(a)s(z)\ge s(az)\ge 2u-s(w-1)\ge 2u-2\beta>WS .
+\]
+The last inequality follows from integrality of $u$ even for odd $WS$.
+This contradiction forces $y=3^u$ and $w=t3^u$.
+
+\step{The cost of the preceding subtractions}
+Equation~\eqref{eq:reverse} becomes
+\[
+ t3^{u+r}=\sum_i3^{r_i}x_i .
+\]
+Let $m_0=\max_i r_i\le r-v$ and $X_d=\sum_{r_i=d} x_i$,
+with an empty group contributing zero. Evaluate by Horner's rule,
+\[
+ Y_{m_0}=X_{m_0},\qquad Y_d=3Y_{d+1}+X_d
+       \quad(d=m_0-1,\ldots,0).
+\]
+Then $Y_0=\sum_i 3^{r_i}x_i$. Build each nonempty group by adding
+the formulas for its terms. At an empty group just multiply by
+three. Thus no zero formula is needed, and all $m_0$ multiplications
+are counted, including any after the last nonzero group. If $m_0=0$
+there is only the initial group. Stability of $t$ now gives
+\[
+ C(t)+3(u+r)=C(t3^{u+r})\le3(r-v)+\sum_i C(x_i).
+\]
+In particular $\sum_i C(x_i)\ge C(t)+3u+3v$. Adding the multiplier
+cost $C(3^v a)-3v$ and the remaining cost of at least $s(y)=1$
+shows that the path costs at least
+\[
+ C(3^v a)+1+C(t)+3u .
+\]
+Since $0\le v\le r\le j-h$, this proves the required lower bound.
+The $3v$ paid by the subtractions is precisely what cancels the
+normalization of the multiplier. All the path estimates hold in
+$F$, so Corollary~\ref{cor:all} supplies a single threshold in $k$.
+\end{proof}
+
+After $v=K(a)$ the ordinary cost $C(3^v a)$ rises by three at each
+step. The right side of \eqref{eq:insert} is therefore constant from
+$j=h+K(a)$ at the latest.
+
+\section{Planning the drops in reverse}\label{sec:plan}
+
+Encode a finite pattern by pairs $(q,f)$ of positive integers.
+A pair means a drop of size $f$ at distance $q$ from the preceding
+drop, measuring the first distance from index zero. There are $q-1$
+intervening zeros and only zeros after the last pair.
+
+\begin{lemma}[Change of records]\label{lem:records}
+Assume the hypotheses of Lemma~\ref{lem:insert}. If every pair
+$(q,f)$ of $a$ satisfies $f>3q$ and
+\begin{equation}\label{eq:g}
+ g=S-1-C(t)-\Delta(a)>0,
+\end{equation}
+then, for all large $k$, the pattern of $N$ begins with $(h,g)$
+and continues with the pairs of $a$ in order, each $(q,f)$ changed
+to $(q,f-3q)$.
+\end{lemma}
+\begin{proof}
+Before $h$ the first entry in \eqref{eq:insert} is constant.
+At $h$ the second entry is $1+C(t)+C(a)$, smaller by $g$.
+It stays below the first entry thereafter. Between successive
+drop indices for $a$, the ordinary costs $C(3^v a)$ increase by
+three per intervening step. From one endpoint to the next their net
+change is $3q-f<0$. Starting at index zero, each endpoint therefore
+sets a strict new minimum, by precisely $f-3q$. No intervening
+index and no index after the last endpoint sets one. These are
+exactly the changes in the running minimum in \eqref{eq:insert}.
+\end{proof}
+
+\begin{example}\label{ex:plan}
+The target $(0,1,0,0,4,0,\ldots)$ has chronological pairs
+$(2,1),(3,4)$. Construct $(3,13)$ first. Relative to $C(a)$,
+the ordinary costs through step three are $0,3,6,-4$.
+Their successive minima are $0,0,0,-4$.
+After inserting $(2,1)$, the drop at distance three therefore has
+size $13-9=4$. Had we started with $(3,4)$, the net ordinary
+change would have been $+5$ and the later drop would have disappeared.
+\end{example}
+
+For a target with $R$ positive drops, number the pairs backwards,
+so that their chronological order is
+\[
+ (h_R,G_R),\ (h_{R-1},G_{R-1}),\ \ldots,\ (h_1,G_1).
+\]
+Start with a stable $a_0$. At stage $i=1,\ldots,R$, request a new
+first drop of size $g_i$ after $h_i$ steps and plan total saving $D_i$,
+where $D_0=0$ and
+\begin{equation}\label{eq:plan}
+ g_i=G_i+3(R-i)h_i,\qquad
+ D_i=\sum_{\lambda=1}^i \bigl(G_\lambda+3(R-i)h_\lambda\bigr).
+\end{equation}
+Here $D_i$ is an integer specified by the target, independent of
+any as yet unconstructed coefficient.
+
+Suppose stage $i$ can apply the insertion lemma to $a_{i-1}$ with
+$h=h_i$, $S=S_i$ and $t=t_i$, where
+\begin{equation}\label{eq:target}
+ S_i-1-C(t_i)-D_{i-1}=g_i.
+\end{equation}
+Then by induction the new $a_i$ has precisely the list
+\begin{equation}\label{eq:list}
+ \bigl(h_\lambda,\,G_\lambda+3(R-i)h_\lambda\bigr)
+ \qquad(\lambda=i,i-1,\ldots,1),
+\end{equation}
+and $\Delta(a_i)=D_i$. Indeed, before stage $i$ each inherited
+size is $G_\lambda+3(R-i+1)h_\lambda>3h_\lambda$. It loses
+$3h_\lambda$ by Lemma~\ref{lem:records}, which also supplies the new
+first pair since $\Delta(a_{i-1})=D_{i-1}$. Summing gives $D_i$.
+The induction starts with the empty list. It remains to realize
+\eqref{eq:target} and all the hypotheses of insertion at once.
+
+\section{Choosing the ternary digits}\label{sec:digits}
+
+Suppose $R>0$. For $q\ge1$ put $U_q=(3^q-1)/2$, a string of $q$
+ternary ones. Our coefficients will have a prescribed low block
+$U_q+1$, ending in a two. At each step we will consume part of
+this block and preserve the rest. A unit in a more significant
+position will set the cost of the remainder without changing its
+digit sum.
+
+\subsection{Fixing the weights and remainders}
+Let $J=\sum_{i=1}^R h_i$ and define
+$Q_R=1$, $Q_{i-1}=h_i+Q_i+3$ for $i=R,\ldots,1$.
+For a positive integer $m$ put
+$P=(2^R+2)m$ and $W_0=m+Q_0+2$. Here $P$ is a digit position.
+For $i=1,\ldots,R$, set
+\begin{equation}\label{eq:counts}
+  S_i=W_{i-1}+1-h_i,\qquad W_i=W_{i-1}+S_i,\qquad p_i=h_i+Q_i .
+\end{equation}
+Choose $\ep_i\in\{0,1,2\}$ to make $z_i$ integral in
+\begin{equation}\label{eq:z}
+  z_i=\frac{W_{i-1}-D_{i-1}-g_i-2h_i-2\ep_i}{3},
+  \qquad \rho_i=U_{h_i}+(3^{\ep_i}-1)3^{p_i}.
+\end{equation}
+There is exactly one choice because $2$ is invertible modulo three.
+The two parts of $\rho_i$ occupy disjoint positions, so
+$s(\rho_i)=h_i+2\ep_i$.
+
+With the list fixed, $W_i=2^i m+O(1)$ by \eqref{eq:counts} and
+$z_i=2^{i-1}m/3+O(1)$ by \eqref{eq:z}. The errors stay bounded
+as the residue choices vary. Thus for all large $m$ the counts
+are positive and
+\begin{equation}\label{eq:space}
+ Q_0+J<z_1<\cdots<z_R<P-J .
+\end{equation}
+Put $t_i=3^{z_i}+\rho_i$. For each $i$ there are only three possible
+values of $\rho_i$, independent of $m$. Lemma~\ref{lem:transfer}
+gives one stability threshold for each of these finitely many
+possibilities. Since every $z_i$ tends to infinity, we can fix
+one $m$ satisfying \eqref{eq:space} for which all $t_i$ are stable
+and $C(t_i)=3z_i+h_i+2\ep_i$. Equations \eqref{eq:counts}
+and \eqref{eq:z} then give
+\[
+ S_i-1-C(t_i)-D_{i-1}
+  =W_{i-1}-2h_i-2\ep_i-3z_i-D_{i-1}=g_i.
+\]
+We have achieved \eqref{eq:target} with formal weights. The next
+step shows that the digits actually have those weights.
+
+\subsection{Realizing the weights}
+Take integers $\ell$ and $k_i$ subject for now only to the
+separation conditions below. Define
+\begin{equation}\label{eq:build}
+ \begin{aligned}
+ c&=U_{Q_0}+1+3^P U_m,\qquad
+ &a_0&=3^\ell+c, & \ell&>P+m,\\
+ b_i&=(a_{i-1}+t_i)/3^{h_i},
+ &a_i&=a_{i-1}3^{k_i}+b_i,
+ & k_i&>P+J,\quad 3^{k_i}>b_i .
+ \end{aligned}
+\end{equation}
+We will strengthen the lower bounds on these exponents only after
+checking the digit arithmetic.
+
+\begin{lemma}[Digit induction]\label{lem:digits}
+All $b_i$ are positive integers with $3\nmid b_i$ and $s(b_i)=S_i$.
+For $0\le i\le R$ we have $s(a_i)=W_i$ and
+$a_i\bmod 3^{Q_i}=U_{Q_i}+1$. More precisely, put
+$J_i=\sum_{\lambda=1}^i h_\lambda$ with $J_0=0$.
+In the interval of positions $[Q_0,P-J_i)$ the only nonzero digits
+of $a_i$ are single ones at the distinct positions
+\[
+ z_\lambda-(J_i-J_{\lambda-1})\qquad (1\le\lambda\le i).
+\]
+\end{lemma}
+\begin{proof}
+Index ternary positions from zero. The low block of $a_0$, the $m$
+ones starting at $P$ and the top unit at $\ell$ are disjoint.
+Their weights sum to $(Q_0+1)+m+1=W_0$. The stated interval
+is empty of nonzero digits for $i=0$.
+
+At step $i$ let $a=a_{i-1}$, $h=h_i$ and $p=p_i$.
+The lowest $h$ digits represent $U_h+1$. Adding $U_h$ gives
+$2U_h+1=3^h$ there. Exactly $h$ carries occur, starting at the
+units digit and turning the one at position $h$ into a two.
+Since $p=h+Q_i>h$ and $p+2=Q_{i-1}-1$, the three positions
+$p,p+1,p+2$ still contain ones. The following table reads them
+in order of \emph{increasing} position.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$\ep_i$ & $3^{\ep_i}-1$ & digits after the adjustment & additional carries\\
+\midrule
+$0$ & $0$ & $(1,1,1)$ & $0$\\
+$1$ & $2$ & $(0,2,1)$ & $1$\\
+$2$ & $8=(22)_3$ & $(0,1,2)$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus no carry reaches position $Q_{i-1}$. This includes $h=1$
+and $Q_i=1$.
+
+Now apply the interval assertion at $i-1$. By \eqref{eq:space},
+$Q_0<z_i<P-J\le P-J_{i-1}$. Every previous middle unit lies
+strictly below $z_i$, so that position is vacant. The low carries
+stop below $Q_0$. Adding the unit at $z_i$ therefore causes no carry.
+
+Division by $3^h$ shifts the middle units and the new one down
+by $h$, giving exactly the displayed positions for stage $i$.
+They remain above $Q_0$ since $z_1>Q_0+J$. Consecutive positions
+differ by $z_{\lambda+1}-z_\lambda+h_\lambda>0$. Digits below
+$Q_0$ stay below it or disappear, and those at or above $P-J_{i-1}$
+remain at or above $P-J_i$. The copy shifted by $k_i>P+J$ lies
+entirely above the interval. This proves the interval assertion
+at the next stage, using the disjointness in \eqref{eq:build}.
+
+The bottom $h$ digits have vanished. After division, position zero
+contains two and the next $Q_i-1$ digits are ones. The adjustment
+starts no lower than position $Q_i$ in the quotient. In particular
+$3\nmid b_i$. Each carry costs two units of digit sum, and division
+preserves the sum, so
+\begin{equation}\label{eq:carries}
+ s(b_i)=W_{i-1}+1+h+2\ep_i-2(h+\ep_i)=S_i .
+\end{equation}
+Since $3^{k_i}>b_i$ and $k_i>Q_i$, the two parts of $a_i$ are
+disjoint and the low block is preserved. Their weights add to $W_i$.
+\end{proof}
+
+\needspace{27\baselineskip}
+\subsection{Choosing the large exponents}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Necessity was proved in Section~\ref{sec:intro}. For the empty list
+take $n=3^k+1$, $k\ge1$. The strict lower bound
+$3\log_3(3^j n)>3(j+k)$ and the expression $3^j(3^k+1)$ give
+$C(3^j n)=3(j+k)+1$ for every $j\ge0$.
+
+Suppose $R>0$ and fix the list, then $m$ and the remainders as above.
+All size requirements in the second line of \eqref{eq:size} are
+now explicit lower bounds on each incoming coefficient, with
+$(t,W,S)=(t_i,W_{i-1},S_i)$. Since $3\nmid c$, choose
+$\ell>P+m$ so large that $a_0$ is stable, meets the first size
+requirements and satisfies $\gamma(a_0)>\sum_{\lambda=1}^R S_\lambda$,
+using Lemma~\ref{lem:transfer}.
+
+At the start of stage $i$, suppose $a=a_{i-1}$ already meets its
+size requirements, has the planned pattern and satisfies
+\begin{equation}\label{eq:margin}
+ \gamma(a)>\sum_{\lambda=i}^R S_\lambda.
+\end{equation}
+By Lemma~\ref{lem:digits}, $3\nmid a$, $3\nmid b_i$ and the weights
+are as prescribed. Also $a>t_i$, hence $0<b_i<a$. All assumptions
+of Lemma~\ref{lem:insert} hold. With $a,b_i$ now fixed, choose $k_i$
+sufficiently large for that lemma and \eqref{eq:build}.
+By \eqref{eq:margin} and Lemma~\ref{lem:transfer} we can also require
+\[
+ \gamma(a_i)>\sum_{\lambda>i} S_\lambda .
+\]
+When $i<R$, take $k_i$ large enough for $a_i$ to meet the size
+requirements of the next stage. These are simultaneous eventual
+conditions on just $k_i$. No threshold for insertion at the next
+stage is needed yet.
+
+Equation~\eqref{eq:target} and the induction in Section~\ref{sec:plan}
+give \eqref{eq:list} and $\Delta(a_i)=D_i$. This completes the step.
+At $i=R$ the list is the target itself. All sufficiently large
+$k_R$ work with the same $a_{R-1}$ and $b_R$, and $3\nmid b_R$.
+Taking $a=a_{R-1}$ and $b=b_R$ proves \eqref{eq:main}.
+\end{proof}
+
+\needspace{16\baselineskip}
+\begin{example}[The two drops revisited]\label{ex:digits}
+In Example~\ref{ex:plan} we have $(h_1,G_1)=(3,4)$ and
+$(h_2,G_2)=(2,1)$. Then $(Q_0,Q_1,Q_2)=(12,6,1)$.
+Take $m=3d$ with $d$ sufficiently large. Starting with $W_0=3d+14$,
+the choices in \eqref{eq:counts}--\eqref{eq:z} are
+\begin{center}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$i$ & $g_i$ & $D_i$ & $S_i$ & $W_i$ & $\ep_i$ & $z_i$ & $C(t_i)$\\
+\midrule
+$1$ & $13$ & $13$ & $3d+12$ & $6d+26$ & $2$ & $d-3$ & $3d-2$\\
+$2$ & $1$ & $5$ & $6d+25$ & $12d+51$ & $1$ & $2d+2$ & $6d+10$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $t_1=3^{d-3}+13+8\cdot3^9$ and $t_2=3^{2d+2}+4+2\cdot3^3$.
+The second insertion gives $(6d+25)-1-(6d+10)-13=1$.
+The inherited drop is $13-3\cdot3=4$. For the resulting $n=a_2$
+the normalized costs relative to $C(n)$ are
+$0,0,-1,-1,-1,-5,-5,\ldots$.
+\end{example}
+
+\newpage
+\section{Arithmetic consequences and questions}\label{sec:open}
+
+Prescribing a single saving $G$ at step one gives
+$C(n)-C(3n)=G-3$. A first tripling can thus reduce the ordinary
+cost by arbitrarily much. The family in Theorem~\ref{thm:main}
+also permits a restriction on the factorization of the inputs.
+
+\begin{corollary}\label{cor:factors}
+For each prescribed pattern and each integer $r\ge1$, infinitely
+many realizing integers coprime to three have at least $r$ distinct
+prime divisors.
+\end{corollary}
+\begin{proof}
+Use $n_k=a3^k+b$ from \eqref{eq:main} with $k\ge k_0$.
+On any infinite arithmetic progression of such indices the terms
+collectively have infinitely many prime divisors. Otherwise fix
+one index $k'$ on the progression. For each prime $p$ in the finite
+set, let $e_p=\nu_p(n_{k'})$, the exponent of $p$ there, possibly zero.
+Since $p\ne3$, some positive power of three is one modulo
+$p^{e_p+1}$, by repetition and cancellation of powers of a unit.
+Take a subprogression starting at $k'$ with step divisible by the
+old step and all these periods. Every valuation then stays exactly
+$e_p$, contradicting growth.
+
+Choose a prime dividing one term and keep it as a divisor on a
+subprogression, using the period modulo that prime. On this
+subprogression choose a fresh prime and repeat. After $r$ choices
+every term of an infinite progression has the required divisors.
+\end{proof}
+
+\step{Prime inputs}
+Does every prescribed pattern occur for infinitely many primes?
+A family from the proof may have a fixed common factor. The
+corollary supplies no primality assertion.
+
+\step{Density}
+Does the set of unstable integers have a natural density, and if
+so, what is it? Each fixed family contributes only $O(\log X)$
+inputs up to $X$. This gives no density conclusion for the union.
+
+\step{Size of witnesses}
+How large must the least input coprime to three be for a given
+pattern? In particular, what is the order of growth of
+$\max_{n\le X}\min\{K(n),\Delta(n)\}$?
+The construction allows repeated increases of the exponents and
+does not attempt to minimize them.
+
+\newpage
+\section{Formal verification}\label{sec:formal}
+
+\step{Statement checked}
+Theorem~\ref{thm:main}, including necessity, the fixed family and
+infinitely many inputs coprime to three, has been formalized in
+\href{https://github.com/Polik9000/integer-complexity-lab/tree/3d8bf168b33fd57cdf6f79aa94b84076b9866d49/lean/IntegerComplexity/Atlas}{revision \texttt{3d8bf16}}
+of the formal development (F3). It uses Lean 4.35.0 with the core
+library alone, without Mathlib. For positive $n$, \texttt{expression\_min}
+gives an attaining tree and a lower bound against every competitor.
+The main declaration \texttt{fixed\_family} uses the additive form of
+\eqref{eq:drops} over the naturals. The development also proves the
+identities in \eqref{eq:stats}, the one-drop result, the range of pairs,
+simultaneous unboundedness and Corollary~\ref{cor:factors}.
+
+\step{An independently stated target}
+A separate audit (F5,
+\href{https://github.com/Polik9000/integer-complexity-lab/tree/9d346cb7d8ec2bba4f0563eb237d692ef7e00340/research/structure-atlas/F5-lean-audit}{revision \texttt{9d346cb}})
+defines \href{https://github.com/Polik9000/integer-complexity-lab/blob/9d346cb7d8ec2bba4f0563eb237d692ef7e00340/research/structure-atlas/F5-lean-audit/audit/F5Audit/Target.lean}{\texttt{TargetE}}
+using only Lean's \texttt{Init}. It defines its own formula trees and
+a relation \texttt{IsCx} asserting attainment and minimality.
+It takes differences in $\Z$ and constrains only $j\ge1$.
+Its four clauses assert well-defined costs, sufficiency with
+$a,b,k_0$ chosen before $k,j$, necessity and arbitrarily large
+realizations coprime to three. The audit proves equivalence of the
+two cost definitions on positive inputs and derives
+\texttt{F5Audit.audit\_E} of type \texttt{F5Audit.TargetE} from F3.
+The independence concerns the formulation. The proof uses F3.
+
+\step{Scope}
+The formal proof establishes eventual affine prices, all optimal
+final operations for positive offsets, a simultaneous threshold and
+the insertion rule with ordinary costs. It uses coarser integral
+bounds in place of \eqref{eq:weight} and Lemma~\ref{lem:uniform}, a
+remainder argument for products, and a different digit induction.
+The specific constants, the explicit cutoff in the second part of
+\eqref{eq:all}, the individual steps of this exposition and the
+priority comparison are outside this certification.
+
+\step{Checks and trust}
+Clean builds and kernel replays reproduced both developments.
+The selected theorems use exactly \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+The audit checks the type and a structural fingerprint of the target
+in the export. Two designs external to Lean's kernel, \texttt{nanoda}
+and \texttt{con-leche}, accepted the exported proof terms.
+The audit export also passed \texttt{con-ron}, which shares the
+\texttt{con-leche} design and pinned data. All share the exporter
+and distribution. The tool \texttt{leanchecker} replays declarations
+with Lean's own kernel. Its export replay alone imposes no axiom
+policy. The interpretation of the target still requires human reading.
+
+\step{Reproduction}
+In a fresh directory use Bash, Git, Python~3.10 or later with
+\texttt{pytest}, GNU utilities and the full Linux x86-64 release of
+\href{https://releases.lean-lang.org/lean4/v4.35.0/lean-4.35.0-linux.tar.zst}{Lean 4.35.0}
+with its \texttt{bin} directory on \texttt{PATH}.
+The following fetches both commits directly, independently of the
+default branch. The last command also runs the F3 protocol.
+{\small
+\begin{verbatim}
+set -e
+git init -q atlas-check
+cd atlas-check
+git remote add origin https://github.com/Polik9000/integer-complexity-lab.git
+f3=3d8bf168b33fd57cdf6f79aa94b84076b9866d49
+f5=9d346cb7d8ec2bba4f0563eb237d692ef7e00340
+git fetch --no-tags --depth=1 origin "$f3" "$f5"
+git cat-file -e "$f3^{commit}"
+git switch --detach "$f5"
+test "$(git rev-parse HEAD)" = "$f5"
+python3 -m pytest -q tests/test_f5_audit_tools.py
+F3PROTOCOL=1 bash research/structure-atlas/F5-lean-audit/scripts/run-f5.sh
+\end{verbatim}
+}
+
+\newpage
+\section*{Provenance of this draft}
+\markright{Provenance and references}
+{\small
+The project lead initiated and directed the research, set the
+questions and organized the reviews. Generative AI was used for
+exploration, generation and criticism of mathematical arguments,
+literature research, formal proofs, verification scripts and writing.
+The project lead reports separate ChatGPT conversations with Astra
+for the initial studies and synthesis (A, B, C, D1--D3, E), drafting
+(F2), formalization (F3) and integration (G). Claude performed
+a separate mathematical review of the synthesis (F1) and a separate
+audit of the formalization (F5). A supplementary review by Gemini
+(F4), including its subsequent revision, is known here through the
+project lead's account. The analytic proof requires no experimental
+database. Authorship is undecided. Independent human review is pending.\par}
+
+\begingroup
+\small
+\raggedright
+\setlength{\itemsep}{.75ex}
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\endgroup
+\end{document}

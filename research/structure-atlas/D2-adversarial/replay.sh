@@ -30,11 +30,13 @@ verify_snapshots() {
 verify_snapshots
 g++ -std=c++17 -O3 -Wall -Wextra -Werror "$here/chains.cpp" -o "$work/chains"
 "$work/chains" "$work/400m" > "$work/chains.txt"
+g++ -std=c++17 -O3 -Wall -Wextra -Werror "$here/separation.cpp" -o "$work/separation"
+"$work/separation" "$work/1m/cost.bin" > "$work/separation.txt"
 python3 "$here/trees.py" "$A" "$B" "$work" > "$work/trees.txt"
 python3 "$here/offsets.py" "$work" > "$work/offsets.txt"
 python3 "$here/plans.py" > "$work/plans.txt"
 verify_snapshots
-for result in chains trees offsets plans; do
+for result in chains separation trees offsets plans; do
     cmp "$here/$result.txt" "$work/$result.txt"
     echo "matched $result.txt"
 done

@@ -18,7 +18,7 @@ In particular $P(3^j)=3j$ for $j>0$. Thus $P(3^j n)-3j$ is nonincreasing and bou
 $$s(n)\le 2^{D(n)/e}.$$
 For a tight product the defects add and $s(xy)\le s(x)s(y)$ by carrying. For a tight sum $x+y=n$, $x\le y$, with $n\ge4$, one has
 $$D(n)-D(y)=P(x)-3\log_3(1+x/y)\ge e.$$
-For $x=1$ the right side before bounding is at least $1-3\log_3(4/3)=2e$. Use $s(n)\le 2s(y)$ in this case. For $x\ge2$ the same lower bound e holds with x and y exchanged, so add the two induction bounds. The cases $1,2,3$ are immediate. The same proof by induction shows $D(n)\ge e$ except at positive powers of 3.
+For $x=1$ the right side before bounding is at least $1-3\log_3(4/3)=2e$. Use $s(n)\le 2s(y)$ in this case. For $x\ge2$ the same lower bound e holds with x and y exchanged. Indeed if $y=x=2$ this is equality. For $y\ge3$ use $P(y)-3\log_3(1+y/x)\ge 3\log_3(xy/(x+y))\ge3\log_3(6/5)>e$. Now add the two induction bounds. The cases $1,2,3$ are immediate. The same proof by induction shows $D(n)\ge e$ except at positive powers of 3.
 
 **Small operand.** Any tight sum with $x\le y$ satisfies $xy\le 3^{P(n)/3}$ by the first bound, so $x\le2\cdot3^{D(n)/3}$. This standard pruning observation applies even when tracking ties.
 

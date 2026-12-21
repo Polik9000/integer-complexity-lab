@@ -425,3 +425,242 @@ The dependence on the fixed parameters matters. For instance,
 $(3^m+1)^2=3^{2m}+2\cdot3^m+1$ costs at most $6m+2$ for $m\ge1$.
 Applying an onset uniform over all offsets to this moving offset
 would predict $6m+3$, by the formula for $F(1,b)$ below.
+
+\section{Factoring the coefficient}\label{sec:single}
+
+Read \eqref{eq:rec} from the root down. A \emph{path} starts at
+$(a,b)$ and chooses a label at each step. An addition subtracts
+$x$ from the offset at cost $C(x)$. A multiplication by $3^r u$
+divides the offset by $3^r u$ and the coefficient by $u$, at cost
+$C(3^r u)-3r$. At offset zero one pays the stable complexity of the
+remaining coefficient. These subtractions and divisions describe
+how to read a formula. Its only operations are addition and multiplication.
+
+\begin{lemma}[Cost of a path]\label{lem:path}
+For all $a\ge1$, $b\ge0$,
+\begin{equation}\label{eq:path}
+ \Cs(a)\le F(a,b)\le\Cs(a)+s(b).
+\end{equation}
+The right side is the exact minimum over paths whose multipliers
+are all powers of three. In particular $F(1,b)=s(b)$.
+\end{lemma}
+\begin{proof}
+For the lower bound induct on $b$. Addition cannot lower the bound,
+and the product case follows from
+$C(3^r u)-3r\ge\Cs(u)$ and \eqref{eq:stable} applied to $u$ and $a/u$.
+If every multiplier is a power of three, the coefficient stays fixed.
+Such a division costs zero and preserves the digit sum. A subtraction
+from offset $b'$ can reduce that sum by at most $s(x)\le C(x)$,
+since $b'=(b'-x)+x$. Hence the path costs at least $\Cs(a)+s(b)$.
+To attain it, subtract units until the offset is divisible by three,
+divide by three if positive, and repeat until zero. This uses exactly
+$s(b)$ units. At coefficient one all multipliers are powers
+of three, and $\Cs(1)=0$.
+\end{proof}
+
+Define the least excess of a proper factorization by
+\begin{equation}\label{eq:gamma}
+ \gamma(a)=\min_{\substack{d\mid a\\1<d<a}}
+       \bigl(\Cs(d)+\Cs(a/d)-\Cs(a)\bigr).
+\end{equation}
+Every empty minimum below, including this one, is $+\infty$.
+By \eqref{eq:stable}, $\gamma(a)\ge0$. If the first multiplier
+that is not a power of three is $3^v d$ with $1<d<a$ and $3\nmid d$,
+the path costs at least $\Cs(a)+\gamma(a)$. Indeed the multiplier
+costs at least $\Cs(d)$, the remaining path at least $\Cs(a/d)$,
+and the preceding costs are nonnegative.
+
+\begin{lemma}[Preserving a lower bound on the excess]\label{lem:transfer}
+Let $0<b<a$, $3\nmid b$ and $H\ge0$. If
+$\gamma(a)>H+s(b)$, then $\gamma(a3^k+b)>H$ for all large $k$.
+Also for each fixed $c\ge1$, $3^\ell+c$ is eventually stable
+of cost $3\ell+s(c)$, and if $3\nmid c$ then
+\begin{equation}\label{eq:seed}
+ \lim_{\ell\to\infty}\gamma(3^\ell+c)=+\infty.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $N=a3^k+b$ has a proper split with excess at most $H$, its
+smaller factor $d>1$ eventually divides both $b$ and $a3^k$ by
+Lemma~\ref{lem:separate}. Hence $d\mid a$ since $3\nmid b$,
+and $d\le b<a$. For the finitely many possible $d$, apply
+\eqref{eq:all} and \eqref{eq:path} to $N/d=(a/d)3^k+b/d$ and $N$.
+Eventually
+\[
+ \Cs(N/d)\ge 3k+\Cs(a/d),\qquad
+ \Cs(N)\le 3k+\Cs(a)+s(b).
+\]
+Thus $\Cs(d)+\Cs(N/d)-\Cs(N)\ge\gamma(a)-s(b)>H$, a contradiction.
+This permits common factors of $a$ and $b$.
+
+For the last two assertions, use $F(1,3^j c)=s(c)$ in
+\eqref{eq:all}. If $3\nmid c$, a factorization of excess at most
+any fixed $H$ would eventually require a common divisor greater
+than one of $3^\ell$ and $c$. This proves \eqref{eq:seed}.
+\end{proof}
+
+\subsection{One prescribed drop}
+The following argument already gives every positive pair in
+Corollary~\ref{cor:pairs}. It uses only the seed assertion of
+Lemma~\ref{lem:transfer}.
+
+\begin{proposition}\label{prop:one}
+For any $h,G\ge1$ there is a family as in \eqref{eq:main} whose
+only positive drop has size $G$ at step $h$.
+\end{proposition}
+\begin{proof}
+Put $B_0=1+3+\cdots+3^G$, $c=3^h B_0-1$ and $a=3^\ell+c$.
+Fix $\ell>h+G$ so large that $a$ is stable and $\gamma(a)>G+2$.
+This is possible since $3\nmid c$. We have $3\nmid a$ and
+\[
+ b=(a+1)/3^h=3^{\ell-h}+B_0,\qquad 3\nmid b,\qquad s(b)=G+2.
+\]
+Let $N=a3^k+b$. By \eqref{eq:all} it suffices to compare paths
+for $F(a,3^j b)$ at all $j$. Those using only powers of three as
+multipliers have minimum $C(a)+G+2$. A first multiplier involving
+a proper divisor of $a$ costs too much together with its continuation.
+
+The remaining possibility is a first multiplier $a3^v$. For $j<h$
+even the initial offset $3^j b$ is less than $a$. For $j\ge h$ there
+must be at least one preceding subtraction, since
+$a\nmid 3^{j-h}(a+1)$ and division by powers of three alone cannot
+create divisibility by $a$. The multiplier costs $C(a)$ by stability,
+and the remaining positive offset at coefficient one costs at least
+one. The total is at least $C(a)+2$. Equality at $j=h$ follows from
+\[
+ 3^h N=a(3^{k+h}+1)+1 .
+\]
+Further triplings preserve this upper bound on the normalized cost.
+Thus $L_j(N)-3k$ equals $C(a)+G+2$ before $h$ and $C(a)+2$
+from $h$ onwards, for all sufficiently large $k$.
+\end{proof}
+
+\begin{example}\label{ex:one}
+For $h=G=2$, $B_0=13$, $c=116=(11022)_3$ and
+$b=3^{\ell-2}+13$. For large $\ell$ we have $C(a)=3\ell+6$.
+Fix such an $\ell$ satisfying the proposition. For all large $k$ the
+sequence $L_j(N)-3(k+\ell)$, starting at $j=0$, is
+$10,10,8,8,\ldots$. The smaller cost first becomes available at
+$9N=a(3^{k+2}+1)+1$.
+\end{example}
+
+\section{Inserting a new drop}\label{sec:insert}
+
+To retain later drops we must allow $a$ itself to be unstable. We
+replace the final unit of the last construction by a stable integer
+$t$. The one-drop proof stands separately because $1$ is unstable.
+The key point is that the minimum below involves the \emph{ordinary}
+cost $C(3^v a)$.
+
+\begin{lemma}[Insertion]\label{lem:insert}
+Let $h,t,W,S$ be positive integers, with $t$ stable. Put
+$B=\lceil S/3\rceil$. Suppose the positive integers $a,b$ satisfy
+\begin{equation}\label{eq:size}
+\begin{gathered}
+ 3^h b=a+t,\qquad 3\nmid a,\qquad s(a)\le W,\qquad
+ s(b)=S,\qquad \gamma(a)>S,\\
+ a>3^B,\qquad a\ge t\,3^{B+\lfloor WS/2\rfloor}.
+\end{gathered}
+\end{equation}
+For $N=a3^k+b$ and all sufficiently large $k$, simultaneously for
+all $j\ge0$,
+\begin{equation}\label{eq:insert}
+ L_j(N)-3k=
+ \min\left\{\Cs(a)+S,\quad
+      1+C(t)+\min_{0\le v\le j-h}C(3^v a)\right\}.
+\end{equation}
+In particular the second entry is infinite for $j<h$.
+\end{lemma}
+
+\begin{proof}
+\emph{Upper bounds.}
+By \eqref{eq:all} and Lemma~\ref{lem:path}, the first entry is
+attainable for all $j$. For any $v\ge0$ use
+\begin{equation}\label{eq:split}
+ 3^{h+v}N=(3^v a)(3^{k+h}+1)+3^v t .
+\end{equation}
+The second factor costs at most $3(k+h)+1$ and
+$C(3^v t)=C(t)+3v$. Subtract $3(k+h+v)$ from the cost of this
+construction. Further triplings give the same upper bound
+$C(3^v a)+1+C(t)$ for every $j\ge h+v$.
+
+\step{Reversing the path}
+Fix $j$ and consider any path for $F(a,3^j b)$ costing at most
+$\Cs(a)+S$. If it uses only powers of three as multipliers,
+Lemma~\ref{lem:path} suffices. Otherwise $\gamma(a)>S$ forces the
+first other multiplier to be $a3^v$. The size assumptions give
+$a>t$. Hence $j\ge h$, since for $j<h$ the initial offset would
+be at most $(a+t)/3<a$.
+
+Let $r$ be the sum of the exponents of three removed by all divisions
+up to and including this multiplier, so $r\ge v$. List the preceding
+subtractions as $x_i$, writing $r_i$ for the exponent removed before
+subtracting $x_i$. Let $y$ be the offset immediately after division
+by $a3^v$. An exact division of a positive offset leaves $y\ge1$.
+Restoring each subtracted quantity at its original scale gives
+\begin{equation}\label{eq:reverse}
+ 3^{j-h}(a+t)=a3^r y+\sum_i3^{r_i}x_i,\qquad
+ 0\le r_i\le r-v .
+\end{equation}
+If $r>j-h$, the first term on the right would already exceed the
+left side since $a+t<2a$. Put $u=j-h-r\ge0$ and
+\begin{equation}\label{eq:remainder}
+ w=(a+t)3^u-ay=\sum_i 3^{r_i-r}x_i.
+\end{equation}
+The first expression makes $w$ integral, the second nonnegative.
+If $w=0$, then $a\mid3^u t$ would give $a\mid t$, impossible
+since $3\nmid a$ and $0<t<a$. There is thus at least one subtraction.
+
+The multiplier costs at least $\Cs(a)$, and the remaining path at
+coefficient one costs at least $s(y)$. Consequently
+\begin{equation}\label{eq:budget}
+ \begin{aligned}
+ s(y)+\sum_i C(x_i)&\le S,\\
+ 1\le w\le\sum_i x_i&\le 3^{(\sum_i C(x_i))/3}
+          \le 3^{(S-s(y))/3}\le3^B<a .
+ \end{aligned}
+\end{equation}
+For the middle bound, add optimal formulas for \emph{all} the $x_i$
+and apply the size bound to that sum.
+
+\step{Forcing the quotient}
+Since $0<w<a$, $y$ is the quotient of $(a+t)3^u$ by $a$.
+Write $y=3^u+z$ with $0\le z<3^u$, using $t<a$. If $z>0$, then
+$t3^u=az+w>a$, so \eqref{eq:size} implies
+$u>B+\lfloor WS/2\rfloor$. In particular $3^u>w$, and
+$s(z)=s(y)-1$. The last $u$ digits of $az=t3^u-w$ represent
+$3^u-w$. Now \eqref{eq:complement} and \eqref{eq:budget} give
+\[
+ WS\ge s(a)s(z)\ge s(az)\ge 2u-s(w-1)\ge 2u-2B>WS .
+\]
+The last inequality follows from integrality of $u$ even for odd $WS$.
+This contradiction forces $y=3^u$ and $w=t3^u$.
+
+\step{The cost of the preceding subtractions}
+Equation~\eqref{eq:reverse} becomes
+\[
+ t3^{u+r}=\sum_i3^{r_i}x_i .
+\]
+Group terms at equal exponents and use Horner's rule.
+Start at the largest occupied exponent, multiply by three at each
+step down to zero and add a group only where present. This includes
+all trailing multiplications and requires no formula for zero.
+The largest exponent is at most $r-v$, so stability of $t$ gives
+\[
+ C(t)+3(u+r)=C(t3^{u+r})\le3(r-v)+\sum_i C(x_i).
+\]
+In particular $\sum_i C(x_i)\ge C(t)+3u+3v$. Adding the multiplier
+cost $C(3^v a)-3v$ and the remaining cost of at least $s(y)=1$
+shows that the path costs at least
+\[
+ C(3^v a)+1+C(t)+3u .
+\]
+Since $0\le v\le r\le j-h$, this proves the required lower bound.
+The $3v$ paid by the subtractions is precisely what cancels the
+normalization of the multiplier. All the path estimates hold in
+$F$, so Corollary~\ref{cor:all} supplies a single threshold in $k$.
+\end{proof}
+
+After $v=K(a)$ the ordinary cost $C(3^v a)$ rises by three at each
+step. The right side of \eqref{eq:insert} is therefore constant from
+$j=h+K(a)$ at the latest.

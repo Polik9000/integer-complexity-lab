@@ -1,6 +1,6 @@
 # Atlas D3 • Co je na předepisování poklesů nové
 
-**Nezávislá rešerše priority k 21. 12. 2026.** Posuzovaný text je [Atlas C, PR 23](https://github.com/Polik9000/integer-complexity-lab/pull/23), výhradně [48f5a47259b9461bbab543cc8df6df4474949af7](https://github.com/Polik9000/integer-complexity-lab/tree/48f5a47259b9461bbab543cc8df6df4474949af7/research/structure-atlas/C-patterns). Nečetl jsem souběžné oponentury. Posuzuji přínos **za předpokladu správnosti důkazů**. Níže uvedené vlastní odvozeniny slouží k testování závislosti na starších výsledcích. Jejich vznik při této rešerši není dokladem dřívějšího zveřejnění.
+**Nezávislá rešerše priority k 21. 12. 2026.** Posuzovaný text je [Atlas C, PR 23](https://github.com/Polik9000/integer-complexity-lab/pull/23), výhradně [48f5a47259b9461bbab543cc8df6df4474949af7](https://github.com/Polik9000/integer-complexity-lab/tree/48f5a47259b9461bbab543cc8df6df4474949af7/research/structure-atlas/C-patterns). Nečetl jsem souběžné oponentury. Posuzuji přínos **za předpokladu správnosti důkazů**. Níže uvedená vlastní odvození slouží k posouzení závislosti na starších výsledcích. Jejich vznik při této rešerši není dokladem dřívějšího zveřejnění.
 
 ## 1. Verdikt
 
@@ -39,9 +39,9 @@ $$
 C(73(3^k+1)+6)=C(73\cdot3^k+79)=3k+19.
 $$
 
-Bibliografie [12] uvádí Altmana a Ariase de Reynu a právě název [Q]. Nejde tedy pouze o podobnost názvů. Podobná věta v [časopisecké verzi §4.2](https://math.colgate.edu/~integers/y21/y21.pdf#page=13) zůstala s porušeným odkazem. Změnu názvu z *Complexity of natural numbers and arithmetic compact sets* na *Arithmetical Self-Similar Compact Sets* lze identifikovat podle autora a obsahu. Obě verze jsou prací **jediného** autora, odkazující k výsledku dvou autorů. Pro ztotožnění této práce s [Q] jsem nenašel podklad.
+Bibliografie [12] uvádí Altmana a Ariase de Reynu a přesně název [Q]. Podobná věta v [časopisecké verzi §4.2](https://math.colgate.edu/~integers/y21/y21.pdf#page=13) zůstala s porušeným odkazem. Změnu názvu z *Complexity of natural numbers and arithmetic compact sets* na *Arithmetical Self-Similar Compact Sets* lze identifikovat podle autora a obsahu. Obě verze jsou prací **jediného** autora, odkazující k výsledku dvou autorů. Pro ztotožnění této práce s [Q] jsem nenašel podklad.
 
-[SS, §1.3.2, s. 6–7](https://arxiv.org/pdf/2111.00671#page=6) spojuje plánovanou práci s obecnějším případem stupně jedna. V preprintu v6 je [Q] položkou [8], v [bibliografii vydavatele](https://www.worldscientific.com/doi/10.1142/S1793042126500697) z roku 2026 položkou [7], stále ve stavu přípravy. Následující práce o podstatných polynomech je samostatná položka. V disertaci [D14] i dřívějším draftu [AZ] jsou předchůdci metody. Autorův veřejný program počítá ceny a poklesy pro daný vstup. Nenalezl jsem tam text [Q]. Výsledek kontroly názvů, obou profilů, databází, citací, programů a konferencí je v [protokolu](SEARCH-LOG.md). Údaj v bibliografii může být starší než datum vydání časopisu.
+[SS, §1.3.2, s. 6–7](https://arxiv.org/pdf/2111.00671#page=6) spojuje plánovanou práci s obecnějším případem stupně jedna. Bibliografický odkaz na ni jsem dohledal ve všech šesti verzích [SS]. Už [v1 ze dne 1. 11. 2021, s. 6 a 37](https://arxiv.org/pdf/2111.00671v1#page=37) a pak v2–v4 ji vedou jako [9], v5–v6 jako [8]. V [bibliografii vydavatele](https://www.worldscientific.com/doi/10.1142/S1793042126500697) z roku 2026 je položkou [7], stále ve stavu přípravy. [Přehled verzí](SOURCES.md) odlišuje datovanou zmínku od zveřejnění důkazu. Práce o podstatných polynomech je samostatná položka. V disertaci [D14] i dřívějším draftu [AZ] jsou předchůdci metody. Autorův veřejný program počítá ceny a poklesy pro daný vstup. Nenalezl jsem tam text [Q]. Výsledek kontroly názvů, obou profilů, databází, citací, programů a konferencí je v [protokolu](SEARCH-LOG.md). Údaj v bibliografii může být starší než datum vydání časopisu.
 
 Rozhodující jsou čtyři odlišné úrovně překryvu.
 
@@ -96,7 +96,7 @@ $$
 K\le v_3(3^K n)\le\max_f\left(\sum_{c>0\ \text{koeficient }f}(\lfloor\log_3 c\rfloor+1)-1\right).
 $$
 
-Koeficienty se počítají po monomech. Pro $K=0$ stačí triviální mez. Tato kombinace je rozdílná od algoritmu počítajícího jediný vstup. C1 se vyhne konstrukci seznamu polynomů a uvádí konkrétní funkci defektu i pro $I$.
+Koeficienty se počítají po monomech. Pro $K=0$ stačí triviální mez. Tento postup omezí najednou celou třídu vstupů podle defektu. C1 se vyhne konstrukci seznamu polynomů a uvádí konkrétní funkci defektu i pro $I$.
 
 Pro $I$ lze kvalitativní rovnoměrnost doplnit přímo. Pro $K_I>0$ rozložme $m=3^{K_I}n>3$ v optimálním stromě podle všech součinů od kořene po první součty. Faktor 3 by po přeskupení dával stejně nízkou normalizovanou cenu o krok dříve. Zbývající koncové faktory jsou 2 nebo $w=y+1\ge4$. Jeden list 1 v součinu nemůže být optimální. Defekty faktorů se sčítají a každý je alespoň $e=2-3\log_3 2>0$, u $w\ge4$ už přírůstek vůči $y$ činí aspoň $1-3\log_3(4/3)=2e$. Počet faktorů je omezený a defekt každého $y$ je omezený. Pokud $3^v\mid w$, končí $y$ alespoň $v$ dvojkami, takže $2v\le s(y)$. Předchozí odstavec o ciferném součtu nyní omezuje i součet valuací a tím $K_I$. Při $m=3$ stačí $K_I=1$.
 

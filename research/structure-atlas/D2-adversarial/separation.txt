@@ -1,0 +1,4 @@
+pairs 5985517 tight 3864022 nonzero projections 61863682
+separated 4887970 tight_nonpure 282016 tight_nonpure_carry 164519
+tight violations if weak 239778 if no carry 6397182
+example n d f k a b span carries gap 84 4 21 4 1 3 1 2 3

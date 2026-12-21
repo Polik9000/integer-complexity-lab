@@ -1,0 +1,9 @@
+offsets incl zero, certified base coefficients 442476 108
+A early trials {'checked': 29672, 'price': 18132, 'both': 13401, 'relapses': 1678}
+least n losing joint match after joint match (20, 2, 2, 2, 9, 9, [('*', 2)], [('*', 2), ('*', 4)])
+E trials {'trials': 10162, "('no_margin', 'quotient')": 3540, 'certified': 3513, 'certified_strict_below_cap_score': 12, 'certified_shared_factor': 0, "('no_margin', 'unresolved')": 105, "('margin', 'unresolved')": 3}
+first mismatch ('margin', 'unresolved') (79, 53, 1, 44, 2, 20, 18, [('+', 1)])
+first mismatch ('no_margin', 'quotient') (4, 2, 1, 2, 0, 6, 5, [('*', 2)])
+first mismatch ('no_margin', 'unresolved') (35, 13, 1, 16, 0, 15, 13, [('+', 1)])
+a t b S certified F[0:3] 79 53 44 6 False [20, 20, 18]
+a t b S certified F[0:3] 683 4 229 7 True [27, 27, 27]

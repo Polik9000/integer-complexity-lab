@@ -12,7 +12,7 @@ flowchart TD
     A --> R["Všechny optimální kořeny"]
     U --> T["Jeden práh pro všechna j"]
     A --> T
-    T --> G["Stabilní semena a přenos přirážky"]
+    T --> G["Stabilní semena"]
     A --> P["První násobitel mimo mocniny 3"]
     P --> O["Jeden pokles"]
     G --> O
@@ -23,6 +23,8 @@ flowchart TD
     D --> B["Trojkové bloky"]
     B --> V["Indukce s volným exponentem"]
     L --> V
+    T --> H["Přenos přirážky"]
+    H --> V
     G --> V
     V --> F["Věta E"]
     F --> X["Minimální výrazy"]

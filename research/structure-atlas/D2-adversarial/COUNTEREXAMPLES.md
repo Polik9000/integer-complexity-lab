@@ -43,11 +43,11 @@ $$
 2+F(A,3^{l-1}+1)\le 2+(3l+2)+2=3l+6.
 $$
 
-Here l is fixed before k. Conversely a common factor is compatible with the **actual** hypotheses. Take $a=3^l+37$, $t=2$, $h=1$, $b=3^{l-1}+13$. For large l we have $\gcd(a,t)=2$, $S=4$, $a$ stable and $\gamma(a)>4$. Formula (4) gives one drop of size 1. This last assertion is an application of the proof, not a numerically certified witness.
+Here l is fixed before k. Conversely a common factor is compatible with the **actual** hypotheses. Take $a=3^l+37$, $t=2$, $h=1$, $b=3^{l-1}+13$. For large l we have $\gcd(a,t)=2$, $S=4$, $a$ stable and $\gamma(a)>4$. Formula (4) gives one drop of size 1. This last assertion is an analytic application. The numerical onset remains unspecified.
 
 ## 5. Replacing the ordinary running minimum is wrong
 
-Take $a=683$ (prime), $h=1,t=4,b=229,S=7$. The finite prices at $a,3a,9a$ are $22,23,26$. Altman's Theorem 8.2 and its proof give stability of $2049$, hence $C_*(683)=20$ and $\min_{v\ge0}C(3^v a)=22$. Four has cost 4 and defect less than 1. The two competing scores of (4) are 27 and, once available, 27. At $j=2$ substituting $\min_{v\le1}L_v(a)$ would give **25**.
+Take $a=683$ (prime), $h=1,t=4,b=229,S=7$. The finite prices at $a,3a,9a$ are $22,23,26$. [Altman's Theorem 8.2 and its proof](https://arxiv.org/pdf/1606.03635#page=30) give stability of $2049$, hence $C_*(683)=20$ and $\min_{v\ge0}C(3^v a)=22$. Four has cost 4 and defect less than 1. The two competing scores of (4) are 27 and, once available, 27. At $j=2$ substituting $\min_{v\le1}L_v(a)$ would give **25**.
 
 Here is a check that 27 is exact for every j, despite the lack of a numerical general onset for a. In the full-label analysis of [ATTACKS.md](ATTACKS.md), $w\le 3^{(S-1)/3}=9<a$ and $s(y)\le6$. So $y=\lfloor687\cdot3^u/683\rfloor$. For $u=0,\ldots,10$ the remainders modulo 683 are
 
@@ -63,11 +63,11 @@ $$
 9(a3^k+b)=(3a)(3^{k+1}+1)+3t
 $$
 
-has offset at most $C(a)+50$. This is a counterexample to omitting stability even in the iterated large-parameter regime. It uses two audited finite costs, not a claim about the infinite trajectory of t. The distinct $t=1$ argument in C §2 does not use (4).
+has offset at most $C(a)+50$. This is a counterexample to omitting stability even in the iterated large-parameter regime. It uses only two audited finite costs of t and its triple. The distinct $t=1$ argument in C §2 does not use (4).
 
 ## 7. Other tempting shortcuts
 
 * A correct price at one k need not give the right roots. For $a=b=2$, $k=1$ the predicted product 2 is the only optimum at 8. At $k=2$ the price 9 at 20 is correct but $4\cdot5$ also ties alongside $2\cdot10$.
 * In the observed chain starting at 38,249, the costs $34,37,40,43,46,49,51$ give five zeros and then a unit drop. Flatness in a finite prefix does not certify the tail.
-* A previous normalized drop of size $3q$ after a wait q leaves the ordinary price unchanged, hence gives no new record. A planned later unit drop after one step needs size 4 immediately before insertion, not 1 or 3. This is a statement about the record transformation, not a forbidden pattern.
+* A previous normalized drop of size $3q$ after a wait q leaves the ordinary price unchanged, hence gives no new record. A planned later unit drop after one step needs size 4 immediately before insertion. The obstruction applies only to this planning shortcut.
 * Pointwise eventual convergence would not justify the stable minimum. The abstract arrays $f_k(j)=\mathbf1_{j<k}$ are nonincreasing in j and eventually constant for each k. Every fixed column tends to 1, but every row has minimum 0. The independent bound on the first minimum rules out precisely this escape.

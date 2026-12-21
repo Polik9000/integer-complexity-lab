@@ -2,7 +2,7 @@
 
 Target [PATTERNS.md at 48f5a47](https://github.com/Polik9000/integer-complexity-lab/blob/48f5a47259b9461bbab543cc8df6df4474949af7/research/structure-atlas/C-patterns/PATTERNS.md). Line numbers below are for that file unless stated otherwise. [RIGIDITY-CHECK.md](RIGIDITY-CHECK.md) treats the underlying theorem A separately, including the two grammars, all root ties and the order of the stable minimum. The examples that break stronger readings are in [COUNTEREXAMPLES.md](COUNTEREXAMPLES.md).
 
-Let $L_j(n)=C(3^jn)-3j$, $C_*(n)=\min_{j\ge0} L_j(n)$, $K(n)$ the first minimizing index and $\Delta(n)=C(n)-C_*(n)$. Write $s$ for ternary digit sum. Use A with $F(a,0)=C_*(a)$. A path is one sequence of labels of that finite recurrence down to offset zero. Costs on labels are **ordinary** and the terminal cost is stable. A theorem about all possible prices needs control of every minimizing path, not uniqueness of its labels.
+Let $L_j(n)=C(3^jn)-3j$, $C_*(n)=\min_{j\ge0} L_j(n)$, $K(n)$ the first minimizing index and $\Delta(n)=C(n)-C_*(n)$. Write $s$ for ternary digit sum. Use A with $F(a,0)=C_*(a)$. A path is one sequence of labels of that finite recurrence down to offset zero. Costs on labels are **ordinary** and the terminal cost is stable. The argument must cover every minimizing path, including ties.
 
 ## Attack 1. Hide a factor in a competing root (lines 13–39)
 
@@ -24,7 +24,7 @@ If the right side exceeds H there is no such split. If the set is empty, the con
 
 ## Attack 2. Bypass the running minimum (lines 49–96)
 
-Fix $h\ge1$, stable $t>0$, $W\ge s(a)$, $S=s(b)$ with $a>t$, $3\nmid a$, $3^h b=a+t$ and $\gamma(a)>S$. The following is an explicit sufficient extra size condition on **a** for (4). It is not a bound on k. Put $B=\lceil S/3\rceil$ and require
+Fix $h\ge1$, stable $t>0$, $W\ge s(a)$, $S=s(b)$ with $a>t$, $3\nmid a$, $3^h b=a+t$ and $\gamma(a)>S$. The following is an explicit sufficient extra size condition on **a** for (4). The threshold for k will still depend on the chosen pair. Put $B=\lceil S/3\rceil$ and require
 
 $$
 a>3^B,\qquad a\ge t\,3^{B+\lfloor WS/2\rfloor}.
@@ -44,7 +44,7 @@ $$
 
 The positivity of y follows from exact division of a positive offset. Since $a+t<2a$, $r\le j-h$. With $u=j-h-r$, the weighted remainder
 $w=3^u(a+t)-ay=\sum_i 3^{r_i-r}x_i$
-is an integer, even though its individual summands may not be integers. It is positive because $a\mid3^u t$ would imply $a\mid t$. This needs $3\nmid a$ and $0<t<a$, not coprimality with t. The full label costs at least $C_*(a)$, and $F(1,y)=s(y)$. Thus
+is an integer, even though its individual summands may not be integers. It is positive because $a\mid3^u t$ would imply $a\mid t$. This uses only $3\nmid a$ and $0<t<a$. Common factors with t are harmless here. The full label costs at least $C_*(a)$, and $F(1,y)=s(y)$. Thus
 
 $$
 s(y)+\sum_i C(x_i)\le S,\qquad
@@ -87,9 +87,9 @@ Number the target events backwards as in C. At insertion i the new size is $G_i+
 Set $Q_R=1$, $Q_{i-1}=h_i+Q_i+3$, $H=\sum h_i$, $M=(2^R+2)m$. The initial blocks of ones are $[0,Q_0)$ and $[M,M+m)$, plus the single unit at $\ell>M+m$. For large m these are disjoint. The initial weight is $W_0=m+Q_0+1$. The low block at step i is specified in advance, with units 1 for the first input and 2 thereafter. Thus $a\bmod 3^h$ below is known, where $h=h_i$.
 
 * Because 2 is invertible modulo 3, exactly one $\epsilon\in\{0,1,2\}$ makes $3z=W_{i-1}-D_{i-1}-g_i-2(h+\epsilon)$ a multiple of 3. Put $p=h+Q_i$ and $r=3^h-(a\bmod3^h)+\lambda_\epsilon3^p$, with $\lambda=0,2,5$. The possible r at each step are positive, nonmultiples of 3 and form a fixed finite set. No growing exponent occurs in this set.
-* The low complement produces one carry at each position $0,\ldots,h-1$ since the units digit is nonzero. Position h becomes 2 without a further carry. At $p,p+1,p+2$ the original digits in order from low to high are $(1,1,1)$. Adding $0,2,5$ yields respectively $(1,1,1),(0,2,1),(0,0,2)$ with 0, 1, 2 extra carries. The last of these positions is exactly $Q_{i-1}-1$. The case $Q_i=1$ still leaves position h outside the block. Low digits after division are therefore as prescribed and the quotient is coprime to 3.
+* The low complement produces one carry at each position $0,\ldots,h-1$ since the units digit is nonzero. Position h becomes 2 without a further carry. At $p,p+1,p+2$ the original digits in order from low to high are $(1,1,1)$. Adding $0,2,5$ yields respectively $(1,1,1),(0,2,1),(0,0,2)$ with 0, 1, 2 extra carries. The last of these positions is exactly $Q_{i-1}-1$. Even at $Q_i=1$ the three positions for the correction exclude position h. Low digits after division are therefore as prescribed and the quotient is coprime to 3.
 * Use the intended counts $S_i=W_{i-1}+1+s(r)-2(h+\epsilon)$ and $W_i=W_{i-1}+S_i$ provisionally. At fixed list, $W_i=2^i m+O(1)$ and $z_i=2^{i-1}m/3+O(1)$, with bounded errors even when residues change. Thus $Q_0+H<z_1<\cdots<z_R<M-H$ for every sufficiently large m. Original high digits and shifted copies remain at or above $M-H$ since $k_i>M+H$ and cumulative right shift is at most H. Older inserted units in the unshifted part have strictly smaller positions and stay above the low block. Its carries stop below $Q_0$. Hence position $z_i$ really is zero. Taking $3^{k_i}>b_i$ prevents overlap in $a_i$. Each carry costs two units of weight, proving the provisional counts.
-* For every possible r, A at coefficient 1 gives eventual stability of $3^z+r$ at $3z+s(r)$ by Attack 1. Take a maximum over the **finite** remainder sets and steps, then increase m so all $z_i$ suffice. This is not a uniform assertion over growing r. Consequently $S_i-1-C(t_i)-D_{i-1}=W_{i-1}-2(h+\epsilon)-3z_i-D_{i-1}=g_i$.
+* For every possible r, A at coefficient 1 gives eventual stability of $3^z+r$ at $3z+s(r)$ by Attack 1. Take a maximum over the **finite** remainder sets and steps, then increase m so all $z_i$ suffice. The finiteness of the set of possible r is essential to this step. Consequently $S_i-1-C(t_i)-D_{i-1}=W_{i-1}-2(h+\epsilon)-3z_i-D_{i-1}=g_i$.
 
 ## Attack 5. Make the choices circular (lines 165–169)
 

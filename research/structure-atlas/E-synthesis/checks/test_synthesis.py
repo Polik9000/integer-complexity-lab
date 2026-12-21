@@ -136,6 +136,25 @@ class Checks(unittest.TestCase):
         self.assertEqual([self.c[i] for i in (512, 513)], [18, 18])
         self.assertEqual([self.c[i] for i in (53, 73, 79)], [13, 13, 14])
         self.assertEqual(self.roots[6][0], [])
+        # Exact, positive-integer comparisons in the small-defect reduction.
+        self.assertGreater(9**10, 3 * 8**10)  # e > 1/10
+        self.assertLess(2**10 * 3**3, 3**10)
+        self.assertLess(2**8 * 3**5, 5**8)
+        self.assertLess(513**120, 3 * 509**120)
+        self.assertLess(32**30, 3 * 31**30)
+        self.assertLess(32**3, 3 * 30**3)
+        for x, y, cost, times in ((5, 4, 1, 3), (8, 7, 1, 5), (5, 3, 2, 5), (2, 1, 3, 5)):
+            self.assertGreater(3**cost * y**3 * 8**times, x**3 * 9**times)
+        # Numerical slack for B. 2.501 * (35/22) < 3.98 and 3 log_2 3 < 5.
+        self.assertLess(3**22, 2**35)
+        self.assertLess(2501 * 35, 3980 * 22)
+        self.assertLess(3**3, 2**5)
+        # Includes 1, positive powers of 3, and all exact ties in this range.
+        for n, cost in enumerate(self.c[1:], 1):
+            s = weight(n)
+            self.assertEqual(s == cost, n in (1, 2))
+            r = (s**32).bit_length() - 1
+            self.assertGreaterEqual(3**(32*cost) * 8**r, n**96 * 9**r)
 
     def test_quotients_and_early_ties(self):
         self.assertEqual(self.roots[20][1], [2, 4])

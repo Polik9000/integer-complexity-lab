@@ -19,7 +19,7 @@ $$
 
 In particular each sequence occurs at infinitely many distinct inputs coprime to three. Only differences are prescribed. The initial complexity is free.
 
-We first prove a uniform stabilization bound, then an exact recurrence for the offset from $3k$ at $a3^k+b$. A large penalty for factoring the coefficient leaves just two competitive kinds of path through this recurrence. Their costs will give the insertion rule (4). The last two sections construct the inputs that make this rule produce the requested drops.
+We first prove a uniform stabilization bound, then an exact recurrence for the offset from $3k$ at $a3^k+b$. A large penalty for factoring the coefficient leaves just two competitive kinds of path through this recurrence. Their costs will give the insertion rule (4). Sections 7 and 8 construct the inputs that make this rule produce the requested drops.
 
 For the preparatory results write $P=C$, or let $P=I$ be the cost when every sum must have an operand of value 1. Use one choice throughout each argument. An operation is **tight** if optimal children and this operation attain the minimum. Every subtree of an optimum is optimal by substitution, also under the restriction on sums. Products by 1 can be deleted at a strict saving.
 
@@ -40,7 +40,7 @@ $$
 
 ## 2. Defects, digits and a uniform first minimum
 
-Write $s=s_3$ for ternary digit sum, $s(0)=0$, $\delta_P(x)=P(x)-3\log_3 x$, $\delta_{P,*}(x)=P_*(x)-3\log_3 x$ and $e=2-3\log_3 2>0$. Carrying three copies of $3^i$ into one $3^{i+1}$ reduces the number of copies by two. Thus $s(x+y)\le s(x)+s(y)$, $s(xy)\le s(x)s(y)$ and $s(3^i x)=s(x)$.
+Write $\nu_3(x)$ for the exponent of 3 in a positive integer $x$, $s=s_3$ for ternary digit sum, $s(0)=0$, $\delta_P(x)=P(x)-3\log_3 x$, $\delta_{P,*}(x)=P_*(x)-3\log_3 x$ and $e=2-3\log_3 2>0$. Carrying three copies of $3^i$ into one $3^{i+1}$ reduces the number of copies by two. Thus $s(x+y)\le s(x)+s(y)$, $s(xy)\le s(x)s(y)$ and $s(3^i x)=s(x)$.
 
 We have $s(x)\le P(x)$ with equality just at 1 and 2. For ternary length $l\ge4$, use $2l<3(l-1)$. For $l=3$, equality would require $x=9$ and $s(x)=6$. For $l=2$, check 3 and 4 and use $P(x)\ge5$ from 5 through 8.
 
@@ -214,7 +214,7 @@ $$
 
 The penultimate inequality uses a formula adding **all** the $x_i$ and the size bound of §1.
 
-**Forcing the quotient.** Write $y=3^u+z$. Since $az=t3^u-w$, $w<a$ and $t<a$, we have $0\le z<3^u$. If $z>0$, then $3^u>a/t$, so $u>B+\lfloor WS/2\rfloor$ and $3^u>w$. We have $s(z)=s(y)-1$. The last $u$ digits of $az$ give
+**Forcing the quotient.** Write $y=3^u+z$. Since $az=t3^u-w$, $w<a$ and $t<a$, we have $0\le z<3^u$. If $z>0$, then $t3^u=az+w>a$, so $3^u>a/t$. Thus $u>B+\lfloor WS/2\rfloor$ and $3^u>w$. We have $s(z)=s(y)-1$. The last $u$ digits of $az$ give
 
 $$
 WS\ge s(a)s(z)\ge s(az)\ge2u-s(w-1)\ge2u-2B>WS.
@@ -240,7 +240,7 @@ Adding the multiplier cost $C(3^v a)-3v$ and remaining weight 1 shows that the p
 
 A pair $(q,f)$ means a drop of size $f\ge1$ at distance $q\ge1$ from the previous one, starting at index zero. There are $q-1$ intervening zeros and only zeros after the final pair. Suppose each old pair satisfies $f>3q$. The ordinary price rises by three at each intervening step. At the endpoint its change from the previous endpoint is $3q-f<0$. Thus every old endpoint, and only such an endpoint after time zero, sets a new strict running minimum of the ordinary price.
 
-In (4) the first available value of the inner minimum is $C(a)$. Consequently, if
+In (4) the first available value of the inner minimum is $C(a)$. Before index $h$ the first score is constant. Consequently, if
 
 $$
 g=S-1-C(t)-\Delta(a)>0, \tag{5}
@@ -308,9 +308,9 @@ b_i=(a+t_i)/3^{h_i},\qquad a_i=a3^{k_i}+b_i,
 \qquad k_i>M+H,\quad 3^{k_i}>b_i.
 $$
 
-Larger lower bounds on $\ell,k_i$ will be imposed below. We prove that the weights are $s(a_i)=W_i$, $s(b_i)=S_i$, and the lowest $Q_i$ digits of $a_i$ form $U_{Q_i}+1$. The initial weight and block follow by disjointness. At stage $i$ the first $h=h_i$ digits of $a$ represent $U_h+1$. Adding $U_h$ produces $3^h$ there, with exactly $h$ carries. The digit in position $h$ rises from 1 to 2. At positions $p_i,p_i+1,p_i+2$ all digits were 1. Adding $0,2,8$ at position $p_i$ produces respectively zero, one or two carries, all absorbed in these three positions. For 8 the local addend is $22$ in base three. The two regions are disjoint since $Q_i\ge1$. No carry reaches position $Q_{i-1}$.
+Larger lower bounds on $\ell,k_i$ will be imposed below. We prove that the weights are $s(a_i)=W_i$, $s(b_i)=S_i$, and the lowest $Q_i$ digits of $a_i$ form $U_{Q_i}+1$. The initial weight and block follow by disjointness. At stage $i$ the first $h=h_i$ digits of $a$ represent $U_h+1$. Adding $U_h$ produces $3^h$ there, with exactly $h$ carries. The digit in position $h$ rises from 1 to 2. At positions $p_i,p_i+1,p_i+2$ all digits were 1. Adding $0,2,8$ at position $p_i$ produces respectively zero, one or two carries, all absorbed in these three positions. For 8 the local addend is $22$ in base three. The two regions are disjoint since $Q_i\ge1$. Indeed the first ends at $h$, the next starts at $p_i=h+Q_i$ and its last position is $Q_{i-1}-1$. No carry reaches position $Q_{i-1}$.
 
-Position $z_i$ is zero before adding its new unit. To see this, regard division by $3^h$ as a right shift after the low digits vanish. The initial high block and each copy shifted left by $k_j$ stay at positions at least $M-H$ even after all remaining right shifts. All low changes stay below $Q_0$. Earlier middle units in the unshifted parts only move right and started below $z_i$. Thus there is no further carry. After division the new low block is $U_{Q_i}+1$. In particular $3\nmid b_i$. The weight is
+Position $z_i$ is zero before adding its new unit. To see this, regard division by $3^h$ as a right shift after the low digits vanish. The initial high block and each copy shifted left by $k_j$ stay at positions at least $M-H$ even after all remaining right shifts. All low changes stay below $Q_0$. Earlier middle units in the unshifted parts only move right and started below $z_i$. Thus there is no further carry. After division the digit formerly at $h$ is 2 in position zero, the next $Q_i-1$ digits are ones and the adjustment begins no lower than $Q_i$. The new low block is $U_{Q_i}+1$. In particular $3\nmid b_i$. The weight is
 
 $$
 s(b_i)=W_{i-1}+1+h+2\epsilon_i-2(h+\epsilon_i)=S_i.

@@ -28,7 +28,7 @@ Někdy ale pro $3n$ existuje úplně jiný, levnější zápis.
 
 ## 2. Co znamená pokles
 
-U čísla 107 známe $C(107)=16$. Při běžném přinásobení trojkou by stačilo 19 jedniček. Přesná cena 321 je jen 18. Úspora činí jednu, přestože počet jedniček narostl ze 16 na 18. Proto sledujeme cenu po odečtení tří jedniček za každý krok.
+U čísla 107 známe $C(107)=16$. Při prostém vynásobení trojkou by stačilo 19 jedniček. Přesná cena 321 je jen 18. Úspora činí jednu, přestože počet jedniček narostl ze 16 na 18. Proto sledujeme cenu po odečtení tří jedniček za každý krok.
 
 $$
 L_j(n)=C(3^j n)-3j,\qquad d_j=L_{j-1}(n)-L_j(n).
@@ -89,7 +89,7 @@ $$
 N=a3^k+b.
 $$
 
-Nejdřív určíme $a,b$. Teprve pak zvětšujeme $k$. V trojkové soustavě tím oddalujeme číslice čísla $a$ od číslic čísla $b$. Například pro $a=5=(12)_3$, $b=4=(11)_3$ a $k=5$ dostaneme $(1200011)_3$. Je to názorná ukázka číslic, nikoli odhad dostatečného $k$.
+Nejdřív určíme $a,b$. Teprve pak zvětšujeme $k$. V trojkové soustavě tím oddalujeme číslice čísla $a$ od číslic čísla $b$. Například pro $a=5=(12)_3$, $b=4=(11)_3$ a $k=5$ dostaneme $(1200011)_3$. Příklad ukazuje rozložení číslic. Potřebná velikost $k$ se určuje zvlášť.
 
 ### Defekt a součet číslic
 

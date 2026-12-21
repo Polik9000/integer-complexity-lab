@@ -16,6 +16,7 @@ python3 dense.py test > data/dense-test.json
 python3 wide.py low
 python3 wide.py high
 python3 joint.py > data/joint.txt
+python3 prefixes.py > data/prime-prefix.csv
 for p in train test wide-low wide-high; do
     python3 compare.py "$p"
 done > data/baselines.jsonl

@@ -1,5 +1,6 @@
 """Cross-check released analysis panels, including reference aggregates."""
 
+import csv
 import json
 from collections import Counter
 from pathlib import Path
@@ -90,6 +91,19 @@ def main():
     raw = [json.loads(r) for r in Path("data/baselines.jsonl").read_text().splitlines()]
     for row, ds in zip(raw, (train, test)):
         need(row["offset"] == ds["panel"]["rows"]["all"]["price"], "overlap")
+    with Path("data/prime-prefix.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    need(len(rows) == 60 and len({row["drops"] for row in rows}) == 30, "prefixes")
+    for prime, denom, nonzero, flat, missing in (
+        ("0", 81_332_541, 4_636_259, 15, {"0011", "012", "2001"}),
+        ("1", 7_556_347, 845_185, 19, {"04"}),
+    ):
+        group = [r for r in rows if r["prime"] == prime]
+        need(len(group) == len({r["drops"] for r in group}) == 30, "prefix group")
+        need({int(r["eligible"]) for r in group if len(r["drops"]) == 1} == {denom}, "seeds")
+        need(sum(int(r["last_observed"]) for r in group) == nonzero, "last")
+        need(sum(int(r["flat_two"]) > 0 for r in group) == flat, "second window")
+        need({r["drops"] for r in group if r["hits"] == "0"} == missing, "missing")
     print(
         "OK", roots, "roots, prices and 4 flags through 400M, dense/wide panels and sparse checks"
     )

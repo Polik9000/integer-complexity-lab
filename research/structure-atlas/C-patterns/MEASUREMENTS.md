@@ -114,3 +114,18 @@ The residual accuracy gain is only 130,714 keys, about 0.034 percentage points. 
 **Additional discovery after the held-out test.** Altman §2.4 reports no simultaneous witness of $K(n)\ge3$ and $\Delta(n)\ge3$ in the cited search through $3^{15}$. I therefore computed one extra joint histogram ([source](joint.cpp), [table](data/joint.txt)). Group each 3-free seed above one by the last **observed** drop index J (0 for none) and total saving S through the 400-million horizon. Each row gives J, S, count, least seed and the full normalized price prefix for that seed. Both J and S are lower bounds on their infinite analogues.
 
 Among the 88,888,888 seeds with at least one transition, 9,876,542 have at least three. In this latter eligible set, 26 have $(J,S)=(3,3)$ and one has $(4,3)$. No other cells have both coordinates at least three. The first detected seed is 1,150,763 with normalized prices 46,44,44,43,43,43. At 1,377,359 the sequence is 46,44,44,44,43,43. Their decisive endpoints exceed the older horizon. This does not contradict the earlier search. It does not show global minimality for the infinite inequalities. A smaller seed could have an unobserved later drop. No additional target solver was used.
+
+## Prime inputs and finite prefixes
+
+**COMPUTATIONAL, additional exploration on 21 December 2026.** [E and the question about prime inputs](https://github.com/Polik9000/integer-complexity-lab/commit/986213cf5f26547a5b5e5577bf083acfd6c19208) precede this scan. The same 88,888,888 trajectories had already been used for the joint table. This is a new grouping of exposed data.
+
+The [table](data/prime-prefix.csv) uses the **string** of successive savings, one digit per step including leading zeros. Each strictly positive drop contributes a row count for its prefix. A seed with several drops contributes to several prefixes. Each length j has its own denominator, the inputs $2\le n\le\lfloor400000000/3^j\rfloor$ with $3\nmid n$ in the given stratum. A sieve splits the sample into primes and composites. [The driver](prefixes.py) checks every least witness by trial division and direct price lookup, checks denominators across both strata and recovers the [joint histogram](data/joint.txt) from last observed drops.
+
+| Stratum | At least one observable step | At least one observed drop | Distinct positive-ending prefixes | Prefixes seen with two more flat steps |
+|---|---:|---:|---:|---:|
+| Prime | 7,556,347 | 845,185 | 29 | 19 |
+| Composite | 81,332,541 | 4,636,259 | 27 | 15 |
+
+The union has 30 prefixes. Only 04 appears exclusively among composites, at 40,324,589 (one of 26,943,047 eligible composites and zero of 2,686,582 eligible primes). The third tripling is out of range. The three prefixes 0011, 012 and 2001 occur here only at primes, with 1, 2 and 1 hits respectively. For 201 the prime count is 4 out of 959,551, with just one still observable two steps later, at 1,150,763. None of these comparisons implies a distribution law.
+
+For each pattern and stratum, hits counts observed prefixes and least is zero when absent. Of these hits, with_two counts those with two further steps observable, and flat_two those with both additional drops zero. The last_observed field counts those whose prefix terminates at the last detected positive drop, even if the table ends immediately there. No field certifies that a tail is forever constant. Multiple pattern lengths, overlapping seeds and the finite horizon prevent interpreting 29/30 as a success probability for the prime conjecture.

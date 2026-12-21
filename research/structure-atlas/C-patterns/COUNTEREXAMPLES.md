@@ -22,3 +22,11 @@ Prediction 7 is about a comparison of means. Its positive pooled sign does not i
 - The converse of the strong association between length spread and closure failure already fails at 230. For a forward exception, the discovery data give 92 keys with a spread but no hole, and the upper data give 524. The registered comparison is a proportion. Neither direction was used as a theorem.
 
 No failure was repaired and counted as a new independent test. Post-test refinements have their own status. In particular no data-dependent choice of an onset is used in the proofs.
+
+## The size condition in the insertion formula is essential
+
+**COMPUTATIONAL with published stable bases, post-test, 21 December.** [Theorem E (4)](PATTERNS.md) takes a sufficiently large relative to fixed t and digit weights. Dropping that qualification already fails for a prime coefficient. Set $a=79,t=53,h=1,b=44$. The offsets $F(a,3^j b)-C(a)$ for $j=0,1,2$ are $6,6,4$. An unrestricted reading of (4) predicts $6,6,6$.
+
+In fact $9\cdot44=396=79\cdot5+1$. The last step can subtract 1, divide by 79, and pay $s(5)=3$ on what remains. This gives at most four units over $C(79)$. In the notation of the proof $u=1,w=1,y=5,z=2$. This is precisely the alternative ruled out only for sufficiently large a. The counterexample concerns the **eventual offset** at the fixed small coefficient, without claiming an onset in k.
+
+[Regression](tests/test_patterns.py), test_insertion_threshold, evaluates the full offset recurrence with independent unpruned prices through 2,000. The base $C_*(a)=C(a)$ for primes $5\le a<107$ and stability of $2\le t<a$ use [Altman 8.2](SOURCES.md). Scan $2\le t<a$, $1\le h\le4$ with $(a+t)/3^h$ integral and coprime to 3, at every $j\ge0$ with $3^j b\le640$. Of 407 tuples, the one above is the only mismatch. Only three of the matches have a predicted change within the panel, all with $t=2,h=1$ and $a=67,73,103$. This is a stress test chosen after seeing the formula. Its high fraction of constant matches provides little evidence for the general claim.

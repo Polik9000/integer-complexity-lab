@@ -164,8 +164,13 @@ This is (5). Now fix such an m. All $t_i,W_i,S_i$ are fixed before $\ell$ and th
 
 Take $\ell$ large enough that $a_0$ is stable, that $\gamma(a_0)>\sum_{l=1}^R S_l$, and that $a_0$ is large enough for §3 at step 1. At step i the induction hypothesis gives $\gamma(a_{i-1})>\sum_{l=i}^R S_l$ and $a_{i-1}$ large enough for §3, including $a_{i-1}>t_i$. Thus $b_i<a_{i-1}$. Choose $k_i$ sufficiently large for (4) with these fixed inputs, for the digit conditions, and for (2) with margin $\sum_{l>i}S_l$. Increase it if necessary so that $a_i$ meets the size requirement for the next step. This works even if $a_{i-1}$ shares a divisor with $t_i$. The induction in §4 therefore applies. All sufficiently large choices of the **last** exponent give distinct solutions, proving Theorem E.
 
+## 6. Composite witnesses and the prime question
+
+**Corollary.** For any prescribed pattern and any fixed positive integer r, infinitely many witnesses have at least r distinct prime divisors. Indeed the last free exponent gives every sufficiently large k in $a3^k+b$ with $3\nmid b$ (use $3^k+1$ for the empty pattern). In any infinite arithmetic progression of such k, infinitely many different primes occur across the terms. Otherwise fix an index $k_0$ in it and let the finite set of possible primes be P. All are different from 3. Restrict k further to $k\equiv k_0$ modulo the product over $p\in P$ of $\varphi(p^{1+v_p(a3^{k_0}+b)})$. Euler's theorem then keeps every valuation unchanged, contradicting growth. Thus one can select a new prime and retain it throughout a subprogression by fixing the index modulo that prime minus one. Repeat r times. This gives many composite witnesses. Whether one can insist on prime witnesses is [open here](NEXT.md).
+
 ## Checks and boundaries
 
 - Equation (4) uses the stability of t, not of a. A bounded common factor of a and t cannot be discarded by assuming generic coprimality. Inequality (2) pays for it explicitly.
 - The [regressions](tests/test_trajectory.py) separately exercise the finite digit arithmetic and running minima. Their sample exponents guarantee separated digit positions only. They are **not** certified witnesses at the deep asymptotic thresholds.
+- [A counterexample at a=79](COUNTEREXAMPLES.md) shows why the size requirement on a in (4) matters even when a is prime.
 - The proof is post-test. [Theorem B](THEOREMS.md) remains useful for its separate size estimate. No such estimate for general lists is inferred here. For context on the published definition and prior examples see [SOURCES](SOURCES.md).

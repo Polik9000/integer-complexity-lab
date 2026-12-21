@@ -65,12 +65,12 @@
   "C_seed": null,
   "analysis_files": {
     "CLAIMS.md": {
-      "bytes": 5427,
-      "sha256": "b4a2ddf154e4b4ab4172966d9cf4a573418d80088177fbc42086c297d394f2cd"
+      "bytes": 6042,
+      "sha256": "32f6ebc819bcc2d8a59d5f12b1477c0f08cb69ab8df86cba83afabe0714fc97a"
     },
     "COUNTEREXAMPLES.md": {
-      "bytes": 4389,
-      "sha256": "5fd233ff5db7f331de4cb74f314b50af164d665529b0dc1d80df84d514f5b420"
+      "bytes": 5877,
+      "sha256": "e7125f0c8a18ba795bbb3c5008b2336c3a0aaff929abebefdfd75ffee283fbce"
     },
     "DISCOVERY.md": {
       "bytes": 4917,
@@ -85,28 +85,28 @@
       "sha256": "8b56c5cdedffa221df31ab31e42925df439eb715c43508ad5cc400002ce2249e"
     },
     "MEASUREMENTS.md": {
-      "bytes": 14475,
-      "sha256": "43b2b65895338596c17a1c3962d2f0999baf72b9c18201d188f2af1676cee49b"
+      "bytes": 16778,
+      "sha256": "963a7ab42479cdf3fb76ea9bff804c1088f49f47b1189643c2f8e0a2108ad835"
     },
     "NEXT.md": {
-      "bytes": 1873,
-      "sha256": "f6e36cf00737f6e448f766eb6d1f933fe13a75cb3145b66e44a58542e2a8ad9e"
+      "bytes": 2029,
+      "sha256": "5e268af7d435574d47000a1f49a39bcc24644acd7396163dbe22d531c4526a61"
     },
     "PATTERNS.md": {
-      "bytes": 14989,
-      "sha256": "7565157b6c0aac556b3943c348d06830317b3dcfc81ef14eece3b3e5c4b177a2"
+      "bytes": 16074,
+      "sha256": "348ca7f89ed73de228c1a22d63d8c3910d621b9aed38203f83bfbaf06aa55a75"
     },
     "PROTOCOL.md": {
       "bytes": 5151,
       "sha256": "dc37a2b7dcb80e7caa5b70669914c207a1b43fbed8a9ca2ed2660db9e70626a0"
     },
     "README.md": {
-      "bytes": 8926,
-      "sha256": "86f15541fb8d50b26edb4854579244541304e3db1fdd22daf2a1b232eb8442cc"
+      "bytes": 9830,
+      "sha256": "17eec2cd3cdd562396500de8b8b0a1acd599ab470cd2fcbb6339424e2a7f48ec"
     },
     "REPORT.md": {
-      "bytes": 9064,
-      "sha256": "7c19cf2416124102ec4c923e1da01c15ad53ce2868145153418a52508e286833"
+      "bytes": 9898,
+      "sha256": "916bdcc76574eea7f6bcda7b8b48119ae48d2b9677543e6ac522aba1792a8bbb"
     },
     "RIGIDITY.md": {
       "bytes": 8305,
@@ -184,6 +184,10 @@
       "bytes": 6588,
       "sha256": "5f8a2257dd2831b8afc64df7ab7b4935cc3c66447ae6ab692b2c458f4da80730"
     },
+    "data/prime-prefix.csv": {
+      "bytes": 2039,
+      "sha256": "3b5f39d66422316b7f77a4ace63753fe355859b423442f5b1114d7fa1fa8be34"
+    },
     "data/selected-high.json": {
       "bytes": 1580,
       "sha256": "51274fea3b67a20c4435c61befd3c3be0933d5db661a530b9bbe9cef1bb736e1"
@@ -232,13 +236,21 @@
       "bytes": 3343,
       "sha256": "1662f8363ed0043af827715122bf1231b669920547dff67d244891666172b00d"
     },
+    "prefixes.cpp": {
+      "bytes": 2404,
+      "sha256": "4b3090993b58aeaa16bc4cf5225217c3a911856879b5d64b5b8d10e7f0cd6d83"
+    },
+    "prefixes.py": {
+      "bytes": 2212,
+      "sha256": "a581df8783589ad221fe92ad4398e0dba44aa989b28246b8ba71f280d47e7ddd"
+    },
     "prepare.sh": {
       "bytes": 781,
       "sha256": "ecafc3b3805d291d825cfe45fc55fe84e50c1fb6559cd23b7cbb2a953bdac32c"
     },
     "replay.sh": {
-      "bytes": 871,
-      "sha256": "40e7d43407366a7d733e05092fdae5624dc2a4208aa5923b1cded960119b0beb"
+      "bytes": 915,
+      "sha256": "3178b01763fe98e58faf5f194e1b7a8dfaf11a9a6ae90709be00482b4f916855"
     },
     "sparse.py": {
       "bytes": 2795,
@@ -253,16 +265,16 @@
       "sha256": "fe3caddc227d25bfeef4ddc53d0f6f190f1586f1f79c0e3460c090a8ea041a61"
     },
     "tests/test_patterns.py": {
-      "bytes": 2971,
-      "sha256": "12475831b98563f96fa7b9f78b988ebf4cc7dc59c7a358e5d74162e9d7e90dc6"
+      "bytes": 4459,
+      "sha256": "171dd062813d79264a2b35e93aebd437dbd824f375fdaebc1741bf7b94b5fb90"
     },
     "tests/test_trajectory.py": {
       "bytes": 3785,
       "sha256": "5b1e87fd2051cef56d00a7e4e89a186d1fb10fff92b7a22d9b6c2f580aa02977"
     },
     "validate.py": {
-      "bytes": 4241,
-      "sha256": "6d91f6890ac82f4867bf10e0b3c3a1380a442e0930aa92f1ed374c744c8d8fb6"
+      "bytes": 5075,
+      "sha256": "f160451b019d5bdf9d844fd531d8fda001352426f33fc55ce80c2ae6425e8a30"
     },
     "verify_gate.py": {
       "bytes": 1458,

@@ -24,3 +24,6 @@ All entries local to C. PROVED means the repository's PROVEN level of a written 
 | C17 | PROVED | Every finitely supported nonnegative integer sequence occurs as the **entire** list of successive drops for infinitely many 3-free inputs. Every positive pair of stabilization index and total saving occurs with exactly one drop | [E](PATTERNS.md), using C1–2. Post-test extension of C3 with no size bound |
 | C18 | PROVED | Every integer $\ge -1$ occurs infinitely often as $C(m-1)-C(m)$ | [E §2](PATTERNS.md) |
 | C19 | CONJECTURE | The conclusion of C17 also holds with the input required to be prime | [Question 3](NEXT.md). No primality statement follows from E |
+| C20 | PROVED | Any list in C17 has infinitely many witnesses with arbitrarily many distinct prime factors, for each fixed lower bound on that number | [E §6](PATTERNS.md) |
+| C21 | COMPUTATIONAL | Among 30 observed positive-ending prefixes, 29 occur on prime inputs and 27 on composites. No certification of the unseen tails | [Measurements](MEASUREMENTS.md), [prefix table](data/prime-prefix.csv) |
+| C22 | REFUTED | Applying E (4) to all coefficients regardless of size, even if a is prime and t stable | [79 and 53](COUNTEREXAMPLES.md), with an explicit competing path, unpruned small prices and Altman 8.2 |

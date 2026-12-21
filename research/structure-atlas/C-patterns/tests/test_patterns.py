@@ -72,6 +72,38 @@ class LocalChecks(unittest.TestCase):
                 self.assertEqual(d(a, b)[0], base[a] + weight(b))
                 self.assertEqual(i(a, b)[0], base[a] + weight(b))
 
+    def test_insertion_threshold(self):
+        # Post-test diagnostic. Altman 8.2 supplies the stable costs below
+        # 107 except at 1. Compute F itself, independently of E equation (4).
+        f = make(self.c, [0, 0, *self.c[2:107]])
+        mismatches, nonconstant_matches = [], []
+        count = 0
+        for a in range(5, 107):
+            if any(a % d == 0 for d in range(2, a)):
+                continue
+            for t in range(2, a):
+                for h in range(1, 5):
+                    b, rem = divmod(a + t, 3**h)
+                    if rem or b % 3 == 0:
+                        continue
+                    count += 1
+                    observed, predicted = [], []
+                    j = 0
+                    while b * 3**j <= 640:
+                        observed.append(f(a, b * 3**j)[0] - self.c[a])
+                        bound = weight(b)
+                        if j >= h:
+                            bound = min(bound, 1 + self.c[t])
+                        predicted.append(bound)
+                        j += 1
+                    if observed != predicted:
+                        mismatches.append((a, t, h, observed, predicted))
+                    elif predicted[0] != predicted[-1]:
+                        nonconstant_matches.append((a, t, h))
+        self.assertEqual(count, 407)
+        self.assertEqual(mismatches, [(79, 53, 1, [6, 6, 4], [6, 6, 6])])
+        self.assertEqual(nonconstant_matches, [(67, 2, 1), (73, 2, 1), (103, 2, 1)])
+
     def test_masks(self):
         for m in range(1, 70):
             pairs = list(subsets(m))

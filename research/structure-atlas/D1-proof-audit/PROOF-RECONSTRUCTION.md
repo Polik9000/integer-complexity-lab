@@ -116,3 +116,125 @@ P_*(N)=3k+\min_{0\le j\le V}F_P(a,3^j b).
 $$
 
 Pro $a=1$ nebo prvočíslo $a=p>\max(3,b)$ jsou možné jen součinové štítky $3^r$, $r>0$, dělící aktuální zbytek. Ty mají nulovou přirážku a zachovávají váhu. Každý součet zaplatí alespoň úbytek váhy. Odečítáním jednotek do dělitelnosti třemi a dělením se dosáhne přesně $P_*(a)+s(b)$. Těsné jsou všechny zmíněné mocniny a právě součty $1\le x\le b\bmod 3$ povolené gramatikou. Rovnost totiž vyžaduje současně $P(x)=s(x)$ a žádný přenos při přičtení $x$. To uzavírá i doplněk A o shodách.
+
+## 5. Rezerva proti vlastním rozkladům a přímý jediný pokles
+
+Nyní $P=C$, $F=F_C$. Cesta rekurzí z §4 platí za jednotlivé operace a za koncový stav se zbytkem 0 zaplatí stabilní cenu zbývajícího koeficientu. Vymezme
+
+$$
+\gamma(a)=\min_{\substack{d\mid a\\1<d<a}}\bigl(C_*(d)+C_*(a/d)-C_*(a)\bigr),\qquad \min\varnothing=+\infty .
+$$
+
+Jde o nezápornou rezervu podle §1. V každém stavu platí
+
+$$
+ C_*(a)\le F(a,b)\le C_*(a)+s(b). \tag{1}
+$$
+
+Dolní mez se přenáší indukcí podle $b$, protože násobitel $d3^v$ s $3\nmid d$ má přirážku $C(d3^v)-3v\ge C_*(d)$ a zanechá koeficient $a/d$. Horní mez je přesné minimum mezi cestami používajícími ze součinů pouze mocniny 3, podle účtování číslic z §4. Je-li první jiný součin označen $d3^v$ s $1<d<a$, vše před ním má nezápornou cenu a od štítku dál je cena alespoň $C_*(d)+C_*(a/d)\ge C_*(a)+\gamma(a)$. Tím jsou zahrnuty i cesty s dalšími vlastními děleními.
+
+Je-li $3\nmid b$, $0<b<a$, $H\ge0$ pevné a $\gamma(a)>H+s(b)$, pak
+
+$$
+ \gamma(a3^k+b)>H \quad\text{pro všechna dost velká } k . \tag{2}
+$$
+
+V opačném případě by pro libovolně velká $k$ existoval rozklad s přirážkou nejvýše $H$. Menší činitel $d$ musí podle §3 dělit $b$ i $a3^k$, tedy $d\mid a$ a $1<d\le b<a$. Pro všechna tato $d$ současně dávají §4 a (1)
+
+$$
+ C_*(N/d)\ge3k+C_*(a/d),\qquad
+ C_*(N)\le3k+C_*(a)+s(b).
+$$
+
+První odhad používá (1) při **každém** indexu konečného minima pro $N/d$, druhý stačí při indexu 0. Rezerva rozkladu je tak alespoň $\gamma(a)-s(b)>H$. Při prázdném seznamu možných $d$ je spor již v dělitelnosti. Nevyžaduje se $\gcd(a,b)=1$.
+
+Pro pevné $c>0$ s $3\nmid c$ nemůže menší činitel větší než jedna dělit současně $c$ a $3^\ell$. Tedy pro libovolnou pevnou rezervu §3 její porušení nakonec vylučuje,
+
+$$
+ \gamma(3^\ell+c)\longrightarrow+\infty. \tag{3}
+$$
+
+Pro libovolné pevné $c>0$ navíc $3^\ell+c$ nakonec stojí $3\ell+s(c)$ a je stabilní. V §4 stačí pro koeficient 1 dosadit $s(3^j c)=s(c)$ do minima. Tato poslední věta o ceně nepotřebuje nesoudělnost.
+
+**Přímá konstrukce.** Pro $h,G\ge1$ položme $B_0=\sum_{i=0}^G3^i$, $c=3^h B_0-1$, $a=3^\ell+c$. Dost velké $\ell$ zaručí stabilitu $a$, $\gamma(a)>G+2$ a $\ell-h>G$. Pak $3\nmid a$, $b=(a+1)/3^h=3^{\ell-h}+B_0$ má váhu $S=G+2$ a $3\nmid b$. Pro $N=a3^k+b$ a pevné $j$ určíme $F(a,3^j b)$.
+
+- Do $j=h-1$ je počáteční zbytek nejvýše $(a+1)/3<a$. Vlastní dělitel je drahý, celý $a$ nelze odebrat. Minimum je $C(a)+S$.
+- Od $j=h$ by první násobitel $a3^v$ musel následovat po alespoň jednom odečtu, jinak by $a\mid3^{j-h}(a+1)$, což je nemožné. Štítek stojí $C(a)$ v posunu díky stabilitě, následný kladný zbytek stojí alespoň 1. Minimum je alespoň $C(a)+2$, a naopak při $j=h$ platí $3^hN=a(3^{k+h}+1)+1$. Ztrojnásobením se tato horní mez drží dál.
+
+Stačí vzít prahy pro $0\le j\le\max(V,h)$ podle §2 a §4. Pro všechna větší $j$ již křivka neklesá. Právě jeden pokles má tedy velikost $S-2=G$ v kroku $h$. Důkaz nepoužívá stabilitu 1, která by byla chybná. Přímá konstrukce se proto nesmí nahradit pouhým dosazením $t=1$ do (4).
+
+**Sousední rozdíly.** Platí $C(m-1)-C(m)\ge-1$ pro $m\ge2$ a rovnost nastává u $m=3^k+1$ pro $k\ge1$ logaritmickou mezí a přičtením 1. Pro $g\ge0$ vezměme $c=\sum_{i=0}^g3^i$, $a=3^\ell+c$ stabilní s $\ell>g$ a $\gamma(a)>g+1$. Při $m=a(3^k+1)$ pracujeme se zbytky $a-1$ a $a$. První nedovolí dělení celým $a$ a má váhu $g+1$. Druhý připouští dělení $a$ se zbytkovým stavem $(1,1)$, levnější cesta není možná podle (1), kladnosti zbytku a ceny prvního nečistého součinu. Posuny jsou $C(a)+g+1$ a $C(a)+1$. To pokrývá i $g=0$.
+
+## 6. Vložení dalšího poklesu
+
+Fixujme $h\ge1$, kladné stabilní celé $t$ a kladná $W,S$. Nechť $3\nmid a$, $s(a)\le W$, $b=(a+t)/3^h$ je celé, $s(b)=S$ a $\gamma(a)>S$. Stačí uvažovat celočíselné $S$, jinak předpoklady nemají řešení. Následující explicitní postačující práh pro $a$ doplňuji jako kontrolu uniformity. Položme
+
+$$
+ B_1=\lceil 3^{S/3}\rceil,\quad J=\lceil\log_3 B_1\rceil,\quad
+ a>\max\{B_1,t\,3^{J+\lceil WS/2\rceil}\}.
+$$
+
+Zejména $a>t$. Pro takto pevné $a,b$ a $N=a3^k+b$ dokážu pro všechna dost velká $k$ současně pro všechna $j\ge0$
+
+$$
+ L_j(N)-3k=
+ \min\left\{C_*(a)+S,\ 1+C(t)+\min_{0\le v\le j-h} C(3^v a)\right\}. \tag{4}
+$$
+
+Vnitřní minimum je před $h$ nekonečné. Koeficient $a$ nemusí být stabilní.
+
+**Horní odhad.** První možnost dostaneme při $j=0$ z (1) a A a pak monotonií. Druhou pro $v\ge0$ z identity
+
+$$
+3^{h+v}N=(3^v a)(3^{k+h}+1)+3^v t .
+$$
+
+Pravá strana stojí nejvýše $C(3^v a)+3(k+h)+1+C(t)+3v$. Odečtením $3(k+h+v)$ a dalšími ztrojnásobeními dostaneme všechna požadovaná horní omezení. Jde o běžnou cenu $C(3^v a)$.
+
+**Dolní odhad pro pevné $j$.** Zkoumejme jakoukoli cestu v $F(a,3^j b)$ za nejvýše $C_*(a)+S$. Bez součinu obsahujícího jiný faktor než 3 jsme hotovi podle (1). První takový součin nemůže využít vlastní dělitel $a$ podle §5. Musí tedy mít štítek $a3^v$. Před $h$ to nejde, protože $3^j b\le(a+t)/3<a$.
+
+Pro $j\ge h$ nechť $r$ je celkový exponent trojky vydělený až po tento štítek včetně. Předchozí odečty jsou $x_i$ po již vydělených exponentech $r_i$, takže $0\le r_i\le r-v$. Po štítku zbývá stav $(1,y)$ s $y\ge1$. Obrácením operací dostaneme
+
+$$
+3^{j-h}(a+t)=a3^r y+\sum_i3^{r_i}x_i .
+$$
+
+Jelikož $a+t<2a<3a$, platí $r\le j-h$. Pro $u=j-h-r\ge0$ máme
+
+$$
+ w=(a+t)3^u-ay=\sum_i 3^{r_i-r}x_i .
+$$
+
+Levá strana zaručuje celistvost i při záporných exponentech vpravo. Kdyby $w=0$, pak $a\mid t3^u$, tedy $a\mid t$, neboť $3\nmid a$. To odporuje $0<t<a$. Předešlých odečtů je tedy alespoň jeden. Po odečtení ceny štítku, která je nejméně $C_*(a)$, zbývá rozpočet
+
+$$
+ s(y)+\sum_i C(x_i)\le S,\qquad
+ 1\le w\le\sum_i x_i\le3^{\sum_i C(x_i)/3}\le B_1 .
+$$
+
+Odhad pro součet $x_i$ je logaritmická mez aplikovaná na výraz vzniklý sečtením optimálních podstromů. Nevyžaduje těsnost tohoto součtu.
+
+**Vyloučení alternativního podílu.** Napišme $y=3^u+z$. Jelikož $az=t3^u-w>-a$ a $t<a$, je $0\le z<3^u$. Pokud $z>0$, pak $3^u>a/t$, tedy $u>J+\lceil WS/2\rceil$ a $3^u>w$. Z rovnosti $s(y)=1+s(z)$ plyne
+
+$$
+ WS\ge s(a)s(z)\ge s(az)
+  =s(t3^u-w)\ge 2u-s(w-1)\ge 2u-2J>WS.
+$$
+
+Pro poslední číslice jsme opět doplnili $w-1$ do samých dvojek. Není zde žádný předpoklad o rozdílnosti prvočíselných činitelů $a,t$. Zbývá $z=0$, $y=3^u$, $w=t3^u$.
+
+**Cena odečtů.** Nyní $\sum_i3^{r_i}x_i=t3^{u+r}$. Seskupme členy při stejném $r_i$, začněme v nejvyšší obsazené poloze a sestupujme po jedné pozici až k nule. Každý přechod násobí třemi a jen obsazená poloha vyžaduje přičíst skupinu. Netvoříme výraz pro nulu. Nejvyšší poloha je nejvýše $r-v$, tedy
+
+$$
+ C(t)+3(u+r)=C(t3^{u+r})\le 3(r-v)+\sum_i C(x_i).
+$$
+
+První rovnost je právě použití stability $t$. Spolu se štítkem a cenou zbývajícího stavu dostaneme alespoň
+
+$$
+ C(3^v a)-3v+C(t)+3(u+v)+1=C(3^v a)+C(t)+1+3u.
+$$
+
+Protože $v\le r\le j-h$, je tato cena nejméně druhou možností v (4). Započtení $v$ do horního patra odečtů by chybně zlevnilo tuto mez o $3v$.
+
+**Od bodové rovnosti k nekonečnému konci.** Levá strana je pro každé $k$ konstantní od $V=V(C(a)+C(b))$. Na pravé straně od indexu $K(a)$ běžné ceny $C(3^v a)$ rostou po třech. Průběžné minimum je tedy konstantní nejpozději od $j=h+K(a)$. Porovnejme jen $0\le j\le\max\{V,h+K(a)\}$ a vezměme maximum příslušných prahů pro $k$. Tím je (4) dokázáno v požadovaném pořadí kvantifikátorů. Tento postup by nefungoval s prahem $V$ závislým na $k$.

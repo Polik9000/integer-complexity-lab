@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr}
+\usepackage[textwidth=153mm,textheight=236mm,top=29mm,headheight=16pt,headsep=13pt,footskip=27pt]{geometry}
+\definecolor{ink}{HTML}{173950}
+\definecolor{link}{HTML}{115773}
+\usepackage[unicode,colorlinks,urlcolor=link,pdfauthor={},
+ pdftitle={Prescribing Drop Patterns in Integer Complexity Under Multiplication by Three},
+ pdfsubject={Brief for mathematical review},pdfdisplaydoctitle]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfgentounicode\pdfgentounicode=1\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\scshape Brief for mathematical review}
+\fancyhead[R]{\small\color{ink}21 December 2026}
+\fancyfoot[L]{\small\color{ink}Integer complexity \enspace / \enspace Working manuscript}
+\fancyfoot[R]{\small\thepage\ of 2}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\topic}[1]{\par\addvspace{.8em}{\color{ink}\large\bfseries #1\par}\nobreak}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.46em}
+\raggedbottom
+\begin{document}
+{\fontsize{17.5}{21}\selectfont\bfseries
+Prescribing Drop Patterns in Integer Complexity\\
+Under Multiplication by Three\par}
+\medskip
+Let $C(n)$ be the minimum number of leaves in a formula for $n>0$
+built from ones by addition and multiplication. Multiplying by three
+costs at most three more leaves. At which steps can a better formula
+save leaves, and how many can it save?
+
+Put $L_j(n)=C(3^j n)-3j$ for $j\ge0$. This nonincreasing integer
+sequence is bounded below by $3\log_3 n$. Its drops
+$d_j(n)=L_{j-1}(n)-L_j(n)$ are nonnegative and eventually zero.
+For example, \href{https://math.colgate.edu/~integers/a1self/a1self.pdf#page=7}{Altman and Zelinsky}
+give $C(107)=16$ and $C(321)=18$. The first drop is one even though
+the ordinary cost rises by two.
+
+\topic{The inverse theorem}
+For every finitely supported sequence $(d_j)_{j\ge1}$ of nonnegative
+integers there are fixed positive integers $a,b,k_0$ with $3\nmid b$ such that
+\[
+  \boxed{\quad C(3^{j-1}n)+3-C(3^j n)=d_j
+  \quad(n=a3^k+b,\ k\ge k_0,\ j\ge1).\quad}
+\]
+Every member from the threshold onward realizes the entire sequence.
+This includes the infinite tail, however far out the step $j$ lies.
+The theorem prescribes no starting cost.
+
+For instance, prescribe $d_2=1$, $d_5=4$ and zero elsewhere. Relative
+to $L_0$, the normalized costs are $0,0,-1,-1,-1,-5,-5,\ldots$.
+In general the first index $K$ attaining $C_*=\min_j L_j$ is
+the last positive drop index (zero if there is none), and
+$\Delta=C-C_*$ is the sum of the drops. Thus a single drop $G$ at
+step $h$ gives $(K,\Delta)=(h,G)$ infinitely often for every $h,G>0$.
+
+\topic{Which question does this answer?}
+Altman's \href{https://math.colgate.edu/~integers/s45/s45.pdf#page=10}{Question 2
+in \emph{Integers} 18 (2018), A45, \S2.4, p.~10}
+(\href{https://arxiv.org/abs/1606.03635v2}{preprint Question 2.5})
+asks, in its third part, about unboundedness. Taking $h=G$ answers
+this even on the same input. The manuscript gives coarse explicit
+bounds and discusses earlier effective methods. The density of unstable
+integers is unresolved here.
+
+\topic{How a new drop enters}
+Choose $3^h b=a+t$ with $t$ stable, so $C(3^v t)=C(t)+3v$.
+A second construction competes with the one that builds the offset
+digit by digit. It uses
+\[
+ 3^{h+v}n=(3^v a)(3^{k+h}+1)+3^v t.
+\]
+To turn this upper bound into a prescribed saving, one must exclude
+every cheaper formula, including those that mix addition and multiplication.
+\newpage
+{\fontsize{16}{19}\selectfont\bfseries The proof and the scope of review\par}
+\topic{The decisive minimum}
+Write $s$ for ternary digit sum. Under the separation, factor and size
+conditions of Lemma~5.1, for all large $k$ and all $j\ge0$ one has
+\[
+ L_j(n)-3k=\min\left\{C_*(a)+s(b),\
+      1+C(t)+\min_{0\le v\le j-h}C(3^v a)\right\},
+\]
+with empty minimum $+\infty$. The inner minimum uses \emph{ordinary}
+cost. A bound on ternary weight forces a small factor in any competitive
+product to divide the offset. Iterating through the final operations
+gives paths. Before the first multiplier containing the full coefficient,
+the subtractions on a path must pay for a shifted copy of $t$. Horner
+evaluation accounts for the shift. A uniform stabilization bound extends
+the comparison from finitely many steps to the entire tail.
+
+A later drop of size $g$ after a wait of $q$ becomes a new record in
+ordinary cost only when it clears the increase $3q$ from the preceding record. The construction
+therefore adds $3q$ in advance for every insertion the drop must survive.
+Separated ternary blocks implement those choices while preserving the
+factor bounds needed at the next stage.
+
+\topic{What has been checked}
+The \href{https://github.com/Polik9000/integer-complexity-lab/tree/3d8bf168b33fd57cdf6f79aa94b84076b9866d49/lean/IntegerComplexity/Atlas}{formal proof at \texttt{3d8bf16}}
+uses Lean 4.35.0, core only, with \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. It proves the fixed family, necessity, infinitude
+and the consequences for pairs. An
+\href{https://github.com/Polik9000/integer-complexity-lab/tree/9d346cb7d8ec2bba4f0563eb237d692ef7e00340/research/structure-atlas/F5-lean-audit}{audit at \texttt{9d346cb}}
+states the theorem independently using its own trees, attained minima
+and signed differences, then derives it from that proof.
+The exports passed \texttt{nanoda} and \texttt{con-leche}.
+The formal route uses weaker auxiliary bounds and a different separation
+argument. The sharper estimates, exposition and historical assessment
+still need human scrutiny.
+
+\topic{Where could the result overlap with earlier work?}
+Altman and Arias de Reyna give special affine prices in
+\href{https://arxiv.org/abs/2111.00671v6}{\emph{Stability and self-similarity},
+v6, Corollaries 5.4--5.5} and announce work on $q3^k+r$.
+\href{https://arxiv.org/abs/2302.06224v1}{Arias de Reyna, \S5.2},
+already attributes the eventual price $3k+19$ for $73\cdot3^k+79$
+to that work. Its full scope is unclear. Does any earlier result imply
+the inverse theorem with one fixed family and the entire tail?
+
+\topic{A question about the analytic proof}
+Does the lower bound in Lemma~5.1 cover every competing path, including
+a final multiplier divisible by three? This is where a missing factor
+of three in the accumulated shifts could change the rule for later drops.
+
+{\small\itshape The project lead directed the research. Generative AI was
+used in developing, reviewing, formalizing and writing the arguments.
+Authorship is undecided. Human mathematical review is pending.\par}
+\end{document}

@@ -31,10 +31,10 @@ Poznatek k `native_decide`: Lean 4.35 nevkládá do důkazu `Lean.ofReduceBool`,
 - Auditovaný commit se rozbalí `git archive 3d8bf16` do prázdného adresáře. Repozitář se nemění a nic se nestaví na místě. Kontroluje se, že strom commitu je `e12120a409546b2a75ac19bb1dc109b144244c6f`.
 - Toolchain: oficiální vydání Lean 4.35.0 (commit `eb6cafb7…`), bez Mathlibu, prázdný manifest závislostí. SHA-256 všech použitých binárek jsou v logu, krok 0.
 - Sestavení F3 knihovny i auditu: 25 úloh bez jediného varování. Varování se považuje za chybu, protože `sorry` je v Leanu jen varování.
-- Přehrání jádrem: `leanchecker` na modulech F5 a `leanchecker --fresh F5Audit`, tj. celý uzávěr včetně `Init` a všech 17 modulů F3 v novém prostředí (84 s).
-- **Determinismus exportu.** Export F5 (450 705 řádků) měl ve dvou nezávislých bězích z čistých adresářů tentýž SHA-256 `9ec24585…5c60`. Export autorů z jejich skriptu měl `8750cbb8…9810`, tedy přesně hodnotu uvedenou v F3 AXIOMS/REPRODUCE.
+- Přehrání jádrem: `leanchecker` na modulech F5 a `leanchecker --fresh F5Audit`, tj. celý uzávěr včetně `Init` a všech 17 modulů F3 v novém prostředí (80–84 s).
+- **Determinismus exportu.** Export F5 (450 705 řádků) měl ve třech nezávislých bězích z čistých adresářů tentýž SHA-256 `9ec24585…5c60`. Export autorů z jejich skriptu měl `8750cbb8…9810`, tedy přesně hodnotu uvedenou v F3 AXIOMS/REPRODUCE.
 - **Skript autorů** (`F3PROTOCOL=1`, `FRESH=1 check-atlas.sh` na rozbalené kopii) prošel: 24 úloh, 32× tatáž trojice axiomů, AxiomCheck 42/42, 17 modulů přehráno, nanoda 3 918 deklarací, negativní kontrola, con-leche 3 606 deklarací, `--fresh`. Tím jsou čísla z F3 reprodukována, nikoli převzata.
-- Celý protokol F5 včetně skriptu autorů trval 7 min 18 s (4 vCPU Intel Xeon 2,1 GHz, 15 GB RAM, Linux 6.18, Python 3.13.18).
+- Celý protokol F5 včetně skriptu autorů trval 7 min 18 s, resp. 7 min 52 s ve dvou bězích (4 vCPU Intel Xeon 2,1 GHz, 15 GB RAM, Linux 6.18, Python 3.13.18).
 
 ## 3. Externí ověřovače: co skutečně dělají a nakolik jsou nezávislé (bod 8)
 

@@ -35,25 +35,25 @@ Skript nic nemění v repozitáři. Auditovaný strom rozbalí přes `git archiv
 
 ## Kroky skriptu a očekávané výstupy
 
-| Krok | Obsah | Očekávaný výsledek (běh z 21. 12. 2026, audit `d66c9c1`) |
+| Krok | Obsah | Očekávaný výsledek (běh z 21. 12. 2026, audit `8cb0a6f`) |
 |---|---|---|
 | 0 | verze a hashe nástrojů, kontrola commitu a stromu | `commit eb6cafb7…`, strom `e12120a4…` |
 | 1 | `git archive 3d8bf16`, kopie `audit/` | — |
 | 2 | `lean_tokens.py` na 17 souborech uzávěru a na 5 souborech auditu | přesně jeden nález `Basic.lean:22: deriving`, audit čistý, `Target.lean` bez importů |
 | 3 | `lake build` (F3 knihovna + audit) | `Build completed successfully (25 jobs).`, žádné varování |
 | 4 | `#print axioms` pro 11 vět | 11× `[propext, Classical.choice, Quot.sound]` |
-| 5 | `leanchecker -v F5Audit`, `leanchecker --fresh -v F5Audit` | obojí bez chyby, `--fresh` ~84 s |
+| 5 | `leanchecker -v F5Audit`, `leanchecker --fresh -v F5Audit` | obojí bez chyby, `--fresh` 80–84 s |
 | 6 | `leanexport` → `f5_scan.py` | 450 705 řádků, SHA-256 `9ec24585585072bb764bb18a1c3939cbb1a3eb92e3eeb5b8bcd2bf8ffae55c60`. Uzávěr 3 547, axiomy 3, typ `audit_E` = `TargetE`, otisk `TargetE` = `992599118424ec853707edb684f39230eae0956267899bee332d1b6b7da6c70a` |
 | 7 | nanoda (allow / deny / tisk), con-leche, con-ron, `leanchecker --from-export` | `Checked 3637 declarations with no errors`, deny: `unpermitted axiom "Classical.choice"`, `accepted 3337 declarations (--verified)` ×2, `Lean default kernel accepts the solution` |
 | 8 | `check_mutants.sh`: 7 kopií exportu × 5 kontrol | všech 7 řádků `expected` (tabulka v [TRUST §4](TRUST.md)) |
 | 9 | 4 negativní zdroje + 5 kopií `Target.lean` | `SorryProof`, `AxiomCheat`, `NativeDecide`, `Vacuous` odmítnuty `f5_scan`. Variantní cíle odmítnuty otiskem, `TargetCopy` přijat. Matice kontrolorů podle očekávání |
 | 10 | (volitelně) `FRESH=1 check-atlas.sh` autorů | `axiom check: 42/42 OK`, export `8750cbb83577e33f965bdaba2cccdc03254f2b4e6051f9dd777fc537ecf59810` (516 090 řádků), nanoda 3 918, con-leche 3 606, `Atlas checks passed.` |
 
-Celý běh s krokem 10: 439 s (7 min 18 s skutečného času). Bez kroku 10: 314 s. Upravený log (pracovní cesty nahrazeny `$WORK`, `$TMP`, `$LEAN`): [`logs/run-f5.log`](logs/run-f5.log).
+Celý běh s krokem 10: 439 s a 472 s ve dvou bězích (poslední log: 472 s, 7 min 52 s skutečného času). Bez kroku 10: 314 s. Upravený log (pracovní cesty nahrazeny `$WORK`, `$TMP`, `$LEAN`): [`logs/run-f5.log`](logs/run-f5.log).
 
 ## Determinismus
 
-- Export F5 měl ve dvou nezávislých bězích z čistých adresářů tentýž SHA-256 (`9ec24585…5c60`).
+- Export F5 měl ve třech nezávislých bězích z čistých adresářů (pracovní stav před prvním commitem, `d66c9c1` a `8cb0a6f`) tentýž SHA-256 (`9ec24585…5c60`). Změna komentáře v `Meaning.lean` mezi nimi export nezměnila.
 - Export autorů reprodukoval přesně hash uvedený v F3 `AXIOMS.md`/`REPRODUCE.md`.
 - Otisk výroku `TargetE` nezávisí na jménu modulu ani na jménech vázaných proměnných (test `TargetCopy`, unit test alfa-invariance).
 

@@ -9,7 +9,7 @@ nanoda_bin   cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5
 con-leche    23a32522ea2c79f4ec8b48916272b37a423bda171e57cd83cfcf142eec50e621
 con-ron      60f4ca9fb9436c323789fa49aae33af6dcd1b9b54b43a66b461779ce79fd8eec
 Python 3.13.18
-audit sources: d66c9c1ef0ccd57e1b4a9f9284449401fe12af68 (F5 directory clean: 0 changes)
+audit sources: 8cb0a6f0cb9628ba8decba77eb786c55801f741e (F5 directory clean: 0 changes)
 workdir: $WORK
 
 === 1. extract the audited commit (read only) and the audit project
@@ -23,28 +23,28 @@ Target.lean imports only Init
 === 3. clean build (F3 library and audit, warnings are errors)
 info: F5Audit: no previous manifest, creating one from scratch
 info: toolchain not updated; already up-to-date
-✔ [3/25] Built F5Audit.Target (318ms)
-✔ [4/25] Built IntegerComplexity.Basic (429ms)
-✔ [5/25] Built IntegerComplexity.PoC.Selfridge (508ms)
-✔ [6/25] Built IntegerComplexity.Atlas.Spec (344ms)
-✔ [7/25] Built IntegerComplexity.Atlas.Stable (718ms)
-✔ [8/25] Built IntegerComplexity.Atlas.Digits (1.0s)
-✔ [9/25] Built IntegerComplexity.Atlas.Defect (1.2s)
-✔ [10/25] Built IntegerComplexity.Atlas.Separation (835ms)
+✔ [3/25] Built F5Audit.Target (394ms)
+✔ [4/25] Built IntegerComplexity.Basic (494ms)
+✔ [5/25] Built IntegerComplexity.PoC.Selfridge (488ms)
+✔ [6/25] Built IntegerComplexity.Atlas.Spec (306ms)
+✔ [7/25] Built IntegerComplexity.Atlas.Stable (632ms)
+✔ [8/25] Built IntegerComplexity.Atlas.Digits (955ms)
+✔ [9/25] Built IntegerComplexity.Atlas.Defect (1.0s)
+✔ [10/25] Built IntegerComplexity.Atlas.Separation (768ms)
 ✔ [11/25] Built IntegerComplexity.Atlas.Affine (1.2s)
-✔ [12/25] Built IntegerComplexity.Atlas.Factors (1.2s)
-✔ [13/25] Built IntegerComplexity.Atlas.Roots (1.2s)
-✔ [14/25] Built IntegerComplexity.Atlas.Single (1.2s)
-✔ [15/25] Built IntegerComplexity.Atlas.Insert (1.2s)
-✔ [16/25] Built IntegerComplexity.Atlas.Plan (921ms)
-✔ [17/25] Built IntegerComplexity.Atlas.Blocks (790ms)
-✔ [18/25] Built IntegerComplexity.Atlas.Construction (2.4s)
-✔ [19/25] Built IntegerComplexity.Atlas.Primes (539ms)
-✔ [20/25] Built IntegerComplexity.Atlas.Results (377ms)
-✔ [21/25] Built F5Audit.Meaning (473ms)
-✔ [22/25] Built F5Audit.Content (426ms)
-✔ [23/25] Built F5Audit.Sharp (337ms)
-✔ [24/25] Built F5Audit (224ms)
+✔ [12/25] Built IntegerComplexity.Atlas.Roots (1.1s)
+✔ [13/25] Built IntegerComplexity.Atlas.Factors (1.2s)
+✔ [14/25] Built IntegerComplexity.Atlas.Single (1.1s)
+✔ [15/25] Built IntegerComplexity.Atlas.Insert (1.1s)
+✔ [16/25] Built IntegerComplexity.Atlas.Plan (880ms)
+✔ [17/25] Built IntegerComplexity.Atlas.Blocks (759ms)
+✔ [18/25] Built IntegerComplexity.Atlas.Construction (2.3s)
+✔ [19/25] Built IntegerComplexity.Atlas.Primes (547ms)
+✔ [20/25] Built IntegerComplexity.Atlas.Results (392ms)
+✔ [21/25] Built F5Audit.Meaning (459ms)
+✔ [22/25] Built F5Audit.Content (409ms)
+✔ [23/25] Built F5Audit.Sharp (340ms)
+✔ [24/25] Built F5Audit (212ms)
 Build completed successfully (25 jobs).
 build: no warnings
 
@@ -69,9 +69,9 @@ replaying F5Audit.Meaning
 replaying F5Audit.Content
 replaying F5Audit with --fresh
 
-real	1m23.940s
-user	1m22.610s
-sys	0m0.602s
+real	1m20.128s
+user	1m18.877s
+sys	0m0.471s
 
 === 6. export, independent scan, statement fingerprint
   450705 22630422 $WORK/f5.ndjson
@@ -219,34 +219,34 @@ size-two     101      1          1        1            1        expected
 axiom-cheat  1        2          2        0            1        expected
 sorry        1        2          2        0            1        expected
 --- first diagnostic line of each rejection
-swap-proof   nanoda       thread 'main' (5219) panicked at src/tc.rs:955:71:
-swap-proof   con-leche    con-leche: invalid: type mismatch in theorem F5Audit.audit_E [at theorem F5Audit.audit_E, fold position 3309] (--verified) t=7.3s
-swap-proof   con-ron      con-ron: rejected: type mismatch in theorem [at theorem F5Audit.audit_E, fold position 3309] (--verified) t=3.747s
+swap-proof   nanoda       thread 'main' (6814) panicked at src/tc.rs:955:71:
+swap-proof   con-leche    con-leche: invalid: type mismatch in theorem F5Audit.audit_E [at theorem F5Audit.audit_E, fold position 3309] (--verified) t=6.2s
+swap-proof   con-ron      con-ron: rejected: type mismatch in theorem [at theorem F5Audit.audit_E, fold position 3309] (--verified) t=3.112s
 swap-proof   leanchecker  Lean default kernel rejects the solution: while replaying declaration 'F5Audit.audit_E':
 swap-proof   f5_scan      (accepted)
-retype       nanoda       thread 'main' (5236) panicked at src/tc.rs:955:71:
-retype       con-leche    con-leche: invalid: type mismatch in theorem F5Audit.audit_E [at theorem F5Audit.audit_E, fold position 3309] (--verified) t=6.4s
-retype       con-ron      con-ron: rejected: type mismatch in theorem [at theorem F5Audit.audit_E, fold position 3309] (--verified) t=3.101s
+retype       nanoda       thread 'main' (6831) panicked at src/tc.rs:955:71:
+retype       con-leche    con-leche: invalid: type mismatch in theorem F5Audit.audit_E [at theorem F5Audit.audit_E, fold position 3309] (--verified) t=6.7s
+retype       con-ron      con-ron: rejected: type mismatch in theorem [at theorem F5Audit.audit_E, fold position 3309] (--verified) t=3.444s
 retype       leanchecker  Lean default kernel rejects the solution: while replaying declaration 'F5Audit.audit_E':
 retype       f5_scan      FAIL type of F5Audit.audit_E is F5Audit.TargetCx, expected constant F5Audit.TargetE
-drop-lemma   nanoda       thread 'main' (5253) panicked at src/tc.rs:230:13:
-drop-lemma   con-leche    con-leche: invalid: unknown constant in value of F5Audit.isCx_C [at theorem F5Audit.isCx_C, fold position 1475] (--verified) t=0.9s
-drop-lemma   con-ron      con-ron: rejected: unknown constant [at theorem F5Audit.isCx_C, fold position 1475] (--verified) t=0.553s
+drop-lemma   nanoda       thread 'main' (6848) panicked at src/tc.rs:230:13:
+drop-lemma   con-leche    con-leche: invalid: unknown constant in value of F5Audit.isCx_C [at theorem F5Audit.isCx_C, fold position 1475] (--verified) t=1.0s
+drop-lemma   con-ron      con-ron: rejected: unknown constant [at theorem F5Audit.isCx_C, fold position 1475] (--verified) t=0.606s
 drop-lemma   leanchecker  Lean default kernel rejects the solution: while replaying declaration 'F5Audit.isCx_C':
 drop-lemma   f5_scan      FAIL: F5Audit.isCx_iff is referenced but not declared in the export
-size-two     nanoda       thread 'main' (5270) panicked at src/tc.rs:955:71:
-size-two     con-leche    con-leche: invalid: application type mismatch [at theorem F5Audit.toExpr_ones, fold position 1420] (--verified) t=0.9s
-size-two     con-ron      con-ron: rejected: application type mismatch [at theorem F5Audit.toExpr_ones, fold position 1420] (--verified) t=0.528s
+size-two     nanoda       thread 'main' (6865) panicked at src/tc.rs:955:71:
+size-two     con-leche    con-leche: invalid: application type mismatch [at theorem F5Audit.toExpr_ones, fold position 1420] (--verified) t=1.1s
+size-two     con-ron      con-ron: rejected: application type mismatch [at theorem F5Audit.toExpr_ones, fold position 1420] (--verified) t=0.785s
 size-two     leanchecker  Lean default kernel rejects the solution: while replaying declaration 'F5Audit.ofExpr_size':
 size-two     f5_scan      FAIL fingerprint of F5Audit.TargetE is 3db85e8011cc605d62ee4430c3e1d7eb54b964cf6568903d43c76f7bce399a40, pinned 992599118424ec853707edb684f39230eae0956267899bee
 axiom-cheat  nanoda       Error: export file declares unpermitted axiom "F5Audit.cheat"
-axiom-cheat  con-leche    con-leche: not implemented yet: non-standard axiom (F5Audit.cheat) [at axiom F5Audit.cheat, fold position 3309] (--verified) t=0.7s
-axiom-cheat  con-ron      con-ron: declined: non-standard axiom [at axiom F5Audit.cheat, fold position 3309] (--verified) t=0.449s
+axiom-cheat  con-leche    con-leche: not implemented yet: non-standard axiom (F5Audit.cheat) [at axiom F5Audit.cheat, fold position 3309] (--verified) t=0.9s
+axiom-cheat  con-ron      con-ron: declined: non-standard axiom [at axiom F5Audit.cheat, fold position 3309] (--verified) t=0.601s
 axiom-cheat  leanchecker  (accepted)
 axiom-cheat  f5_scan      FAIL axioms outside ['Classical.choice', 'Quot.sound', 'propext']: ['F5Audit.cheat']
 sorry        nanoda       Error: export file declares unpermitted axiom "sorryAx"
-sorry        con-leche    con-leche: not implemented yet: use of the sorryAx axiom in value of F5Audit.audit_E [at theorem F5Audit.audit_E, fold position 3310] (--verified) t=6.2s
-sorry        con-ron      con-ron: declined: use of the sorryAx axiom [at theorem F5Audit.audit_E, fold position 3310] (--verified) t=2.988s
+sorry        con-leche    con-leche: not implemented yet: use of the sorryAx axiom in value of F5Audit.audit_E [at theorem F5Audit.audit_E, fold position 3310] (--verified) t=7.4s
+sorry        con-ron      con-ron: declined: use of the sorryAx axiom [at theorem F5Audit.audit_E, fold position 3310] (--verified) t=3.888s
 sorry        leanchecker  (accepted)
 sorry        f5_scan      FAIL axioms outside ['Classical.choice', 'Quot.sound', 'propext']: ['sorryAx']
 
@@ -260,19 +260,20 @@ TargetSizeMul  f5_scan exit 1 (expected 1)  FAIL fingerprint of F5Audit.TargetE 
 TargetNoMin    f5_scan exit 1 (expected 1)  FAIL fingerprint of F5Audit.TargetE is 4c2c63f0cbad7771f8a7588becfe7678077259a3880fd86afe5cc6266b6998c1, pinne
 TargetOneK     f5_scan exit 1 (expected 1)  FAIL fingerprint of F5Audit.TargetE is 3adfae4bdda15ba46d9067171dbc4c34406d9673686f6b95da1e36bbda41040e, pinne
 TargetMod3     f5_scan exit 1 (expected 1)  FAIL fingerprint of F5Audit.TargetE is 59f7a1445fee84c7773a1fcb7be60749fedc9670c9fc59820639d825144936b8, pinne
-Checked 6 declarations with no typechecker errors, 1 pretty printer errors: [
-    "Unable to print axioms",
-]
-con-leche: accepted 4 declarations (--verified)
-Vacuous: accepted by nanoda and con-leche (expected; statements are not their business)
+source        nanoda  con-leche  con-ron  leanchecker
+SorryProof    1       2          2        0
+AxiomCheat    1       2          2        0
+NativeDecide  1       2          2        0
+Vacuous       0       0          0        0
+negative sources: every verdict as expected (Vacuous is caught by the pin alone)
 
 === 10. the authors' protocol on the extracted copy (FRESH=1)
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
-✔ [19/24] Built IntegerComplexity.Certificates.M61 (339ms)
-✔ [20/24] Built IntegerComplexity.PoC.Checker (731ms)
-✔ [21/24] Built IntegerComplexity.PoC.CheckerTrie (412ms)
-✔ [22/24] Built IntegerComplexity.PoC.Examples.M10 (341ms)
-✔ [23/24] Built IntegerComplexity (214ms)
+✔ [19/24] Built IntegerComplexity.Certificates.M61 (479ms)
+✔ [20/24] Built IntegerComplexity.PoC.Checker (926ms)
+✔ [21/24] Built IntegerComplexity.PoC.CheckerTrie (494ms)
+✔ [22/24] Built IntegerComplexity.PoC.Examples.M10 (436ms)
+✔ [23/24] Built IntegerComplexity (267ms)
 Build completed successfully (24 jobs).
 'IntegerComplexity.Certificates.M61.upperBound_c_m61_ub127_icl_peel' does not depend on any axioms
 'IntegerComplexity.Certificates.M61.upperBound_c_m61_ub127_board_pr4' does not depend on any axioms
@@ -438,9 +439,9 @@ con-leche: accepted 3606 declarations (--verified)
 replaying IntegerComplexity.Atlas.Results with --fresh
 Atlas checks passed.
 
-=== done in 439s
+=== done in 472s
 F5 checks passed.
 
-real	7m18.246s
-user	7m56.693s
-sys	0m23.114s
+real	7m51.725s
+user	8m29.268s
+sys	0m26.805s

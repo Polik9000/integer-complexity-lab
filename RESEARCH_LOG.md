@@ -336,7 +336,7 @@ formalization (PR #29, head `3d8bf16`) and the manuscript (PR #27, `6dfb0af`) we
   be the true minimum (`isCx_iff`). Axioms: `propext`, `Classical.choice`, `Quot.sound` only.
 - **Reproduced, not adopted:** clean build from `git archive 3d8bf16` (25 jobs, no warnings), `leanchecker --fresh`, the authors'
   `check-atlas.sh` (42/42, export SHA-256 `8750cbb8…` identical to theirs), nanoda and con-leche (and con-ron) on an own export
-  (SHA-256 `9ec24585…`, identical in two fresh runs). Full protocol: `scripts/run-f5.sh`, 7 min 18 s on 4 vCPU.
+  (SHA-256 `9ec24585…`, identical in three fresh runs). Full protocol: `scripts/run-f5.sh`, 7–8 min on 4 vCPU.
 - **Regression tests:** 7 export mutations × 5 checks, 4 negative Lean sources, 5 variants of the target; every verdict as
   expected. All external checkers accept a statement substitution (`Vacuous`); only the pinned structural fingerprint of the
   statement rejects it. `leanchecker --from-export` accepts `sorry`/extra axioms (no axiom policy).

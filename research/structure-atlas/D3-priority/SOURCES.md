@@ -21,7 +21,7 @@ Stav 21. 12. 2026. Hranaté značky v ostatních dokumentech označují níže u
 
 **[R]** Harry Altman, [*Integer Complexity: Representing Numbers of Bounded Defect*](https://doi.org/10.1016/j.tcs.2016.09.005), Theoretical Computer Science **652** (2016), 64–85. Plný text [arXiv:1603.06122](https://arxiv.org/pdf/1603.06122), věta 1.5 (s. 2–3), Def. 2.7, Prop. 2.8–2.9 (s. 8), Prop. 3.14 (s. 17–18), věta 4.9 (s. 28–29). Přesné pokrytí, stromy a omezení stupně. Reprezentace hodnoty některým optimálním výrazem nemusí vyjmenovat všechny možné poslední operace. K tomu je v [REPORT.md](REPORT.md) další argument.
 
-**[A18]** Harry Altman, [*Integer Complexity: Algorithms and Computational Results*](https://math.colgate.edu/~integers/s45/s45.pdf), Integers **18** (2018), A45, 42 stran, vydáno 18. 5. 2018, [Zbl 1448.11019](https://zbmath.org/1448.11019). [arXiv:1606.03635](https://arxiv.org/abs/1606.03635), v1 z 11. 6. 2016, kontrolovaný [plný text v2](https://arxiv.org/pdf/1606.03635) z 21. 12. 2017, 34 stran. Zkontrolovány obě níže srovnávané verze.
+**[A18]** Harry Altman, [*Integer Complexity: Algorithms and Computational Results*](https://math.colgate.edu/~integers/s45/s45.pdf), Integers **18** (2018), A45, 42 stran, vydáno 18. 5. 2018, [Zbl 1448.11019](https://zbmath.org/1448.11019). [arXiv:1606.03635](https://arxiv.org/abs/1606.03635), [otázka 2.5 už ve v1, s. 8](https://arxiv.org/pdf/1606.03635v1#page=8) z 11. 6. 2016, kontrolovaný [plný text v2](https://arxiv.org/pdf/1606.03635) z 21. 12. 2017, 34 stran. Zkontrolovány obě níže srovnávané verze.
 
 | Obsah | arXiv v2 | Integers |
 |---|---|---|
@@ -44,7 +44,7 @@ Autorova tabulka pozoruje např. $4$ u 4 721 323, $(1,2)$ u 1 081 079 a $(1,0,0,
 * Def. 3.1, Prop. 3.9 (s. 18 a 20), Prop. 4.3 (s. 22), věta 5.3 (s. 28–29). Podstatnost je rovnost základní ceny se stabilní cenou vedoucího koeficientu plus stupeň. Výjimečná množina má menší typ uspořádání. Popis úseků stabilních defektů až na konečný symetrický rozdíl neurčuje jednotlivé kroky před stabilizací.
 * **Corollary 5.4(1)–(3) a 5.5(1)–(2), s. 32, 36.** Uvolnění hypotéz pomocí stabilních cen. Zejména 5.5(1) má běžnou cenu $b$ a podmínku $b\ne1$, kdežto 5.4(3) řídí ocas od $K(b)$. Jejich kombinace již opakuje vzory s celkovou úsporou jedna, jakmile máme jediný vstup větší než jedna. Důkaz je v reportu.
 
-**[Q]** Harry Altman a Juan Arias de Reyna, *The Complexity of* $q3^k+r$. **Ohlášená práce, bez nalezeného samostatného textu nebo spolehlivě přiřazeného DOI.** Doložitelné jsou níže uvedené záznamy. Neznám čísla vět, dataci ani rozsah jejího rukopisu.
+**[Q]** Harry Altman a Juan Arias de Reyna, *The Complexity of* $q3^k+r$. **Ohlášená práce, bez nalezeného samostatného textu nebo spolehlivě přiřazeného DOI.** Doložitelné jsou níže uvedené záznamy. Neznám čísla vět, datum dokončení ani rozsah jejího rukopisu.
 
 | Doklad | Přesné místo | Co osvědčuje |
 |---|---|---|
@@ -52,6 +52,23 @@ Autorova tabulka pozoruje např. $4$ u 4 721 323, $(1,2)$ u 1 081 079 a $(1,0,0,
 | [AR24] | [§4.2, s. 13–14](https://math.colgate.edu/~integers/y21/y21.pdf#page=13) | Věta o dřívějším důkazu má chybějící odkaz. Položka [8] tohoto článku je soukromá komunikace o jiné části argumentu. |
 | [SS] v6 | [§1.3.2, s. 6 a pokračování s. 7](https://arxiv.org/pdf/2111.00671#page=6), [bibliografie [8], s. 38](https://arxiv.org/pdf/2111.00671#page=38) | Autoři avizují obecnější případ stupně jedna. Sousední [9] je jiný projekt o podstatných polynomech. |
 | [SS] časopis | [World Scientific, References, položka **[7]**](https://www.worldscientific.com/doi/10.1142/S1793042126500697) | I publikovaná verze ji vede jako *in preparation*. Zde je [8] už *Substantial polynomials are usually most-efficient*. |
+
+### Datovaná stopa [Q] ve všech šesti verzích [SS]
+
+Porovnal jsem přímo následující PDF, zejména odkazy na další práci o stupni jedna a příslušné bibliografické položky. Ve všech případech se objevuje stejný název [Q] se stejnou autorskou dvojicí a stavem přípravy. V roce 2023 se změnilo pořadí položek. Číslo bez uvedení verze je proto zavádějící.
+
+| Verze a datum uložení | Místo v textu o stupni jedna | Položka v bibliografii |
+|---|---|---|
+| [v1, 1. 11. 2021](https://arxiv.org/abs/2111.00671v1) | [s. 6](https://arxiv.org/pdf/2111.00671v1#page=6) | [č. 9, s. 37](https://arxiv.org/pdf/2111.00671v1#page=37) |
+| [v2, 22. 11. 2021](https://arxiv.org/abs/2111.00671v2) | [s. 6](https://arxiv.org/pdf/2111.00671v2#page=6) | [č. 9, s. 37](https://arxiv.org/pdf/2111.00671v2#page=37) |
+| [v3, 1. 9. 2022](https://arxiv.org/abs/2111.00671v3) | [s. 8](https://arxiv.org/pdf/2111.00671v3#page=8) | [č. 9, s. 38](https://arxiv.org/pdf/2111.00671v3#page=38) |
+| [v4, 12. 6. 2023](https://arxiv.org/abs/2111.00671v4) | [s. 3–4](https://arxiv.org/pdf/2111.00671v4#page=3) | [č. 9, s. 38](https://arxiv.org/pdf/2111.00671v4#page=38) |
+| [v5, 27. 10. 2023](https://arxiv.org/abs/2111.00671v5) | [s. 6–7](https://arxiv.org/pdf/2111.00671v5#page=6) | [č. 8, s. 38](https://arxiv.org/pdf/2111.00671v5#page=38) |
+| [v6, 17. 10. 2025](https://arxiv.org/abs/2111.00671v6) | [s. 6–7](https://arxiv.org/pdf/2111.00671v6#page=6) | [č. 8, s. 38](https://arxiv.org/pdf/2111.00671v6#page=38) |
+
+Už [v1, důsledek 5.1(3), s. 33](https://arxiv.org/pdf/2111.00671v1#page=33) a [5.2(1), s. 36](https://arxiv.org/pdf/2111.00671v1#page=36) obsahují přesné hypotézy použité v reportu §4.1, později očíslované 5.4(3) a 5.5(1). Dostupnost těchto dvou nástrojů lze tedy doložit již v roce 2021. Autorům nepřipisuji samostatné vyslovení jejich kombinace z tohoto reportu. Rok 2021 je také doloženým datem veřejné zmínky o [Q], nikoli doloženým datem dokončení důkazu.
+
+### Článek o kompaktech
 
 **[AR23]** Juan Arias de Reyna, [*Complexity of natural numbers and arithmetic compact sets*](https://arxiv.org/abs/2302.06224), arXiv:2302.06224v1, 13. 2. 2023, [§5.2](https://arxiv.org/pdf/2302.06224#page=11). **[AR24]** Týž, [*Arithmetical Self-Similar Compact Sets*](https://math.colgate.edu/~integers/y21/y21.pdf), Integers **24** (2024), A21, věta 2 s. 8, §4 s. 11 a §4.2 s. 13–14 včetně Remark 2. Plné relevantní oddíly obou verzí. Toto je doložená změna názvu článku o kompaktech. [AR23] uvádí [Q] jako oddělenou práci dvou autorů. Pro $\mathcal K$ je dokázána identifikace s běžnou stabilní cenou. Konstrukci $\mathcal H$ pro pravidlo $+1$ připisuje autor Altmanovi. Pozor na rozdíl mezi běžnou cenou $3k+19$, její stabilitou, srovnáním obou gramatik a konečnou kontrolou jediného $k=21$.
 

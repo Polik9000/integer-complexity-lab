@@ -664,3 +664,322 @@ $F$, so Corollary~\ref{cor:all} supplies a single threshold in $k$.
 After $v=K(a)$ the ordinary cost $C(3^v a)$ rises by three at each
 step. The right side of \eqref{eq:insert} is therefore constant from
 $j=h+K(a)$ at the latest.
+
+\section{Planning the drops in reverse}\label{sec:plan}
+
+Encode a finite pattern by pairs $(q,f)$ of positive integers.
+A pair means a drop of size $f$ at distance $q$ from the preceding
+drop, measuring the first distance from index zero. There are $q-1$
+intervening zeros and only zeros after the last pair.
+
+\begin{lemma}[Change of records]\label{lem:records}
+Assume the hypotheses of Lemma~\ref{lem:insert}. If every pair
+$(q,f)$ of $a$ satisfies $f>3q$ and
+\begin{equation}\label{eq:g}
+ g=S-1-C(t)-\Delta(a)>0,
+\end{equation}
+then, for all large $k$, the pattern of $N$ begins with $(h,g)$
+and continues with the pairs of $a$ in order, each $(q,f)$ changed
+to $(q,f-3q)$.
+\end{lemma}
+\begin{proof}
+Before $h$ the first entry in \eqref{eq:insert} is constant.
+At $h$ the second entry is $1+C(t)+C(a)$, smaller by $g$.
+It stays below the first entry thereafter. Between successive
+drop indices for $a$, the ordinary costs $C(3^v a)$ increase by
+three per intervening step. From one endpoint to the next their net
+change is $3q-f<0$. Starting at index zero, each endpoint therefore
+sets a strict new minimum, by precisely $f-3q$. No intervening
+index and no index after the last endpoint sets one. These are
+exactly the changes in the running minimum in \eqref{eq:insert}.
+\end{proof}
+
+\begin{example}\label{ex:plan}
+The target $(0,1,0,0,4,0,\ldots)$ has chronological pairs
+$(2,1),(3,4)$. Construct $(3,13)$ first. Relative to $C(a)$,
+the ordinary costs through step three are $0,3,6,-4$.
+Their successive minima are $0,0,0,-4$.
+After inserting $(2,1)$, the drop at distance three therefore has
+size $13-9=4$. Had we started with $(3,4)$, the net ordinary
+change would have been $+5$ and the later drop would have disappeared.
+\end{example}
+
+For a target with $R$ positive drops, number the pairs backwards,
+so that their chronological order is
+\[
+ (h_R,G_R),\ (h_{R-1},G_{R-1}),\ \ldots,\ (h_1,G_1).
+\]
+Start with a stable $a_0$. At stage $i=1,\ldots,R$, request a new
+first drop of size $g_i$ after $h_i$ steps and plan total saving $D_i$,
+where $D_0=0$ and
+\begin{equation}\label{eq:plan}
+ g_i=G_i+3(R-i)h_i,\qquad
+ D_i=\sum_{\lambda=1}^i \bigl(G_\lambda+3(R-i)h_\lambda\bigr).
+\end{equation}
+Here $D_i$ is an integer specified by the target, independent of
+any as yet unconstructed coefficient.
+
+Suppose stage $i$ can apply the insertion lemma to $a_{i-1}$ with
+$h=h_i$, $S=S_i$ and $t=t_i$, where
+\begin{equation}\label{eq:target}
+ S_i-1-C(t_i)-D_{i-1}=g_i.
+\end{equation}
+Then by induction the new $a_i$ has precisely the list
+\begin{equation}\label{eq:list}
+ \bigl(h_\lambda,\,G_\lambda+3(R-i)h_\lambda\bigr)
+ \qquad(\lambda=i,i-1,\ldots,1),
+\end{equation}
+and $\Delta(a_i)=D_i$. Indeed, before stage $i$ each inherited
+size is $G_\lambda+3(R-i+1)h_\lambda>3h_\lambda$. It loses
+$3h_\lambda$ by Lemma~\ref{lem:records}, which also supplies the new
+first pair since $\Delta(a_{i-1})=D_{i-1}$. Summing gives $D_i$.
+The induction starts with the empty list. It remains to realize
+\eqref{eq:target} and all the hypotheses of insertion at once.
+
+\section{Choosing the ternary digits}\label{sec:digits}
+
+Suppose $R>0$. For $q\ge1$ put $U_q=(3^q-1)/2$, a string of $q$
+ternary ones. Our coefficients will have a prescribed low block
+$U_q+1$, ending in a two. At each step we will consume part of
+this block and preserve the rest. A unit in a more significant
+position will set the cost of the remainder without changing its
+digit sum.
+
+\subsection{Fixing the weights and remainders}
+Let $H=\sum_{i=1}^R h_i$ and define
+$Q_R=1$, $Q_{i-1}=h_i+Q_i+3$ for $i=R,\ldots,1$.
+For a positive integer $m$ put
+$M=(2^R+2)m$ and $W_0=m+Q_0+2$. Here $M$ is a digit position.
+For $i=1,\ldots,R$, set
+\begin{equation}\label{eq:counts}
+  S_i=W_{i-1}+1-h_i,\qquad W_i=W_{i-1}+S_i,\qquad p_i=h_i+Q_i .
+\end{equation}
+Choose $\ep_i\in\{0,1,2\}$ to make $z_i$ integral in
+\begin{equation}\label{eq:z}
+  z_i=\frac{W_{i-1}-D_{i-1}-g_i-2h_i-2\ep_i}{3},
+  \qquad \rho_i=U_{h_i}+(3^{\ep_i}-1)3^{p_i}.
+\end{equation}
+There is exactly one choice because $2$ is invertible modulo three.
+The two parts of $\rho_i$ occupy disjoint positions, so
+$s(\rho_i)=h_i+2\ep_i$.
+
+With the list fixed, $W_i=2^i m+O(1)$ by \eqref{eq:counts} and
+$z_i=2^{i-1}m/3+O(1)$ by \eqref{eq:z}. The errors stay bounded
+as the residue choices vary. Thus for all large $m$ the counts
+are positive and
+\begin{equation}\label{eq:space}
+ Q_0+H<z_1<\cdots<z_R<M-H .
+\end{equation}
+Put $t_i=3^{z_i}+\rho_i$. For each $i$ there are only three possible
+values of $\rho_i$, independent of $m$. Lemma~\ref{lem:transfer}
+gives one stability threshold for each of these finitely many
+possibilities. Since every $z_i$ tends to infinity, we can fix
+one $m$ satisfying \eqref{eq:space} for which all $t_i$ are stable
+and $C(t_i)=3z_i+h_i+2\ep_i$. Equations \eqref{eq:counts}
+and \eqref{eq:z} then give
+\[
+ S_i-1-C(t_i)-D_{i-1}
+  =W_{i-1}-2h_i-2\ep_i-3z_i-D_{i-1}=g_i.
+\]
+We have achieved \eqref{eq:target} with formal weights. The next
+step shows that the digits actually have those weights.
+
+\subsection{Realizing the weights}
+Take integers $\ell$ and $k_i$ subject for now only to the
+separation conditions below. Define
+\begin{equation}\label{eq:build}
+ \begin{aligned}
+ c&=U_{Q_0}+1+3^M U_m,\qquad
+ &a_0&=3^\ell+c, & \ell&>M+m,\\
+ b_i&=(a_{i-1}+t_i)/3^{h_i},
+ &a_i&=a_{i-1}3^{k_i}+b_i,
+ & k_i&>M+H,\quad 3^{k_i}>b_i .
+ \end{aligned}
+\end{equation}
+We will strengthen the lower bounds on these exponents only after
+checking the digit arithmetic.
+
+\begin{lemma}[Digit induction]\label{lem:digits}
+All $b_i$ are positive integers with $3\nmid b_i$ and $s(b_i)=S_i$.
+For $0\le i\le R$ we have $s(a_i)=W_i$ and
+$a_i\bmod 3^{Q_i}=U_{Q_i}+1$.
+\end{lemma}
+\begin{proof}
+Index ternary positions from zero. The low block of $a_0$, the $m$
+ones starting at $M$ and the top unit at $\ell$ are disjoint.
+Their weights sum to $(Q_0+1)+m+1=W_0$.
+
+At step $i$ let $a=a_{i-1}$, $h=h_i$ and $p=p_i$.
+The lowest $h$ digits represent $U_h+1$. Adding $U_h$ gives
+$2U_h+1=3^h$ there. Exactly $h$ carries occur, starting at the
+units digit and turning the one at position $h$ into a two.
+Since $p=h+Q_i>h$ and $p+2=Q_{i-1}-1$, the three positions
+$p,p+1,p+2$ still contain ones. The following table reads them
+in order of \emph{increasing} position.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$\ep_i$ & $3^{\ep_i}-1$ & digits after the adjustment & additional carries\\
+\midrule
+$0$ & $0$ & $(1,1,1)$ & $0$\\
+$1$ & $2$ & $(0,2,1)$ & $1$\\
+$2$ & $8=(22)_3$ & $(0,1,2)$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus no carry reaches position $Q_{i-1}$. This includes $h=1$
+and $Q_i=1$.
+
+It remains to justify the zero at position $z_i$ before its unit
+is added. In the unshifted part of each $a_i$, division by $3^{h_i}$
+moves digits towards smaller indices. The total possible right shift
+is at most $H$. Thus digits originally at or above $M$, including
+those in any copy shifted left by $k_j>M+H$, stay at or above $M-H$.
+Low adjustments remain below $Q_0$. An earlier middle unit that has
+never entered a shifted copy started at $z_j<z_i$ and has only moved
+towards smaller indices, remaining above $Q_0$ by \eqref{eq:space}.
+These three observations apply initially and are preserved at
+each step, since the low carries just checked stop inside the low
+block. The new unit at $z_i$ therefore causes no carry.
+
+The bottom $h$ digits have vanished. After division, position zero
+contains two and the next $Q_i-1$ digits are ones. The adjustment
+starts no lower than position $Q_i$ in the quotient. In particular
+$3\nmid b_i$. Each carry costs two units of digit sum, and division
+preserves the sum, so
+\begin{equation}\label{eq:carries}
+ s(b_i)=W_{i-1}+1+h+2\ep_i-2(h+\ep_i)=S_i .
+\end{equation}
+Since $3^{k_i}>b_i$ and $k_i>Q_i$, the two parts of $a_i$ are
+disjoint and the low block is preserved. Their weights add to $W_i$.
+\end{proof}
+
+\subsection{Choosing the large exponents}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Necessity was proved in Section~\ref{sec:intro}. For the empty list
+take $n=3^k+1$, $k\ge1$. The strict lower bound
+$3\log_3(3^j n)>3(j+k)$ and the expression $3^j(3^k+1)$ give
+$C(3^j n)=3(j+k)+1$ for every $j\ge0$.
+
+Suppose $R>0$ and fix the list, then $m$ and the remainders as above.
+All size requirements in the second line of \eqref{eq:size} are
+now explicit lower bounds on each incoming coefficient, with
+$(t,W,S)=(t_i,W_{i-1},S_i)$. Since $3\nmid c$, choose
+$\ell>M+m$ so large that $a_0$ is stable, meets the first size
+requirements and satisfies $\gamma(a_0)>\sum_{\lambda=1}^R S_\lambda$,
+using Lemma~\ref{lem:transfer}.
+
+At the start of stage $i$, suppose $a=a_{i-1}$ already meets its
+size requirements, has the planned pattern and satisfies
+\begin{equation}\label{eq:margin}
+ \gamma(a)>\sum_{\lambda=i}^R S_\lambda.
+\end{equation}
+By Lemma~\ref{lem:digits}, $3\nmid a$, $3\nmid b_i$ and the weights
+are as prescribed. Also $a>t_i$, hence $0<b_i<a$. All assumptions
+of Lemma~\ref{lem:insert} hold. With $a,b_i$ now fixed, choose $k_i$
+sufficiently large for that lemma and \eqref{eq:build}.
+By \eqref{eq:margin} and Lemma~\ref{lem:transfer} we can also require
+\[
+ \gamma(a_i)>\sum_{\lambda>i} S_\lambda .
+\]
+When $i<R$, take $k_i$ large enough for $a_i$ to meet the size
+requirements of the next stage. These are simultaneous eventual
+conditions on just $k_i$. No threshold for insertion at the next
+stage is needed yet.
+
+Equation~\eqref{eq:target} and the induction in Section~\ref{sec:plan}
+give \eqref{eq:list} and $\Delta(a_i)=D_i$. This completes the step.
+At $i=R$ the list is the target itself. All sufficiently large
+$k_R$ work with the same $a_{R-1}$ and $b_R$, and $3\nmid b_R$.
+Taking $a=a_{R-1}$ and $b=b_R$ proves \eqref{eq:main}.
+\end{proof}
+
+\begin{example}[The two drops revisited]\label{ex:digits}
+In Example~\ref{ex:plan} we have $(h_1,G_1)=(3,4)$ and
+$(h_2,G_2)=(2,1)$. Then $(Q_0,Q_1,Q_2)=(12,6,1)$.
+Take $m=3d$ with $d$ sufficiently large. Starting with $W_0=3d+14$,
+the choices in \eqref{eq:counts}--\eqref{eq:z} are
+\begin{center}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$i$ & $g_i$ & $D_i$ & $S_i$ & $W_i$ & $\ep_i$ & $z_i$ & $C(t_i)$\\
+\midrule
+$1$ & $13$ & $13$ & $3d+12$ & $6d+26$ & $2$ & $d-3$ & $3d-2$\\
+$2$ & $1$ & $5$ & $6d+25$ & $12d+51$ & $1$ & $2d+2$ & $6d+10$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $t_1=3^{d-3}+13+8\cdot3^9$ and $t_2=3^{2d+2}+4+2\cdot3^3$.
+The second insertion gives $(6d+25)-1-(6d+10)-13=1$.
+The inherited drop is $13-3\cdot3=4$. For the resulting $n=a_2$
+the normalized costs relative to $C(n)$ are
+$0,0,-1,-1,-1,-5,-5,\ldots$.
+\end{example}
+
+\section{Arithmetic consequences and questions}\label{sec:open}
+
+Prescribing a single saving $G$ at step one gives
+$C(n)-C(3n)=G-3$. A first tripling can thus reduce the ordinary
+cost by arbitrarily much. The family in Theorem~\ref{thm:main}
+also permits a restriction on the factorization of the inputs.
+
+\begin{corollary}\label{cor:factors}
+For each prescribed pattern and each integer $r\ge1$, infinitely
+many realizing integers coprime to three have at least $r$ distinct
+prime divisors.
+\end{corollary}
+\begin{proof}
+Use $n_k=a3^k+b$ from \eqref{eq:main} with $k\ge k_0$.
+On any infinite arithmetic progression of such indices the terms
+collectively have infinitely many prime divisors. Otherwise fix
+one index $k'$ on the progression. For each prime $p$ in the finite
+set, let $e_p=\nu_p(n_{k'})$, the exponent of $p$ there, possibly zero.
+Since $p\ne3$, some positive power of three is one modulo
+$p^{e_p+1}$, by repetition and cancellation of powers of a unit.
+Take a subprogression starting at $k'$ with step divisible by the
+old step and all these periods. Every valuation then stays exactly
+$e_p$, contradicting growth.
+
+Choose a prime dividing one term and keep it as a divisor on a
+subprogression, using the period modulo that prime. On this
+subprogression choose a fresh prime and repeat. After $r$ choices
+every term of an infinite progression has the required divisors.
+\end{proof}
+
+\step{Prime inputs}
+Does every prescribed pattern occur for infinitely many primes?
+A family from the proof may have a fixed common factor. The
+corollary supplies no primality assertion.
+
+\step{Density}
+Does the set of unstable integers have a natural density, and if
+so, what is it? Each fixed family contributes only $O(\log X)$
+inputs up to $X$. This gives no density conclusion for the union.
+
+\step{Size of witnesses}
+How large must the least input coprime to three be for a given
+pattern? In particular, what is the order of growth of
+$\max_{n\le X}\min\{K(n),\Delta(n)\}$?
+The construction allows repeated increases of the exponents and
+does not attempt to minimize them.
+
+\section*{Provenance of this draft}
+\markright{References}
+{\small
+The project lead initiated and directed the research and specified
+the questions and review process. Generative AI was used extensively,
+including for exploration, generation and criticism of mathematical
+arguments, literature searches, proof reconstruction and writing.
+Seven earlier stages used separate ChatGPT conversations with Astra,
+as reported by the project lead. A further ChatGPT conversation
+prepared this manuscript. No outcome of the separate concurrent
+check with Claude was used. The proof is analytic and uses no
+experimental database. Authorship is undecided. This draft seeks
+independent human mathematical review.\par}
+
+\begingroup
+\small
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\endgroup
+\end{document}

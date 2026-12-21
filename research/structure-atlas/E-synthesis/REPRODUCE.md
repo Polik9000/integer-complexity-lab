@@ -85,3 +85,35 @@ Linux x86-64, AMD EPYC 9V45, single-process calculations, CPython 3.12.16, SQLit
 | E | Five tests in about 1.2 s. The first independent million scan with all database tuples took about 37 CPU s. Repeated with the patched panels and the same database, with identical evidence. The separate root test suite passed 222 tests in about 16 s under pytest, with the same plugin warning. |
 
 The full-run digests verify file identity. They do not prove the mathematical theorems. Conversely a missing optional historical object does not prevent the self-contained computation.
+
+## Independent checks embedded in the reviews
+
+I also replayed the five Python examples embedded in D1 and D3 after inspecting them. They use the original C directory and the environment of the full replay. For manual reproduction extract the tagged Python blocks from the following pinned Markdown files and run each separately with `python3 -` (assertions enabled) from `$T/original/$P/C-patterns`. The commands below extract them for inspection without executing them.
+
+```bash
+D1=341dba200f205173b58237f4d283787fe52e4a29
+D3=14f494b13ad7597f17dce659a85aeb3f89c2d93d
+mkdir "$T/snippets"
+for f in CLAIMS PROOF-RECONSTRUCTION ISSUES; do
+  git show "$D1:$P/D1-proof-audit/$f.md" > "$T/snippets/$f.md"
+done
+git show "$D3:$P/D3-priority/SEARCH-LOG.md" > "$T/snippets/SEARCH-LOG.md"
+python3 - "$T/snippets" <<'PY'
+from pathlib import Path
+import re, sys
+p = Path(sys.argv[1])
+for path in p.glob("*.md"):
+    for i, block in enumerate(re.findall(r"^```python\n(.*?)^```", path.read_text(), re.M | re.S)):
+        path.with_suffix(f".{i}.py").write_text(block)
+assert len(list(p.glob("*.py"))) == 5
+PY
+```
+
+| Source | Reproduced results |
+|---|---|
+| D1 CLAIMS, two examples | 27 joint lower witnesses, 60 prefix rows and 30 distinct patterns with counts 29 and 27 by primality group. 370/640 and 62/64 joint matches, six exceptional additions and one forced, 372,301 improvements and 344 new exact hits. Among 407 candidate triples the reported exception is $(79,53,1,2,6,4)$. |
+| D1 PROOF-RECONSTRUCTION | 107 small inputs and 184 tripling equalities, prices for the 230 family and seven quotients at 73. |
+| D1 ISSUES | Original two-panel strata and all five product costs at 3,772. |
+| D3 SEARCH-LOG | Small full recurrence through 32,769, including the prices for 107, 3,641, 683 and the 512/513 tie. |
+
+All are cross-checks of the stated finite premises. The infinite deductions from those premises are written separately in [BOUNDARIES](BOUNDARIES.md) and [PRIORITY](PRIORITY.md).

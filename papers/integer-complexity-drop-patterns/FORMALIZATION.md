@@ -98,7 +98,7 @@ python3 -m pytest -q tests/test_f5_audit_tools.py
 F3PROTOCOL=1 bash research/structure-atlas/F5-lean-audit/scripts/run-f5.sh
 ~~~
 
-Both Git objects are required. The paper branch alone omits them. The script checks tree `e12120a409546b2a75ac19bb1dc109b144244c6f` of F3 and builds a temporary copy. Use the default temporary directory or pass an empty, disposable directory because the script replaces subdirectories. Expect exit zero and both `Atlas checks passed.` and `F5 checks passed.` Read the negative controls in context. The first run of the checker with an intentionally incomplete axiom list is meant to fail.
+Both Git objects are required. The paper branch alone omits them. The script checks tree `e12120a409546b2a75ac19bb1dc109b144244c6f` of F3 and builds a temporary copy. Use the default temporary directory or pass an empty, disposable directory because the script replaces subdirectories. Expect exit zero and both `Atlas checks passed.` and `F5 checks passed.` Read the negative controls in context. The negative control with an intentionally incomplete axiom list is meant to fail.
 
 If a server refuses direct object requests, replace the fetch line with the following lines before continuing. These pull refs are moving names. If a tip has changed, obtain history containing the original object and verify it before proceeding. Never substitute a later tip for a pin.
 
@@ -121,7 +121,7 @@ See also [F3 reproduction](https://github.com/Polik9000/integer-complexity-lab/b
 
 ## Results and trust boundary
 
-G checked the two commits outside the default branch and ran the combined protocol on Linux x86-64 with Python 3.12.16 and the full release above. The F5 tools passed 17 unit tests. Clean builds completed with 25 jobs for the audit and its dependencies and 24 in the F3 protocol. The F3 axiom check reported 42/42. The selected exports used exactly `propext`, `Classical.choice` and `Quot.sound`. The audit checked `audit_E`, six further theorems and a structural fingerprint of `TargetE`. As an additional name check, G loaded `F5Audit` and ran `#check` on 133 distinct declarations referenced in the map.
+G checked direct fetches of both commits and the pull-ref alternative. The combined protocol ran twice, including a clean run of the commands extracted from p. 15 of the PDF. The separate F3 worktree commands also passed. The environment was Linux x86-64 with Python 3.12.16 and the full release above. The F5 tools passed 17 unit tests. Clean builds completed with 25 jobs for the audit and its dependencies and 24 in the F3 protocol. The F3 axiom check reported 42/42. The selected exports used exactly `propext`, `Classical.choice` and `Quot.sound`. The audit checked `audit_E`, six further theorems and a structural fingerprint of `TargetE`. As an additional name check, G loaded `F5Audit` and ran `#check` on 133 distinct declarations referenced in the map.
 
 | Artifact | Records in the export file, including term data | SHA-256 |
 |---|---:|---|

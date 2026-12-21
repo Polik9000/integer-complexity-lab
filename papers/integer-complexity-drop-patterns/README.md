@@ -1,8 +1,8 @@
 # Prescribing Drop Patterns in Integer Complexity Under Multiplication by Three
 
-**Working manuscript for independent mathematical review · 21 December 2026 · 13 pages**
+**Working manuscript for independent mathematical review · 21 December 2026 · 16 pages**
 
-[Read the paper](manuscript/main.pdf) · [Referee dossier](referee/DOSSIER.md) · [Český průvodce](guide-cs/PRUVODCE.md)
+[Read the paper](manuscript/main.pdf) · [Two-page brief](referee/BRIEF.pdf) · [Referee dossier](referee/DOSSIER.md) · [Český průvodce](guide-cs/PRUVODCE.md)
 
 The draft contains a self-contained analytic proof for ordinary integer complexity. Authorship is undecided. The text is intended for scrutiny, with no claim of external human approval or priority. The mathematics does not require the experimental archive or an earlier project report.
 
@@ -20,20 +20,27 @@ The last positive index $K$ and sum $\Delta$ have joint range $\{(0,0)\}\cup\mat
 
 The paper addresses the unboundedness part of Altman's published Question 2 and gives coarse upper bounds. It leaves density, prime realizations and efficient witness sizes unresolved. The extent of overlap with the announced work of Altman and Arias de Reyna on $q3^k+r$ is unknown. A previously announced price at $(q,r)=(73,79)$ is credited in §1.1.
 
+## Machine-checked scope
+
+Theorem 1.1 has been formalized in [F3](https://github.com/Polik9000/integer-complexity-lab/tree/3d8bf168b33fd57cdf6f79aa94b84076b9866d49/lean/IntegerComplexity/Atlas) in Lean 4.35.0 using the core library alone. An [independently written target in F5](https://github.com/Polik9000/integer-complexity-lab/blob/9d346cb7d8ec2bba4f0563eb237d692ef7e00340/research/structure-atlas/F5-lean-audit/audit/F5Audit/Target.lean) uses signed differences and its own definition of minimum cost. The proof of that target uses F3. The two developments are on other commits. Section 9 gives a tested procedure for retrieving and checking them without relying on the default branch. The printed quantitative estimates, individual proof steps and priority discussion require separate review.
+
 ## Files and reading order
 
 | File | Purpose |
 |---|---|
-| [main.pdf](manuscript/main.pdf) | Standalone English paper, with references and provenance on p. 13. |
+| [main.pdf](manuscript/main.pdf) | Standalone English paper, with the formal verification on p. 15, references and provenance on p. 16. |
 | [main.tex](manuscript/main.tex) and [refs.bib](manuscript/refs.bib) | Complete sources. No external figures, private macros or project data. |
+| [BRIEF.pdf](referee/BRIEF.pdf) and [BRIEF.tex](referee/BRIEF.tex) | English introduction for a prospective mathematical reviewer. |
+| [FORMALIZATION.md](FORMALIZATION.md) | Claim-by-claim comparison with Lean, all 15 differences, trust limits and replay commands for the pinned commits. |
+| [REVIEW-RESPONSE.md](REVIEW-RESPONSE.md) | Responses to F1, the reported F4 suggestions and all twelve F5 findings. |
 | [DOSSIER.md](referee/DOSSIER.md) | Dependency map, critical implications and finite cross-checks with reproduction instructions. |
 | [CHECKLIST.md](referee/CHECKLIST.md) | Blank review sheet for an independent reader. |
 | [PROOF-CHANGES.md](PROOF-CHANGES.md) | Section and equation correspondence, changes of scope and proof reconstruction. |
 | [PRIORITY.md](PRIORITY.md) | Source versions, prior work, deductions and unresolved overlap. |
 | [AI-USE.md](AI-USE.md) | Human direction, AI generation, criticism, drafting and accountability. |
 | [PRUVODCE.md](guide-cs/PRUVODCE.md) | Český výklad od ceny výrazu po důkaz celé věty včetně rozboru přenosů. |
-| [QUESTIONS.md](guide-cs/QUESTIONS.md) | Osmnáct úloh s řešeními a otázky k ústní obhajobě. |
-| [INTEGRATION-PLAN.md](INTEGRATION-PLAN.md) | How to compare later reviews without assuming their outcome. |
+| [QUESTIONS.md](guide-cs/QUESTIONS.md) | 26 úloh s řešeními a otázky k ústní obhajobě. |
+| [INTEGRATION-PLAN.md](INTEGRATION-PLAN.md) | Immutable inputs, integration decisions and handling of a future human report. |
 
 ## Building the paper
 
@@ -45,18 +52,24 @@ pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 bibtex main
 pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+cd ../referee
+pdflatex -interaction=nonstopmode -halt-on-error -file-line-error BRIEF.tex
+pdflatex -interaction=nonstopmode -halt-on-error -file-line-error BRIEF.tex
 ~~~
 
 For the recorded build, pdfTeX 1.40.26 and BibTeX 0.99d were used with TeX Live 2025/dev on Debian. The build used SOURCE_DATE_EPOCH=1797811200 and FORCE_SOURCE_DATE=1. The source fixes the printed date and suppresses automatic PDF date and trailer identifiers. Different font or package versions may change binary output or pagination.
 
-**PDF SHA-256**
+## Checks on this revision
 
-~~~text
-f03b161b099764e8b1a2789d19d2505d1544e05371f60d91b8574eb90b0dc586
-~~~
+| File | Pages | Bytes | SHA-256 |
+|---|---:|---:|---|
+| `main.pdf` | 16 | 241437 | `ea6d58ed3fc210e66dd9452cb9fd2fa23f380049c80f38b634b65bf2402fadd0` |
+| `BRIEF.pdf` | 2 | 130410 | `e65886db724dab1f0e2b0cae9aa72000a56aac25a58f4f8730ba1df5fde93d60` |
 
-Two clean builds in that environment agreed byte for byte. The checked PDF is 219,846 bytes, A4, with 30 numbered equations, seven bibliography entries, 12 embedded Type 1 font subsets and 14 outline entries. The final LaTeX and BibTeX logs have no unresolved references, warnings or box errors. All pages were rendered for visual inspection. All 81 internal link annotations resolve inside the document. Fourteen distinct external URI targets were inspected. Live access to every publisher's full text is not implied.
+Each PDF was reproduced byte for byte and all 18 A4 pages were rendered for visual inspection. The final LaTeX and BibTeX logs have no unresolved references, warnings or box errors. The paper has 30 consecutively numbered equations, seven bibliography entries, 12 embedded Type 1 font subsets and 16 outline entries. All 95 internal link annotations resolve inside it. The brief has 10 embedded font subsets. The 18 distinct external URI targets in the paper and seven in the brief were inspected. Live access to every publisher's full text is not implied.
 
-## Baseline and review status
+The [dossier](referee/DOSSIER.md) records the finite checks and includes two executable Python examples. Both passed. In particular, 11,520 stages were checked against the exact positions in Lemma 7.1. The [Lean record](FORMALIZATION.md) gives the separate build, replay and negative-control results, including the export hashes. The ordinary repository CI and the proof replay have different inputs.
 
-The proof baseline is [Atlas E, PR 27](https://github.com/Polik9000/integer-complexity-lab/pull/27) at [6dfb0af8a752e8113a3c94cca9c653ac443e9076](https://github.com/Polik9000/integer-complexity-lab/tree/6dfb0af8a752e8113a3c94cca9c653ac443e9076/research/structure-atlas/E-synthesis). The F2 branch contains only the proposed paper and its supporting documents. The parallel F1 output was not consulted. The technical checks and finite examples are distinct from verification of the general proof. Independent human mathematical review and a renewed priority comparison remain necessary before considering submission.
+## Status of the integration
+
+This is Atlas G in the existing [PR 30](https://github.com/Polik9000/integer-complexity-lab/pull/30). It continues the [F2 manuscript](https://github.com/Polik9000/integer-complexity-lab/tree/81d6c29439bb827f5fb1bb4db325c33e237d4bbb/papers/integer-complexity-drop-patterns) based on [Atlas E](https://github.com/Polik9000/integer-complexity-lab/tree/6dfb0af8a752e8113a3c94cca9c653ac443e9076/research/structure-atlas/E-synthesis). F2 was drafted independently of F1. G incorporates the completed reviews, with F4 known through the project lead's summary. All changes are confined to this directory. The working manuscript is ready to be read by a human mathematician. Authorship, independent human validation and the comparison with the announced affine work remain open.

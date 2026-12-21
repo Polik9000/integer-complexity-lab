@@ -90,7 +90,7 @@ $$
 \forall k\ge k_0\quad \forall j\ge1\qquad d_j(a3^k+b)=d_j .
 $$
 
-První „pro každou“ se vztahuje na posloupnosti nezáporných celých čísel s konečným nosičem. Nosič je množina míst, kde je hodnota nenulová. Navíc musí $3\nmid b$, tedy trojka nedělí $b$. Zvolíš předpis, pak jednou provždy $a,b,k_0$. Index $k$ vybírá člena nekonečné rodiny. Index $j$ počítá násobení tohoto člena. Později přibude $i$, pořadí kroku při stavbě rodiny. Je to třetí, odlišný index.
+První „pro každou“ se vztahuje na posloupnosti nezáporných celých čísel s konečným nosičem. Nosič je množina míst, kde je hodnota nenulová. Navíc musí $3\nmid b$, tedy trojka nedělí $b$. Zvolíš předpis, pak jednou provždy $a,b,k_0$. Index $k$ vybírá člena nekonečné rodiny. Index $j$ počítá násobení tohoto člena. Později přibude $i$, pořadí kroku při stavbě rodiny. Čísla etap tedy neudávají čas poklesů.
 
 Budeme potřebovat ještě (4). Když začneme o $r$ kroků později, vynecháme konečný začátek a normalizujeme o $3r$ méně. Minima na konci se stále dočkáme. Proto $C_*(3^r n)=C_*(n)+3r$. Vynásobením dvou výrazů v jejich stabilních krocích a odečtením ceny všech trojek dostaneme $C_*(xy)\le C_*(x)+C_*(y)$.
 
@@ -134,7 +134,7 @@ M(D)=\lceil2^{D/e}\rceil,\quad T(D)=\lceil2\cdot3^{D/3}\rceil,\quad
 B(D)=\lceil\log_3 T(D)\rceil .
 $$
 
-Horní závorky zaokrouhlují nahoru, dolní dolů. $M(D)$ omezuje váhu cifer, $T(D)$ menšího sčítance a $B(D)$ počet míst potřebných pro $x-1$. Dokážeme
+Horní závorky zaokrouhlují nahoru, dolní dolů. $M(D)$ omezuje váhu cifer, $T(D)$ menšího sčítance a $B(D)$ počet míst postačujících pro $x-1$. Dokážeme
 
 $$
 K(n)\le V(D)=\lfloor D/e\rfloor\bigl(B(D)+\lfloor M(D)/2\rfloor\bigr).
@@ -210,3 +210,320 @@ Minimum prázdné množiny pokládáme za $+\infty$, takže u prvočísla je aut
 **Odkud vezmeme velké $\gamma$?** Pro pevné $c>0$ je $3^\ell+c$ při dost velkém $\ell$ stabilní s cenou $3\ell+s(c)$, protože $F(1,3^j c)=s(c)$ pro všechna $j$. Pokud $3\nmid c$, rozklad s libovolně předem omezeným příplatkem by podle oddělení bloků vyžadoval společný činitel větší než jedna u $3^\ell$ a $c$. Takový činitel není. Proto $\gamma(3^\ell+c)$ překoná každou pevnou mez.
 
 **Jak výhodu udržet?** Jestliže $0<b<a$, $3\nmid b$ a $\gamma(a)>H+s(b)$, pak pro velká $k$ platí $\gamma(a3^k+b)>H$. Případný levný rozklad by měl menšího činitele $d$ dělícího $b$ i $a3^k$. Trojka nedělí $b$, tedy $d\mid a$ a $d\le b<a$. Pro všechna tato konečně mnohá $d$ dá (11) a (12) stabilní cenu podílu aspoň $3k+C_*(a/d)$ a celku nejvýše $3k+C_*(a)+s(b)$. Rozdíl po přidání $C_*(d)$ je nejméně $\gamma(a)-s(b)>H$. Spor. Stačí tak přidělit každé budoucí etapě rezervu $s(b)$. Není třeba předpokládat, že $a,b$ nemají společného dělitele.
+
+## 7. Jeden pokles od začátku do konce (tvrzení 4.3)
+
+Chceme jedinou úsporu $G\ge1$ v kroku $h\ge1$. Vyber
+
+$$
+B_0=1+3+\cdots+3^G,\quad c=3^hB_0-1,\quad
+a=3^\ell+c,\quad b=(a+1)/3^h=3^{\ell-h}+B_0 .
+$$
+
+Číslo $c$ končí trojkovou dvojkou. Zvol $\ell>h+G$ tak velké, že $a$ je stabilní a $\gamma(a)>G+2$. Váha $b$ je $G+2$ díky oddělené horní jedničce a $G+1$ dolním jedničkám. Trojka nedělí ani $a$, ani $b$. Zafixuj je a uvažuj $N=a3^k+b$ pro všechna dost velká $k$.
+
+1. Cesty s pouhými mocninami trojky jako násobiteli mají nejlepší cenu $C(a)+G+2$ po odečtení $3k$ od $L_j(N)$. Vlastní dělitel $a$ je příliš drahý.
+2. Pro $j<h$ je i výchozí posun $3^j b\le(a+1)/3<a$. V průběhu cesty se posun jen zmenšuje. Dělení násobkem $a$ tedy nepřipadá v úvahu.
+3. Pro $j\ge h$ je posun $3^{j-h}(a+1)$. Ten není dělitelný $a$, protože $a>1$ a $3\nmid a$. Ani čisté dělení trojkami to nezmění. Před násobitelem $a3^v$ musí být aspoň jedno odečtení s cenou nejméně jedna. Sám násobitel po odečtení $3v$ stojí $C(a)$ díky stabilitě. Kladný posun po dělení při koeficientu 1 stojí ještě aspoň jednu. Dostáváme dolní mez $C(a)+2$.
+4. Od kroku $h$ této meze dosáhneme. Použij $3^hN=a(3^{k+h}+1)+1$ a pak násob třemi. Důsledek 3.3 platí pro celou dráhu současně. Rozdíl obou cen je přesně $G$.
+
+Pro $h=G=2$ vyjde $B_0=13=(111)_3$, $c=116=(11022)_3$, $s(c)=6$ a $b=3^{\ell-2}+13$. Pro velké $\ell$ je $C(a)=3\ell+6$. Po odečtení $3(k+\ell)$ od normalizovaných cen zbude řada $10,10,8,8,\ldots$ První levnější výraz je $9N=a(3^{k+2}+1)+1$.
+
+Tahle část už dává všechny kladné dvojice $(K,\Delta)=(h,G)$. Je nezávislá na dalším lemmatu. Všimni si zejména jedničky na konci výrazu. Jednička není stabilní, takže do dalšího lemmatu bychom ji na místo $t$ dosadit nesměli.
+
+## 8. Jak přidat pokles před ostatní (lemma 5.1)
+
+Pro více poklesů potřebujeme, aby si koeficient $a$ mohl přinést vlastní průběh. Tedy připouštíme i nestabilní $a$. Místo jedničky vezmeme kladné stabilní číslo $t$. Předpoklady (15) si rozděl podle funkce.
+
+| Co potřebujeme | K čemu to slouží |
+|---|---|
+| $3^h b=a+t$ s kladnými celými $h,a,b$ | V kroku $h$ můžeme přepsat výraz. |
+| $3\nmid a$, $\gamma(a)>S$ | Vyloučíme vlastní faktory a později i nulový zbytek. |
+| $s(a)\le W$, $s(b)=S$ s kladnými celými $W,S$ | Omezíme počet cifer dostupných pro konkurenční výrazy. |
+| $B=\lceil S/3\rceil$, $a>3^B$, $a\ge t3^{B+\lfloor WS/2\rfloor}$ | Zbytek je menší než $a$ a chybný podíl by měl příliš velkou váhu. Zejména $a>t$. |
+
+Pro pevná taková data platí od jediného dostatečně velkého $k$ pro všechna $j\ge0$ přesný vzorec
+
+$$
+L_j(a3^k+b)-3k=
+\min\left\{ C_*(a)+S,\quad
+1+C(t)+\min_{0\le v\le j-h}C(3^v a)\right\}. \tag{16}
+$$
+
+Pro $j<h$ je vnitřní minimum prázdné a druhá možnost se neuplatní. Od $j=h$ sledujeme nejnižší dosud dosaženou **běžnou** cenu mezi $C(a),C(3a),\ldots,C(3^{j-h}a)$. V kroku $j$ můžeme využít i úsporu objevenou dřív a zbytek doplnit trojkami.
+
+### Horní mez
+
+První možnost známe z cest s čistými mocninami trojky. U druhé si označ $N=a3^k+b$. Pro každé $v\ge0$ roznásob
+
+$$
+3^{h+v}N=(3^v a)(3^{k+h}+1)+3^v t .
+$$
+
+Zaplatíme nejvýše $C(3^v a)+3(k+h)+1+C(t)+3v$. Odečti $3(k+h+v)$ a pokračuj podle potřeby násobením třemi. Dostaneš přesně požadovanou horní mez. Teď zbývá nejtěžší otázka. Nemůže jiný postup vyjít ještě levněji?
+
+## 9. Proč ani složitější cesta nevyhraje (rovnice 18–20)
+
+### A. Vrať všechny předchozí operace
+
+Pracujeme v $F(a,3^j b)$. Stačí rozebrat cestu s cenou nejvýše $C_*(a)+S$, protože takovou už máme. Pokud použije jiný násobitel než mocninu trojky, první takový musí být $a3^v$. Před $h$ to nejde, neboť $3^j b\le(a+t)/3<a$.
+
+Při čtení cesty od kořene jsou násobitele děleními posunu. Piš $r$ pro celkový počet odstraněných trojek až po dělení $a3^v$ **včetně**. Předtím jsme postupně odečítali kladná $x_i$. Před odečtením $x_i$ už bylo odstraněno $r_i$ trojek. Proto $0\le r_i\le r-v$. Po dělení $a3^v$ zůstane kladný celý posun $y$.
+
+Vyzkoušej si samotné účetnictví na posunu 75. Odečti 3, vyděl 3, odečti 3 a vyděl 21. Dostaneš $75,72,24,21,1$. Tady $a=7$, $v=1$, $r=2$, $r_1=0$, $r_2=1$, $y=1$. Zpátky to je $75=7\cdot3^2\cdot1+3+3\cdot3$. Příklad ilustruje obracení operací, nepředpokládáme u něj hypotézy lemmatu.
+
+Obecně tak dostaneme
+
+$$
+3^{j-h}(a+t)=a3^r y+\sum_i3^{r_i}x_i .
+$$
+
+Protože $a+t<2a$ a $y\ge1$, nemůže být $r>j-h$, neboť by už první člen vpravo byl příliš velký. Polož $u=j-h-r\ge0$. Vydělením rovnosti číslem $3^r$ dostaneme
+
+$$
+w=(a+t)3^u-ay=\sum_i 3^{r_i-r}x_i.
+$$
+
+Levá podoba ukazuje celočíselnost $w$, pravá nezápornost. Jednotlivé členy vpravo nemusejí být celé. Kdyby $w=0$, dělilo by $a$ součin $3^u t$, a tedy i $t$, což odporuje $0<t<a$. Proto je aspoň jedno $x_i$.
+
+### B. Omez zbytek
+
+Násobitel spotřeboval aspoň $C_*(a)$, zbylá cesta stojí při koeficientu 1 aspoň $s(y)$. Na odečtení tedy máme $\sum_i C(x_i)\le S-s(y)$. Dále
+
+$$
+1\le w\le\sum_i x_i\le3^{(\sum_i C(x_i))/3}
+\le3^{(S-s(y))/3}\le3^B<a .
+$$
+
+Prostřední nerovnost si odvoď pečlivě. Sečti výrazy pro všechna $x_i$ do jediného výrazu. Má počet listů $\sum_i C(x_i)$. Na jeho hodnotu aplikuj mez z části 3. Použití zvláštní meze na každý člen a následné sečtení by samo tento výsledek nedalo.
+
+### C. Vynuť jediný možný podíl
+
+Teď je $w$ skutečný zbytek po dělení $(a+t)3^u$ číslem $a$. Podíl má tvar $y=3^u+z$, $0\le z<3^u$, protože $0<t<a$. Ukažme, že $z=0$.
+
+Předpokládej opak. Z $t3^u=az+w>a$ vyjde $u>B+\lfloor WS/2\rfloor$ podle velikosti $a$. Proto $w<3^u$. Jediná horní jednička v $y$ se nepřekrývá se $z$, takže $s(z)=s(y)-1$. Číslo $az=t3^u-w$ musí mít na posledních $u$ pozicích zápis $3^u-w$. Získáme dvě neslučitelné meze
+
+$$
+s(az)\le s(a)s(z)\le WS,\qquad
+s(az)\ge2u-s(w-1)\ge2u-2B>WS .
+$$
+
+V posledním kroku je $u$ celé. I kdyby $WS=2m+1$, vyšlo by $2u-2B\ge2m+2$. Spor vylučuje $z>0$. Zbylo $y=3^u$ a $w=t3^u$.
+
+### D. Spočítej cenu všech odečtení
+
+Po dosazení zpět dostaneme $t3^{u+r}=\sum_i3^{r_i}x_i$. Jak drahé je sestavit pravou stranu? Spoj členy u stejných mocnin a sestupuj od nejvyšší obsazené pozice k nule. V každém kroku vynásob třemi a přičti skupinu, pokud tam nějaká je. To je Hornerovo schéma. Třeba $3^3A+3B$ napíšeme jako $((A\cdot3)\cdot3+B)\cdot3$. Poslední trojku nesmíme ztratit. Nulu nemusíme vyrábět.
+
+Nejvyšší pozice je nejvýše $r-v$. Proto díky stabilitě $t$ platí
+
+$$
+C(t)+3(u+r)=C(t3^{u+r})\le3(r-v)+\sum_i C(x_i).
+$$
+
+Odečtení tedy stojí dohromady nejméně $C(t)+3u+3v$. Přidej cenu násobitele $C(3^v a)-3v$ a zbývající cenu aspoň $s(y)=1$. Členy $+3v$ a $-3v$ se zruší. Vyjde nejméně
+
+$$
+1+C(t)+C(3^v a)+3u .
+$$
+
+Protože $0\le v\le j-h$ a $u\ge0$, cesta druhou možnost v (16) nepřekoná. Máme i dolní mez. Právě zde rozhoduje, proč se ve vzorci objeví běžná cena. Od $v=K(a)$ už běžné ceny rostou po třech. Nejpozději od $j=h+K(a)$ proto další rekord nepřijde.
+
+## 10. Postav posloupnost odzadu (oddíl 6)
+
+Dvojice $(q,f)$ bude znamenat čekání $q$ kroků a následný pokles $f$. Mezi dvěma kladnými poklesy leží $q-1$ nul. První čekání měříme od kroku 0. Třeba předpis $0,1,0,0,4,0,\ldots$ zapisujeme chronologicky jako $(2,1),(3,4)$.
+
+Na začátku v (16) platí první cena $C_*(a)+S$. V kroku $h$ se nabídne druhá za $1+C(t)+C(a)$. Rozdíl je
+
+$$
+g=S-1-C(t)-\Delta(a).
+$$
+
+Je-li $g>0$, máme nový první pokles o $g$ a druhá možnost už zůstane levnější. Co se stane s poklesy původního $a$? Od jednoho kladného poklesu k dalšímu s dvojicí $(q,f)$ se běžná cena změní o $3q-f$. Mezitím roste po třech. Pokud má **každá přebíraná** dvojice $f>3q$, její konec je nový přísný rekord směrem dolů. Pokles v novém seznamu bude $f-3q$. Při rovnosti by rekord nevznikl.
+
+V našem příkladu potřebujeme po třech dalších krocích pokles o čtyři. Proto začneme dvojicí $(3,13)$. Sleduj hodnoty vztažené k počáteční ceně $C(a)$.
+
+| $v$ | 0 | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|---:|
+| $L_v(a)-C(a)$ | 0 | 0 | 0 | −13 | −13 |
+| $C(3^v a)-C(a)$ | 0 | 3 | 6 | −4 | −1 |
+| Dosavadní minimum druhého řádku | 0 | 0 | 0 | −4 | −4 |
+
+Pokud bychom začali jen poklesem 4, běžná cena by v kroku 3 byla proti počátku o 5 vyšší. Po vložení první dvojice by druhá zmizela.
+
+### Obecný plán
+
+Počet požadovaných kladných poklesů označ $R$. Přiděl jim indexy **odzadu**. V časovém pořadí tedy čteš $(h_R,G_R),\ldots,(h_1,G_1)$. Na začátku máme stabilní $a_0$. V etapě $i$ stavíme nový první pokles. Ještě $R-i$ budoucích vložení ho vždy zmenší o $3h_i$, proto si připrav
+
+$$
+g_i=G_i+3(R-i)h_i,\qquad
+D_i=\sum_{\lambda=1}^{i}\bigl(G_\lambda+3(R-i)h_\lambda\bigr),\quad D_0=0 .
+$$
+
+Číslo $D_i$ je celková úspora **po této etapě**. Není to součet historických $g_\lambda$. V příkladu vyjde $D_1=13$, ale $D_2=5$.
+
+Předpokládej, že na začátku etapy $i$ máme správný předchozí seznam a $\Delta(a_{i-1})=D_{i-1}$. Každý přebíraný pokles má velikost $G_\lambda+3(R-i+1)h_\lambda>3h_\lambda$. Použijeme lemma 6.1. Každý z nich ztratí $3h_\lambda$, nový získá velikost $g_i$, pokud zařídíme
+
+$$
+S_i-1-C(t_i)-D_{i-1}=g_i . \tag{23}
+$$
+
+Součet nového seznamu je přesně $D_i$. Z prázdného seznamu tedy indukcí dojdeme k cíli, pokud splníme (23) a všechny předpoklady lemmatu 5.1. To je poslední část důkazu.
+
+## 11. Jak vybrat cifry, aby se současně splnily všechny rovnosti (oddíl 7)
+
+Zatím předpokládej $R>0$. Potřebujeme měnit cenu $t_i$, aniž by nám nežádoucí přenosy změnily cenu první možnosti. Využijeme toho, že přesun jediné jedničky do vyšší polohy mění velikost čísla, ale zachovává ciferný součet.
+
+### A. Naplánuj pozice a váhy
+
+Piš $U_q=(3^q-1)/2=1+3+\cdots+3^{q-1}$. Je to blok $q$ jedniček. $U_q+1$ končí dvojkou a ostatní cifry jsou jedničky. Takhle bude vypadat spodek každého $a_i$.
+
+- $H=\sum_i h_i$ je největší celkový posun doprava při děleních. Zde písmeno $H$ už označuje součet čekání.
+- Zvol $Q_R=1$ a postupuj zpátky podle $Q_{i-1}=h_i+Q_i+3$. Spotřebujeme $h_i$ míst, zachováme $Q_i$ míst a tři místa necháme na opravu zbytku po dělení třemi.
+- Prozatím nech celé $m>0$ volné. Vysoký blok $m$ jedniček začne na místě $M=(2^R+2)m$. Počáteční váha bude $W_0=m+Q_0+2$. Samostatné $M$ označuje pozici, zatímco $M(D)$ v lemmatu 2.2 byla mez na váhu.
+- V etapě $i$ chceme $s(b_i)=S_i=W_{i-1}+1-h_i$ a $s(a_i)=W_i=W_{i-1}+S_i$. Korekce začne na místě $p_i=h_i+Q_i$.
+
+### B. Nastav cenu stabilního čísla $t_i$
+
+Navrhni
+
+$$
+\rho_i=U_{h_i}+(3^{\varepsilon_i}-1)3^{p_i},\quad
+t_i=3^{z_i}+\rho_i,\quad
+z_i=\frac{W_{i-1}-D_{i-1}-g_i-2h_i-2\varepsilon_i}{3}.
+$$
+
+Z trojice $\varepsilon_i=0,1,2$ zvol jedinou možnost, pro niž je $z_i$ celé. Hodnoty $2\varepsilon_i$ dávají zbytky 0, 2, 1. Přičítaná oprava $3^{\varepsilon_i}-1$ je postupně $0,2,8$. Trojkově jde o žádnou dvojku, jednu dvojku nebo dvě dvojky. Proto $s(\rho_i)=h_i+2\varepsilon_i$.
+
+Odkud přišel vzorec pro $z_i$? Pro velkou polohu $z_i$ očekáváme z lemmatu 4.2 stabilitu a $C(t_i)=3z_i+h_i+2\varepsilon_i$. Dosaď tuto cenu a plánované $S_i$ do (23) a vyřeš rovnici pro $z_i$. Dostaneš přesně uvedený zlomek.
+
+Je nutné ověřit, že cena opravdu platí. Pro pevný předpis platí $W_i=2^i m+O(1)$, protože $W_i=2W_{i-1}+1-h_i$. Zápis $O(1)$ zde znamená chybu omezenou konstantou nezávislou na $m$. Pak $z_i=2^{i-1}m/3+O(1)$. S rostoucím $m$ se sousední polohy vzdalují. Můžeme požadovat
+
+$$
+Q_0+H<z_1<\cdots<z_R<M-H .
+$$
+
+Ačkoli se $\varepsilon_i$ může s $m$ měnit, existují pro každé $i$ jen tři možné nízké části $\rho_i$. Pro každou se uplatní lemma 4.2 od jistého konečného prahu. Vezmeme všechny tyto konečně mnohé podmínky současně, zvolíme dost velké $m$ a od této chvíle ho neměníme. Čísla $t_i$ už jsou stabilní a všechny ceny i požadované váhy jsou pevné.
+
+### C. Postav skutečná čísla a spočítej přenosy
+
+Začneme
+
+$$
+c=U_{Q_0}+1+3^M U_m,\qquad a_0=3^\ell+c,\qquad \ell>M+m.
+$$
+
+Tři části mají dohromady váhu $(Q_0+1)+m+1=W_0$. Potom postupně stavíme
+
+$$
+b_i=(a_{i-1}+t_i)/3^{h_i},\qquad a_i=a_{i-1}3^{k_i}+b_i,
+\qquad k_i>M+H,\quad 3^{k_i}>b_i .
+$$
+
+Ověřme jeden krok. Piš $h=h_i$, $p=p_i$. Spodních $h$ cifer $a_{i-1}$ představuje $U_h+1$. Přidáme $U_h$ a dostaneme $2U_h+1=3^h$. Například $(112)_3+(111)_3=(1000)_3$. Nastalo přesně $h$ přenosů. Na pozici $h$ už předtím byla jednička. Změní se na dvojku a přenos skončí.
+
+Oprava začíná až na místě $p=h+Q_i>h$. Všechna tři místa $p,p+1,p+2$ obsahují jedničky. Pozor, tabulka je čte **od nižšího místa k vyššímu**, tedy v opačném pořadí než obvyklý zápis čísla.
+
+| $\varepsilon_i$ | Přídavek na místě $p$ | Nové cifry na $p,p+1,p+2$ | Přenosy navíc |
+|---:|---:|---|---:|
+| 0 | 0 | 1, 1, 1 | 0 |
+| 1 | 2 | 0, 2, 1 | 1 |
+| 2 | $8=(22)_3$ | 0, 1, 2 | 2 |
+
+U posledního řádku spočti $1+2=3$, pak $1+2+1=4$, pak $1+1=2$. Žádný přenos nejde dál. Poslední použité místo je $p+2=Q_{i-1}-1$. Funguje to i při $h=1$ a $Q_i=1$.
+
+Zbývá prostřední jednička na pozici $z_i$. Proč je tam před přičtením nula?
+
+1. Změny na spodku zůstávají pod $Q_0$.
+2. Vysoký blok a všechny kopie posunuté doleva o některé $k_j$ zůstávají nejméně na $M-H$, i kdybychom využili všechny posuny doprava.
+3. Dřívější prostřední jedničky, které se nedostaly do posunutých kopií, začínaly na menší pozici $z_j<z_i$. Dělení je posouvá jen k nižším pozicím. Zůstanou nad $Q_0$, protože celkový posun je nejvýše $H$.
+
+Nová jednička tudíž nezpůsobí žádný přenos. Přesně $h$ nul dole dovolí vydělit číslo $3^h$. Dvojka z místa $h$ se dostane na místo nula. Dalších $Q_i-1$ míst jsou jedničky. Oprava začíná v podílu až na místě $Q_i$. To současně dokazuje celočíselnost $b_i$, nedělitelnost třemi a zachování potřebného spodního bloku.
+
+Každý přenos ubral dvě z váhy. Přepočítej
+
+$$
+s(b_i)=W_{i-1}+1+h+2\varepsilon_i-2(h+\varepsilon_i)
+       =W_{i-1}+1-h=S_i.
+$$
+
+Závislost na opravě zmizela. Protože $3^{k_i}>b_i$, v $a_i$ se obě části nepřekrývají, takže $s(a_i)=W_i$ a dole zůstane potřebný blok. Tohle je skutečná indukce o cifrách, platná při každém dalším zvětšení povolených exponentů.
+
+## 12. Proč nejsou volby v kruhu a jak vyjde příklad
+
+**Pořadí voleb je poslední logický krok.** Nejprve cílový seznam, potom společné $m$, pak $\ell$ a teprve poté $k_1,\ldots,k_R$.
+
+1. Už známe $t_i,W_{i-1},S_i$ pro každou etapu. Obě velikostní podmínky v (15) jsou tak předem určené dolní meze pro vstupní koeficient. Protože $3\nmid c$, zvolíme $\ell$ dost velké na stabilitu $a_0$, velikost pro první etapu a $\gamma(a_0)>\sum_{\lambda=1}^R S_\lambda$.
+2. Na začátku etapy $i$ předpokládáme požadovanou velikost, správnou posloupnost a $\gamma(a_{i-1})>\sum_{\lambda=i}^R S_\lambda$. Část 11 dává všechny váhy a dělitelnosti. Jelikož $a_{i-1}>t_i$, platí $0<b_i<a_{i-1}$.
+3. Právě teď jsou $a_{i-1},b_i$ pevné. Lze zvolit $k_i$ dost velké pro vložení, oddělení bloků a přenos meze na $\gamma$ s rezervou $\sum_{\lambda>i}S_\lambda$. Když následuje další etapa, zvětšíme $k_i$ také kvůli předem známé velikosti příštího koeficientu. Nepředbíháme výpočet prahu budoucího vložení.
+4. Výsledek etapy má podle části 10 přesně naplánovaný seznam. Na konci $i=R$ zmizí všechny přirážky $3(R-i)h_\lambda$. Funguje každý dost velký poslední exponent $k_R$. V zápisu hlavní věty je $a=a_{R-1}$, $b=b_R$ a $k=k_R$. Čísla rostou s $k$, jsou navzájem různá a trojka žádné nedělí.
+
+### Kompletní výpočet pro dvě úspory
+
+Pro chronologické $(2,1),(3,4)$ máme v pořadí stavby $(h_1,G_1)=(3,4)$ a $(h_2,G_2)=(2,1)$. Tedy $H=5$, $Q_2=1$, $Q_1=6$, $Q_0=12$. Vezmi $m=3d$ pro dost velké celé $d$, takže $W_0=3d+14$ a $M=18d$. Písmeno $d$ tu vybírá velikost bloku.
+
+| Etapa | $g_i$ | $D_i$ | $S_i$ | $W_i$ | $\varepsilon_i$ | $z_i$ | $C(t_i)$ |
+|---:|---:|---:|---|---|---:|---|---|
+| 1 | 13 | 13 | $3d+12$ | $6d+26$ | 2 | $d-3$ | $3d-2$ |
+| 2 | 1 | 5 | $6d+25$ | $12d+51$ | 1 | $2d+2$ | $6d+10$ |
+
+První čitatel pro $z_1$ je $3d+14-13-6-4=3d-9$, druhý pro $z_2$ je $6d+26-13-1-4-2=6d+6$. Vyjdou
+
+$$
+t_1=3^{d-3}+13+8\cdot3^9,\qquad t_2=3^{2d+2}+4+2\cdot3^3 .
+$$
+
+První nová úspora je $(3d+12)-1-(3d-2)=13$. Ve druhé etapě je to $(6d+25)-1-(6d+10)-13=1$. Z původních 13 zbude $13-3\cdot3=4$. V kroku 2 tedy ušetříme jednu a v kroku 5 další čtyři. Přesně jsme odvodili tabulku z části 2. Hodnota $d$ musí stačit i na stabilitu obou $t_i$. Samotná správnost výpočtu cifer pro malé $d$ by ji neprokázala.
+
+## 13. Co z výsledku plyne a kam už důkaz nesahá
+
+Pro libovolná kladná celá čísla $h,G$ existuje nekonečně mnoho čísel s $K=h$ a $\Delta=G$. Stačí jediný pokles velikosti $G$ v kroku $h$. Volbou $h=G$ rostou obě veličiny současně. Buď jsou obě nulové, nebo jsou obě kladné. Volbou $h=1$ dostaneš i $C(n)-C(3n)=G-3$. Pro velké $G$ tedy může být sestavení trojnásobku výrazně levnější než sestavení původního čísla.
+
+**Proč lze chtít i mnoho různých prvočinitelů?** Vezmi libovolnou nekonečnou aritmetickou posloupnost dost velkých exponentů, tedy $k', k'+q,k'+2q,\ldots$ s $q>0$. Kdyby všechny členy rodiny na těchto místech měly dohromady jen konečně mnoho prvočinitelů, vezmi pro každý z nich $p$ jeho exponent $e_p$ v prvním členu $n_{k'}$. Může být i nula. Protože $p\ne3$, mocniny trojky se modulo $p^{e_p+1}$ opakují a můžeme je krátit. Některá kladná mocnina tedy dává zbytek 1. Zvětši krok posloupnosti na společný násobek původního kroku a všech takových period. Čísla $n_k=a3^k+b$ pak mají pro každé $p$ stejný zbytek jako první člen modulo $p^{e_p+1}$. Tím je určen přesný exponent každého možného prvočinitele. Všechna čísla by byla stejná, ale rostou. Spor.
+
+Na každé takové posloupnosti tedy můžeme vybrat dosud nepoužité prvočíslo dělící jeden člen. Dalším zúžením na aritmetickou posloupnost od tohoto členu zachováme dělitelnost vybraným prvočíslem. Opakuj tolikrát, kolik prvočinitelů požaduješ. Důsledek 8.1 dává „alespoň“, nikoli přesný počet.
+
+**Co můžeš poctivě říct o původnosti.** Altmanova publikovaná otázka 2 z roku 2018 se mimo jiné ptá na neomezenost $K$ a $\Delta$. V preprintu má číslo 2.5. Odpověď na tuto část vyplývá už z jednoho poklesu. Rukopis navíc dává hrubé horní meze. Neřeší hustotu nestabilních čísel. Konkrétní cena $C(73\cdot3^k+79)=3k+19$ pro velká $k$ byla oznámena dříve. Rozsah společné práce Altmana a Ariase de Reyny o $q3^k+r$ se nepodařilo plně porovnat. Přesné prameny najdeš v [přehledu literatury](../PRIORITY.md). Samostatný důkaz ještě sám o sobě nezakládá historickou prioritu.
+
+U jedné rodiny je do $X$ jen řádově nejvýše $\log X$ členů, protože $3^k$ roste exponenciálně. Z toho neodvodíš podíl všech nestabilních čísel do $X$. Otevřené pro tento rukopis zůstávají i prvočíselné realizace, malé příklady a ostrý růst největších dosažitelných hodnot obou veličin.
+
+## 14. Slovníček při čtení anglického textu
+
+| Zápis nebo termín | Význam |
+|---|---|
+| $\mathbb Z_{>0}$, $\ge$, $\le$, $\ne$ | Kladná celá čísla, větší nebo rovno, menší nebo rovno, nerovná se. |
+| $\forall$, $\exists$, $\in$, $\cup$ | Pro každé, existuje, je prvkem, sjednocení množin. |
+| $d\mid n$, $3\nmid n$, $n\bmod m$ | $d$ dělí $n$ beze zbytku, trojka nedělí $n$, nezáporný zbytek po dělení $m$. |
+| $\min$, $\max$, $\sum$, $+\infty$ | Nejmenší, největší, součet, kladné nekonečno použité u prázdného minima. Prázdný součet je nula. |
+| $\lfloor x\rfloor$, $\lceil x\rceil$, $\log_b x$ | Zaokrouhlení dolů a nahoru, exponent pro základ $b$. |
+| *Eventually*, *finite support*, *tail* | Pro každou hodnotu indexu od určité meze, jen konečně mnoho nenulových míst, celý zbývající konec posloupnosti. |
+| *Formula*, *leaf*, *root*, *tight*, *tie* | Výraz, jeho jednička, poslední operace, rozklad dosahující minima, shoda několika minim. |
+| $n,N,n_k$, $a,b,k,k_0,j$ | Vstup, často $N=n_k=a3^k+b$. Koeficient, posun, volný exponent rodiny, jeho práh a počet dalších násobení. |
+| $C,C_*,L_j,d_j,K,\Delta$ | Běžná a stabilní složitost, upravená cena, pokles, první dosažení minima, celková úspora. |
+| $s,\nu_p,\delta,\delta_*,e$ | Trojkový ciferný součet, exponent prvočísla $p$, běžný a stabilní defekt, kladná mezera $\log_3(9/8)$. |
+| $D,D_n,T(D),M(D),B(D),V(D)$ | Mez na defekt, mez odvozená ze vstupu, meze na menší sčítanec, váhu, délku doplňované části a index stabilizace. |
+| $x,y,d,f,r,u,l,M'$ v oddílu 3 | Sčítance, činitelé, rozklad $d=3^r u$ s $3\nmid u$, nejvyšší pozice $b$ a mez na počet jednotek v součinu. |
+| $F(a,b)$, *offset*, *path*, $\gamma(a)$ | Cena po odečtení $3k$ při velkém $k$, posun $b$, cesta rekurzí, nejmenší příplatek za vlastní rozklad. |
+| $h,G,B_0,c,\ell$ v jednom poklesu | Čas a velikost poklesu, blok $G+1$ jedniček, nízká část koeficientu a exponent jeho vysoké jedničky. |
+| $t,W,S,B$ v lemmatu 5.1 | Stabilní přídavek, mez na váhu $a$, přesná váha $b$ a zaokrouhlené $S/3$ nahoru. |
+| $v,r,r_i,x_i,y,u,w,z$ v lemmatu 5.1 | Trojky v rozhodujícím násobiteli, celkem odstraněné trojky, jejich počet před odečtením $x_i$, odečítané číslo, podíl, $j-h-r$, zbytek a odchylka podílu od $3^u$. |
+| $(q,f),R,i,\lambda,h_i,G_i,g_i,D_i$ | Čekání a úspora, počet poklesů, etapa, sčítací index, čekání v etapě, cílová velikost, vkládaná velikost a současná celková úspora. |
+| $H,Q_i,U_q,m,M,W_i,S_i$ v oddílu 7 | Součet čekání, délka spodního bloku, blok jedniček, volná délka vysokého bloku, jeho počáteční pozice a váhy $a_i,b_i$. |
+| $p_i,\varepsilon_i,\rho_i,z_i,t_i$ | Pozice opravy, volba ze tří zbytků, nízká část přídavku, pozice prostřední jedničky a celý stabilní přídavek. |
+| $a_0,a_i,b_i,k_i$ | Počáteční stabilní číslo, výsledek etapy, posun dané etapy, její exponent. |
+| $O(1)$, $O(\log X)$, *natural density* | Omezená odchylka, nejvýše konstantní násobek logaritmu pro velké $X$, limita podílu počtu vybraných čísel do $X$ a všech kladných celých čísel do $X$, pokud existuje. |
+
+Písmena mají místní význam. Například $H$ je v oddílu 3 povolený příplatek a v oddílu 7 součet čekání. Proměnná $z$ v důkazu o podílu je nakonec nula. Pozice $z_i$ v konstrukci naopak musí být velké.
+
+## 15. Chyby, které při vysvětlování mění matematické tvrzení
+
+- „Číslo je po vynásobení levnější o $d_j$.“ Oprav na „ušetřím $d_j$ proti ceně předchozího čísla zvýšené o tři“.
+- „Po několika nulách už se nic nestane.“ Uveď skutečný argument o prvním minimu nebo přesnou rovnici (16).
+- „Stačí najít levný výraz.“ Ten dává horní mez. Dolní mez vyžaduje rozbor všech cest včetně alternativních rozkladů.
+- „Prahy pro jednotlivá $j$ vezmu všechny najednou.“ Nejprve odvoď rovnost konstant pro $j>V$, potom vezmi konečné maximum.
+- „Pracujeme s prvočísly.“ Používáme velký příplatek za rozdělení, který může mít i složené číslo.
+- „Když je $a$ nestabilní, dosadím do vnitřního minima stabilní cenu.“ Tím by zmizely potřebné rekordy. Zkontroluj člen $3v$ v části 9.
+- „Čekání je číslo kroku.“ Jen u prvního poklesu. Další čekání je rozdíl dvou sousedních časů.
+- „Vyřešili jsme celou Altmanovu otázku a je to světové prvenství.“ Omez tvrzení na doložené části a přiznej otevřené srovnání literatury.
+- „Projektové vedení je totéž co osobní autorství důkazu.“ Při představování popiš skutečné rozdělení práce podle [záznamu o využití AI](../AI-USE.md). Rukopis zatím nemá určeného autora ani uzavřenou lidskou oponenturu.
+
+Teď si zakryj průvodce a zkus [kontrolní otázky](QUESTIONS.md). Nejužitečnější zkouškou je odvodit vlastními slovy přechod od rovnice (18) k obyčejné ceně v (16).

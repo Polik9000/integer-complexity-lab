@@ -327,3 +327,85 @@ Po fixování všech parametrů kromě posledního exponentu je k dispozici cel�
 Násobení třemi permutuje invertibilní třídy modulo $m=p^{e_p+1}$. Vynásobením všech těchto tříd a zkrácením jejich invertibilního součinu dostaneme $3^{\varphi(m)}\equiv1\pmod m$. Stačí tedy zvolit podposloupnost s počátkem $k_0$ a krokem násobným původnímu kroku i všem periodám $\varphi(p^{e_p+1})$. Každá valuace zůstane přesně $e_p$, i pokud původně byla nulová. To by nutilo $N_k$ zůstat konstantní.
 
 Zvolme proto nový prvočíselný dělitel některého členu. Zúžením na další podposloupnost s krokem navíc násobným $p-1$ udržíme tohoto dělitele i všechny předchozí. Platí to i pro $p=2$. Po každém pevném počtu opakování zbývá nekonečně mnoho členů. Tento závěr nevynucuje prvočíselnost žádného vstupu.
+
+## 10. Samostatná kontrola vět B a C
+
+Tento oddíl a §11 kontrolují [THEOREMS.md](https://github.com/Polik9000/integer-complexity-lab/blob/48f5a47259b9461bbab543cc8df6df4474949af7/research/structure-atlas/C-patterns/THEOREMS.md). Nejsou vstupem do E.
+
+### 10.1 Výběr prvočísla
+
+Pro všechna dost velká $m$ je v $[3^{m-1},3^m)$ alespoň konstanta krát $3^m/m$ prvočísel. Stačí odečíst hodnoty $\vartheta$ z [prvočíselné věty](SOURCES.md) na krajích a použít $\log p\le m\log 3$. Krajní body už jsou složené.
+
+U všech stejně pravděpodobných doplněných slov délky $L$ nad ciframi základu 2 nebo 3 pišme $X_i$ pro číslici po odečtení střední hodnoty. Jsou nezávislé a omezené. Ve čtvrtém momentu součtu přežijí jen $\sum_i E X_i^4+6\sum_{i<j}E X_i^2 E X_j^2=O(L^2)$. Příspěvek každé odchylky přes $\epsilon L$ je alespoň $(\epsilon L)^4$, takže výjimečný podíl je $O_\epsilon(L^{-2})$.
+
+- Pro $L=\lceil m\log_2 3\rceil$ je $2^L<2\cdot3^m$. Mimo výjimky $s_2(p)\le0{,}501 L$ a binární konstrukce stojí nejvýše $2L+s_2(p)$. Protože $3^{22}<2^{35}$ a $2501\cdot35<3980\cdot22$, po odečtení $3(m-1)$ zůstane pro všechna dost velká $m$ nejvýše $0{,}98m$. Zaokrouhlení $L$ přidává jen konstantu. Také $\Delta(p)\le\delta_C(p)$.
+- Pro pevný počet posunů $|t|\le2m$ je zobrazení $p\mapsto p+t$ prosté do trojkových slov délky $m+1$. Mez $0{,}99m$ je lineárně pod jejich průměrem.
+- Pro $1\le h\le m/1000$ je $\lceil p/3^h\rceil$ ve slovech délky $m-h+1$ s průměrem alespoň $0{,}999m+1$. Počet předobrazů jednoho slova je nejvýše $3^h$, takže i po přepočtu je výjimek $O(3^m/m^2)$. Pro pevné $d\ge2$ stačí u $\lceil p/d\rceil$ délka $m$ a nejvýše $d$ předobrazů.
+
+Vyřazujeme tedy $o(3^m/m)$ **celých čísel** před omezením na prvočísla. Parametry smějí záviset na $m$ v uvedených mezích, počet posunů musí zůstat omezený. Nevyžaduje se nezávislost žádných dvou testů.
+
+### 10.2 B a velikost svědků
+
+Zvolme takové $p$, $b=\lceil p/3^h\rceil$, $r=3^h b-p$. Pro velké $m$ platí $1\le r<3^h$ a $3^{h-1}b=(p+r)/3<p$. Pro $n=p3^k+b$ a všechna $j<h$ je proto nakonec $L_j(n)=3k+C_*(p)+s(b)$ podle §4. V $h$ použijeme $3^h n=p(3^{k+h}+1)+r$. Binární cena $C(r)\le1+3\lfloor\log_2 r\rfloor\le1+5h$ plyne z $3^3<2^5$. Úspora je alespoň
+
+$$
+ s(b)-\Delta(p)-1-C(r)\ge0{,}01m-2-5h .
+$$
+
+Pro předem dané $h,G$ stačí zvětšit $m$, fixovat $p,b$ a pak nechat $k$ růst. V B je to dolní mez první úspory. Přesná velikost a vyloučení dalších poklesů pocházejí až z E.
+
+Při $h=\lfloor m/1000\rfloor$ dostáváme nejméně $0{,}005m-2$. Kontrola prahu v originále je důležitá, neboť existence libovolně velkých $k$ sama odhad velikosti nedává. V celé rekurzi před poklesem je koeficient $p$ a zbytek $b'<p$. Pro $b'>0$ je $C(p)+C(b')\le2+10m$ binární konstrukcí a na nule stačí defekt $p$. Vezměme $M,T,V$ z §2 s $D_0=2+10m$. Pro exponent alespoň
+
+$$
+ k_0=10(M+T+V+m+1)
+$$
+
+jsou splněny obě mezery z §3 s $M'=M$ a $A,L<m$. U součtů je $3^{k_0}>T$ a $2k_0-2T>M$. Povolené operandy nejvýše $b'<p$ jsou skutečně menší, na nule stačí $V$. Cesta může dělit jen mocninami 3 a součet jejich exponentů je nejvýše $\log_3 b'<m$ pro kladný vstupní zbytek. I při mezilehlých odečtech to plyne z toho, že do posledního dělení zůstává kladný celočíselný podíl. Proto $k=k_0+m$ vyhovuje současně pro všechny počáteční posuny $j<h$. Platí $k=\exp(O(m))$, $\log n=O(k+m)$ a $\log\log n=O(m)$. Jak $K(n)$, tak $\Delta(n)$ jsou alespoň řádu $\log\log n$ podél téže neomezené rodiny.
+
+**Další důsledky.** Pro pevné $d\ge2$ vezměme $p>d$, $b=\lceil p/d\rceil$ s vysokou váhou. Pak $0<db-p<d$ a $dn=p(d3^k+1)+(db-p)$. Odečtením horní meze od přesné ceny podle A dostaneme $C(n)-C(dn)\ge0{,}01m-C(d)-1-\max_{1\le r<d}C(r)$. Pro $3^k-1$ dá §1 přímo
+
+$$
+ C(3^k-1)-3k\ge e\log_2(2k)-3\log_3\!\left(\frac{3^k}{3^k-1}\right).
+$$
+
+U $m'=p(3^k+1)$ pro pevné prvočíslo $p$ dává A při předpokladu $F(p,p)=C(p)+1$ rozdíl $C(m'-1)-C(m')=C_*(p)+s(p-1)-C(p)-1$ nakonec přesně. Pro stabilní $p$ podmínku splní přímý součin a dolní odhad ceny cest. Při $p=3$ jsou všechny násobitele mocniny 3 a $s(3)=1$, při $p=2$ funguje tentýž rozbor zbytku menšího než $p$.
+
+### 10.3 C a jediné optimální sčítání
+
+Je-li $t=u+v$ těsně, lze u $n>2t$ změnit kořen $t+(n-t)$ na $u+(v+n-t)$ bez ztráty a s jiným menším sčítancem. Proto je nutná aditivní nerozložitelnost v optimu, včetně vakuózního případu $t=1$.
+
+Pro opačný směr vyberme podle §10.1 prvočíslo $p>\max(3,t)$ s $s(p+t)>1+C(t)+\Delta(p)$. Ve stavu $(p,p+t)$ je cesta bez dělení obsahujícího $p$ příliš drahá. Před prvním takovým dělením se nesmí dělit třemi, neboť $p+t<2p$. Ze stejného důvodu může jít pouze o dělení $p$ při zbytku přesně $p$. Odečtené části mají součet $t$, minimální celkovou cenu $C(t)$ a zůstane $(1,1)$ za 1. Dostáváme přesně $3k+C(p)+C(t)+1$ u $n=p(3^k+1)+t$. Přípustnými optimálními prvními odečty jsou $t$ a právě všechna $0<x<t$ s $C(x)+C(t-x)=C(t)$, protože zbytek částí lze seskupit, resp. použít jedinou část $t-x$.
+
+Pro nekonečně mnoho složených $n$ stačí zvolit dost velké $k_0$ s prvočíselným dělitelem $q\ne3$. Takový existuje, jelikož $\nu_3(n)$ je nakonec $\nu_3(p+t)$ a $n$ roste. Při zvětšování $k$ o násobky $q-1$ zůstává $q$ dělitelem, časem vlastním. Tím je dokázána i dostatečnost. Čísla $3^i$, $i\ge2$, jsou příklady požadovaných $t$, neboť těsný součet by podle §1 zvýšil defekt nad nulu.
+
+## 11. Věta D ve dvou gramatikách
+
+Pro $p>3$ prvočíslo, $1\le t<p$, $N=p3^k+(p+t)$, zkoumejme posun $F_P(p,3^j(p+t))$. Bez štítku obsahujícího $p$ stojí nejméně $P_*(p)+s(p+t)$. Jinak použijme pouze účetní identitu ze začátku §6 s $j$ místo $j-h$. Získáme
+
+$$
+ (p+t)3^u=py+w,\quad u=j-r\ge0,\quad
+ 1\le w=\sum_i 3^{r_i-r}x_i\le\sum_i x_i,\quad
+ \text{cena v posunu}\ \ge P_*(p)+s(y)+\sum_i P(x_i).
+$$
+
+Platí $p\nmid t3^u$ a po prvním štítku $p3^v$ zbývá koeficient 1. Nepoužívá se stabilita $t$, práh pro $a$ z (4) ani libovolné sčítání v gramatice $I$.
+
+**Číslo 73.** Prvočíselnost stačí ověřit dělením 2, 3, 5 a 7. Horní cenu 13 dává $8\cdot9+1$. Při ceně nejvýše $12+3j$ u $73\cdot3^j$ by byl defekt menší než $12-3\log_3 72=3e$. Těsný součet s výsledkem alespoň 5 přitom přidá nad defekt většího operandu alespoň jednu z hodnot
+$1-3\log_3(5/4)$, $2-3\log_3(5/3)$, $3-3\log_3 2$, všechny větší než $3e$. Po rozvinutí těsných součinů by zbyly jen faktory 2, 3, 4, což nedovoluje dělitele 73. V obou gramatikách je tedy běžná i stabilní cena 13.
+
+Pro $t=6$ je $C(6)=5$ z $2\cdot3$ a logaritmické meze. Součty $1+5,2+4,3+3$ mají všechny cenu 6. Jelikož $s(79)=7>1+5$, §10.3 vynutí pro $j=0$ jediný běžný optimální kořen s menším sčítancem 6.
+
+Bez štítku 73 včetně jeho násobků mocninou 3 je posun alespoň 20. Při pokusu o cenu nejvýše 18 v $C$ zbývá na odečty nejvýše 4, tedy $\sum x_i\le\lfloor3^{4/3}\rfloor=4$. Při pokusu o nejvýše 19 v $I$ se odečítají jen jednotky a je jich nejvýše 5. V obou případech tedy $1\le w\le5$ a $s(y)\le5$, protože alespoň jeden odečet je nutný. Nyní $y=\lfloor 79\cdot3^u/73\rfloor$ a $w$ je zbytek. Kontrola je konečná i bez programu.
+
+| $u$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Podíl | 1 | 3 | 9 | 29 | 87 | 262 | 788 |
+| Zbytek | 6 | 18 | 54 | 16 | 48 | 71 | 67 |
+
+Další podíl vznikne připsáním trojkové číslice. Od $u=6$ má tedy váhu alespoň $s(788)=6$. Ani jedna levnější možnost neexistuje. Horní meze 19 a 20 v posunu dají $73(3^k+1)+6$ s pětijedničkovou šestkou, resp. se šesti přírůstky. Pro každou gramatiku stačí ověřit dolní mez až po $V$ z §2, jak v §4. Tím pro všechna dost velká $k$ a všechna $j\ge0$ platí ceny $3(k+j)+19$, resp. $3(k+j)+20$. Argument neurčuje počátek platnosti.
+
+**Neomezenost $I_*-C_*$.** V §10.1 vyberme $t=2m$, požadujme vysokou váhu $p+t$ a malý běžný defekt $p$. Vyřaďme ještě prvočíselné dělitele čísel $t3^u-w$, $0\le u\le3m^2$, $1\le w\le m$. Všechna jsou kladná, je jich $O(m^3)$ a každé má nejvýše $O(m^2)$ různých prvočíselných dělitelů podle bitové délky. Proto $O(m^5)$ dalších výluk výběr nezmaří.
+
+Kdyby v $I$ byla cena v posunu pod $3\log_3 p+0{,}99m$, musí dojít na štítek obsahující $p$. Protože každý předchozí odečet je jednotka, dostáváme $w\le m$ a $s(y)\le m$. Z $0<w<t<p$ vychází $y=3^u+z$, $0<z<3^u$ a $pz=t3^u-w$. Pro $u\le3m^2$ odporuje dělitelnost výběru $p$. Pro $u>3m^2$ máme $2m^2\ge s(p)s(z)\ge s(pz)\ge2u-s(w-1)>2m^2$, neboť $s(w-1)\le w-1<m$. Spor je v obou případech. Pro pevné $p,t$ přejdeme opět konečným minimem ke stabilní ceně. V $C$ stačí přímý výraz za posun $C(p)+1+C(2m)$. Rozdíl stabilních cen je proto nejméně $0{,}01m-1-C(2m)\to\infty$.
+
+Toto je výrok o cenách. Za identifikace z §4.2 Ariase de Reyny rovnost kompaktů implikuje shodu stabilních cen pro všechna $n$, což D vylučuje. Konstrukce a axiomy druhého kompaktu nejsou v důkazu cen použity.

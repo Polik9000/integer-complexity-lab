@@ -30,6 +30,8 @@ $$
 
 To je dokonce polynomiální mez v $n$ (nikoli v počtu číslic). Už starší pokrytí lídrů a odhad valuace dávají efektivní mez závislou na konečném seznamu polynomů. Rozdíl mezi těmito tvrzeními rozebírá [REPORT.md](REPORT.md). Pro opačný směr B uvádí současné dolní meze řádu $\log\log n$ na jedné nekonečné podposloupnosti. Z E bez kvantitativních prahů takový řád pro obecné vzory neplyne.
 
+**Pozor na rozhodovací problém.** Na [s. 11 článku A45](https://math.colgate.edu/~integers/s45/s45.pdf#page=11) se po tabulce Altman ptá také na zařazení otázky $C_*(n)\le k$ do NP při binárním zápisu. Přímým svědkem kladné odpovědi je výraz pro $3^j n$ s nejvýše $k+3j$ jedničkami. Samotná polynomiální mez na $j$ v hodnotě $n$ nedává polynomiální délku rozvinutého výrazu v délce binárního zápisu. Zde uvedená hrubá horní mez proto tento problém neřeší.
+
 ## 2. Sousední hodnoty
 
 [Arias de Reyna a van de Lune, §4.2, Conjecture 1, s. 9](https://arxiv.org/pdf/1404.1850#page=9) žádají nekonečné limsup rozdílu $C(m-1)-C(m)$. Tento závěr plyne už z pokrytí čísel omezeného defektu při $m=3^k$. Všechny jejich předchůdce $3^k-1$ mají trojkový ciferný součet $2k$, a tedy defekt jdoucí do nekonečna. C navíc dává konkrétní dolní odhad a v §2 PATTERNS **každou přesnou hodnotu od $-1$ výše nekonečněkrát**. To neudává první výskyt ani jeho řád. [A244743](https://oeis.org/A244743) hledá první výskyty pro nezáporné hodnoty.

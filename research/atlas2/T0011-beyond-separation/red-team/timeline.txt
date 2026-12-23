@@ -1,4 +1,4 @@
-2026-12-23T23:37:01Z Bash: mkdir -p scratch/redteam/D/ && ls research-loop/research/atlas2/ && ls f2-manuscript/papers/integer-complexity-drop-patterns/manuscript/ && wc -l /home/u
+2026-12-23T23:37:01Z Bash: mkdir -p scratch/redteam/D/ && ls research-loop/research/atlas2/ && ls f2-manuscript/papers/integer-complexity-drop-patterns/manuscript/ && wc -l ~/…
 2026-12-23T23:37:04Z Bash: cat research-loop/research/atlas2/T0007-multiparameter/README.md; echo ======; cat research-loop/research/atlas2/T0008-count-barrier/README.md
 2026-12-23T23:37:04Z Bash: cat research-loop/research/atlas2/T0003-witness-size/README.md
 2026-12-23T23:37:07Z Bash: sed -n 1,260p f2-manuscript/papers/integer-complexity-drop-patterns/manuscript/main.tex

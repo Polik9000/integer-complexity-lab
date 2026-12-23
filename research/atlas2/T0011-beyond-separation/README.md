@@ -96,6 +96,20 @@ Pro rodinu z T0007, $a=3^{\ell_r}+c_r$ s $c_r=\sum_{i<r}3^{\ell_i}+11$, tato př
 velké: kofaktor $a/2$ pak obsahuje drahou část $(c_r+1)/2$. Proto Věta 7 předpokládá rezervu jen pro tuto rodinu, a to
 s minimální mezerou $G$ mezi exponenty.
 
+**Data k rezervě $\gamma$ pro rodinu z T0007 (`OBSERVATION`, doplněno týž den; `gamma.c`, `gamma-r123-4e9.txt`).** Pro
+$a=3^\ell+c_r$, $c_r=\sum_{i<r}3^{\ell_i}+11$, všechna $3\le\ell_1<\dots<\ell_{r-1}<\ell$ s $a\le4\cdot10^9$ ($\ell\le20$),
+$r=1,2,3$ (969 čísel). $C_*$ odhadujeme minimem v tabulce. Výsledky:
+- Podmínku $\gamma(a)>r+2$ z Lemmatu 1 T0007 nesplňuje žádné $a$ pro $r=1$ a $r=3$. Pro $r=2$ ji nesplňuje 105 ze 152;
+  zbylých 47 tvoří 35 prvočísel ($\gamma=\infty$, pro sudé $r$ je $a$ liché) a 12 čísel s $\gamma=5$.
+- Malé $\gamma$ pochází z malých dělitelů s levným kofaktorem, např. $3^{20}+119=5\cdot697\,356\,904$ s
+  $C_*=65=5+60$, tedy $\gamma=0$.
+- Největší $\gamma$ přes neprvočíselná $a$ roste s $\ell$ pomalu: pro $r=2$ je to 3, 4, 5, 6 při $\ell=10,14,16,20$.
+  Rozsah nestačí rozlišit, zda roste logaritmicky, nebo pomalu lineárně.
+
+Předpoklad (L2$_G$) níže proto zůstává otevřený a data ukazují, že jeho konstanty by musely být velké. Realističtější cesta
+k $X^c$ je konstrukce, která rezervu $\gamma$ nepotřebuje. Jednou možností jsou prvočíselná $a$, jenže počet prvočísel
+mezi čísly s $r+3$ nenulovými trojkovými ciframi dnes nikdo neumí odhadnout zdola.
+
 ## 3. Podmíněná mocninná dolní mez
 
 **Předpoklady (pro konstanty $c_0\ge2$, $c_1\ge1$, $G\ge1$):**

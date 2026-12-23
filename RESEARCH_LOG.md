@@ -396,3 +396,13 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - Barrier (R-0315): separation-based constructions cannot give D_max beyond e·log₂ log₃ N; ours reach e/2.
 - Data (R-0316): finite record lower bounds; D_max(N) ≳ 0.24 log₃ N empirically (H-0007, OBSERVATION).
 - Outcome B: gap in order unchanged (log log vs log for Δ, log log vs a power for K).
+
+## 2026-12-23: Atlas II loop T0007 — super-polylogarithmically many unstable numbers (Claude Code)
+
+- Lemma 1: any stable a, 3 ∤ a, with b = (a+1)/3^h, 3 ∤ b, s(b) ≥ 3 and γ(a) > s(b) gives a single drop s(b) − 2 at step h
+  for a3^k + b, k ≥ κ_B(a,b) (Prop. 4.3 of the manuscript without the special shape of a).
+- With Theorem A of T0003 the thresholds are linear: a = Σ 3^{ℓ_i} + 11 needs only ℓ_r ≥ A_r + 5ℓ_{r−1}, k ≥ A′_r + 5ℓ_r.
+  Hence #U(X) ≫_r (log X)^{r+1} and, letting r grow like 0.077 ln ln X, #U(X) ≥ exp((0.0773 − ε)(ln ln X)²) (R-0317).
+- The defect of the witnesses is ≈ θ e log₂ log₃ N, at the barrier of R-0307; the count is not (factor 2 in the exponent).
+- Red team: independent subagent re-derived Lemma 1 from the path calculus before reading the proof, checked thresholds for
+  r = 1..7, 3000 random tuples for distinctness, and 80/80 small stable coefficients; accept with minor corrections (applied, 3b01f57).

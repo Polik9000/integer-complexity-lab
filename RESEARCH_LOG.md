@@ -388,3 +388,11 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - Exact: w((2)) = 683, w((3)) = 166571, least n with Δ = 2 is 683 (R-0313). Bounds: w((0,1)) and min{K = 2} in [3019, 3641].
   Only 557,107 of 1.33·10⁹ numbers are decided, so everything else has lower bounds only; these agree with Altman's Table 1.
 - H-0006 (OBSERVATION): minima grow single-exponentially. Not done: Altman's Algorithm 8 for individual candidates (cost unknown).
+
+## 2026-12-23: Atlas II loop T0006 — orders of K_max and D_max (Claude Code)
+
+- Upper bounds improved by inserting Konyagin–Oganesyan Thm 1 (all n: ‖n‖ ≤ C_avg ln n + o): D_max(N) ≤ (0.5552 + o(1)) log₃ N,
+  K_max(N) ≤ N^{3.27+o(1)} (R-0314; previously 1.7549 log₃ N and N^{10.33}). Lower bounds with explicit constant e/2 from T0003.
+- Barrier (R-0315): separation-based constructions cannot give D_max beyond e·log₂ log₃ N; ours reach e/2.
+- Data (R-0316): finite record lower bounds; D_max(N) ≳ 0.24 log₃ N empirically (H-0007, OBSERVATION).
+- Outcome B: gap in order unchanged (log log vs log for Δ, log log vs a power for K).

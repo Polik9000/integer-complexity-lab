@@ -4,7 +4,7 @@ Current state of knowledge. Every row has an evidence status as defined in
 [`CLAUDE.md` §4](CLAUDE.md#4-evidence-statuses). Superseded rows are moved to the
 "History" section, never deleted.
 
-Last updated: 2026-12-23 (eleventh update, branch research/loop: R-0300..R-0313, Atlas II unstable numbers and witness sizes; tenth update: B-6 rule adopted, k = 40..54 certified, R-0201 evidence completed; ninth update: Iraids et al. 2012 read from the source; R-0206 superseded by R-0207; eighth update: EXP-0008, ‖2^k−1‖ for k = 62..69, R-0203..R-0206).
+Last updated: 2026-12-23 (eleventh update, branch research/loop: R-0300..R-0316, Atlas II unstable numbers, witness sizes, K_max and D_max; tenth update: B-6 rule adopted, k = 40..54 certified, R-0201 evidence completed; ninth update: Iraids et al. 2012 read from the source; R-0206 superseded by R-0207; eighth update: EXP-0008, ‖2^k−1‖ for k = 62..69, R-0203..R-0206).
 
 ## R-0001 … benchmark N = 2^61 − 1 = 2305843009213693951
 
@@ -63,6 +63,9 @@ Notation: L_j(n) = ‖3^j n‖ − 3j, K(n) the first index of min_j L_j, U = {n
 | R-0311 | w(d) ≥ 2^{(Δ−1)/1.1072}; a witness with K(n) ≥ K has log₂ n ≥ 0.0968·log₂ K − O(log log K). | `PROVEN` (from §2 of the manuscript) | same, Tvrzení F |
 | R-0312 | Least n with d_1 = … = d_{h−1} = 0 < d_h: 1, 3019, 1787, 10929, 3643, 38249, 249779, 217697 for h = 1..8 (none ≤ 4·10⁹/3⁹ for h ≥ 9). Least n with d_1(n) ≥ G: 1, 683, 166571, 4721323, 536522243 for G = 1..5 (none ≤ 4·10⁹/3 for G = 6); ‖536522243‖ = 64, ‖3·536522243‖ = 62. | `COMPUTATIONALLY VERIFIED` (table R-0303; the d_1 = 5 values also by `algorithms/exact_single.py` over the 4·10⁸ table; certificate `certificates/atlas2/ATLAS2-T0003-3x536522243.json`) | same, §6; `least.c`, `least-4e9.jsonl` |
 | R-0313 | Least witnesses of whole drop patterns: w((2)) = 683 and w((3)) = 166571 (also the least n with Δ(n) = 2 is 683); 3019 ≤ w((0,1)) ≤ 3641 and 3019 ≤ min{n : K(n) = 2} ≤ 3641; for the other patterns with K ≤ 4, Δ ≤ 4 only lower bounds (prefix minima, table in T0004). | `COMPUTATIONALLY VERIFIED` (complete table, R-0303) + `LITERATURE` (stability by Altman A45 Thm 9(2), the Δ bound by Thm 9(3)) | [`research/atlas2/T0004-least-witnesses/README.md`](research/atlas2/T0004-least-witnesses/README.md); certificates `certificates/atlas2/ATLAS2-T0004-*.json` |
+| R-0314 | For all n: Δ(n) ≤ δ(n) ≤ c₁ log₃ n + O((log n)^{2/3}(log log n)^{4/3}), c₁ = C_avg ln 3 − 3 ≈ 0.55517, and K(n) ≤ n^{3.2672+o(1)}; hence D_max(N) ≤ (0.5552 + o(1)) log₃ N and K_max(N) ≤ N^{3.268+o(1)} (previously 1.7549 log₃ N and N^{10.33}). Lower bounds: K_max(N), D_max(N) ≥ ⌊(e/2)(λ − log₂λ − 5.65) − 5/2⌋ and min(K, Δ) ≥ ⌊(e/4)(λ − log₂λ − 5.65) − 3/4⌋ on one n ≤ N, λ = log₂ log₃ N. | `PROVEN` relative to `LITERATURE` (Konyagin–Oganesyan 2026, Thm 1, statement read in the source) and R-0309 | [`research/atlas2/T0006-kmax/README.md`](research/atlas2/T0006-kmax/README.md), Věty 1–2 |
+| R-0315 | Barrier: a lower bound Δ(n) ≥ G certified through the affine recurrence forces G < e(log₂ log₃ n − 1); so constructions of Theorem E type cannot give D_max(N) ≥ (e + ε) log₂ log₃ N. | `PROVEN` (from R-0307) | same, Věta 3 |
+| R-0316 | K_max(N) ≥ i from N = 3019, 1787, 10929, 3643, 38249, 249779, 217697 for i = 2..8; D_max(N) ≥ i from N = 683, 166571, 4721323, 536522243 for i = 2..5; min(K, Δ) ≥ 2 at 22643, ≥ 3 at 1150763 (least such n). | `COMPUTATIONALLY VERIFIED` (table R-0303) | same, Data; `records.c` |
 
 ## History
 

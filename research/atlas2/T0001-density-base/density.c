@@ -21,17 +21,18 @@
 
 typedef unsigned __int128 u128;
 #define JM 18
-#define NB 30
+#define NB 40
 
 static const uint8_t *c;
 static uint64_t N;
 static u128 pow3[90];
 
 static int below107(uint64_t m) {          /* delta(m) < delta(107), m != 1 */
-    u128 lhs = (u128)107*107*107 * pow3[c[m]];
-    u128 m3 = (u128)m*m; /* m <= 4e8: m^2 < 1.6e17, *m < 6.4e25, *3^16 < 2.8e33 */
-    u128 rhs = pow3[16] * m3 * m;
-    return lhs < rhs;
+    /* 107^3 3^C(m) < 3^16 m^3, split by the sign of C(m) - 16 so that nothing
+     * overflows for m <= 4.2e9 and C(m) <= 90 (both sides < 2^128). */
+    u128 m3 = (u128)m*m*m;
+    if (c[m] >= 16) return (u128)107*107*107 * pow3[c[m]-16] < m3;
+    return (u128)107*107*107 < pow3[16-c[m]] * m3;
 }
 
 int main(int argc, char **argv) {

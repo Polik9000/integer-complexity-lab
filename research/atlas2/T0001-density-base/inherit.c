@@ -19,7 +19,7 @@ int main(int argc, char **argv) {
     if (fd < 0 || fstat(fd, &st)) return 2;
     uint64_t N = (uint64_t)st.st_size - 1, top = N/3;
     const uint8_t *c = mmap(0, st.st_size, PROT_READ, MAP_SHARED, fd, 0);
-    uint8_t *f = calloc(top+1, 1), *inh = calloc(top+1, 1);
+    uint8_t *f = calloc(top+1, 1), *inh = calloc(top/8+1, 1);   /* inh: bitset */
     for (uint64_t n = 1; n <= top; ++n) {
         uint64_t m = n; int j = 0, L0 = c[n];
         while (m <= N/3 && j < JM) { m *= 3; ++j; if ((int)c[m] - 3*j < L0) { f[n] = j; break; } }
@@ -30,12 +30,13 @@ int main(int argc, char **argv) {
             if (!f[n] || n % 3 == 0) continue;
             if (c[x] + c[y] != c[n]) continue;
             ++pairs;
-            if ((f[x] && f[x] <= f[n]) || (f[y] && f[y] <= f[n])) inh[n] = 1;
+            if ((f[x] && f[x] <= f[n]) || (f[y] && f[y] <= f[n])) inh[n>>3] |= (uint8_t)(1u << (n&7));
         }
     static uint64_t tot[40][JM+1], ih[40][JM+1];
     for (uint64_t n = 2; n <= top; ++n) if (f[n] && n % 3) {
         int b = 63 - __builtin_clzll(n);
-        tot[b][f[n]]++; ih[b][f[n]] += inh[n];
+        int in = inh[n>>3] >> (n&7) & 1;
+        tot[b][f[n]]++; ih[b][f[n]] += in;
     }
     printf("{\"N\":%" PRIu64 ",\"tight_pairs_checked\":%" PRIu64 "}\n", N, pairs);
     for (int b = 0; b < 40; ++b) for (int j = 1; j <= JM; ++j) if (tot[b][j])
@@ -44,8 +45,9 @@ int main(int argc, char **argv) {
     for (int j = 1; j <= 8; ++j) {
         uint64_t so = 0, si = 0;
         for (uint64_t n = 2; n <= top && (!so || !si); ++n) if (f[n] == j && n % 3) {
-            if (inh[n] && !si) si = n;
-            if (!inh[n] && !so) so = n;
+            int in = inh[n>>3] >> (n&7) & 1;
+            if (in && !si) si = n;
+            if (!in && !so) so = n;
         }
         printf("{\"f\":%d,\"least_own\":%" PRIu64 ",\"least_inherited\":%" PRIu64 "}\n", j, so, si);
     }

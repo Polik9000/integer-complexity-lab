@@ -1,0 +1,15 @@
+delta in [2.0,2.5): max nu3 = 1 at w = 321 (C=18); counts by nu3: 1:4
+delta in [2.5,3.0): max nu3 = 2 at w = 32769 (C=31); counts by nu3: 1:98 2:1
+delta in [3.0,3.5): max nu3 = 3 at w = 111105 (C=35); counts by nu3: 1:425 2:38 3:11
+delta in [3.5,4.0): max nu3 = 5 at w = 885249 (C=41); counts by nu3: 1:3297 2:368 3:55 4:3 5:12
+delta in [4.0,4.5): max nu3 = 6 at w = 27883521 (C=51); counts by nu3: 1:15559 2:2115 3:513 4:61 5:32 6:1
+delta in [4.5,5.0): max nu3 = 6 at w = 216000513 (C=57); counts by nu3: 1:64708 2:9489 3:1997 4:187 5:70 6:1
+delta in [5.0,5.5): max nu3 = 6 at w = 122551461 (C=56); counts by nu3: 1:210057 2:30335 3:6319 4:594 5:133 6:5
+delta in [5.5,6.0): max nu3 = 6 at w = 306660411 (C=59); counts by nu3: 1:461154 2:57476 3:9583 4:538 5:67 6:3
+delta in [6.0,6.5): max nu3 = 6 at w = 386857701 (C=60); counts by nu3: 1:739502 2:70738 3:8832 4:300 5:12 6:1
+delta in [6.5,7.0): max nu3 = 4 at w = 105800661 (C=57); counts by nu3: 1:535983 2:30557 3:2095 4:28
+delta in [7.0,7.5): max nu3 = 4 at w = 384070653 (C=61); counts by nu3: 1:273291 2:8589 3:293 4:1
+delta in [7.5,8.0): max nu3 = 3 at w = 203606757 (C=60); counts by nu3: 1:39864 2:445 3:5
+delta in [8.0,8.5): max nu3 = 2 at w = 183617271 (C=60); counts by nu3: 1:5406 2:24
+delta in [8.5,9.0): max nu3 = 1 at w = 47662557 (C=57); counts by nu3: 1:146
+delta in [9.0,9.5): max nu3 = 1 at w = 125707677 (C=60); counts by nu3: 1:5

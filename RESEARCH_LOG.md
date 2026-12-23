@@ -419,3 +419,10 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   x ≤ 2·3^{s/3}; so #{n ≤ X : δ(n) ≤ s} ≤ (s/e+1)(8·3^{s/3})^{s/e}(log₃X+1)^{s/e+1}, uniform in s (R-0319).
 - With R-0307 (certified n have δ < e log₂ log₃ n): separation-certifiable numbers ≤ exp((1.524+o(1))(ln ln X)²); T0007 gives
   exp((0.077−ε)(ln ln X)²) unstable ones among them. Sanity check against the 4·10⁸ table (`lowcount.c`).
+
+## 2026-12-23: Atlas II loop T0010 (self) — is K linear in the defect? (Claude Code)
+
+- Data to 4·10⁸: terminal factors divisible by 3 have ν₃ ≤ 6, maxima at the leaders of K-records. Registered H-0008
+  (K(n) ≤ 2δ_st(n) − 2, n ≠ 1) with two tests before running them; both passed on the 4·10⁹ table (R-0321).
+- Proven (R-0320): a terminal 3^v w′ forces a drop of w′ exactly at step v; the two forms of H-0008 are equivalent.
+  No proof of H-0008: the case of a terminal leader 3^K n does not reduce.

@@ -4,7 +4,7 @@ Current state of knowledge. Every row has an evidence status as defined in
 [`CLAUDE.md` §4](CLAUDE.md#4-evidence-statuses). Superseded rows are moved to the
 "History" section, never deleted.
 
-Last updated: 2026-12-23 (eleventh update, branch research/loop: R-0300..R-0317, Atlas II unstable numbers, witness sizes, K_max and D_max; tenth update: B-6 rule adopted, k = 40..54 certified, R-0201 evidence completed; ninth update: Iraids et al. 2012 read from the source; R-0206 superseded by R-0207; eighth update: EXP-0008, ‖2^k−1‖ for k = 62..69, R-0203..R-0206).
+Last updated: 2026-12-23 (eleventh update, branch research/loop: R-0300..R-0318, Atlas II unstable numbers, witness sizes, K_max and D_max; tenth update: B-6 rule adopted, k = 40..54 certified, R-0201 evidence completed; ninth update: Iraids et al. 2012 read from the source; R-0206 superseded by R-0207; eighth update: EXP-0008, ‖2^k−1‖ for k = 62..69, R-0203..R-0206).
 
 ## R-0001 … benchmark N = 2^61 − 1 = 2305843009213693951
 
@@ -67,6 +67,7 @@ Notation: L_j(n) = ‖3^j n‖ − 3j, K(n) the first index of min_j L_j, U = {n
 | R-0315 | Barrier: a lower bound Δ(n) ≥ G certified through the affine recurrence forces G < e(log₂ log₃ n − 1); so constructions of Theorem E type cannot give D_max(N) ≥ (e + ε) log₂ log₃ N. | `PROVEN` (from R-0307) | same, Věta 3 |
 | R-0316 | K_max(N) ≥ i from N = 3019, 1787, 10929, 3643, 38249, 249779, 217697 for i = 2..8; D_max(N) ≥ i from N = 683, 166571, 4721323, 536522243 for i = 2..5; min(K, Δ) ≥ 2 at 22643, ≥ 3 at 1150763 (least such n). | `COMPUTATIONALLY VERIFIED` (table R-0303) | same, Data; `records.c` |
 | R-0317 | #U(X) ≥ c_r (log X)^{r+1} for every r ≥ 1, and #U(X) ≥ exp((e/(2 ln 2) − ε)(ln ln X)²) for every ε > 0 and X ≥ X₀(ε) (e/(2 ln 2) ≈ 0.0773); witnesses N = (Σ_{i≤r} 3^{ℓ_i} + 11)3^k + Σ 3^{ℓ_i−1} + 4 with ℓ_r ≥ A_r + 5ℓ_{r−1}, k ≥ A′_r + 5ℓ_r, each with a single drop r at step 1. | `PROVEN` (conditional on R-0308; self-checked; independent AI review: accept with minor corrections, applied; no human review) | [`research/atlas2/T0007-multiparameter/README.md`](research/atlas2/T0007-multiparameter/README.md) |
+| R-0318 | Iterated complexity: s(m) = min{n : C(n) = m} is strictly increasing and the least n needing k iterations to reach {1,…,5} is t_k = s(t_{k−1}) (k ≥ 2; t = 1, 6, 7, 10, 22, 683, …; formula already in OEIS A117618); 2^{683/3} ≤ t_6 = s(683) ≤ 2·3^{227}; max_{m≤n} T(m) = log* n + O(1); s(m) for m ≤ 72 from the 4·10⁹ table (s(72) = 3743197919). | `PROVEN` (elementary) + `LITERATURE` (A117618, Iraids 2012 Thm 1) + `COMPUTATIONALLY VERIFIED` (s(m), m ≤ 72) | [`research/atlas2/T0005-iterated/README.md`](research/atlas2/T0005-iterated/README.md) |
 
 ## History
 

@@ -406,3 +406,9 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - The defect of the witnesses is ≈ θ e log₂ log₃ N, at the barrier of R-0307; the count is not (factor 2 in the exponent).
 - Red team: independent subagent re-derived Lemma 1 from the path calculus before reading the proof, checked thresholds for
   r = 1..7, 3000 random tuples for distinctness, and 80/80 small stable coefficients; accept with minor corrections (applied, 3b01f57).
+
+## 2026-12-23: Atlas II loop T0005 — iterated complexity (Claude Code)
+
+- The reviewer's idea t_k = s(t_{k−1}) is already in OEIS A117618 (Alekseyev 2024, no proof); we give the proof (R-0318).
+- s(m) for m ≤ 72 from the 4·10⁹ table agrees with A005520's 46 data terms. New bounds 2^{683/3} ≤ t_6 ≤ 2·3^{227} (A117618 records
+  only t_6 ≥ 8.7·10¹¹); nothing submitted anywhere. Order log* n + O(1), elementary. Recommendation: close track F.

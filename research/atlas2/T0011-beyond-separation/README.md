@@ -131,8 +131,9 @@ $\ell_r=\lceil c_1(2r+5)+c_0(\ell_{r-1}+2)\rceil$ a $k=\lceil c_1(2r+5)+c_0(\ell
    Lemmatu 1 z T0007 (jeho důkaz používá jen Důsledek B a kalkul cest) je $N=a3^k+b\in U$.
 3. Pro $c_0\ge2$ je $k>\ell_r+1$, takže $b<3^{\ell_r}<3^k$. Proto $N<3^{\ell_r+k+1}$ a různé volby $\{t_i\}$ dávají různá $N$
    (jako v Lemmatu 3 z T0007: jediná cifra 2 čísla $N$ je na pozici $k$ a $b=N\bmod3^k$ má jedničky na pozicích $0,1,\ell_i-1$).
-4. Odhad velikosti: $\ell_r+k\le(1+c_0)\ell_r+2c_1\theta m+O(c_0^2c_1)\le L\bigl(\tfrac{1+c_0}{8c_0}+\tfrac{c_1\theta}{4}\bigr)+O(1)\le L$
-   pro $\theta\le1/(2c_1)$ a velké $L$. Tedy $N\le3^{L+1}\le X$.
+4. Odhad velikosti: $\ell_r+k\le(1+c_0)\ell_r+2c_1\theta m+O(c_0^2c_1)$ a $\ell_r\le c_0m G+2c_1\theta m+O(c_0+c_1)$, takže
+   $\ell_r+k\le L\bigl(\tfrac{1+c_0}{8c_0}+\tfrac{(2+c_0)c_1\theta}{4c_0^2G}\bigr)+O(1)\le\tfrac{5}{16}L+O(1)\le L$ pro $\theta\le1/(2c_1)$,
+   $c_0\ge2$ a velké $L$. (Konstanty zpřesněny po recenzi T0011; závěr se nemění.) Tedy $N\le3^{L+1}\le X$.
 5. Počet voleb je $\binom{m}{r-1}\ge e^{mH(\theta)}/(m+1)$ a $m=\ln X/(8c_0^2G\ln3)+O(1)$. ∎
 *Poznámka (náčrt, nepřezkoumáno).* S prahy $c_1(\Lambda_0+1)^C$ místo $c_1(\Lambda_0+1)$ dává stejný výpočet s $r\asymp L^{1/C}$ odhad
 $\#U(X)\ge\exp(c(\log X)^{1/C}\log\log X)$. Se skutečnými prahy (exponenciálními, $\Phi(2r+4)\le L$) vychází

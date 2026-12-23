@@ -20,4 +20,6 @@
 - **Test result (2026-12-23, after registration, commit 860fd2e → results in T0011).** 66,000 values of a; 10,696 with
   ⌈2δ_st(a)⌉ + 4 ≤ k_max, 20,447 pairs (a, k) above the threshold: **0 violations** of the primary prediction, 0 of the
   secondary one; largest onset 10. Status stays `CONJECTURE`.
+- **Reviewer's observation (T0011 review, training only, not a test).** Empirical onset of C(a3^k + b) = 3k + F(a, b) for
+  a, b < 80, 3 ∤ ab, table to 4·10⁸: at most 1.42·(Λ₀ + log₃(a+b) + 2), worst (a, b) = (7, 17). Consistent with a linear (L1).
 

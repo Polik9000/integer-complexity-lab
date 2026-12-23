@@ -19,10 +19,10 @@ $v$**: $d_v(w')>0$. Proto $K(w')\ge v$ a $\delta_{st}(w')\le\delta(w)$.
 $L_v(w')<L_{v-1}(w')$. Dále $\delta_{st}(w')\le\delta(3^vw')=\delta(w)$. ∎
 
 **Důsledek 2 (PROVEN).** Následující dvě univerzální tvrzení jsou ekvivalentní:
-(a) $K(n)\le2\delta_{st}(n)-2$ pro všechna $n\ne1$; (b) $\nu_3(w)\le2\delta(w)-2$ pro každý terminální $w$ s $3\mid w$, $w\ne3$.
+(a) $K(n)\le2\delta_{st}(n)-2$ pro všechna **nestabilní** $n\ne1$ (pro stabilní $n$ s $\delta_{st}<1$, např. $n=2$, by tvrzení neplatilo); (b) $\nu_3(w)\le2\delta(w)-2$ pro každý terminální $w$ s $3\mid w$, $w\ne3$.
 
-*Důkaz.* (a)⇒(b): Tvrzení 1 a (a) pro $w'$ dávají $v\le K(w')\le2\delta_{st}(w')-2\le2\delta(w)-2$ ($w'\ne1$, protože
-$w$ není mocnina 3: mocniny $\ge9$ mají těsný součin). (b)⇒(a): pro $K(n)\ge1$ rozlož $m=3^{K}n$ na terminální činitele;
+*Důkaz.* (a)⇒(b): $w'$ je nestabilní ($K(w')\ge v\ge1$), takže Tvrzení 1 a (a) pro $w'$ dávají $v\le K(w')\le2\delta_{st}(w')-2\le2\delta(w)-2$ ($w'\ne1$, protože
+$w$ není mocnina 3: mocniny $\ge9$ mají těsný součin). (b)⇒(a): pro nestabilní $n$, tj. $K(n)\ge1$, rozlož $m=3^{K}n$ na terminální činitele;
 žádný není 3 (první dosažení) a $\delta(m)=\sum\delta(w_i)=\delta_{st}(n)$. Pak
 $K\le\nu_3(m)=\sum_{\nu_3(w_i)\ge1}\nu_3(w_i)\le\sum(2\delta(w_i)-2)\le2\delta_{st}(n)-2$. ∎
 

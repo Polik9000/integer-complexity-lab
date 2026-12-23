@@ -11,3 +11,12 @@ import IntegerComplexity
 #print axioms IntegerComplexity.checkAll_sound
 #print axioms IntegerComplexity.lowerBound_of_check
 #print axioms IntegerComplexity.PoC.M10.exact
+-- Structure Atlas F3
+#print axioms IntegerComplexity.Atlas.fixed_family
+#print axioms IntegerComplexity.Atlas.tree_family
+#print axioms IntegerComplexity.Atlas.unbounded
+#print axioms IntegerComplexity.Atlas.many_primes
+-- Atlas II, loop T0010a (logarithmic-width separation)
+#print axioms IntegerComplexity.Atlas.sep_add_log
+#print axioms IntegerComplexity.Atlas.sep_mul_log
+#print axioms IntegerComplexity.Atlas.sep_weight_log

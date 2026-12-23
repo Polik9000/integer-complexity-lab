@@ -32,3 +32,19 @@ Výchozí kód: F3, PR #29, commit `3d8bf16`, `lean/IntegerComplexity/Atlas/` (L
 **Celkem asi 1 100–1 300 řádků, 3–5 soustředěných sezení.** Navrhuji dělení: **T0010a** (body 1–3: explicitní Věta A v Leanu,
 samo o sobě Outcome B) a **T0010b** (body 4–7: Lemma 1, rodina, počítání). Rizika: hrubé konstanty F3 ($13$. mocniny)
 nevadí; náročný je jen přechod z `Ev` na explicitní práh v `capture` (rekurze přes potomky s posunem exponentu).
+
+## Průběh
+
+**2026-12-23, bod 1 plánu hotový (T0010a, část 1).** Soubor `lean/IntegerComplexity/Atlas2/Width.lean` (145 řádků, jen
+core). Napsal ho subagent v kopii projektu, zkontrolováno a přestavěno ve větvi. Obsahuje `len3` s lemmaty (`lt_len3`,
+`len3_le_iff`, `len3_lower`, `len3_mono`, `len3_add`, `len3_mul`) a separační lemmata s **logaritmickou šířkou a prahem
+jen v defektu**:
+- `sep_add_log`: $(3^D)^{13}+1\le k$, $3^q\le N$, $C(N)\le3q+D$, těsný součet $x+y=N$, $x\le y$ ⇒ $x\le b$. Na $a$ ani na
+  $b$ práh nezávisí.
+- `sep_mul_log`: $2((3^D)^{13}+\mathrm{len3}\,b)+\mathrm{len3}\,a\le k$, $C_*(d)+C_*(f)\le3q+D$, $df=N$, $d\le f$ ⇒
+  $d\mid b$, $d\mid3^ka$.
+`lake build` projde, `#print axioms` (v `lean/scripts/CheckAxioms.lean`) dává jen `propext`, `Classical.choice` a
+`Quot.sound`. Do větve jsou zkopírované soubory F3 z PR #29 (commit `3d8bf16`) beze změny. Jediná změna oproti F3 je
+import `Atlas2.Width` v `lean/IntegerComplexity.lean` a tři řádky v `CheckAxioms.lean`.
+Další krok (část 2): explicitní `capture`/`upper`, tedy Věta A s prahem $f(D)+c\cdot\mathrm{len3}(a+b)$ přes indukci
+podle $b$, s dědičností meze defektu na potomky.

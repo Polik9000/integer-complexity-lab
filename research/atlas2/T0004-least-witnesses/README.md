@@ -94,3 +94,12 @@ dvojitě a trojitě exponenciální.
 gcc -O3 -o witnesses research/atlas2/T0004-least-witnesses/witnesses.c
 ./witnesses cost.bin > bounds.jsonl        # cost.bin z EXP-0011 run.sh; 80 CPU s, 4 GB RAM
 ```
+
+## Doplněk z T0009 (2026-12-23)
+
+Altmanův Algoritmus 8 (program `stabinfo` z `lowdefect`, jeden běh, viz `research/atlas2/T0009-altman-alg8/`) rozhodl
+1 787, 3 643 a 10 929: všechny poklesy jsou $(3,1)$, $(5,1)$ a $(4,1)$. Spolu s dolními mezemi z tabulky tedy
+$w((0,0,1))=1787$, $w((0,0,0,1))=10929$ a $w((0,0,0,0,1))=3643$, a to jsou zároveň nejmenší $n$ s $K(n)=3,4,5$.
+Štítek: `CONJECTURE` podle B-6 (jeden program třetí strany), dolní meze `COMPUTATIONALLY VERIFIED`. Čísla 3 019,
+14 513 a 38 249 za 15 minut nedoběhla.
+

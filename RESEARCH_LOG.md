@@ -453,3 +453,10 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   the test passed (0 violations on 20,447 pairs). Conditional theorem: linear thresholds would give #U(X) ≥ X^c (R-0326).
 - Directions 1 and 2 of the task (non-constructive averages, inheritance through tight products) hit the same obstacle
   (Věta 3); data recorded as observations. No unconditional improvement of #U(X).
+
+## 2026-12-23: Atlas II loop T0009 (self) — Altman's Algorithm 8 on undecided witnesses (Claude Code)
+
+- Read and built Altman's `lowdefect` (Haskell, outside the repository); calibrated on 107 and 683. In 15-minute runs it
+  decided 1787, 3643, 10929 (all drops (3,1), (5,1), (4,1)), giving w((0,0,1)) = 1787, w((0,0,0,1)) = 10929,
+  w((0,0,0,0,1)) = 3643 (R-0327, CONJECTURE under B-6 with table lower bounds). 14513, 3019, 38249 (δ_st ≥ 3.8) did not
+  finish; run time grows steeply with δ_st. EXP-0012: a single 2-hour run on 3019 (decides w((0,1))).

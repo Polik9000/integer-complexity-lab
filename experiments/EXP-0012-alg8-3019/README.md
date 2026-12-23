@@ -17,4 +17,5 @@
 
 ## Results
 
-(pending)
+Started 2026-12-23 ~23:40 UTC. The background-job limit of the session cut the effective timeout to **2 h** (the
+`timeout 4h` inside stays, the harness stops the job earlier). Result: (pending)

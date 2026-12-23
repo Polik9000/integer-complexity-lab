@@ -92,8 +92,9 @@ Total ≈ 22 CPU-min. The values in all blocks b ≤ 25 coincide with the 4·10�
 | P5 | PASS | inherited share at f = 1, b = 26..29: 51.60, 51.96, 52.27, 52.55 % |
 | P6 | PASS | certified stable share, b = 26..29: 0.0208, 0.0111, 0.0061, 0.0027 % |
 
-Further numbers (3 ∤ n): p_3(26) = 7.87 %, p_5(22) = 7.04 %; hazards rise in every step, e.g.
-h_3: 0.449 % (b = 20) → 0.659 % (b = 26), h_4: 0.076 % → 0.132 % (b = 24). The increments of p_1 shrink slowly:
+Further numbers (3 ∤ n): p_3(26) = 7.87 %, p_5(22) = 7.04 %; hazards rise strictly for j = 1 (b = 12..29), j = 2
+(16..27), j = 3 (16..26), j = 4 (14..24), e.g. h_3: 0.449 % (b = 20) → 0.659 % (b = 26), h_4: 0.076 % → 0.132 % (b = 24);
+for j = 5, 6 the counts are too small to say more (corrected after review T0001, O1). The increments of p_1 shrink slowly:
 0.140, 0.132, 0.129, 0.121, 0.115 percentage points per doubling for b = 24→25, …, 28→29.
 
 By-product: the least n with first observed drop at step 7 and 8 are 249,779 and 217,697 (first drop at 6: 38,249,
@@ -111,5 +112,5 @@ from this table, K(217697) ≥ 8.
 | Altman A45 Thm 9(1)–(3) not contradicted for n ≤ 4·10⁹/3 | `COMPUTATIONALLY VERIFIED` (consistency only) |
 
 **Not shown:** see above; in particular the passing predictions say nothing about the limit. A decelerating
-increase is compatible with a limit near 8–9 % (geometric extrapolation of the increments) and with unbounded slow
-growth.
+increase is compatible both with a finite limit and with unbounded slow growth. (Corrected after review T0001, O4: an
+earlier sentence quoted one extrapolation model, which does not belong in a summary.)

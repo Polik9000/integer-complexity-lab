@@ -357,3 +357,12 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - **Exploratory (OBSERVATION):** P(d_1 > 0) for 3 ∤ n depends mainly on the defect standardized within the block; for b ≥ 22 the
   curves coincide up to 2^30; block mean defect +0.20 per doubling, sd 0.740 → 0.788.
 - Outcome C (precise no-go). No computation beyond ≈ 2 CPU-min.
+
+## 2026-12-23: corrections after review T0001 (Claude Code)
+
+- **O1 (mandatory):** H-0005 as first written (increment bands for 14 ≤ b ≤ 29) is **REFUTED** by its own training data
+  (increments 0.033, 0.233, 0.361, 0.074 for b = 14→18 at H = 1). Replaced by the true statement: monotone for 12 ≤ b ≤ 29
+  (H = 1) and 12 ≤ b ≤ 27 (H = 2), bands only from b = 19. Hazard monotonicity restated with exact ranges and counts.
+  P1–P6 unaffected.
+- **O2–O4:** the high-school summary now says that the percentages are for numbers not divisible by 3; progress times
+  were already corrected to commit times; the "8–9 %" extrapolation was removed from summaries.

@@ -73,8 +73,9 @@ Podíl certifikovaně nestabilních (3 ∤ n), v %; do $b=25$ z tabulky $4\cdot1
 | 3 | 3,77 | 4,54 | 4,91 | 5,63 | 6,31 | 6,88 | 7,39 | 7,63 | 7,87 | – | – | – |
 | 5 | 3,84 | 4,57 | 4,96 | 5,71 | 6,43 | 7,04 | – | – | – | – | – | – |
 
-Přírůstky řádku H = 1 se pomalu zmenšují: 0,154; 0,140; 0,140; 0,132; 0,129; 0,121; 0,115 p. b. na zdvojnásobení
-($b=22\to23$ až $28\to29$). Předpovědi P1–P6 pro bloky 26–29, zapsané před během (EXP-0011, commit 54457d8),
+Řádek H = 1 roste ostře pro $12\le b\le29$, řádek H = 2 pro $12\le b\le27$. Přírůstky řádku H = 1 jsou do $b=18$
+nepravidelné (0,03 až 0,40), od $b=19$ nerostou (0,177; 0,173; 0,172; 0,154; 0,140; 0,140; 0,132; 0,129; 0,121; 0,115 p. b.
+pro $b=19\to20$ až $28\to29$) a od $b=24$ ostře klesají. Předpovědi P1–P6 pro bloky 26–29, zapsané před během (EXP-0011, commit 54457d8),
 **všechny prošly**.
 
 Podíl certifikovaně stabilních (3 ∤ n, H = 1): 42,8 % (b = 12), 20,8 % (14), 8,0 % (16), 2,6 % (18), 0,8 % (20),
@@ -91,8 +92,10 @@ Hazard prvního poklesu v kroku $j$ (podíl s prvním poklesem právě v $j$ mez
 | 4 | 0,00 | 0,02 | 0,08 | 0,10 | 0,13 | – | – | – |
 | 5 | 0,08 | 0,03 | 0,05 | 0,07 | – | – | – | – |
 
-Hazard roste s velikostí čísla v každém kroku; pozdější poklesy získávají relativně (h₂/h₁ z 0,13 při $b=12$ na 0,26
-při $b=27$). Mezi násobky 3 je pozorovaně nestabilních mnohem méně (např. H = 2, b = 24: asi 1,2 % proti 6,9 %),
+Hazard roste s velikostí čísla ostře v těchto rozsazích (opraveno po recenzi T0001): $j=1$ pro $12\le b\le29$,
+$j=2$ pro $16\le b\le27$, $j=3$ pro $16\le b\le26$, $j=4$ pro $14\le b\le24$ (0 až 13 660 prvních poklesů v bloku),
+$j=5$ jen pro $18\le b\le22$ (63 až 1 796), $j=6$ pro $16\le b\le21$ (1 až 161 případů, tedy šum). Pozdější poklesy
+získávají relativně (h₂/h₁ z 0,13 při $b=12$ na 0,26 při $b=27$). Mezi násobky 3 je pozorovaně nestabilních mnohem méně (např. H = 2, b = 24: asi 1,2 % proti 6,9 %),
 v souladu s Tvrzením 1.
 
 **Pozdní poklesy (vedlejší nález).** Nejmenší $n$ s prvním pozorovaným poklesem v kroku 6, 7, 8 jsou 38 249, 249 779

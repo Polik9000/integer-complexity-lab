@@ -53,8 +53,10 @@ typicky určit $C(n)$ s chybou menší než 1 (u 95 % pozorovaně nestabilních 
 dnešní rozpětí konstant v $C(n)\sim c\log_3n$ je řádu $0{,}4\log_3n$.
 
 **Důsledek C′ (PROVEN s odkazem; doplněno po předběžných požadavcích recenze T0001).** Každý certifikát, jehož dolní mez
-pro $C(n)$ je přesná hodnota z afinní rekurence (Prop. 3.2 rukopisu nebo Věta A z T0003) pro nějakou rodinu $a3^k+b\ni n$,
-**s libovolnými $a,b$**, splňuje $\delta(n)<e(\log_2\log_3n-1)$. Množina takto certifikovatelných čísel má proto hustotu 0
+pro $C(n)$ je přesná hodnota z afinní rekurence doložená **přes separační lemma při splněné podmínce šířky**, tj. pro
+$n=N=a3^k+b$ s $k>2M(\Lambda)$ a $\Lambda\ge\delta(N)$ (tak je tomu v Prop. 3.2 rukopisu i ve Větě A z T0003), pro nějakou
+rodinu **s libovolnými $a,b$**, splňuje $\delta(n)<e(\log_2\log_3n-1)$. *(Upřesněno po recenzi T0002, O1: vzorec
+$C(N)=3k+F(a,b)$ často platí mnohem dřív a jde doložit i jinak, např. tabulkou; takové certifikáty C′ nepokrývá.)* Množina takto certifikovatelných čísel má proto hustotu 0
 (Konyagin–Oganesyan 2026, Thm 2: skoro všechna $n$ mají $\delta(n)>0{,}06\log_3n$; `LITERATURE`, znění ověřeno ve zdroji,
 důkaz ne). To platí i pro spočetné sjednocení rodin s neomezenou úrovní.
 

@@ -40,8 +40,9 @@ Jde o dosazení silnější meze z literatury, ne o novou metodu.
 
 ## Věta 3 (bariéra pro separační dolní meze; PROVEN z T0002 C′)
 
-Je-li $\Delta(n)\ge G$ doloženo certifikátem, jehož dolní mez pro $C(n)$ je přesná hodnota z afinní rekurence
-(rukopis Prop. 3.2 nebo T0003 Věta A), pak $G\le\Delta(n)\le\delta(n)<e(\log_2\log_3n-1)$. Žádná konstrukce typu věty E
+Je-li $\Delta(n)\ge G$ doloženo certifikátem, jehož dolní mez pro $C(n)$ je přesná hodnota z afinní rekurence doložená
+přes separační lemma při splněné podmínce šířky $k>2M(\Lambda)$, $\Lambda\ge\delta(n)$ (rukopis Prop. 3.2, T0003 Věta A;
+upřesněno po recenzi T0002, O1), pak $G\le\Delta(n)\le\delta(n)<e(\log_2\log_3n-1)$. Žádná konstrukce typu věty E
 tedy nedá $D_{\max}(N)\ge(e+\varepsilon)\lambda$. Věta 1 dosahuje polovinu bariéry; ztráta je v tom, že u koeficientu
 $a=3^\ell+c$ s $c=3^hB_0-1$ tvoří $\delta(a)\approx s(c)$ polovinu defektu svědka. Pro $K$ podobná bariéra z C′ neplyne
 ($K\le V(\delta)$ je exponenciální v defektu); mechanismus vkládání poklesu (rukopis §5) ale stojí defekt asi $2h$ za

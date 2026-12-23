@@ -32,7 +32,7 @@ $\Delta(n)=\delta(n)-\delta_{st}(n)\le\delta(n)-\delta(2049)$.
 | cíl | $w$ | doklad |
 |---|---:|---|
 | vzor $(1)$, tj. $K=1,\Delta=1$ | 1; pro $n\ge2$: 107 | $C(3)=3$; 107 je nejmenší nestabilní $\ne1$ (Thm 9(1)), $\delta(321)<\delta(107)$ |
-| vzor $(2)$; $\Delta(n)=2$ | **683** | $C(683)=22$, $C(2049)=23$; žádné $n<683$ nemá $d_1\ge2$ ani nemůže mít $\Delta=2$; $\delta(2049)<\delta(107)$ |
+| vzor $(2)$; $\Delta(n)=2$ | **683** | $C(683)=22$, $C(2049)=23$; žádné $n<683$ nemá $d_1\ge2$ ani nemůže mít $\Delta=2$ (jediný menší kandidát podle meze $\delta(n)-\delta(2049)$ je 467 s $\delta\approx4{,}216$; po jednom poklesu má $\delta(3\cdot467)\approx3{,}216<\delta(107)$, takže je rozhodnutý s $\Delta(467)=1$ — jediné místo, kde mez $\delta(n)-\delta(2049)$ sama nestačí; doplněno po recenzi T0004); $\delta(2049)<\delta(107)$ |
 | vzor $(3)$ | **166 571** | $C(166571)=39$, $C(499713)=39$; žádné menší $n$ nemá $d_1\ge3$; $\delta(499713)\approx3{,}16<\delta(107)$ |
 
 Certifikáty horních mezí: `certificates/atlas2/ATLAS2-T0004-3P1x683.json`, `…-3P1x166571.json`, `…-3P2x3641.json`

@@ -29,7 +29,8 @@ se všemi 46 členy v datových řádcích A005520; $s(72)=3\,743\,197\,919$. Te
 $683\to22\to10\to7\to6\to5$).
 
 **Tvrzení 3 (PROVEN).** $t_6=s(683)$ splňuje
-$$2^{683/3}\approx4{,}5\cdot10^{68}\ \le\ t_6\ \le\ 2\cdot3^{227}\approx7{,}3\cdot10^{108}.$$
+$$2^{683/3}\approx3{,}42\cdot10^{68}\ \le\ t_6\ \le\ 2\cdot3^{227}\approx4{,}05\cdot10^{108}.$$
+*(Desetinné hodnoty opraveny po recenzi T0005, O1; dříve chybně $4{,}5\cdot10^{68}$ a $7{,}3\cdot10^{108}$.)*
 Dolní mez: $C(n)\le3\log_2n$ pro $n\ge2$ (Iraids a kol. 2012, Thm 1, `LITERATURE`, ověřeno v projektu) dává
 $s(m)\ge2^{m/3}$. Horní mez: $C(2\cdot3^{227})\le683$ a Selfridgova mez $C\ge3\log_3(2\cdot3^{227})>682$, takže
 $C(2\cdot3^{227})=683$. Zlepšuje zapsanou mez $t_6\ge8{,}7\cdot10^{11}$ (A117618) o 56 řádů; **nic jsme do OEIS

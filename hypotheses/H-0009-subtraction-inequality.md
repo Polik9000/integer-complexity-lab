@@ -6,7 +6,7 @@
   values between −9 and −1, R*(1) = −1).
 - **Statement.** For every a ≥ 1 with 3 ∤ a, every k ≥ ⌈2 δ_st(a)⌉ + 4 and every 1 ≤ c ≤ 3^{k/2}:
   σ(a, c, k) := C(a·3^k − c) − 3k − C_*(a) > R*(c).
-- **Why it matters (proved in T0011, Lemma 5).** If N = a3^k + b has a tight sum N = x + y with b < x ≤ y, then
+- **Why it matters (proved in T0011, Lemma 6).** If N = a3^k + b has a tight sum N = x + y with b < x ≤ y, then
   σ(a, x − b, k) ≤ s(b) − C(x) ≤ R*(x − b) (for k ≥ K(a) + L(b)). So H-0009 gives the sum part of the separation lemma
   (Lemma 3.1 of the PR #30 manuscript) at a width **linear** in the defect, instead of 2M(Λ) = 2·2^{Λ/e}.
 - **Training data (seen before registration).** a ≤ 1000, c ≤ 250, table to 4·10⁹: 667 values of a, largest onset 6 (a = 59,

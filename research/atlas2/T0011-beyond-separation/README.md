@@ -35,13 +35,13 @@ nekonečně mnoho stabilních čísel. Žádná nekonečná aritmetická posloup
 založené jen na kongruenci neexistuje.
 *Důkaz.* Stabilita se zachovává násobením třemi: je-li $m$ stabilní, je $C(3m)\le C(m)+3=C_*(m)+3=C_*(3m)\le C(3m)$.
 Je-li $3\mid q$ a $3\mid r$, stačí tedy najít stabilní čísla ve třídě $r/3\pmod{q/3}$; opakováním dojdeme k případu
-$3\nmid r$ nebo $3\nmid q$. Pro velké $\ell$ zvol nejmenší $c\ge1$ s $c\equiv r-3^\ell\pmod q$ a $3\nmid c$. Pokud
+$3\nmid r$ nebo $3\nmid q$. Pro $\ell\ge\max\{\kappa_B(1,c):c\le3q,\ 3\nmid c\}$ zvol nejmenší $c\ge1$ s $c\equiv r-3^\ell\pmod q$ a $3\nmid c$. Pokud
 $3\nmid q$, existuje takové $c\le3q$ podle čínské věty o zbytcích. Pokud $3\mid q$, $3\nmid r$ a $\ell\ge1$, je
 $c\equiv r\not\equiv0\pmod3$ automaticky. Tedy $c\le3q$ nezávisle na $\ell$. Podle Lemmatu C(ii) je $3^\ell+c$ stabilní
 pro $\ell\ge\kappa_B(1,c)$, a těchto $\ell$ je nekonečně mnoho. ∎
 
-**Věta 3 (PROVEN; úroveň metody).** Řekněme, že metoda dolních mezí má *úroveň* $s$, jestliže dokazuje $C(n)\ge m$ jen pro
-$m\le3\log_3n+s$. Taková metoda dokáže instabilitu nejvýš
+**Věta 3 (PROVEN; úroveň metody).** Řekněme, že metoda dolních mezí má *úroveň* $s\ge1$, jestliže dokazuje $C(n)\ge m$ (s celým $m$) jen pro
+$m\le3\log_3n+s$. (Celočíselnost $m$ a $s\ge1$ doplněny po oponentuře D; faktor $V+1$ jde nahradit $V$.) Taková metoda dokáže instabilitu nejvýš
 $$1+\bigl(V(s-1)+1\bigr)\,F\bigl(s-1,\;3^{V(s-1)}X\bigr)$$
 čísel $n\le X$, kde $F(s,Y)=(s/e+1)(8\cdot3^{s/3})^{s/e}(\log_3Y+1)^{s/e+1}$ (T0008, Věta 1).
 Odtud $\ln(\#)\le c_2s^2+(s/e)\ln\ln X\,(1+o(1))+O(s\ln s)$, kde $c_2=\frac{\ln3}{3e}+\frac{\ln2}{e^2}\approx63{,}7$.
@@ -65,7 +65,7 @@ Tabulka: $C(n_r)=6,13,26,51$ pro $r=1..4$, takže horní mez je pro $r\le4$ pře
 argumentem „$s(y)\ge2k-2B$, ale $s(y)\le M(D)$“. Protože čísla $3^k-1$ s $k=2^r$ mají váhu $2k$ a defekt $<\log_2k$,
 žádný argument přes ciferné váhy nedá šířku menší než $2^{D-O(1)}$.
 
-**Lemma 6 (PROVEN; součtová část přes cenu místo váhy).** Nechť $N=a3^k+b$, $b\ge0$, $k\ge K(a)+L(b)$ a nechť
+**Lemma 6 (PROVEN; součtová část přes cenu místo váhy).** Nechť $N=a3^k+b$, $b\ge0$ (s $L(0):=0$), $k\ge K(a)+L(b)$ (stačilo by i $K(a)+L(b)-1$) a nechť
 $N=x+y$ je těsný součet s $x\le y$ a $x>b$. Pak pro $c:=x-b$ platí
 $$\sigma(a,c,k):=C(a3^k-c)-3k-C_*(a)\ \le\ s(b)-C(b+c)\ \le\ R^*(c):=\max_{b'\ge0}\bigl(s(b')-C(b'+c)\bigr).$$
 *Důkaz.* Hornerovo schéma dává $C(N)\le C(a3^{k-L(b)})+3L(b)+s(b)=3k+C_*(a)+s(b)$, protože $k-L(b)\ge K(a)$. Z těsnosti
@@ -83,14 +83,18 @@ minimem, což může $\sigma$ jen snížit, takže porušení nemohou uniknout. 
 - *Test* (registrován v commitu `860fd2e` před během): $a\in[1001,10^5]$, $3\nmid a$, tj. 66 000 čísel. Z nich 10 696 má
   $\lceil2\delta_{st}(a)\rceil+4\le k_{\max}$, celkem 20 447 dvojic $(a,k)$ nad prahem. **0 porušení**, sekundární
   předpověď (onset $\le\lceil2\delta_{st}\rceil+2$) také 0 porušení, největší onset 10.
-- Pro srovnání: rukopis potřebuje šířku $2M(\Lambda)$, pro $\Lambda=3$ tedy asi $8\cdot10^8$.
+- Pro srovnání: rukopis potřebuje šířku $2M(\Lambda)$, pro $\Lambda=3$ tedy $2M(3)=530\,313\,916\approx5{,}3\cdot10^8$ (opraveno po oponentuře D; dříve chybně $8\cdot10^8$).
+- Test není přísně konzervativní v prahu: nadhodnocené $C_*$ zvyšuje i $\delta_{st}$ v $\lceil2\delta_{st}\rceil+4$, takže pár hodnot $k$ těsně nad skutečným prahem mohl zůstat netestován (oponentura D; prakticky zanedbatelné).
 
-**Tvrzení 5 (PROVEN; rezerva $\gamma$ je exponenciální doopravdy).** $\gamma(3^{2^r}+1)\le r-1$ pro $r\ge1$. Proto žádné
-tvrzení tvaru „$\gamma(3^\ell+1)>H$ pro všechna $\ell\ge\lambda(H)$“ neplatí s $\lambda(H)\le2^{H+1}$. Exponenciální práh
-v Lemmatu C(i)–(ii) je tedy pro $c=1$ nutný. Totéž platí pro $c=11$: $\gamma(3^{2^r}+11)\le r+1$.
+**Tvrzení 5 (PROVEN; rezerva $\gamma$ je pro $c=1$ a $c=11$ exponenciální doopravdy).** $\gamma(3^{2^r}+1)\le r-1$ pro $r\ge1$.
+Proto pro celé $H$ žádné tvrzení tvaru „$\gamma(3^\ell+1)>H$ pro všechna $\ell\ge\lambda(H)$“ neplatí s $\lambda(H)\le2^{H+1}$.
+Exponenciální práh v Lemmatu C(ii) je tedy pro $c=1$ nutný (pro C(i) jde o instanci $a=3$, $b=1$). Pro $c=11$:
+$\gamma(3^{2^r}+11)\le r+1$ pro všechna $r\ge1$ a $\le r-1$ pro velká $r$, takže totéž platí i pro $c=11$.
 *Důkaz.* $a=3^{\ell}+1$, $\ell=2^r$, je sudé a $a/2=1+\prod_{i<r}(3^{2^i}+1)$. Proto $C_*(a/2)\le C(a/2)\le3\ell-2+r$.
 Dále $C_*(2)=2$ a $C_*(a)\ge\lceil3\log_3a\rceil=3\ell+1$. Tedy $\gamma(a)\le C_*(2)+C_*(a/2)-C_*(a)\le r-1$. Pro
-$c=11$ je $a/2=6+\prod_{i<r}(3^{2^i}+1)$ a $C_*(a)\ge3\ell+3$ (Lemma C(ii), velké $\ell$). ∎
+$c=11$ použij $d=4$: $a/4=3+2\prod_{1\le i<r}(3^{2^i}+1)$, tedy $C(a/4)\le3\ell+r-2$, $C_*(4)=4$ a $\gamma(a)\le r+2+3\ell-C_*(a)$. S triviální mezí
+$C_*(a)\ge3\ell+1$ to dává $r+1$, s $C_*(a)=3\ell+3$ (Lemma C(ii), velké $r$) dává $r-1$. Obecně pro liché $c$ dává $d=2$
+mez $\gamma(3^{2^R}+c)\le R-1+C((c+1)/2)-s(c)$. (Zpřesněno po oponentuře D, která navrhla $d=4$.) ∎
 Tabulka: $\gamma(10)\le0$, $\gamma(82)\le1$, $\gamma(6562)\le2$, $\gamma(43046722)\le3$.
 Pro rodinu z T0007, $a=3^{\ell_r}+c_r$ s $c_r=\sum_{i<r}3^{\ell_i}+11$, tato překážka nemusí působit, je-li $\ell_{r-1}$
 velké: kofaktor $a/2$ pak obsahuje drahou část $(c_r+1)/2$. Proto Věta 7 předpokládá rezervu jen pro tuto rodinu, a to
@@ -106,7 +110,9 @@ $r=1,2,3$ (969 čísel). $C_*$ odhadujeme minimem v tabulce. Výsledky:
 - Největší $\gamma$ přes neprvočíselná $a$ roste s $\ell$ pomalu: pro $r=2$ je to 3, 4, 5, 6 při $\ell=10,14,16,20$.
   Rozsah nestačí rozlišit, zda roste logaritmicky, nebo pomalu lineárně.
 
-Předpoklad (L2$_G$) níže proto zůstává otevřený a data ukazují, že jeho konstanty by musely být velké. Realističtější cesta
+Předpoklad (L2$_G$) níže proto zůstává otevřený a data ukazují, že jeho konstanty by musely být velké. Přesněji (oponentura D):
+pro $r=1$ je $c=11$, a z Tvrzení 5 s $d=4$ plyne $\gamma(3^{16}+11)\le3$. To vyvrací (L2$_G$) s $(c_0,c_1)=(2,1)$, protože ten by
+vyžadoval $\gamma>3$ už od $\ell\ge7c_1+4c_0=15$. Data pro $\ell\le20$ ($\gamma\le2$) vynucují $7c_1+4c_0>20$. Realističtější cesta
 k $X^c$ je konstrukce, která rezervu $\gamma$ nepotřebuje. Jednou možností jsou prvočíselná $a$, jenže počet prvočísel
 mezi čísly s $r+3$ nenulovými trojkovými ciframi dnes nikdo neumí odhadnout zdola.
 
@@ -134,7 +140,9 @@ $\ell_r=\lceil c_1(2r+5)+c_0(\ell_{r-1}+2)\rceil$ a $k=\lceil c_1(2r+5)+c_0(\ell
 4. Odhad velikosti: $\ell_r+k\le(1+c_0)\ell_r+2c_1\theta m+O(c_0^2c_1)$ a $\ell_r\le c_0m G+2c_1\theta m+O(c_0+c_1)$, takže
    $\ell_r+k\le L\bigl(\tfrac{1+c_0}{8c_0}+\tfrac{(2+c_0)c_1\theta}{4c_0^2G}\bigr)+O(1)\le\tfrac{5}{16}L+O(1)\le L$ pro $\theta\le1/(2c_1)$,
    $c_0\ge2$ a velké $L$. (Konstanty zpřesněny po recenzi T0011; závěr se nemění.) Tedy $N\le3^{L+1}\le X$.
-5. Počet voleb je $\binom{m}{r-1}\ge e^{mH(\theta)}/(m+1)$ a $m=\ln X/(8c_0^2G\ln3)+O(1)$. ∎
+5. Počet voleb je $\binom{m}{r-1}\ge e^{mH((r-1)/m)}/(m+1)=e^{mH(\theta)-O_\theta(1)}/(m+1)$ a $m=\ln X/(8c_0^2G\ln3)+O(1)$. ∎
+   (Opraveno po oponentuře D: dříve psáno $\ge e^{mH(\theta)}/(m+1)$, což pro malá $m$ neplatí, např. $\theta=0{,}1$, $m=19$.
+   Protože $c_1\ge1$, je $\min(\tfrac12,\tfrac1{2c_1})=\tfrac1{2c_1}$.)
 *Poznámka (náčrt, nepřezkoumáno).* S prahy $c_1(\Lambda_0+1)^C$ místo $c_1(\Lambda_0+1)$ dává stejný výpočet s $r\asymp L^{1/C}$ odhad
 $\#U(X)\ge\exp(c(\log X)^{1/C}\log\log X)$. Se skutečnými prahy (exponenciálními, $\Phi(2r+4)\le L$) vychází
 $r\asymp\log L$ a známé $\exp(c(\ln\ln X)^2)$ z T0007.
@@ -150,9 +158,9 @@ ukazuje, že pro malé $c$ obecně neplatí, a jestli platí pro tuto rodinu, je
 
 **Outcome B.** Žádnou novou nepodmíněnou dolní mez pro $\#U(X)$ nemáme. Máme ale přesnou mapu bariéry:
 - dvě exponenciální úzká hrdla: šířka separace a rezerva $\gamma$, plus mez $K$, kterou řeší H-0008;
-- důkaz, že první z nich je artefakt metody vah (Tvrzení 4), s převodem na odčítací nerovnost, která na datech platí od
-  lineární šířky (Lemma 6, H-0009);
-- důkaz, že druhé je pro obecné $c$ skutečné (Tvrzení 5);
+- důkaz, že metoda vah je nutně exponenciální (Tvrzení 4); že skutečná šířka je menší, je jen `OBSERVATION` z dat k H-0009,
+  a to pro součtovou část (součinová je otevřená); převod na odčítací nerovnost je Lemma 6;
+- důkaz, že druhé je skutečné pro $c=1$ a $c=11$ (Tvrzení 5), tedy i pro rodinu z T0007 s $r=1$ (viz níže);
 - podmíněnou mocninnou mez $\#U(X)\ge X^c$ (Věta 7), kdyby se obě hrdla zúžila na lineární pro rodinu z T0007;
 - tři obecná no-go: Lemma 1, Lemma 2 a Věta 3.
 

@@ -1,0 +1,22 @@
+2026-12-23T23:37:01Z Bash: mkdir -p scratch/redteam/D/ && ls research-loop/research/atlas2/ && ls f2-manuscript/papers/integer-complexity-drop-patterns/manuscript/ && wc -l /home/u
+2026-12-23T23:37:04Z Bash: cat research-loop/research/atlas2/T0007-multiparameter/README.md; echo ======; cat research-loop/research/atlas2/T0008-count-barrier/README.md
+2026-12-23T23:37:04Z Bash: cat research-loop/research/atlas2/T0003-witness-size/README.md
+2026-12-23T23:37:07Z Bash: sed -n 1,260p f2-manuscript/papers/integer-complexity-drop-patterns/manuscript/main.tex
+2026-12-23T23:37:09Z Bash: sed -n 260,560p f2-manuscript/papers/integer-complexity-drop-patterns/manuscript/main.tex
+2026-12-23T23:37:12Z Bash: sed -n 560,700p f2-manuscript/papers/integer-complexity-drop-patterns/manuscript/main.tex
+2026-12-23T23:42:28Z Bash: mkdir -p scratch/redteam/D/code && cat > scratch/redteam/D/code/cdp.c << 'EOF' ⏎ /* Exact integer complexity C(n) for n<=N by DP. ⏎    Multiplicative part: 
+2026-12-23T23:42:33Z Bash: cd scratch/redteam/D/code && python3 -c " ⏎ N=3000 ⏎ C=[0]*(N+1); C[1]=1 ⏎ for n in range(2,N+1): ⏎     b=min(C[x]+C[n-x] for x in range(1,n//2+1)) ⏎     d=2 ⏎     while d*d<=n: ⏎         
+2026-12-23T23:42:48Z Bash: cd scratch/redteam/D/code && cat > num45.py << 'EOF' ⏎ import math,sys ⏎ C=open('c1e7.bin','rb').read(); N=len(C)-1 ⏎ def Cst_ub(n): ⏎     best=None;j=0 ⏎     while 3**j*n<=N: ⏎         v=
+2026-12-23T23:43:07Z Bash: cd scratch/redteam/D/code && cat > num6.py << 'EOF' ⏎ import math ⏎ C=open('c1e7.bin','rb').read(); N=len(C)-1 ⏎ def s3(n): ⏎     t=0 ⏎     while n: t+=n%3; n//=3 ⏎     return t ⏎ def L3(n
+2026-12-23T23:43:54Z Write: scratch/redteam/D/phase1.md
+2026-12-23T23:44:49Z Bash: cd scratch/redteam/D/code && cat > l2r1.py << 'EOF' ⏎ import math ⏎ C=open('c1e7.bin','rb').read(); N=len(C)-1 ⏎ def Cst_ub(n): ⏎     best=None;j=0 ⏎     while 3**j*n<=N: ⏎         v=C[3**
+2026-12-23T23:45:07Z Bash: ls -la research-loop/research/atlas2/T0011-beyond-separation/ && wc -l research-loop/research/atlas2/T0011-beyond-separation/README.md
+2026-12-23T23:45:09Z Bash: cat research-loop/research/atlas2/T0011-beyond-separation/README.md
+2026-12-23T23:49:21Z Bash: cd research-loop/research/atlas2/T0011-beyond-separation/ && head -c 1700 Rstar-250.txt; echo; echo ----; grep -n -i "r=1\|^# \|r 1" gamma-r123-4e9.txt | head -30; echo; head -30 gamma-r123-4e9.txt
+2026-12-23T23:49:35Z Bash: cd scratch/redteam/D/code && python3 -c " ⏎ import math ⏎ e=2-3*math.log(2,3) ⏎ print('e',e,'3/e',3/e,'M(3)=',math.ceil(2**(3/e)),'2M(3)=',2*math.ceil(2**(3/e))) ⏎ c2=math.log(3)/(3*e)+mat
+2026-12-23T23:49:40Z Bash: cd scratch/redteam/D/code && python3 -c " ⏎ import math ⏎ H=lambda t:-t*math.log(t)-(1-t)*math.log(1-t) ⏎ bad=[] ⏎ for th in [0.05,0.1,0.2,0.25,0.3,0.4,0.5]: ⏎   for m in range(1,3000): ⏎ 
+2026-12-23T23:49:45Z Bash: ls research-loop/hypotheses/ 2>/dev/null | head -30; sed -n 1,80p research-loop/hypotheses/H-0009-subtraction-inequality.md 2>/dev/null; grep -n -i "konyagin\|oganesyan" research-loop/BIBLIOGRAPHY.md | hea
+2026-12-23T23:50:10Z Bash: cat research-loop/research/atlas2/T0011-beyond-separation/subtract.c
+2026-12-23T23:51:38Z Bash: python3 -c " ⏎ print(3**20+119, 5*697356904, 3**20+119==5*697356904, 3**4+3**3+11) ⏎ print(4*(2*10*82*6562+3)==3**16+11, 2*(1+4*10*82*6562)==3**16+1, 2*4*10*82*6562==3**16-1) ⏎ "
+2026-12-23T23:51:54Z Write: scratch/redteam/D/phase2.md
+2026-12-23T23:52:19Z SubagentHandback: {"message": "**Referee report on T0011: all seven claims hold. I found no fatal error. There is one false displayed inequality, one wrong number, and 

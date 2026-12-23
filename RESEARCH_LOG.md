@@ -366,3 +366,16 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   P1–P6 unaffected.
 - **O2–O4:** the high-school summary now says that the percentages are for numbers not divisible by 3; progress times
   were already corrected to commit times; the "8–9 %" extrapolation was removed from summaries.
+
+## 2026-12-23: Atlas II loop T0003 — explicit witness sizes (Claude Code)
+
+- **Finding:** every threshold of the affine recurrence (manuscript Lemma 3.1, Prop. 3.2, Cor. 3.3, Lemma 4.2) is controlled by
+  a bound Λ on the defect of the node and by log(ab); the manuscript's D = C(a) + C(b) made each stage of Theorem E's
+  construction exponential in the previous coefficient (tower of height ≈ R + 2). New Theorem A with explicit κ(Λ,a,b) (R-0308),
+  Lemma 2.2′ (K(n) ≤ V(δ_st(n)), n ≠ 1).
+- **Consequences:** single drop: log₂ log₃ w ≤ (2G+2h+3)/e + O(log) (R-0309); every pattern: log₂ log₂ log₃ w ≤ R + 9.33 h + O(log)
+  (R-0310). Lower bound exponential in Δ only (R-0311). The method cannot go below a double exponential (digit separation needs
+  k > 2^{Λ/e}; ∏(3^{k_i}+1) shows a digit-sum bound must be ≥ 2^r at defect r).
+- **Exact minima** (R-0312): least n with first drop at step h ≤ 8 and with d_1 ≥ G ≤ 5; new: d_1(536522243) = 5.
+- **Checks:** three slips found in my own refutation pass; independent subagent review of Theorem A and the single-drop bound:
+  accept with minor corrections (six, all applied in 0ceb1d3). Theorem E′ reviewed by me only.

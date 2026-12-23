@@ -343,3 +343,17 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   exact δ < δ(107) test for C > 65 and a too short block array were found and fixed **before** the 4·10⁹ run (outputs at 4·10⁸
   byte-identical after the fix).
 - **Budget:** ≈ 25 CPU-min in total, peak RSS 5.1 GiB, 4 GB scratch (not committed).
+
+## 2026-12-23: Atlas II loop T0002 — positive lower density? Precise no-go for bounded-level certificates (Claude Code)
+
+- **Proved (R-0306):** a certificate of instability or stability whose lower bounds guarantee defect ≤ λ exists only for n with
+  δ_st(n) < λ (≤ λ for stability), and #{n ≤ X : δ_st(n) < s} = O_s((log X)^{⌊s⌋+1}) (finite covering by low-defect polynomials
+  + the first-attainment bound K(n) ≤ V(δ_st(n)), n ≠ 1). All methods known to give exact C on infinite sets (low-defect
+  classification, the affine recurrence of Theorem E, Altman Thm 9) have bounded level; so no density statement follows from them.
+- **Refutation attempt caught a slip:** my first version said K(n) ≤ V(δ_st(n)) for all n; false at n = 1 (V(0) = 0 < K(1) = 1).
+  Fixed before the result; counting unaffected.
+- **Dead ends recorded** in `research/failed-approaches.md`: counting via Prop. 4.3 of Altman–Arias de Reyna v6 (exceptional set
+  small only in order type), countable unions of affine families (thresholds polynomial in (ab)^c, c ≈ 18–20).
+- **Exploratory (OBSERVATION):** P(d_1 > 0) for 3 ∤ n depends mainly on the defect standardized within the block; for b ≥ 22 the
+  curves coincide up to 2^30; block mean defect +0.20 per doubling, sd 0.740 → 0.788.
+- Outcome C (precise no-go). No computation beyond ≈ 2 CPU-min.

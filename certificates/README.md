@@ -20,6 +20,7 @@ also kernel-checked in Lean (`lean/IntegerComplexity/Certificates/`).
 | `atlas2/ATLAS2-T0001-3P6x38249.json` | 3^6·38249 | 51 | This repository, loop T0001 / EXP-0011 (late drop, step 6) |
 | `atlas2/ATLAS2-T0001-3P7x249779.json` | 3^7·249779 | 60 | This repository, loop T0001 / EXP-0011 (late drop, step 7) |
 | `atlas2/ATLAS2-T0001-3P8x217697.json` | 3^8·217697 | 63 | This repository, loop T0001 / EXP-0011 (late drop, step 8) |
+| `atlas2/ATLAS2-T0003-3x536522243.json` | 3·536522243 | 62 | This repository, loop T0003 (least n with d_1 ≥ 5) |
 
 ## Lower-bound certificates (`lower/`)
 

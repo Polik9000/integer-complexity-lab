@@ -10,34 +10,42 @@ dolní meze $C$ odvozuje z pevné úrovně defektu (to jsou všechny metody, kte
 množinách: klasifikace nízkodefektních čísel a afinní rekurence věty E). Takové certifikáty pokryjí do $X$ jen
 $O_s((\log X)^{\lfloor s\rfloor+1})$ čísel, a to **v obou směrech** (nestabilita i stabilita).
 
-## 1. Úroveň defektu a co certifikuje
+## 1. Úroveň certifikátu a co certifikuje
 
-$A_s=\{m:\delta(m)<s\}$. Certifikát nestability čísla $n$ je dvojice: horní mez $C(3^jn)\le u$ (výraz) a dolní mez
-$C(n)>u-3j$. Říkáme, že je **úrovně $s$**, když dolní mez pochází z informace o $A_s$: buď $n\in A_s$ a $C(n)$ je známo
-z klasifikace $A_s$, nebo $n\notin A_s$ a použije se $C(n)\ge3\log_3n+s$. Certifikát stability úrovně $s$ je
-$\delta(3^jn)<s$ spolu s větou, že prvky $A_s$ až na známé výjimky jsou stabilní (např. Altman A45 Thm 9(2) pro
-$s=\delta(107)$), a s přesnými hodnotami $L_0,\dots,L_j$.
+Certifikát nestability čísla $n$ je trojice $(j,u,L)$: výraz dokazující $C(3^jn)\le u$, důkaz dolní meze $C(n)\ge L$
+a nerovnost $u-3j<L$. Jeho **úroveň** je $\lambda=L-3\log_3n$, tj. defekt, který dolní mez zaručuje. Certifikát
+stability je soubor dolních mezí $C(3^jn)\ge L_j$ pro všechna $j\ge1$ s $L_j-3j\ge C(n)$ (a horní mez $C(n)$);
+jeho úroveň je $\inf_j(L_j-3j)-3\log_3n$.
 
-**Lemma A (PROVEN).** Každé $n$ s certifikátem nestability nebo stability úrovně $s$ splňuje $\delta_{st}(n)<s$,
-kde $\delta_{st}(n)=C_*(n)-3\log_3n$.
+**Lemma A (PROVEN, elementární).** Certifikát nestability úrovně $\lambda$ existuje jen pro $n$ s
+$\delta_{st}(n)<\lambda$; certifikát stability úrovně $\lambda$ jen pro $n$ s $\delta_{st}(n)\le\lambda$.
 
-*Důkaz.* Nestabilita: je-li $n\notin A_s$, pak $u-3j<C(n)$ a zároveň $u-3j<3\log_3n+s$ musí platit, jinak by
-dolní mez $3\log_3n+s$ nestačila; tedy $C_*(n)\le L_j(n)\le u-3j<3\log_3n+s$. Je-li $n\in A_s$, pak
-$\delta_{st}(n)\le\delta(n)<s$. Stabilita: $\delta_{st}(n)\le\delta(3^jn)<s$. ∎
+*Důkaz.* $C_*(n)\le L_j(n)\le u-3j<L$, tedy $\delta_{st}(n)<L-3\log_3n$. U stability je $C_*(n)=C(n)\le L_j-3j$ pro
+všechna $j$. ∎
+
+Úroveň je omezená pro všechny známé metody, které dávají dolní meze na nekonečných množinách: klasifikace čísel
+s $\delta<s$ nízkodefektními polynomy (Altman–Zelinsky, Altman) dává pro $m\notin A_s$ jen $C(m)\ge3\log_3m+s$
+a pro $m\in A_s$ přesnou hodnotu, tedy úroveň $<s$ (u $m\in A_s$ je zaručený defekt $\delta(m)<s$); afinní rekurence
+věty E (Prop. 3.2 rukopisu) určuje $C(a3^k+b)$ přes separační lemma pro čísla s defektem nejvýš $D=C(a)+C(b)$, takže
+zaručený defekt je $<D$; Altmanova Thm 9(2) je certifikát stability úrovně $<\delta(107)$. *Poznámka (bez úplného
+důkazu):* řetězení s triviálními nerovnostmi $C(n)\ge C(m)-c$, kde $m$ vznikne z $n$ operacemi s konstantami ceny $c$
+(např. $C(n)\ge C(3n)-3$, $C(n)\ge C(n+1)-1$), úroveň nad $s$ nezvedne, protože $3\log_3m\le3\log_3n+c$ pro $n\ge3$.
 
 **Lemma B (PROVEN, s odkazem).** Pro pevné $s$ je $\#\{n\le X:\delta_{st}(n)<s\}=O_s((\log X)^{\lfloor s\rfloor+1})$.
 
-*Důkaz.* (i) Pro $m=3^{K(n)}n$ je $\delta(m)=\delta_{st}(n)$. Důkaz Lemmatu 2.2 rukopisu (PR #30, `main.tex`,
-„First attainment“) používá z předpokladu jen $\delta(m)\le D$ a první dosažení minima v $K$; dává tedy
-$K(n)\le V(\delta_{st}(n))\le V(s)$ s $V$ z rovnice (7) rukopisu. (ii) Zobrazení $n\mapsto m$ je prosté pro pevné $K$
-a $m\le3^{V(s)}X$, $m\in A_s$. (iii) Podle věty o konečném pokrytí (Altman–Zelinsky 2012 a Altman 2015, jak je shrnuje
-Altman–Arias de Reyna v6, §1.2, s. 5: konečná množina nízkodefektních polynomů stupně $\le s$, každé $m$ s
-$\delta(m)\le s$ je $f(3^{n_1},\dots,3^{n_d})3^{n_{d+1}}$; `LITERATURE`) je
-$\#(A_s\cap[1,Y])\le|T_s|(\log_3Y+1)^{\lfloor s\rfloor+1}$, protože každý exponent je nejvýš $\log_3Y$.
-Sečtením přes $K\le V(s)$ plyne tvrzení. ∎
+*Důkaz.* (i) Pro $n\ne1$ a $m=3^{K(n)}n$ je $\delta(m)=\delta_{st}(n)$. Důkaz Lemmatu 2.2 rukopisu (PR #30, `main.tex`,
+„First attainment“) používá v případě $m>3$ z předpokladu jen $\delta(m)\le D$ (počet terminálních činitelů, jejich
+defekty a valuace) a první dosažení minima v $K$; dává tedy $K(n)\le V(\delta_{st}(n))\le V(s)$ s neklesající
+funkcí $V$ z rovnice (7) rukopisu. Výjimka $n=1$ ($m=3$, $\delta_{st}(1)=0$, $K(1)=1>V(0)=0$) je nutná:
+rukopis tento případ řeší přes $\delta(1)=1$. (ii) Zobrazení $n\mapsto m$ je pro pevné $K$ prosté, $m\le3^{V(s)}X$,
+$m\in A_s$. (iii) Podle věty o konečném pokrytí (Altman–Zelinsky 2012 a Altman 2015, jak je shrnuje Altman–Arias
+de Reyna v6, §1.2, s. 5: konečná množina $T_s$ nízkodefektních polynomů stupně $\le s$, každé $m$ s $\delta(m)\le s$ je
+$f(3^{n_1},\dots,3^{n_d})3^{n_{d+1}}$; `LITERATURE`) a z $f(3^{n_1},\dots)\ge3^{n_1+\dots+n_d}$ (nezáporné koeficienty,
+nenulový vedoucí, Prop. 2.15 tamtéž) je $\#(A_s\cap[1,Y])\le|T_s|(\log_3Y+1)^{\lfloor s\rfloor+1}$. Sečtením přes
+$K\le V(s)$ plyne tvrzení. ∎
 
 **Důsledek C (PROVEN).** Pro každé pevné $s$ mají čísla, jejichž stabilitu nebo nestabilitu lze rozhodnout
-certifikátem úrovně $s$, hustotu 0. Důkaz kladné dolní hustoty $U$ (nebo kladné dolní hustoty stabilních čísel,
+certifikátem úrovně $\le s$, hustotu 0. Důkaz kladné dolní hustoty $U$ (nebo kladné dolní hustoty stabilních čísel,
 tj. $\overline d(U)<1$) proto potřebuje úroveň $s=s(X)\to\infty$, tedy dolní meze $C$ pro čísla neomezeného defektu.
 Známé dolní meze tohoto druhu jsou jen počítací a platí „pro skoro všechna $n$“ s mezí závislou jen na velikosti
 (např. Konyagin–Oganesyan 2026, Thm 2, podle BIBLIOGRAPHY.md ◐); ty by musely odlišit $C(n)$ od $C_*(n)$, tedy
@@ -45,9 +53,9 @@ typicky určit $C(n)$ s chybou menší než 1 (u 95 % pozorovaně nestabilních 
 dnešní rozpětí konstant v $C(n)\sim c\log_3n$ je řádu $0{,}4\log_3n$.
 
 **Věta E nepomůže ani spočetným sjednocením.** Afinní rekurence (Prop. 3.2 rukopisu) dokazuje $C(a3^k+b)=3k+F(a,b)$
-přes separační lemma s úrovní $D+H$, $D=C(a)+C(b)$; je to certifikát úrovně $D+H$. Každá rodina leží v
-$\{\delta_{st}<D+H+O(1)\}$ a sjednocení rodin s omezeným $D$ je polylogaritmické (Lemma B). Rodiny s rostoucím $D$
-mají práh $k_0$ polynomiální v $2^{(D+H)/e}$, tj. v $(ab)^{c}$ s $c\approx20$ (podmínka šířky (9)), takže do $X$
+přes separační lemma s úrovní $D+H$, $D=C(a)+C(b)$; je to certifikát úrovně $<D$. Každá rodina leží v
+$\{\delta_{st}<D\}$ a sjednocení rodin s omezeným $D$ je polylogaritmické (Lemma B). Rodiny s rostoucím $D$
+mají práh $k_0$ polynomiální v $2^{(D+H)/e}$, tj. v $(ab)^{c}$ s $c\approx18$–$20$ (podmínka šířky (9) rukopisu), takže do $X$
 přispějí jen dvojice $(a,b)$ s $ab\le(\log X)^{1/c}$.
 
 ## 2. Co je o počtu $\#U(X)$ rigorózně známo

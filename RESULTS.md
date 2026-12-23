@@ -4,7 +4,7 @@ Current state of knowledge. Every row has an evidence status as defined in
 [`CLAUDE.md` §4](CLAUDE.md#4-evidence-statuses). Superseded rows are moved to the
 "History" section, never deleted.
 
-Last updated: 2026-12-23 (eleventh update, branch research/loop: R-0300..R-0306, Atlas II unstable numbers; tenth update: B-6 rule adopted, k = 40..54 certified, R-0201 evidence completed; ninth update: Iraids et al. 2012 read from the source; R-0206 superseded by R-0207; eighth update: EXP-0008, ‖2^k−1‖ for k = 62..69, R-0203..R-0206).
+Last updated: 2026-12-23 (eleventh update, branch research/loop: R-0300..R-0307, Atlas II unstable numbers; tenth update: B-6 rule adopted, k = 40..54 certified, R-0201 evidence completed; ninth update: Iraids et al. 2012 read from the source; R-0206 superseded by R-0207; eighth update: EXP-0008, ‖2^k−1‖ for k = 62..69, R-0203..R-0206).
 
 ## R-0001 … benchmark N = 2^61 − 1 = 2305843009213693951
 
@@ -56,6 +56,7 @@ Notation: L_j(n) = ‖3^j n‖ − 3j, K(n) the first index of min_j L_j, U = {n
 | R-0304 | K(217697) ≥ 8: ‖217697‖ = 40, ‖3^7·217697‖ = 61, ‖3^8·217697‖ ≤ 63. Least n with first drop at step 6, 7, 8: 38249, 249779, 217697. | `COMPUTATIONALLY VERIFIED` (R-0303 table; upper bound also by `certificates/atlas2/ATLAS2-T0001-3P8x217697.json`) | EXP-0011 |
 | R-0305 | Fixed-horizon shares of numbers with an observed drop, by dyadic block, for n ≤ 4·10⁹/3^H (tables in T0001 README §3); e.g. for 3 ∤ n and H = 1 the share rises from 3.81 % (b = 14) to 6.20 % (b = 29). | `COMPUTATIONALLY VERIFIED` (finite counts); the trend is `OBSERVATION` (H-0005, six pre-registered predictions passed); **no statement about density** | EXP-0011, [H-0005](hypotheses/H-0005-unstable-fraction-grows.md) |
 | R-0306 | For fixed s, #{n ≤ X : δ_st(n) < s} = O_s((log X)^{⌊s⌋+1}). Any certificate of instability (resp. stability) of n whose lower bounds guarantee defect at most λ forces δ_st(n) < λ (resp. ≤ λ). Hence certificates of bounded level decide the status of a set of density 0 only. | `PROVEN` (elementary + the finite covering theorem by low-defect polynomials of degree ≤ s, `LITERATURE` via Altman–Arias de Reyna v6 §1.2, and the proof of Lemma 2.2 of the PR #30 manuscript, valid for n ≠ 1) | [`research/atlas2/T0002-lower-density/README.md`](research/atlas2/T0002-lower-density/README.md) §1 |
+| R-0307 | Every certificate whose lower bound for ‖n‖ is the exact value from the affine recurrence (Prop. 3.2 of the PR #30 manuscript or Theorem A of T0003) for some family a3^k + b ∋ n, any a, b, satisfies δ(n) < e(log₂ log₃ n − 1); such n form a set of density 0. | `PROVEN` relative to `LITERATURE` (Konyagin–Oganesyan 2026, Thm 2: δ(n) > 0.06 log₃ n for almost all n; statement read in the source, proof not checked) | [`research/atlas2/T0002-lower-density/README.md`](research/atlas2/T0002-lower-density/README.md), Důsledek C′ |
 
 ## History
 

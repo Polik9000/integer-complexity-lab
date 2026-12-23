@@ -52,6 +52,31 @@ Známé dolní meze tohoto druhu jsou jen počítací a platí „pro skoro vše
 typicky určit $C(n)$ s chybou menší než 1 (u 95 % pozorovaně nestabilních je $\Delta_H=1$, T0001 §3), zatímco
 dnešní rozpětí konstant v $C(n)\sim c\log_3n$ je řádu $0{,}4\log_3n$.
 
+**Důsledek C′ (PROVEN s odkazem; doplněno po předběžných požadavcích recenze T0001).** Každý certifikát, jehož dolní mez
+pro $C(n)$ je přesná hodnota z afinní rekurence (Prop. 3.2 rukopisu nebo Věta A z T0003) pro nějakou rodinu $a3^k+b\ni n$,
+**s libovolnými $a,b$**, splňuje $\delta(n)<e(\log_2\log_3n-1)$. Množina takto certifikovatelných čísel má proto hustotu 0
+(Konyagin–Oganesyan 2026, Thm 2: skoro všechna $n$ mají $\delta(n)>0{,}06\log_3n$; `LITERATURE`, znění ověřeno ve zdroji,
+důkaz ne). To platí i pro spočetné sjednocení rodin s neomezenou úrovní.
+
+*Důkaz.* Separační lemma (Lemma 3.1 rukopisu, Lemma S v T0003) je jediné místo, kde rekurence dostává dolní mez, a potřebuje
+$k>2M(D)$ s $D\ge\delta(N)$ (podmínka šířky (9), v rukopisu s $D=C(a)+C(b)$, ve Větě A s $\Lambda$). Protože $M$ je
+neklesající a $N\ge3^k$, je $\log_3N\ge k>2M(\delta(N))\ge2^{\delta(N)/e+1}$. ∎
+
+**Vymezení třídy metod (požadavek 1).** Úrovně známých nekonečných metod: (a) klasifikace $A_s$ nízkodefektními polynomy
+(Altman–Zelinsky, Altman) s pevným $s$: úroveň $<s$, Lemma A–B; (b) afinní rekurence věty E a všechny její varianty,
+jednotlivě i sjednoceně: Důsledek C′; (c) Altman A45 Thm 9(2): certifikát stability úrovně $<\delta(107)$, Lemma A.
+**Výpočty (požadavek 2)** mají úroveň neomezenou: tabulka do $4\cdot10^9$ nebo Altmanův Algoritmus 8 rozhodnou o každém
+jednotlivém čísle (dolní mez je přesná hodnota, úroveň $\delta(n)$). Rozhodují ale jen konečně mnoho čísel za cenu
+rostoucí s $n$, takže o hustotě nic neříkají; no-go se jich netýká.
+
+**Proč $K(n)\le V(\delta_{st}(n))$ (požadavek 3).** Důkaz Lemmatu 2.2 rukopisu pracuje jen s $m=3^{K}n$, $K=K(n)$:
+(1) první dosažení v $K$ znamená $C(m/3)>C(m)-3$, a proto v rozkladu $m$ na terminální činitele přes těsné součiny není
+odkrytý činitel 3; (2) těsné součiny sčítají defekty, terminální činitelé $w$ mají těsný součet a $\delta(w)\ge e$, tedy
+jich je nejvýš $\lfloor\delta(m)/e\rfloor$; (3) pro každý $w=x+y$ (těsný) je $x\le T(\delta(w))$ a $s(y)\le M(\delta(w))$
+(Lemma 2.1) s $\delta(w)\le\delta(m)$, tedy $\nu_3(w)\le B(\delta(m))+\lfloor M(\delta(m))/2\rfloor$; (4)
+$K\le\nu_3(m)=\sum\nu_3(w)$. Předpoklad $\delta(n)\le D$ se použije jen přes $\delta(m)\le\delta(n)$. Protože
+$\delta(m)=C(3^Kn)-3K-3\log_3n=\delta_{st}(n)$, dostaneme $K(n)\le V(\delta_{st}(n))$ pro $m>3$, tj. $n\ne1$.
+
 **Věta E nepomůže ani spočetným sjednocením.** Afinní rekurence (Prop. 3.2 rukopisu) dokazuje $C(a3^k+b)=3k+F(a,b)$
 přes separační lemma s úrovní $D+H$, $D=C(a)+C(b)$; je to certifikát úrovně $<D$. Každá rodina leží v
 $\{\delta_{st}<D\}$ a sjednocení rodin s omezeným $D$ je polylogaritmické (Lemma B). Rodiny s rostoucím $D$

@@ -443,3 +443,13 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   of the low-defect count marked UNVERIFIED, log₃(c_r + 1); T0008: S_sep defined by k ≥ κ_B, n = 1 and the edge 2 → 1,
   0.155 → 0.1546) together with the mandatory review corrections for T0002, T0004, T0005, T0006.
 - New: the log b part of the onset threshold is necessary with coefficient ≥ 2 (R-0322).
+
+## 2026-12-23: Atlas II loop T0011 — beyond the separation barrier (Claude Code)
+
+- Mapped where the exponential in the separation method comes from. Proven: the digit-weight bound is necessarily
+  exponential (3^{2^r} − 1), so weight arguments cannot shrink the width; the γ-margin is genuinely exponential for c = 1
+  (γ(3^{2^r} + 1) ≤ r − 1); three general no-go results (trivial bound, no arithmetic progression in U, level-s methods).
+- Reduced the sum part of separation to a cost inequality (Lemma 6) and registered it as H-0009 before a held-out test;
+  the test passed (0 violations on 20,447 pairs). Conditional theorem: linear thresholds would give #U(X) ≥ X^c (R-0326).
+- Directions 1 and 2 of the task (non-constructive averages, inheritance through tight products) hit the same obstacle
+  (Věta 3); data recorded as observations. No unconditional improvement of #U(X).

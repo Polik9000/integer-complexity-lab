@@ -4,7 +4,7 @@ Current state of knowledge. Every row has an evidence status as defined in
 [`CLAUDE.md` §4](CLAUDE.md#4-evidence-statuses). Superseded rows are moved to the
 "History" section, never deleted.
 
-Last updated: 2026-12-23 (eleventh update, branch research/loop: R-0300..R-0312, Atlas II unstable numbers and witness sizes; tenth update: B-6 rule adopted, k = 40..54 certified, R-0201 evidence completed; ninth update: Iraids et al. 2012 read from the source; R-0206 superseded by R-0207; eighth update: EXP-0008, ‖2^k−1‖ for k = 62..69, R-0203..R-0206).
+Last updated: 2026-12-23 (eleventh update, branch research/loop: R-0300..R-0313, Atlas II unstable numbers and witness sizes; tenth update: B-6 rule adopted, k = 40..54 certified, R-0201 evidence completed; ninth update: Iraids et al. 2012 read from the source; R-0206 superseded by R-0207; eighth update: EXP-0008, ‖2^k−1‖ for k = 62..69, R-0203..R-0206).
 
 ## R-0001 … benchmark N = 2^61 − 1 = 2305843009213693951
 
@@ -62,6 +62,7 @@ Notation: L_j(n) = ‖3^j n‖ − 3j, K(n) the first index of min_j L_j, U = {n
 | R-0310 | Every nonzero finitely supported drop pattern with R drops, last drop K, largest gap h and sum Δ has a witness w with log₂ log₂ log₃ w ≤ R + 5.23 + max{(h+5)/e + log₂((h+5)/e) + 4.40, log₂(Δ + RK + K + R + 1) + 5.91} (fixed height three, instead of a tower of height ≈ R + 2 from the manuscript's thresholds read literally). | `PROVEN` (self-checked only; the independent review did not cover this part) | same, Věta E′ |
 | R-0311 | w(d) ≥ 2^{(Δ−1)/1.1072}; a witness with K(n) ≥ K has log₂ n ≥ 0.0968·log₂ K − O(log log K). | `PROVEN` (from §2 of the manuscript) | same, Tvrzení F |
 | R-0312 | Least n with d_1 = … = d_{h−1} = 0 < d_h: 1, 3019, 1787, 10929, 3643, 38249, 249779, 217697 for h = 1..8 (none ≤ 4·10⁹/3⁹ for h ≥ 9). Least n with d_1(n) ≥ G: 1, 683, 166571, 4721323, 536522243 for G = 1..5 (none ≤ 4·10⁹/3 for G = 6); ‖536522243‖ = 64, ‖3·536522243‖ = 62. | `COMPUTATIONALLY VERIFIED` (table R-0303; the d_1 = 5 values also by `algorithms/exact_single.py` over the 4·10⁸ table; certificate `certificates/atlas2/ATLAS2-T0003-3x536522243.json`) | same, §6; `least.c`, `least-4e9.jsonl` |
+| R-0313 | Least witnesses of whole drop patterns: w((2)) = 683 and w((3)) = 166571 (also the least n with Δ(n) = 2 is 683); 3019 ≤ w((0,1)) ≤ 3641 and 3019 ≤ min{n : K(n) = 2} ≤ 3641; for the other patterns with K ≤ 4, Δ ≤ 4 only lower bounds (prefix minima, table in T0004). | `COMPUTATIONALLY VERIFIED` (complete table, R-0303) + `LITERATURE` (stability by Altman A45 Thm 9(2), the Δ bound by Thm 9(3)) | [`research/atlas2/T0004-least-witnesses/README.md`](research/atlas2/T0004-least-witnesses/README.md); certificates `certificates/atlas2/ATLAS2-T0004-*.json` |
 
 ## History
 

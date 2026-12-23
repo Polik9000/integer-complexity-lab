@@ -379,3 +379,12 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - **Exact minima** (R-0312): least n with first drop at step h ≤ 8 and with d_1 ≥ G ≤ 5; new: d_1(536522243) = 5.
 - **Checks:** three slips found in my own refutation pass; independent subagent review of Theorem A and the single-drop bound:
   accept with minor corrections (six, all applied in 0ceb1d3). Theorem E′ reviewed by me only.
+
+## 2026-12-23: Atlas II loop T0004 — least witnesses with two-sided bounds (Claude Code)
+
+- Method: lower bounds from prefix minima (no censoring: a prefix of length K+m is visible for every n ≤ N/3^{K+m}); upper
+  bounds from the least n whose whole pattern is decided by Altman A45 Thm 9(2); for Δ also Thm 9(3) (δ_st ≥ δ(2049) for
+  unstable n ≠ 1). `witnesses.c` over the 4·10⁹ table, 80 CPU-s.
+- Exact: w((2)) = 683, w((3)) = 166571, least n with Δ = 2 is 683 (R-0313). Bounds: w((0,1)) and min{K = 2} in [3019, 3641].
+  Only 557,107 of 1.33·10⁹ numbers are decided, so everything else has lower bounds only; these agree with Altman's Table 1.
+- H-0006 (OBSERVATION): minima grow single-exponentially. Not done: Altman's Algorithm 8 for individual candidates (cost unknown).

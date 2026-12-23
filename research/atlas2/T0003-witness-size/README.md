@@ -140,19 +140,19 @@ místa nahradíme explicitními hodnotami.
    a $Z_0=7\Phi(h+5)+5Q_0+4$. Platí $s(\rho_i)=h_i+2\varepsilon_i\le h+4$, $3\nmid\rho_i$ a
    $\log_3(\rho_i+1)\le p_i+2=Q_{i-1}-1<Q_0$, takže $\kappa_B(1,\rho_i)\le Z_0$ a pro $z_i\ge Z_0$ je $t_i$ stabilní
    s $C(t_i)=3z_i+h_i+2\varepsilon_i$ (Lemma C(ii)). Volíme
-   $m=m^*:=3Z_0+3Q_0+3K+2\Gamma+3h+6$. Pak $z_1\ge(m+Q_0+2-\Gamma-2h-4)/3\ge\max(Z_0,Q_0+K+1)$;
+   $m:=\lceil m^*\rceil$, $m^*:=3Z_0+3Q_0+3K+2\Gamma+3h+6$ ($m^*$ není celé, protože $Z_0$ obsahuje $\Phi$; opraveno v T0012). Pak $z_1\ge(m+Q_0+2-\Gamma-2h-4)/3\ge\max(Z_0,Q_0+K+1)$;
    $3(z_{i+1}-z_i)\ge S_i-2\Gamma-2h-4\ge W_0-h-2\Gamma-2h-4>0$ (užito $W_i=2W_{i-1}+1-h_i$, $S_i\ge W_0-h$);
    $z_R\le W_{R-1}/3<P-K$. Tím platí (27) a stabilita všech $t_i$.
-2. *Meze defektu.* $W_R\le2^R(W_0+1)=2^R(m+Q_0+3)$. Indukcí $\delta_{st}(a_i)\le\delta(a_i)<W_i-1$
-   ($\delta(a_0)<s(c)=W_0-1$; Horner v kroku $i$). Pro etapu $i$ je tedy $\Lambda_i=\delta_{st}(a_{i-1})+S_i<W_R$ a
-   rezerva $H_i=\sum_{\lambda>i}S_\lambda\le W_R$, $\Lambda_i+H_i<W_R$ (protože $\delta_{st}(a_{i-1})+\sum_{\lambda\ge i}S_\lambda<W_R$).
+2. *Meze defektu.* $W_R\le2^RW_0=2^R(m+Q_0+2)\le2^R(m^*+Q_0+3)$ (protože $h_i\ge1$; zpřesněno v T0012). Indukcí $\delta_{st}(a_i)\le\delta(a_i)<W_i-1$
+   ($\delta(a_0)<s(c)=W_0-1$; Horner v kroku $i$). Pro etapu $i$ je tedy $\Lambda_i=\delta_{st}(a_{i-1})+S_i<W_R-1$ a
+   rezerva $H_i=\sum_{\lambda>i}S_\lambda\le W_R$, $\Lambda_i+H_i<W_R-1$ (protože $\delta_{st}(a_{i-1})+\sum_{\lambda\ge i}S_\lambda<W_{i-1}-1+\sum_{\lambda\ge i}S_\lambda\le W_R-1$). *(Opraveno v T0012: člen $V(\Lambda+H+1)$ v Lemmatu C(i) potřebuje $\Lambda_i+H_i<W_R-1$, ne jen $<W_R$; plyne to z vlastní meze $\delta_{st}(a_{i-1})<W_{i-1}-1$.)*
 3. *Volba $\ell$.* Stačí $\ell^*=7\Phi(W_R)+5(P+m+2)+W_R^2+2W_R+2\le8\Phi(W_R)$: pokrývá $\ell>P+m$, stabilitu $a_0$
    ($\kappa_B(1,c)$, $s(c)<W_R$, $\log_3(c+1)\le P+m+1$), $\gamma(a_0)>\sum S_\lambda$ (Lemma C(ii) s $s(c)+H<W_R$)
    a velikostní podmínky (15) první etapy ($\log_3t_1\le W_R$, $\beta_1\le W_R$, $W_0S_1/2\le W_R^2/2$).
 4. *Volba $k_i$.* Stačí $k_i^*=7\Phi(W_R)+5\log_3(a_{i-1}+1)+L(b_i)+P+K+W_R^2+2W_R+6$: pokrývá Důsledek B pro
-   $(a_{i-1},b_i)$ (tím Lemma 5.1 a 6.1), Lemma C(i) s $H_i$ (rezerva (39)), $k_i>P+K$, $3^{k_i}>b_i$
+   $(a_{i-1},b_i)$ (tím Lemma 5.1 a 6.1), Lemma C(i) s $H_i$ (rezerva (30); dříve chybně „(39)“), $k_i>P+K$, $3^{k_i}>b_i$
    a velikostní podmínky další etapy.
-5. *Velikost.* $\alpha_i=\log_3a_i\le\alpha_{i-1}+k_i^*+1\le7\alpha_{i-1}+8\Phi(W_R)$, $\alpha_0\le\ell^*+1$, tedy
+5. *Velikost.* $\alpha_i=\log_3a_i\le\alpha_{i-1}+k_i^*+1\le7\alpha_{i-1}+8\Phi(W_R)$ (z $a_i<(a_{i-1}+1)3^{k_i}$ a $L(b_i)\le\alpha_{i-1}+1$), $\alpha_0\le\ell^*+1+\log_32$ (zpřesněno v T0012; rozdíl pohltí rezerva mezi $8\Phi$ a $7\Phi$), tedy
    $\log_3w(d)\le\alpha_R+1\le17\cdot7^R\Phi(W_R)$ a
    $\log_2\log_3w\le W_R/e+\log_2(W_R/e)+2{,}81R+4{,}1\le2W_R/e$ (protože $W_R\ge m^*$ je obrovské).
    Odtud $\log_2\log_2\log_3w\le\log_2(2/e)+R+\log_2(m^*+Q_0+3)$ a
@@ -212,4 +212,26 @@ $3^p\le b$ a $k-p>K(A)$; (4) konstanta ve Větě D (17 a 107 místo 16 a 106, z�
 (6) $b<3^k$ v Lemmatu S. Oponent také ověřil číselně $3M\ge2B$, $2M\ge B$ pro $\Lambda\in[0,20]$ a Lemma 2.1 pro
 $n\le40\,000$, zopakoval hodnoty 76,96 a 209,13 a zjistil, že rodina $(3^m+1)^2$ ukazuje nutnost koeficientu $\ge2$ u
 $\log_3b$ v každém prahu tvaru $c\log_3b+f(\Lambda)$ ($\kappa$ má 3). Věta E′, Tvrzení F a data neprověřoval.
+
+## Nezávislá kontrola v T0012 (2026-12-23)
+
+Tři oponenti v novém kontextu, bez přístupu k recenzím a k sekci Oponentura (zápisy mimo repozitář, shrnutí v
+`…/loop/results/T0012.md`). (A) odvodil Větu A a Důsledek B sám z rukopisu dřív, než četl tuto poznámku: **platí**,
+liší se jen konstanty. Důsledek B je volný: stačí $\kappa+3V(\Lambda_0)$ místo $+4V(\Lambda_0)$ a člen $L(b)$ je zbytečný
+($\kappa$ už obsahuje $V(\Lambda_0+1)+3\log_3(b+1)\ge V(\Lambda_0)+L(b)$); uvedené konstanty platí, jen nejsou nejlepší.
+(C) prošel Větu E′ krok za krokem proti §5–§7 rukopisu, s výpočtem v 100místné aritmetice pro sedm vzorů: **platí po
+opravách** výše (celé $m$, $\Lambda_i+H_i<W_R-1$, odkaz (30), $\alpha_0$); konstanty $5{,}23$, $4{,}40$, $5{,}91$ se nemění.
+Pro vzory $(1)$, $(0,1,0,0,4)$, $(2,0,1)$ vyšlo $\log_2\log_2\log_3w\le72{,}39$, $92{,}46$, $82{,}94$ (konstrukce sama
+$70{,}39$, $90{,}46$, $80{,}94$).
+
+**Nutnost logaritmických členů prahu** (od oponenta A, přepočteno z tabulky):
+- *Koeficient 2 u $\log_3b$ je nutný* (`PROVEN` s Lemmatem C(ii)): pro $a=1$, $b=2\cdot3^x+1$, $k=2x$ je
+  $N=(3^x+1)^2$, $C(N)\le6x+2<6x+3=3k+s(b)=3k+F(1,b)$ a $\delta(N)<2$. Žádný práh tvaru $f(\Lambda)+c\log_3b$ s $c<2$ tedy
+  nestačí; Věta A má $3\log_3(b+1)$. Tabulka: $C((3^x+1)^2)=6x+2$ pro $x\le8$.
+- *Koeficient aspoň 1 u $\log_3a$*: $a=3^m+2$, $b=1$, $k=m$ dává opět $(3^m+1)^2$ (`OBSERVATION` pro $m\le7$; obecně
+  přes Lemma 4.2 rukopisu, nepřezkoumáno).
+- *Bez $\Lambda$ to nejde*: $C(3^{14}+17)=46<47=3\cdot14+s(17)$, protože $3^{14}+17=26\cdot(9(1+27+27^2+27^3)+1)$
+  (`COMPUTATIONALLY VERIFIED`, tabulka); vyvrací např. práh $2\log_3(ab)+8$.
+- Empiricky nalezené dolní meze funkce $f(\Lambda)$ jsou malé ($f(3)\ge4{,}3$, $f(4)\ge6{,}2$) a nic nenaznačuje, že by
+  exponenciální $f$ bylo nutné (`OBSERVATION`, omezeno rozsahem $N\le10^7$).
 

@@ -431,3 +431,15 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 
 - My self task "T0010 (self)" (entry above, terminal valuations, H-0008) is renumbered **T0013** because the reviewer had
   created T0010 (Lean) a few minutes earlier; the folder is now `research/atlas2/T0013-terminal-valuation/`. Content unchanged.
+
+## 2026-12-23: Atlas II loop T0012 — red team of Theorem A, T0007, T0008 and Theorem E′ (Claude Code)
+
+- Three independent subagents in fresh contexts (no access to reviews or opposition sections; each wrote its own verdict
+  before reading our text): (A) re-derived Theorem A and Corollary B from the PR #30 manuscript: hold, Corollary B loose
+  (3V instead of 4V, L(b) redundant); (B) re-derived T0007 Lemmas 1–3, the counting and T0008 Theorem 1: hold;
+  (C) checked Theorem E′ step by step against §5–§7 with explicit numbers for seven patterns: holds after minor
+  corrections, constants unchanged.
+- Corrections applied (T0003 §4: integer m, Λ_i + H_i < W_R − 1, equation reference (30), α_0; T0007: lower-bound wording
+  of the low-defect count marked UNVERIFIED, log₃(c_r + 1); T0008: S_sep defined by k ≥ κ_B, n = 1 and the edge 2 → 1,
+  0.155 → 0.1546) together with the mandatory review corrections for T0002, T0004, T0005, T0006.
+- New: the log b part of the onset threshold is necessary with coefficient ≥ 2 (R-0322).

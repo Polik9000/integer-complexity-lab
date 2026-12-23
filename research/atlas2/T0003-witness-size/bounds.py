@@ -1,4 +1,4 @@
-"""Explicit witness-size bounds of T0003 (README §5-§6), evaluated in log scale.
+"""Explicit witness-size bounds of T0003 (README §3-§4), evaluated in log scale.
 
 Phi(D) = (D/e) 2^(D/e) bounds M(D) and V(D) for D >= 1/2 (README Lemma 0).
 Single drop (h, G):   log2 log3 w <= Xi/e + log2(Xi/e) + log2(50),  Xi = 2G + 2h + 3.

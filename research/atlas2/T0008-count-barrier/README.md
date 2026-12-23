@@ -8,8 +8,9 @@ Atlas II, stopa A, vlastní úkol (`…/loop/tasks/T0008-self.md`). Navazuje na 
 $$\#\{n\le X:\delta(n)\le s\}\ \le\ \Bigl(\frac se+1\Bigr)\bigl(8\cdot3^{s/3}\bigr)^{s/e}\bigl(\log_3X+1\bigr)^{s/e+1},
 \qquad e=2-3\log_32 .$$
 
-**Důsledek 2 (PROVEN, s T0002 C′).** Nechť $S_{sep}(X)$ je množina $n\le X$, jejichž přesnou složitost lze doložit
-afinní rekurencí (Prop. 3.2 rukopisu nebo Věta A z T0003) pro nějakou rodinu $a3^k+b\ni n$. Pak
+**Důsledek 2 (PROVEN, s T0002 C′).** Nechť $S_{sep}(X)$ je množina $n\le X$ tvaru $n=a3^k+b$ s
+$k\ge\kappa_B(a,b)$ (Důsledek B z T0003), tedy čísel, jejichž přesnou složitost dokládá afinní rekurence přes separační
+lemma při splněné podmínce šířky (upřesněno po recenzi T0008 a v T0012; Prop. 3.2 rukopisu práh explicitně neuvádí). Pak
 $$\#S_{sep}(X)\le\exp\bigl((\beta+o(1))(\ln\ln X)^2\bigr),\qquad \beta=\frac{\ln2+e\ln3/3}{(\ln2)^2}\approx1{,}524 .$$
 Spolu s T0007 ($\#(U\cap S_{sep})(X)\ge\exp((0{,}0773-\varepsilon)(\ln\ln X)^2)$, svědci T0007 jsou certifikováni
 afinní rekurencí) je řád $\exp(\Theta((\ln\ln X)^2))$ pro počet nestabilních čísel dosažitelných touto metodou **přesný**;
@@ -18,7 +19,7 @@ otevřená je jen konstanta v exponentu, v intervalu $[0{,}077;\,1{,}525]$.
 ## Důkaz Věty 1
 
 *Kostra.* Pro $n\ge1$ definujme rekurzivně kostru. Rozlož $n$ opakovaně podél těsných součinů, dokud žádný činitel
-nemá těsný součin (jako v důkazu Lemmatu 2.2 rukopisu; skončí, protože činitelé klesají). Mocniny 3 se tím rozpadnou
+nemá těsný součin (jako v důkazu Lemmatu 2.2 rukopisu; skončí, protože činitelé klesají). Pro $n=1$ je kostra prázdný strom ($k=0$, žádní činitelé). Mocniny 3 se tím rozpadnou
 na trojky ($C(3^r)=3r$), sloučíme je do $3^k$. Zbylí terminální činitelé $w_1,\dots,w_t$ jsou $\ge2$, $\ne3$, nemají
 těsný součin, takže kořen jejich optimální formule je součet: zvol těsný součet $w_i=x_i+y_i$, $x_i\le y_i$, a
 rekurzivně kostru $y_i$. Kostra je tedy kořenový strom, jehož **součinové uzly** nesou exponent $k$ a **součtové
@@ -33,7 +34,8 @@ Pro mocniny 3 (včetně 1) je $N_+=0$. Jinak $N_+(n)=\sum_i(1+N_+(y_i))$; pro $w
 \le\delta(w_i)/e$, pro $w_i=2$ je $1+N_+(1)=1=\delta(2)/e$. Sečtením $N_+(n)\le\sum_i\delta(w_i)/e=\delta(n)/e$.
 
 *Štítky.* Pro těsný součet je $x\le2\cdot3^{\delta(w)/3}$ (Lemma 2.1) a $\delta(w)\le\delta(n)\le s$, tedy
-$x\le2\cdot3^{s/3}$. Každý součinový uzel má hodnotu $\le n\le X$, tedy $k\le\log_3X$. Kostra s $m$ součtovými uzly má
+$x\le2\cdot3^{s/3}$. (Defekt podél stromu neroste, s jedinou výjimkou hrany $w=2\to y=1$, kde $\delta(1)=1>e=\delta(2)$;
+pod $y=1$ už ale žádný štítek není, takže odhad to neovlivní. Doplněno v T0012.) Každý součinový uzel má hodnotu $\le n\le X$, tedy $k\le\log_3X$. Kostra s $m$ součtovými uzly má
 $m+1$ součinových uzlů.
 
 *Počítání.* Kostry s $m$ hranami jsou (uspořádané) kořenové stromy, jichž je nejvýš $\mathrm{Cat}(m)\le4^m$; štítků je
@@ -57,5 +59,5 @@ $\ln\log_3X=\lambda\ln2$, je to $(\ln2+\tfrac{e\ln3}3)\lambda^2(1+o(1))$, a $\la
   $s=0{,}5;1;1{,}5;2;3;4$, mez je vždy splněna s velkou rezervou. Číslo 421 pro $s=1$ je 420 čísel s $\delta<1$
   (Altman–Zelinsky Thm 1.6, R-0006) plus $n=1$ ($\delta(1)=1$).
 * Konstanta: dolní mez $0{,}0773$ (T0007) proti horní $1{,}525$; součiny $\prod(3^{k_i}+1)$ ukazují, že čísel s
-  $\delta<e\lambda$ je podle oponenta T0007 (nepřepočítáno, různost hodnot neověřena) aspoň $\exp((0{,}155-o(1))(\ln\ln X)^2)$, takže pro samotnou množinu nízkého defektu
-  je pravda v $[0{,}155;\,1{,}525]$.
+  $\delta<e\lambda$ je podle oponenta T0007 (nepřepočítáno, různost hodnot neověřena) aspoň $\exp((0{,}1546-o(1))(\ln\ln X)^2)$ ($e/\ln2=0{,}15467$; dříve zaokrouhleno nahoru na 0,155, u dolní meze chybně), takže pro samotnou množinu nízkého defektu
+  je pravda v $[0{,}1546;\,1{,}525]$.

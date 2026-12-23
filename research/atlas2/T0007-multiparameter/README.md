@@ -17,8 +17,10 @@ V projektu a ve zdrojích přečtených v T0001 (BIBLIOGRAPHY) jsme rigorózně 
 věty E); jinou mez jsme v literatuře nenašli, což neznamená, že neexistuje. Kladnou hustotu to nedokazuje a podle T0002
 (Důsledek C′) touto metodou ani dokázat nejde: certifikovaná čísla mají $\delta(n)<e\log_2\log_3n$. Konstrukce níže tuto
 mez **defektu** skoro vyčerpává ($\delta(N)\approx2r+4\approx\theta e\log_2\log_3N$), ne však **počet**: čísel s
-$\delta<e\log_2\log_3n$ je do $X$ až řádově $\exp((e/\ln2)(\ln\ln X)^2)$ (např. součiny $\prod(3^{k_i}+1)$), tedy s dvojnásobným
-exponentem. Ztráta faktoru 2 je v $s(c_r)+s(b)\approx2r$; zda jde konstantu zvednout k $e/\ln2$, je otevřené.
+$\delta<e\log_2\log_3n$ je do $X$ **aspoň** řádově $\exp((e/\ln2-o(1))(\ln\ln X)^2)$, $e/\ln2\approx0{,}1546$ (`UNVERIFIED`; náčrt oponenta
+v T0012: součiny $\prod_{i\le t}(3^{k_i}+1)$ s exponenty s různými podmnožinovými součty mají jen cifry 0/1, a tedy určují $\{k_i\}$,
+$\delta<t$; nepřezkoumáno), tedy s dvojnásobným exponentem. *(Opraveno po recenzi T0007, O1, a v T0012: dříve „až řádově“
+bez štítku, což se dalo číst jako horní mez; T0008 dokazuje jen horní konstantu 1,524.)* Ztráta faktoru 2 je v $s(c_r)+s(b)\approx2r$; zda jde konstantu zvednout k $e/\ln2$, je otevřené.
 
 ## 1. Jeden pokles pro libovolný stabilní koeficient
 
@@ -41,7 +43,7 @@ $L_j-3k=C(a)+s(b)$ pro $j<h$ a $C(a)+2$ pro $j\ge h$. ∎
 Zvol $h=1$, $c=11=(102)_3$, $r\ge1$ a exponenty $3\le\ell_1<\dots<\ell_r$, $k\ge1$. Polož
 $$a=\sum_{i=1}^r3^{\ell_i}+11,\qquad b=\frac{a+1}{3}=\sum_{i=1}^r3^{\ell_i-1}+4,\qquad N=a3^k+b .$$
 Pak $3\nmid a$ ($a\equiv2$), $3\nmid b$ ($b\equiv1$), $s(b)=r+2\ge3$ a $c_r:=a-3^{\ell_r}=\sum_{i<r}3^{\ell_i}+11$ má
-$3\nmid c_r$, $s(c_r)=r+2$, $\log_3c_r<\ell_{r-1}+1$ (pro $r=1$: $c_1=11$, $\log_3c_1<\ell_0+1:=3$).
+$3\nmid c_r$, $s(c_r)=r+2$, $\log_3(c_r+1)\le\ell_{r-1}+1$ (z celočíselnosti; tak se to v důkazu používá; podmínka $\ell_r>L(c_r)$ z Lemmatu C(ii) je tím triviálně splněna; pro $r=1$: $c_1=11$, $\log_3c_1<\ell_0+1:=3$).
 
 **Lemma 2** (`PROVEN`). Je-li
 $$\ell_r\ge A_r+5\ell_{r-1},\quad A_r:=7\Phi(2r+4)+10,\qquad k\ge A_r'+5\ell_r,\quad A_r':=7\Phi(2r+5)+10,$$

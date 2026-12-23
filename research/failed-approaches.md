@@ -44,3 +44,16 @@ what happened, why we think it failed, and what might still be worth trying.
   independent reviewer to propose mutants.
 - **Lean, kernel-only full certificate as one declaration:** k = 30 (6,542 records) already used 11.8 GB and was killed.
   A kernel-only proof needs the run split into checkpointed declarations.
+
+## 2026-12-23: density of unstable numbers via known lower-bound methods (loop T0002)
+
+- **Fixed-level defect certificates** (low-defect classification, the affine recurrence of Theorem E, Altman A45 Thm 9) decide
+  stability or instability only for n with δ_st(n) < s, i.e. for O_s((log X)^{⌊s⌋+1}) numbers up to X (proof:
+  `research/atlas2/T0002-lower-density/README.md`, Lemma A–B). No positive lower density and no upper density < 1 can come
+  from them. Do not retry without a lower-bound method for numbers of unbounded defect.
+- **Counting (log X)^r unstable numbers from multi-parameter families** x∏(3^{k_i}+1): Altman–Arias de Reyna v6 Prop. 4.3
+  bounds the exceptional set only by its order type; no counting follows (their stronger version is announced in [9]).
+- **Countable unions of affine families** a3^k + b: thresholds polynomial in (ab)^c with c ≈ 18–20 (width condition (9) of the
+  PR #30 manuscript), so only pairs with ab ≤ (log X)^{1/c} contribute up to X. Already listed as a dead end in loop STATE.md;
+  confirmed quantitatively.
+

@@ -20,3 +20,7 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.sep_add_log
 #print axioms IntegerComplexity.Atlas.sep_mul_log
 #print axioms IntegerComplexity.Atlas.sep_weight_log
+-- Atlas II, loop T0010a (explicit onset of the affine recurrence, Theorem A in Lean)
+#print axioms IntegerComplexity.Atlas.capture_explicit
+#print axioms IntegerComplexity.Atlas.affine_explicit
+#print axioms IntegerComplexity.Atlas.trajectory_explicit

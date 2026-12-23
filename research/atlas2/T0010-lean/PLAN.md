@@ -48,3 +48,15 @@ jen v defektu**:
 import `Atlas2.Width` v `lean/IntegerComplexity.lean` a tři řádky v `CheckAxioms.lean`.
 Další krok (část 2): explicitní `capture`/`upper`, tedy Věta A s prahem $f(D)+c\cdot\mathrm{len3}(a+b)$ přes indukci
 podle $b$, s dědičností meze defektu na potomky.
+
+**2026-12-24, část 2 hotová (T0010a: Věta A v Leanu).** Soubor `lean/IntegerComplexity/Atlas2/Onset.lean` (324 řádků).
+Napsal ho subagent v kopii projektu, zkontrolováno a přestavěno ve větvi. Mez defektu je zakódovaná jako
+`DefectLe N D := 3^(C N) ≤ 3^D * N^3`, tj. $\delta(N)\le D$. Hlavní věty:
+- `capture_explicit`: pro $0<a$, $2(3^{D+2})^{13}+2\,\mathrm{len3}\,b+\mathrm{len3}\,a\le k$ a `DefectLe (3^k*a+b) D`
+  existuje cesta $z$ s $C(3^ka+b)=3k+z$ (dolní mez);
+- `affine_explicit`: pro $(3^{D+4})^{13}+2\,\mathrm{len3}\,b+\mathrm{len3}\,a\le k$ a `DefectLe` je $C(3^ka+b)=3k+F(a,b)$;
+- `trajectory_explicit`: za stejných předpokladů je $L_j(3^ka+b)=3k+F(a,3^jb)$ pro všechna $j$ (Důsledek B).
+Práh je exponenciální jen v $D$ a lineární v délkách $a$, $b$, stejně jako ve Větě A z T0003 (konstanty jsou horší, na nich
+nezáleží). Mez defektu se předpokládá jen v jediném exponentu $k$. Axiomy: `propext`, `Classical.choice`, `Quot.sound`.
+Další krok (T0010b): explicitní verze `Factors.seed` (stabilita a rezerva $\gamma$ čísla $3^\ell+c$, Lemma C(ii)), explicitní
+`single_prices` (Lemma 1 z T0007), rodina, různost a počítání.

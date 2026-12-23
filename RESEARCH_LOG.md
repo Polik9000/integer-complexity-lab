@@ -412,3 +412,10 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - The reviewer's idea t_k = s(t_{k−1}) is already in OEIS A117618 (Alekseyev 2024, no proof); we give the proof (R-0318).
 - s(m) for m ≤ 72 from the 4·10⁹ table agrees with A005520's 46 data terms. New bounds 2^{683/3} ≤ t_6 ≤ 2·3^{227} (A117618 records
   only t_6 ≥ 8.7·10¹¹); nothing submitted anywhere. Order log* n + O(1), elementary. Recommendation: close track F.
+
+## 2026-12-23: Atlas II loop T0008 (self) — the exp((log log X)²) order is exact for separation methods (Claude Code)
+
+- Elementary skeleton count: every n with δ(n) ≤ s is 3^k ∏(x_i + y_i) recursively with at most s/e sum nodes and small summands
+  x ≤ 2·3^{s/3}; so #{n ≤ X : δ(n) ≤ s} ≤ (s/e+1)(8·3^{s/3})^{s/e}(log₃X+1)^{s/e+1}, uniform in s (R-0319).
+- With R-0307 (certified n have δ < e log₂ log₃ n): separation-certifiable numbers ≤ exp((1.524+o(1))(ln ln X)²); T0007 gives
+  exp((0.077−ε)(ln ln X)²) unstable ones among them. Sanity check against the 4·10⁸ table (`lowcount.c`).

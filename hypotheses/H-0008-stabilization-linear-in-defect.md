@@ -1,0 +1,17 @@
+# H-0008: the stabilization length is at most linear in the stable defect
+
+- **Status:** CONJECTURE (registered 2026-12-23T22:31Z, before the held-out test below).
+- **Related:** loop tasks T0006, T0010; R-0314 (proven K(n) ≤ n^{3.27+o(1)}).
+- **Statement.** (a) For every n ≠ 1: K(n) ≤ 2·δ_st(n) − 2. (b) Stronger, local form: every terminal factor w of a
+  leader (w ≥ 2, w ≠ 3, no tight product) satisfies ν₃(w) ≤ 2·δ(w) − 2.
+  Consequence of (a): K(n) = O(log n), against the proven n^{3.27}.
+- **Evidence (training, looked at before registration):** in C(1..4·10⁸), terminal w divisible by 3 have ν₃(w) ≤ 6;
+  the maxima per defect band () are 1, 2, 3, 5, 6 for δ in
+  [2,2.5), [2.5,3), [3,3.5), [3.5,4), [4,4.5), attained by 321, 32769, 111105, 885249 = 3⁵·3643, 27883521 = 3⁶·38249;
+  the tightest case is 885249 (ν₃ = 5, 2δ − 2 ≈ 5.06). Also K(217697) ≥ 8 with δ_obs = 5.45.
+- **Registered held-out tests (on the verified table C(1..4·10⁹), EXP-0011):**
+  T1. For every n ≤ 4·10⁹/3, n ≠ 1, with an observed drop: K_obs(n) ≤ 2·(L_J(n) − 3 log₃ n) − 2, where J = J(n)
+      (implied by (a), since K ≥ K_obs and δ_st ≤ L_J − 3 log₃ n). Any violation refutes (a).
+  T2. For every terminal w ≤ 4·10⁹ divisible by 3: ν₃(w) ≤ 2δ(w) − 2. A violation refutes (b) (not (a)).
+- **What would refute it:** a violation of T1 or T2, or a proof of an n with K(n) > 2δ_st(n) − 2.
+- **History:** 2026-12-23 created (Claude Code, loop worker).

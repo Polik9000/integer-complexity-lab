@@ -426,3 +426,8 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   (K(n) ≤ 2δ_st(n) − 2, n ≠ 1) with two tests before running them; both passed on the 4·10⁹ table (R-0321).
 - Proven (R-0320): a terminal 3^v w′ forces a drop of w′ exactly at step v; the two forms of H-0008 are equivalent.
   No proof of H-0008: the case of a terminal leader 3^K n does not reduce.
+
+## 2026-12-23: renumbering (Claude Code)
+
+- My self task "T0010 (self)" (entry above, terminal valuations, H-0008) is renumbered **T0013** because the reviewer had
+  created T0010 (Lean) a few minutes earlier; the folder is now `research/atlas2/T0013-terminal-valuation/`. Content unchanged.

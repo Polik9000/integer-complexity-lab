@@ -1,6 +1,6 @@
-# T0010 · Je délka stabilizace lineární v defektu?
+# T0013 · Je délka stabilizace lineární v defektu?
 
-Atlas II, stopa C, vlastní úkol (`…/loop/tasks/T0010-self.md`). Hypotéza [H-0008](../../../hypotheses/H-0008-stabilization-linear-in-defect.md).
+Atlas II, stopa C, vlastní úkol (`…/loop/tasks/T0013-self.md`). Hypotéza [H-0008](../../../hypotheses/H-0008-stabilization-linear-in-defect.md).
 Data: tabulky $C(1..4\cdot10^8)$ a $C(1..4\cdot10^9)$ z EXP-0011.
 
 ## Pozadí

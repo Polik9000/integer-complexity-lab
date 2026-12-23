@@ -1,12 +1,12 @@
 # H-0008: the stabilization length is at most linear in the stable defect
 
 - **Status:** CONJECTURE (registered 2026-12-23T22:31Z, before the held-out test below).
-- **Related:** loop tasks T0006, T0010; R-0314 (proven K(n) ≤ n^{3.27+o(1)}).
+- **Related:** loop tasks T0006, T0013; R-0314 (proven K(n) ≤ n^{3.27+o(1)}).
 - **Statement.** (a) For every **unstable** n ≠ 1: K(n) ≤ 2·δ_st(n) − 2. (b) Stronger, local form: every terminal factor w of a
   leader (w ≥ 2, w ≠ 3, no tight product) satisfies ν₃(w) ≤ 2·δ(w) − 2.
   Consequence of (a): K(n) = O(log n), against the proven n^{3.27}.
 - **Evidence (training, looked at before registration):** in C(1..4·10⁸), terminal w divisible by 3 have ν₃(w) ≤ 6;
-  the maxima per defect band (`research/atlas2/T0010-terminal-valuation/termval.c`) are 1, 2, 3, 5, 6 for δ in
+  the maxima per defect band (`research/atlas2/T0013-terminal-valuation/termval.c`) are 1, 2, 3, 5, 6 for δ in
   [2,2.5), [2.5,3), [3,3.5), [3.5,4), [4,4.5), attained by 321, 32769, 111105, 885249 = 3⁵·3643, 27883521 = 3⁶·38249;
   the tightest case is 885249 (ν₃ = 5, 2δ − 2 ≈ 5.21; first written as "≈ 5.06", a slip corrected after the test, which did not depend on it). Also K(217697) ≥ 8 with δ_obs = 5.45.
 - **Registered held-out tests (on the verified table C(1..4·10⁹), EXP-0011):**
@@ -16,7 +16,7 @@
 - **What would refute it:** a violation of T1 or T2, or a proof of an n with K(n) > 2δ_st(n) − 2.
 - **Test results (2026-12-23, after registration):** T1: 65,182,821 numbers, 0 violations, smallest slack 0.213 (n = 3643).
   T2: 27,178,088 terminal factors ≤ 4·10⁹, 0 violations, smallest slack 0.213 (885249), max ν₃ = 8 at 3⁸·217697 (slack 0.87).
-  Forms (a) and (b) are equivalent (T0010, Důsledek 2, PROVEN). Status stays `CONJECTURE`.
+  Forms (a) and (b) are equivalent (T0013, Důsledek 2, PROVEN). Status stays `CONJECTURE`.
 - **History:** 2026-12-23 created (Claude Code, loop worker).
   Same day, own check: (a) as first registered ("for every n ≠ 1") is **REFUTED** literally by every stable n with
   δ_st(n) < 1, e.g. n = 2 (K = 0, 2δ_st − 2 < 0). The intended statement is for unstable n, which is what T1 tested;

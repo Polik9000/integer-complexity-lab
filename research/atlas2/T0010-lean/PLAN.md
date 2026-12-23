@@ -60,3 +60,12 @@ Práh je exponenciální jen v $D$ a lineární v délkách $a$, $b$, stejně ja
 nezáleží). Mez defektu se předpokládá jen v jediném exponentu $k$. Axiomy: `propext`, `Classical.choice`, `Quot.sound`.
 Další krok (T0010b): explicitní verze `Factors.seed` (stabilita a rezerva $\gamma$ čísla $3^\ell+c$, Lemma C(ii)), explicitní
 `single_prices` (Lemma 1 z T0007), rodina, různost a počítání.
+
+**2026-12-24, T0010b část 1 hotová.** Soubor `lean/IntegerComplexity/Atlas2/Family.lean` (279 řádků):
+- `seed_explicit`: pro $3\nmid c$ a $k\ge2(3^{s(c)+H+4})^{13}+2\,\mathrm{len3}\,c+1$ platí `Gap (3^k+c) H` a $L_j(3^k+c)=3k+s(c)$
+  pro všechna $j$ (Lemma C(ii) s prahem lineárním v délce $c$);
+- `single_prices_explicit`: Lemma 1 z T0007 (jeden pokles) s explicitním prahem;
+- `family_unstable`: pro rodinu z T0007 (`famN es l k`, exponenty `es` rostoucí a $\ge3$, $r=$ `es.length`$+1$) při
+  $l\ge2(3^{2r+8})^{13}+2M+1$ a $k\ge(3^{2r+8})^{13}+3l+1$ je $N$ nestabilní, $K(N)=1$ a $\Delta(N)=r$.
+Prahy jsou lineární v $M$ (horní mez exponentů) a v $l$; konstanty jsou exponenciální jen v $r$. Zbývá T0010b část 2:
+různost (jednoznačnost trojkového zápisu) a počítání, cílové znění `#U(X) ≥ c(log X)^{r+1}` v samostatném souboru.

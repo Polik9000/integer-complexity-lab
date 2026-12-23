@@ -24,3 +24,7 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.capture_explicit
 #print axioms IntegerComplexity.Atlas.affine_explicit
 #print axioms IntegerComplexity.Atlas.trajectory_explicit
+-- Atlas II, loop T0010b-1 (explicit seed, Lemma 1 of T0007, the T0007 family)
+#print axioms IntegerComplexity.Atlas.seed_explicit
+#print axioms IntegerComplexity.Atlas.single_prices_explicit
+#print axioms IntegerComplexity.Atlas.family_unstable

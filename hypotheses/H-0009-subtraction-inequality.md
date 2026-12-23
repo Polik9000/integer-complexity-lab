@@ -17,3 +17,7 @@
   prediction (after checking that it is not an artefact of the C_* approximation).
 - **What it would not show.** The product part of separation and the stabilization length (H-0008) are separate inputs; a finite
   test does not prove the inequality for any infinite set.
+- **Test result (2026-12-23, after registration, commit 860fd2e → results in T0011).** 66,000 values of a; 10,696 with
+  ⌈2δ_st(a)⌉ + 4 ≤ k_max, 20,447 pairs (a, k) above the threshold: **0 violations** of the primary prediction, 0 of the
+  secondary one; largest onset 10. Status stays `CONJECTURE`.
+

@@ -1,0 +1,16 @@
+{
+  "id": "ATLAS2-T0001-3P7x249779",
+  "n": "546266673",
+  "n_form": "3^7*249779",
+  "claim": "||3^7*249779|| <= 60",
+  "ones": 60,
+  "evidence_status": "COMPUTATIONALLY VERIFIED (upper bound only)",
+  "provenance": {
+    "source": "loop task T0001 / EXP-0011, optimal_expression() on the verified table C(1..4e9)",
+    "repository": "Polik9000/integer-complexity-lab, branch research/loop",
+    "date": "2026-12-23"
+  },
+  "method": "backtracking a tight root in the exact table (algorithms/exact_table.py optimal_expression)",
+  "notes": "With C(249779) = 40 (exact table to 4e8, two implementations) this gives L_7(249779) <= C(249779) - 1, i.e. a drop by step 7. That the drop is exactly at step 7 (so K >= 7) also needs C(3^6*249779) = 58 from the table.",
+  "expression": "1+(1+1)*((1+1)*((1+1)*((1+(1+1)*((1+1)*((1+1)*((1+1)*((1+1)*((1+1)*((1+1+1)*(1+1+1))))))))*(1+(1+1+1)*((1+1+1)*((1+1+1)*((1+1+1)*((1+1+1)*(1+(1+1)*((1+1+1)*((1+1+1)*((1+1+1)*((1+1+1)*(1+1+1))))))))))))))"
+}

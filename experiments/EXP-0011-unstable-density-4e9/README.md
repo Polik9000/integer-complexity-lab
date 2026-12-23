@@ -66,6 +66,50 @@ Values above 4·10⁸ come from one builder plus the independent recurrence chec
   1 − (certified stable share) is almost trivial for b ≥ 20.
 - No causal claim about inheritance; "inherited" uses only observed drops and tight products.
 
-## Results
+## Results (run of 2026-12-23, appended after the run; predictions untouched)
 
-(to be appended after the run)
+Code at `754a04d` (tooling fix before the run; predictions from `54457d8`, scoring script `b14c887`).
+Environment: Intel Xeon @ 2.30 GHz (4 vCPU, one used), 15 GB RAM, Ubuntu 24.04, gcc 13.3.0, Python 3.13.18.
+
+| Step | CPU s | Wall s | Peak RSS | Output |
+|---|---:|---:|---:|---|
+| build `complexity_table.c` | 540.3 | 543.0 | 3.73 GiB | `cost.bin`, 4,000,000,001 B, max C = 72, SHA-256 `3e0f0db5b2445b1fcbb583f04d367bf02a378c47ab745464f1b711fa78c37284` (not committed) |
+| `verify_table.c` | 638.5 | 640.4 | 4.19 GiB | `{"verified":true,"tight_products":18159810484,"tight_sums":1660442998}` |
+| `density.c` | 18.0 | 18.2 | 3.73 GiB | `density.jsonl`, 0 monotonicity violations |
+| `inherit.c` | 100.2 | 100.4 | 5.12 GiB | `inherit.jsonl` |
+| `kdelta.c`, `thm9check.c` | < 30 | | | `kd4.jsonl`; Thm 9 check: 65,182,821 observed unstable n ≤ N/3, 556,413 with δ < δ(107), 0 violations |
+
+Total ≈ 22 CPU-min. The values in all blocks b ≤ 25 coincide with the 4·10⁸ run.
+
+**Score (`score.py`): all six predictions pass.**
+
+| ID | Result | Values |
+|---|---|---|
+| P1 | PASS | p_1(25..29) = 5.705, 5.837, 5.966, 6.087, 6.202 % |
+| P2 | PASS | p_1(29) = 6.202 % ∈ [6.05, 6.45] |
+| P3 | PASS | p_2(24..27) = 6.846, 7.056, 7.256, 7.452 % |
+| P4 | PASS | h_2(24..27) = 1.357, 1.433, 1.507, 1.580 % |
+| P5 | PASS | inherited share at f = 1, b = 26..29: 51.60, 51.96, 52.27, 52.55 % |
+| P6 | PASS | certified stable share, b = 26..29: 0.0208, 0.0111, 0.0061, 0.0027 % |
+
+Further numbers (3 ∤ n): p_3(26) = 7.87 %, p_5(22) = 7.04 %; hazards rise in every step, e.g.
+h_3: 0.449 % (b = 20) → 0.659 % (b = 26), h_4: 0.076 % → 0.132 % (b = 24). The increments of p_1 shrink slowly:
+0.140, 0.132, 0.129, 0.121, 0.115 percentage points per doubling for b = 24→25, …, 28→29.
+
+By-product: the least n with first observed drop at step 7 and 8 are 249,779 and 217,697 (first drop at 6: 38,249,
+as in Atlas C). 3^8·217697 has an expression with 63 = C(217697) + 23 ones (strict parser); with C(3^7·217697) = 61
+from this table, K(217697) ≥ 8.
+
+## Conclusions
+
+| Conclusion | Status |
+|---|---|
+| The 4·10⁹ table equals C(1..4·10⁹) (builder + independent full recurrence check) | `COMPUTATIONALLY VERIFIED` |
+| All block counts above (finite statements) | `COMPUTATIONALLY VERIFIED` |
+| P1–P6 hold; the fixed-horizon share keeps rising through b = 29 while its increments shrink | `OBSERVATION` (H-0005) |
+| K(217697) ≥ 8 (a drop exactly at step 8) | `COMPUTATIONALLY VERIFIED` |
+| Altman A45 Thm 9(1)–(3) not contradicted for n ≤ 4·10⁹/3 | `COMPUTATIONALLY VERIFIED` (consistency only) |
+
+**Not shown:** see above; in particular the passing predictions say nothing about the limit. A decelerating
+increase is compatible with a limit near 8–9 % (geometric extrapolation of the increments) and with unbounded slow
+growth.

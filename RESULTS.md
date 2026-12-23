@@ -4,7 +4,7 @@ Current state of knowledge. Every row has an evidence status as defined in
 [`CLAUDE.md` §4](CLAUDE.md#4-evidence-statuses). Superseded rows are moved to the
 "History" section, never deleted.
 
-Last updated: 2026-12-14 (tenth update: B-6 rule adopted, k = 40..54 certified, R-0201 evidence completed; ninth update: Iraids et al. 2012 read from the source; R-0206 superseded by R-0207; eighth update: EXP-0008, ‖2^k−1‖ for k = 62..69, R-0203..R-0206).
+Last updated: 2026-12-23 (eleventh update, branch research/loop: R-0300..R-0305, Atlas II unstable numbers; tenth update: B-6 rule adopted, k = 40..54 certified, R-0201 evidence completed; ninth update: Iraids et al. 2012 read from the source; R-0206 superseded by R-0207; eighth update: EXP-0008, ‖2^k−1‖ for k = 62..69, R-0203..R-0206).
 
 ## R-0001 … benchmark N = 2^61 − 1 = 2305843009213693951
 
@@ -42,6 +42,19 @@ Last updated: 2026-12-14 (tenth update: B-6 rule adopted, k = 40..54 certified, 
 | R-0205 | ‖2^k − 1‖ ≤ v for k = 62..69 with explicit expressions of v ones | `COMPUTATIONALLY VERIFIED` (upper bounds, `certificates/verify.py`) | Expressions in the `ub_expression` field of `experiments/EXP-0008-mersenne-k62plus/results.jsonl`; for k = 62, 64, 68 the peel bound was above v and the expression comes from the exact search. Not stored as JSON certificates under `certificates/`. |
 | R-0206 | (superseded by R-0207 on 2026-12-14, see History) | superseded | |
 | R-0207 | (i) ‖2^64 − 1‖ = 132 is the case k = 6 of Iraids et al. 2012, Observation 2 (‖2^(2^k) − 1‖ = 2·2^k + k − 2, stated there for 0 ≤ k ≤ 5 only, and false as printed at k = 0 since ‖1‖ = 1); with it, Observation 2 holds for 1 ≤ k ≤ 6. (ii) Iraids' Cor. 2, ‖2^k − 1‖ ≤ 2k + ⌊log₂ k⌋ + H(k) − 3 with H = binary Hamming weight (definition verbatim in the source), is attained for k = 64..67 (certified values) and for no k in 40..63; A(k+1) ≤ A(k) + 1 holds for 20 ≤ k ≤ 67. (iii) If R-0204 holds, Cor. 2 is also attained at k = 68, 69. | (i), (ii): `COMPUTATIONALLY VERIFIED` (consequences of the certified values of R-0201/R-0203) + `LITERATURE` (statement of Observation 2 and Cor. 2 read from the source on 2026-12-14). Not `PROVEN`. (iii): `CONJECTURE` (depends on R-0204). The general statement for all k is H-0003 (`CONJECTURE`). | [`research/lit-Iraids2012.md`](research/lit-Iraids2012.md) (verbatim quotes, PDF hashes, two slips in the source); EXP-0008 README; [H-0003](hypotheses/H-0003-iraids-observation2-all-j.md). |
+
+## R-0300 … Atlas II: unstable numbers (research loop, branch `research/loop`)
+
+Notation: L_j(n) = ‖3^j n‖ − 3j, K(n) the first index of min_j L_j, U = {n : K(n) > 0} (unstable numbers, 1 ∈ U).
+
+| ID | Statement | Status | Evidence |
+|----|-----------|--------|----------|
+| R-0300 | For 3 ∤ m: K(3^i m) = max(K(m) − i, 0). Hence U = ⊔_{i≥0} 3^i V_i with V_i = {3 ∤ m : K(m) > i}; if every V_i has a natural density v_i, then d(U) = Σ 3^{−i} v_i; and U has density 1 iff for every i almost all 3 ∤ m have K(m) > i. | `PROVEN` (elementary) | [`research/atlas2/T0001-density-base/README.md`](research/atlas2/T0001-density-base/README.md) §1, Tvrzení 1 |
+| R-0301 | If ‖xy‖ = ‖x‖ + ‖y‖, then L_j(xy) ≤ L_j(x) + ‖y‖ for all j, Δ(xy) ≥ Δ(x), and x ∈ U implies xy ∈ U. | `PROVEN` (elementary) | same, Tvrzení 2 |
+| R-0302 | U is not closed under multiplication by integers prime to 3: 299 ∈ U (‖299‖ = 19, ‖897‖ = 21) but 598 = 2·299 ∉ U (‖598‖ = 20, δ(598) < δ(107)); also 107 ∈ U, 856 ∉ U. | `COMPUTATIONALLY VERIFIED` (exact tables; C and pure-Python DP agree for n ≤ 3000) + `LITERATURE` (stability of 598, 856 from Altman, Integers 18 (2018) A45, Thm 9(2)) | same, Tvrzení 3; `closure.py` |
+| R-0303 | The table C(1..4·10⁹) with SHA-256 `3e0f0db5b2445b1fcbb583f04d367bf02a378c47ab745464f1b711fa78c37284` is exact: it passes a full independent recurrence check. | `COMPUTATIONALLY VERIFIED` (builder `complexity_table.c` + checker `verify_table.c` adapted from Atlas A `compact.c`; negative controls rejected) | [EXP-0011](experiments/EXP-0011-unstable-density-4e9/README.md) |
+| R-0304 | K(217697) ≥ 8: ‖217697‖ = 40, ‖3^7·217697‖ = 61, ‖3^8·217697‖ ≤ 63. Least n with first drop at step 6, 7, 8: 38249, 249779, 217697. | `COMPUTATIONALLY VERIFIED` (R-0303 table; upper bound also by `certificates/atlas2/ATLAS2-T0001-3P8x217697.json`) | EXP-0011 |
+| R-0305 | Fixed-horizon shares of numbers with an observed drop, by dyadic block, for n ≤ 4·10⁹/3^H (tables in T0001 README §3); e.g. for 3 ∤ n and H = 1 the share rises from 3.81 % (b = 14) to 6.20 % (b = 29). | `COMPUTATIONALLY VERIFIED` (finite counts); the trend is `OBSERVATION` (H-0005, six pre-registered predictions passed); **no statement about density** | EXP-0011, [H-0005](hypotheses/H-0005-unstable-fraction-grows.md) |
 
 ## History
 

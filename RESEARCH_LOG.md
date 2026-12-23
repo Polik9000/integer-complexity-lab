@@ -326,3 +326,20 @@ Documentation only; no computation, no status change in RESULTS.md.
   the Selfridge-only run covers k ≤ 61 (EXP-0003); and that the certificate is emitted by `ExactSearch` through a hook
   (`gen_table_free_cert.py`), so the generator is not separate from the solver (it stays untrusted).
 - Flattened package regenerated with `review-packages/flatten.py` (same include list).
+
+## 2026-12-23: Atlas II loop T0001 — density of unstable numbers: question, literature, censored data (Claude Code)
+
+Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `master-coordinator/projects/integer-complexity-lab/loop/`.
+- **Literature (read in the sources, BIBLIOGRAPHY updated with PDF hashes):** Altman's dissertation Q 5.1.11 / 6.5.1, Integers 18
+  (2018) A45 §2.4 Question 2 and Thm 9; Shriver v2 Thm 2.1 (upper bounds only); Altman–Arias de Reyna v6 (text search: nothing on
+  density). The "around 3 %" is empirical (n ≤ 3^15, variable horizon, lower bounds only); reconstructed as 3.75 % of n ≤ 3^14.
+- **Proved (elementary):** U = ⊔ 3^i V_i and d(U) = 1 ⇔ K → ∞ in density on 3 ∤ m (R-0300); inheritance through tight products
+  (R-0301). **Refuted:** closure of U under multiples (299 ∈ U, 598 ∉ U by Altman Thm 9(2); R-0302).
+- **EXP-0011:** C(1..4·10⁹) built (540 CPU-s) and checked by an independent full recurrence verifier (638 CPU-s) (R-0303).
+  Predictions P1–P6 for the new blocks were committed before the run (54457d8, scoring script b14c887); all six passed.
+  Fixed-horizon block shares rise through b = 29 with shrinking increments (R-0305, H-0005 `OBSERVATION`). Thm 9(2) certifies
+  stability for < 0.01 % of large blocks, so the data give lower bounds only. By-product: K(217697) ≥ 8 (R-0304).
+- **Failures / incidents:** `/usr/bin/time` missing (first run exit 127, replaced by a Python wrapper); a 128-bit overflow in the
+  exact δ < δ(107) test for C > 65 and a too short block array were found and fixed **before** the 4·10⁹ run (outputs at 4·10⁸
+  byte-identical after the fix).
+- **Budget:** ≈ 25 CPU-min in total, peak RSS 5.1 GiB, 4 GB scratch (not committed).

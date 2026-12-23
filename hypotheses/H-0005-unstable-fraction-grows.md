@@ -9,7 +9,14 @@
   0.09–0.20 (H = 1) and 0.15–0.30 (H = 2) percentage points per doubling; registered numerical bands P1–P6 in EXP-0011.
 - **Evidence so far:** exact table to 4·10⁸ (SHA-256 = Atlas A); p_1 rises from 3.81 % (b = 14) to 5.71 % (b = 25),
   p_2 from 4.31 % to 6.85 % (b = 24); the hazard of a first drop at every step j ≤ 5 also rises with b.
+  **2026-12-23, held-out test (EXP-0011, table to 4·10⁹, independently checked):** all six registered predictions
+  P1–P6 passed: p_1(26..29) = 5.837, 5.966, 6.087, 6.202 %; p_2(25..27) = 7.056, 7.256, 7.452 %; h_2(27) = 1.580 %;
+  inherited share 52.55 % at b = 29. The increments of p_1 shrink slowly (0.132 → 0.115 pp per doubling), so the
+  growth decelerates; the data do not distinguish a limit near 8–9 % from unbounded slow growth.
 - **What it does not say:** nothing about whether the natural density exists, is positive, or equals 1. The empirical
   "around 3 %" (A45 p. 10) is reproduced as 3.75 % of n ≤ 3^14 with a variable horizon; it is not a stable value.
-- **What would refute it:** a non-increasing step or a value outside the bands in the 4·10⁹ run (EXP-0011).
-- **History:** 2026-12-23 created with the predictions, before the 4·10⁹ run (Claude Code, loop worker).
+- **What would refute it:** a non-increasing step or a value outside the bands in the 4·10⁹ run (EXP-0011) — did not
+  happen. A further test needs N ≥ 4·10¹⁰ (build × 14.6 per decade as measured, so ≈ 4–6 CPU-h, and 40 GB RAM: over the
+  operating budget and this machine).
+- **History:** 2026-12-23 created with the predictions, before the 4·10⁹ run (Claude Code, loop worker). 2026-12-23
+  P1–P6 passed; status unchanged (`OBSERVATION`).

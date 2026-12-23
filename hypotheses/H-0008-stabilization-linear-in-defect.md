@@ -6,7 +6,7 @@
   leader (w ≥ 2, w ≠ 3, no tight product) satisfies ν₃(w) ≤ 2·δ(w) − 2.
   Consequence of (a): K(n) = O(log n), against the proven n^{3.27}.
 - **Evidence (training, looked at before registration):** in C(1..4·10⁸), terminal w divisible by 3 have ν₃(w) ≤ 6;
-  the maxima per defect band () are 1, 2, 3, 5, 6 for δ in
+  the maxima per defect band (`research/atlas2/T0010-terminal-valuation/termval.c`) are 1, 2, 3, 5, 6 for δ in
   [2,2.5), [2.5,3), [3,3.5), [3.5,4), [4,4.5), attained by 321, 32769, 111105, 885249 = 3⁵·3643, 27883521 = 3⁶·38249;
   the tightest case is 885249 (ν₃ = 5, 2δ − 2 ≈ 5.06). Also K(217697) ≥ 8 with δ_obs = 5.45.
 - **Registered held-out tests (on the verified table C(1..4·10⁹), EXP-0011):**

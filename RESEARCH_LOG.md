@@ -477,3 +477,7 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   the T0007 family, and the counting theorem `many_unstable` with its statement in a separate file `Target.lean` (R-0331,
   FORMALLY VERIFIED; axioms propext, Classical.choice, Quot.sound). The parts were written by subagents in a scratch
   copy and rebuilt and checked here before each commit.
+
+## 2026-12-24: EXP-0012 (Altman Algorithm 8 on 3019) did not finish (Claude Code)
+
+- Stopped at the 2-hour background limit without output; w((0,1)) stays in [3019, 3641]. Recorded in the experiment README.

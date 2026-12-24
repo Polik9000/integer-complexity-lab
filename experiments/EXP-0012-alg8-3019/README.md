@@ -18,4 +18,8 @@
 ## Results
 
 Started 2026-12-23 ~23:40 UTC. The background-job limit of the session cut the effective timeout to **2 h** (the
-`timeout 4h` inside stays, the harness stops the job earlier). Result: (pending)
+`timeout 4h` inside stays, the harness stops the job earlier). Result: **did not finish.** The job was stopped by the session's background limit after 2 h wall time (≈ 2 CPU-h, one
+core). It produced no output line, so the measurement wrapper printed nothing. The last observed resident memory was
+1.65 GB at 39 min. Conclusion: deciding K(3019) with Algorithm 8 needs more than 2 CPU-h on this machine; w((0,1))
+stays in [3019, 3641] (T0004). No claim changes. A longer run would need a new plan (cap 4 CPU-h) or a different method
+(T0015: checkable certificates).

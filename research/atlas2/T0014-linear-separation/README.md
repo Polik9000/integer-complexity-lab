@@ -10,10 +10,11 @@ $\varepsilon_k=-3\log_3(1-3^{-k/2})$, $\delta(2)=e=2-3\log_32$.
    nekonečná třída. Důkaz stojí na klasifikaci Altmana a Zelinského (δ < 12δ(2), `LITERATURE`) a na konečném výpočtu.
 2. Vždy platí $\sigma\ge-C(c)$. Pro $c\le3$ je porušení H-0009 přesně těsný součet $a3^k=(a3^k-c)+c$. V datech je 99,7 %
    posledních porušení právě $c=1$.
-3. **Lineární separace jako celek neplatí.** Nástup afinního vzorce je nutně exponenciální v defektu: pro $b=3^m-1-3^j$,
-   $m=2^p$, je $C(3^k+b)<3k+F(1,b)$ ještě při $k\approx2^{s(b)-2}$ (Věta 3). Předpoklad (L1) z T0011 tedy neplatí pro žádné
-   konstanty. Exponenciála ve Větě A z T0003 je až na konstantu v exponentu nutná ($2^{\Lambda-O(1)}$ proti dokázanému
-   $2^{\Lambda/e}$).
+3. **Lineární separace pro obecné $b$ neplatí.** Nástup afinního vzorce je pro $a=1$ nutně exponenciální v defektu: pro
+   $b=3^m-1-3^j$, $m=2^p$, je $C(3^k+b)<3k+F(1,b)$ ještě při $k\approx2^{s(b)-2}$ (Věta 3). Verze předpokladu (L1) z T0011
+   pro $a=1$ (lineární Důsledek B pro obecné $b$) tedy neplatí pro žádné konstanty. **Samotné (L1), které vyžaduje
+   $a\ge2$, zůstává otevřené** (opraveno po oponentuře E). Exponenciála ve Větě A z T0003 je až na konstantu v exponentu
+   nutná ($2^{\Lambda-O(1)}$ proti dokázanému $2^{\Lambda/e}$).
 4. Součinová část separace v doslovném znění (každý těsný součin $N=df$ má $d\mid b$) neplatí ani na datech:
    1 118 z 9 600 dvojic $a,b\le120$ má těsný „křížící“ součin i při největším $k$ v tabulce.
 
@@ -27,10 +28,12 @@ $s(b')\le2(L(m)-1)$), takže $s(b')-C(m)\le2-L(m)\le-2$. Pro $m<27$ rozhoduje v�
 $R^*(2)=-2$, $R^*(c)\le-3$ pro $3\le c\le1300$). (ii) $3\log_3(a3^k-c)\ge3k+3\log_3a-\varepsilon_k$, protože
 $c/(a3^k)\le3^{-k/2}$. ∎
 
-**Věta 2 (PROVEN relativně k AZ2012 Thm 5.1, `LITERATURE`, a ke konečnému výpočtu).** Pro každé $a\ge1$, $k\ge4$ a
+**Věta 2 (PROVEN podmíněně: za předpokladu AZ2012 Thm 5.1, které jsme nepřepočítali (`LITERATURE`); konečná část
+`COMPUTATIONALLY VERIFIED`, dvěma nezávislými implementacemi).** Pro každé $a\ge1$, $k\ge4$ a
 $1\le c\le3^{k/2}$ se $\delta_{st}(a)+R^*(c)+\varepsilon_k<12\delta(2)$ platí $\sigma(a,c,k)>R^*(c)$. Speciálně H-0009 platí
 pro všechna $a$ se $\delta_{st}(a)<1+12\delta(2)-\varepsilon_k$: pro $k\ge4$ je to $\delta_{st}<1{,}965$, pro $k\ge6$ je to
-$2{,}18$ a pro $k\ge8$ je to $2{,}25$. Do této třídy patří nekonečně mnoho $a$, např. všechna $3^i+1$, $2(3^i+1)$, $3^i+2$
+$2{,}18$ a pro $k\ge8$ je to $2{,}25$. Protože H-0009 sama uvažuje jen $k\ge\lceil2\delta_{st}(a)\rceil+4$, což je $\ge8$, kdykoli
+$\delta_{st}(a)>1{,}5$, platí **H-0009 v plném rozsahu pro všechna $a$ se $\delta_{st}(a)<2{,}25$** (zpřesněno po oponentuře E). Do této třídy patří nekonečně mnoho $a$, např. všechna $3^i+1$, $2(3^i+1)$, $3^i+2$
 a $(3^i+1)(3^j+1)$.
 *Důkaz.* Pro $a=1$ je $\delta_{st}=0$ a porušení by dalo $\delta(y)<0$. Nechť tedy $a\ge2$. Podle Lemmatu 1 by porušení
 dalo $\delta(y)<12\delta(2)$ pro $y=a3^k-c$. Takové $y$ je v seznamu Věty 5.1 z AZ2012 (doslovné znění je v
@@ -66,8 +69,11 @@ $b=3^m-1-3^j$ (takže $s(b)=2m-1$), $0\le q\le2m-p-3$ a $k=j+m2^q$. Pak
 $$C(3^k+b)\ \le\ 3k+p+q+1\ <\ 3k+s(b)=3k+F(1,b).$$
 Nejmenší práh, od kterého platí $C(3^k+b)=3k+F(1,b)$, je tedy větší než $j+2^{2m-3}\ge2^{s(b)-2}$. Protože pro $a=1$ je
 $\Lambda_0=\delta_{st}(1)+s(b)=s(b)$ a $\log_3b<m$, **žádný práh tvaru $c_1(\Lambda_0+1)+c_0(\log_3(a+b)+1)$ neplatí.**
-(L1) z T0011 je proto `REFUTED` pro všechny konstanty. Také v řeči Věty A, s $\Lambda\ge\delta(N)\approx p+q+1$, musí být
-$\kappa(\Lambda,1,b)>2^{\Lambda-2}$ pro vhodné $b$. Exponenciála $2M(\Lambda)=2^{\Lambda/e+1}$ je tedy nutná až na konstantu
+Verze (L1) pro $a=1$ je proto `REFUTED` pro všechny konstanty. Samotné (L1) z T0011 ale předpokládá $a\ge2$, $3\nmid a$,
+$3\nmid b$, takže jím tento protipříklad není (oponentura E). Naivní obdoba s $a=2$ podle tabulky poklesy nedává. Také
+v řeči Věty A, kde je předpoklad $\delta(N)\le\Lambda$ v jediném $k$: při poklesu je $\delta(N)\le p+q+1$. Volbou $p$ nejmenšího
+s $2^{p+1}-2\ge\Lambda$, $j=0$ a $q=\Lambda-p-1$ dostaneme $k=2^{\Lambda-1}$ a $\log_3b<\Lambda+2$, takže každý práh tvaru
+$\kappa(\Lambda,a,b)=f(\Lambda)+O(\log(a+b))$ musí mít $f(\Lambda)\ge2^{\Lambda-1}-O(\Lambda)$. Exponenciála $2M(\Lambda)=2^{\Lambda/e+1}$ je tedy nutná až na konstantu
 v exponentu.
 *Důkaz.* Položme $R=(3^{m2^q}-1)/(3^m-1)=\sum_{i<2^q}3^{mi}$. Pak $(3^m-1)(3^jR+1)=3^{j+m2^q}-3^j+3^m-1=3^k+b$. Dále
 $3^m-1=2\prod_{i<p}(3^{2^i}+1)$ dává $C(3^m-1)\le3m+p-1$. Z $R_{2n}=R_n(3^{mn}+1)$ indukcí dostaneme
@@ -80,7 +86,9 @@ dává pro každé $p\ge1$ pokles při $k\ge2^{2\cdot2^p-3}$ (`FORMALLY VERIFIED
 podle identity i při $k=8192$.
 *Co to znamená:* Lemma 6 a H-0009 (součtová část) mohou platit dál, ale nestačí. Poklesy jdou přes **součiny**
 ($d=3^m-1\nmid b$), takže součinová část separace potřebuje exponenciální šířku doopravdy. Cesta k $X^c$ přes lineární
-prahy (T0011, Věta 7) je v obecném znění zavřená. Zbývá jen možnost, že pro zvláštní rodinu z T0007 jsou prahy lineární.
+prahy (T0011, Věta 7) tím zavřená **není**: Věta 7 používá (L1) jen pro $a=3^\ell+c\ge2$ a $b<a$. Ukazuje to ale, že obecná
+lineární separace (pro všechna $a\ge1$) neplatí, a že případná lineární verze by musela využít $a\ge2$ nebo strukturu
+rodiny.
 
 **Pozorování 4 (OBSERVATION; doslovná součinová část na datech).** Pro $a,b\le120$, $3\nmid a$, $b\ge1$ a všechna $k$ s
 $a3^k+b\le4\cdot10^9$ (`prodsep.c`, 9 600 dvojic) má 1 118 dvojic i při největším $k$ těsný součin $N=df$ s $d\nmid b$ nebo
@@ -92,8 +100,9 @@ Doslovná součinová část tedy neplatí ani pro malé $\Lambda$ a $k\le20$. V
 ## Verdikt
 
 **Outcome A podle zadání** (H-0009 dokázaná pro nekonečnou třídu, $\delta_{st}(a)<2{,}25$) **a zároveň C pro celý
-program:** lineární separace jako celek neplatí. Věta 3 dokazuje, že nástup afinního vzorce je nutně exponenciální
-v defektu. To je nová ostrost Věty A (R-0308) a vyvrácení (L1) z T0011.
+program:** Věta 3 dokazuje, že nástup afinního vzorce je pro $a=1$ nutně exponenciální v defektu. To je nová ostrost Věty A
+(R-0308) a vyvrácení verze (L1) pro $a=1$. Samotné (L1) z T0011 (pro $a\ge2$) zůstává otevřené. *(Verdikt opraven po
+oponentuře E; v prvním znění jsem chybně tvrdil, že (L1) je vyvrácené celé.)*
 
 ## Soubory a reprodukce
 
@@ -101,3 +110,13 @@ v defektu. To je nová ostrost Věty A (R-0308) a vyvrácení (L1) z T0011.
 prvních 250 řádků je totožných s `Rstar-250.txt`), `prodsep.c` (Pozorování 4), `dips.py` (kontrola Věty 3). Příkazy:
 `python3 -I azcheck.py cost.bin Rstar-1300.txt`, `python3 -I dips.py cost.bin`,
 `gcc -O3 -march=native -o prodsep prodsep.c && ./prodsep cost.bin 1 120 1 120`. Každý běh trvá do 1 minuty.
+
+## Oponentura E (2026-12-24)
+
+Oponent v novém kontextu (stejný model) si nejdřív všechna čtyři tvrzení dokázal sám (fáze 1) a teprve pak četl tento
+text. Zápisy jsou v `red-team/`. Výsledky: Lemma 1, Lemma 3, Věta 2 a důkaz Věty 3 souhlasí. Jeho vlastní výčet kandidátů
+dal stejných 20 jako `azcheck.py`, jeho $R^*$ je totožné s `Rstar-1300.txt` a jeho tabulka do $10^7$ souhlasí bajt po bajtu
+s naší. Klasifikace AZ2012 Thm 5.1 se na $[1,10^7]$ reprodukuje přesně (843 čísel). **Hlavní chyba**, opravená výše: (L1)
+předpokládá $a\ge2$, takže protipříklad s $a=1$ ho nevyvrací. Drobnosti: volba $b$ v odhadu $f(\Lambda)$, „$\le$“ místo „$\approx$“
+a podmíněný štítek u Věty 2.
+

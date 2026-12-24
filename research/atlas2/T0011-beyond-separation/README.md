@@ -189,9 +189,9 @@ Příkazy: `gcc -O3 -march=native -o subtract subtract.c -lm`, pak `./subtract c
 
 ## Dodatek z T0014 (2026-12-24)
 
-Předpoklad (L1) Věty 7 v obecném (uniformním) znění **neplatí** (T0014, Věta 3, R-0329). Pro $b=3^m-1-3^j$, $m=2^p$, je
+Obdoba předpokladu (L1) Věty 7 pro $a=1$ **neplatí** (T0014, Věta 3, R-0329); samotné (L1) předpokládá $a\ge2$ a zůstává otevřené (oprava po oponentuře E v T0014). Pro $b=3^m-1-3^j$, $m=2^p$, je
 $C(3^k+b)<3k+F(1,b)$ ještě při $k\approx2^{s(b)-2}$. Nástup afinního vzorce je tedy nutně exponenciální v defektu a
 exponenciála v šířce separace není jen artefakt metody vah. Poklesy jdou přes součiny, takže to nevyvrací H-0009
-(součtovou část). Věta 7 zůstává pravdivá jako implikace, ale její předpoklad by mohl platit nanejvýš pro speciální rodinu
-z T0007.
+(součtovou část). Věta 7 zůstává pravdivá jako implikace a její předpoklad (L1) pro $a\ge2$ není vyvrácen. Obecná lineární separace pro všechna
+$a\ge1$ ale neplatí.
 

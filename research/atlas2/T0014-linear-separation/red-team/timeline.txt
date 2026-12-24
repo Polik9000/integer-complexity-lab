@@ -1,0 +1,23 @@
+2026-12-24T00:10:32Z Bash: mkdir -p scratch/redteam/E/ && grep -n "Theorem 5.1\|12δ\|12\\\\delta\|Theorem 5\b" ~/lit/az/az.txt | head -40; wc -l ~/lit/az/az.txt; nproc; free -g | head -2
+2026-12-24T03:12:24Z Bash: sed -n 690,760p ~/lit/az/az.txt
+2026-12-24T03:14:08Z Bash: mkdir -p scratch/redteam/E/code && cd scratch/redteam/E/code && cat > dp.c <<'EOF' ⏎ // integer complexity table up to N, output byte array C[n] at offset n
+2026-12-24T03:14:15Z Bash: cd scratch/redteam/E/code && ls -la ~/data/exp0011/ && python3 -I -c " ⏎ a=open('C1e7.bin','rb').read() ⏎ with open('~/data/exp0011/cost.bin','rb') as f: b=f.read(len(a))
+2026-12-24T03:14:30Z Bash: cd scratch/redteam/E/code && cat > phaseA.py <<'EOF' ⏎ import math ⏎ C=open('C1e7.bin','rb').read() ⏎ def s3(n): ⏎     s=0 ⏎     while n: s+=n%3; n//=3 ⏎     return s ⏎ # upper bound const
+2026-12-24T03:16:34Z TaskStop: {"task_id": "bxcz606ov"}
+2026-12-24T03:16:35Z Bash: cd scratch/redteam/E/code && sed -i 's/for p in range(1,6):/for p in range(1,4):/; s/OK for p<=5/OK for p<=3/' phaseA.py && timeout 600 python3 phaseA.py
+2026-12-24T03:16:43Z Bash: cd scratch/redteam/E/code && cat > rstar.py <<'EOF' ⏎ import math,sys ⏎ C=open('C1e7.bin','rb').read() ⏎ L=len(C) ⏎ def s3(n): ⏎     s=0 ⏎     while n: s+=n%3; n//=3 ⏎     return s ⏎ S=[0]
+2026-12-24T03:18:04Z Bash: cd scratch/redteam/E/code && python3 - <<'EOF' ⏎ import re ⏎ src=open('rstar.py').read() ⏎ src=src.replace("if 2*d-3*math.log(lo+c,3)+1e-9 <= best: break", ⏎  "if max(2*e-3*math.log(3**(e-
+2026-12-24T03:19:27Z Bash: cd scratch/redteam/E/code && cat > phaseD.py <<'EOF' ⏎ import math ⏎ C=open('C1e7.bin','rb').read(); L=len(C) ⏎ l3=math.log(3) ⏎ d2=2-3*math.log(2,3); TH=12*d2 ⏎ R={} ⏎ for line in open('r
+2026-12-24T03:19:43Z Bash: cd scratch/redteam/E/code && cat > azsanity.py <<'EOF' ⏎ import math ⏎ C=open('C1e7.bin','rb').read(); L=len(C) ⏎ TH=12*(2-3*math.log(2,3)) ⏎ S=set(); comp={} ⏎ def add(n,cpx): ⏎     if n<
+2026-12-24T03:20:19Z Write: scratch/redteam/E/phase1.md
+2026-12-24T03:20:22Z Bash: cd research-loop/research/atlas2/T0014-linear-separation/ && ls -la && wc -l README.md azcheck.py dips.py
+2026-12-24T03:20:24Z Bash: cd research-loop/research/atlas2/T0014-linear-separation/ && cat README.md
+2026-12-24T03:20:25Z Bash: cd research-loop/research/atlas2/T0014-linear-separation/ && cat azcheck.py dips.py azcheck-out.txt && head -5 Rstar-1300.txt && tail -3 Rstar-1300.txt
+2026-12-24T03:22:15Z Bash: cd research-loop/research/atlas2/T0014-linear-separation/ && (time python3 -I azcheck.py ~/data/exp0011/cost.bin Rstar-1300.txt) > scratch/redteam/E/az_run.txt 2>&1; diff <(g
+2026-12-24T03:22:23Z Bash: cd research-loop/research/atlas2/T0014-linear-separation/ && timeout 300 python3 -I dips.py ~/data/exp0011/cost.bin | tail -12; python3 -I - <<'EOF' ⏎ import mmap ⏎ f=open('~/data/exp0011/cost.bin'
+2026-12-24T03:22:30Z Bash: cd ~/wt/loop && ls hypotheses/ 2>/dev/null | grep -i 0009; sed -n 1,40p hypotheses/H-0009-subtraction-inequality.md 2>/dev/null | cut -c1-400; grep -n "(L1)" research/atlas2/T0011-beyond-separation/README.md | h
+2026-12-24T03:22:44Z Bash: cd ~/wt/loop && sed -n 120,128p research/atlas2/T0011-beyond-separation/README.md | cut -c1-700
+2026-12-24T03:23:30Z Bash: python3 -I - <<'EOF' ⏎ import mmap ⏎ f=open('~/data/exp0011/cost.bin','rb'); C=mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ); N=len(C)-1 ⏎ def s3(x): ⏎     t=0 ⏎     while x: t+=x%3; x//=3 ⏎     return t ⏎ for
+2026-12-24T03:23:41Z Bash: cd research-loop/research/atlas2/T0003-witness-size && grep -n "Věta A\|Theorem A\|Důsledek B\|kappa" README.md | head -20
+2026-12-24T03:24:32Z Bash: cat > scratch/redteam/E/phase2.md <<'EOF' ⏎ # Phase 2 notes (T0014 README, azcheck.py, dips.py) ⏎ - Lemma 1 = my (B): correct. Rstar-1300.txt identical to my independent R* (code/rstar_min
+2026-12-24T03:24:55Z SubagentHandback: {"message": "## T0014 referee report (phase 1 written before I read the note)\n\nI wrote phase-1 verdicts to `scratch/

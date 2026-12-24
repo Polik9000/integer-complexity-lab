@@ -481,3 +481,11 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 ## 2026-12-24: EXP-0012 (Altman Algorithm 8 on 3019) did not finish (Claude Code)
 
 - Stopped at the 2-hour background limit without output; w((0,1)) stays in [3019, 3641]. Recorded in the experiment README.
+
+## 2026-12-24: correction to T0014 after an independent-context red team (Claude Code)
+
+- The counterexample of R-0329 has a = 1, while hypothesis (L1) of T0011 assumes a ≥ 2, 3 ∤ a, 3 ∤ b. So only the
+  a = 1 version of (L1) is refuted; (L1) itself and the route of T0011 Věta 7 are open. The earlier log entry and the first
+  T0014 text overstated this. Corrected in the T0014 README, RESULTS (R-0326, R-0328, R-0329), H-0009, T0011 and
+  RESEARCH_QUESTIONS. The sharpness of Theorem A (for a = 1) stands: f(Λ) ≥ 2^{Λ−1} − O(Λ). Věta 3 is also
+  FORMALLY VERIFIED (Lean `dip`).

@@ -513,3 +513,11 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   give a better separation width (R-0334). Registered H-0010 (s(n) ≤ 2^{δ(n)+3}); its pre-registered falsification test on
   2.28 million structured numbers passed (max 2.392). If true, the onset would be 2^{Λ+O(log Λ)}, matching R-0329.
   No progress on a polynomial bound for ν₃ of terminal factors.
+
+## 2026-12-24: Atlas II loop T0018 (self) — certified exact minima (Claude Code)
+
+- Independent-context red team G checked the pruning rules of the T0015 covering construction: all sound; R-0332 now
+  conditional only on the cited literature and the table.
+- Batch certificates (one build of S_2..S_40, both Algorithm-7 implementations): 23 exact pattern minima from T0004, least
+  n with Δ = 3 narrowed to {98999, 103319, 166571} and with Δ = 4 to [590399, 4721323] (R-0335). The remaining cases need
+  S_41..S_44 (EXP-0013).

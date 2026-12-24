@@ -1,0 +1,69 @@
+{
+ "d": 4,
+ "X": 590399,
+ "counts": {
+  "trivial": 194528,
+  "need": 296672,
+  "derived": 99198
+ },
+ "accept": 296672,
+ "reject": [],
+ "infeasible": [],
+ "unresolved": [],
+ "X_result": {
+  "n": 590399,
+  "v": 42,
+  "C": 45,
+  "v_obs": 42,
+  "L": [
+   45,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42
+  ],
+  "statement": "For n = 590399: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 42, where ||m|| is the integer complexity of m (OEIS A005245).",
+  "K": 44,
+  "verdict": "INFEASIBLE",
+  "note": "needs K >= 44",
+  "time": 0.0
+ },
+ "X_result_K34": null,
+ "X_negative_control": {
+  "n": 590399,
+  "v": 43,
+  "C": 45,
+  "v_obs": 42,
+  "L": [
+   45,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42
+  ],
+  "statement": "For n = 590399: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 43, where ||m|| is the integer complexity of m (OEIS A005245).",
+  "K": 54,
+  "verdict": "INFEASIBLE",
+  "note": "needs K >= 54; INCONSISTENT: table gives C_*(n) <= 42 < v",
+  "time": 0.0
+ },
+ "spot3": [
+  500,
+  0
+ ],
+ "times": {
+  "build": 121.73897457122803,
+  "per_n_wall": 116.85825228691101,
+  "per_n_cpu": 438.663,
+  "shared_wall": 80.21885085105896,
+  "total_wall": 338.9545383453369
+ }
+}

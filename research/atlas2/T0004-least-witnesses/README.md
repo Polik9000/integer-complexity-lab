@@ -110,3 +110,10 @@ $C_*(3019)=26$, $K(3019)=2$, tedy **$w((0,1))=3019$** a nejmenší $n$ s $K=2$ j
 $w((0,0,0,0,0,0,1))=249779$, což jsou zároveň nejmenší $n$ s $K=6$ a $K=7$. Štítek `COMPUTATIONALLY VERIFIED` podle B-6
 je podmíněný literaturou a pravidly prořezávání (R-0332).
 
+## Doplněk z T0018 (2026-12-24)
+
+Certifikáty z T0015 v hromadném režimu udělaly z 23 dolních mezí v tabulce výše přesné hodnoty $w(d)$ (vzory 01, 02, 03, 04,
+11, 13, 21, 001, 002, 003, 011, 012, 021, 101, 102, 201, 0001, 0002, 0003, 1001, 1002, 2001, 4). Mimo dosah $S_{40}$ zůstávají
+12, 22, 31, 111, 202, 0011, 0012, 0101. Nejmenší $n$ s $\Delta=3$ je v {98 999, 103 319, 166 571} a s $\Delta=4$
+v $[590\,399,\ 4\,721\,323]$. Viz `research/atlas2/T0018-certified-minima/` (R-0335).
+

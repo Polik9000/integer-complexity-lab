@@ -9,3 +9,5 @@ import IntegerComplexity.Atlas.Results
 import IntegerComplexity.Atlas2.Width
 import IntegerComplexity.Atlas2.Onset
 import IntegerComplexity.Atlas2.Family
+import IntegerComplexity.Atlas2.Target
+import IntegerComplexity.Atlas2.Count

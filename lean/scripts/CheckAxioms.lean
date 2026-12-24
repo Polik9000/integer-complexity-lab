@@ -28,3 +28,5 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.seed_explicit
 #print axioms IntegerComplexity.Atlas.single_prices_explicit
 #print axioms IntegerComplexity.Atlas.family_unstable
+-- Atlas II, loop T0010: #U(X) ≥ c (log X)^(r+1) for every r (target statement in Atlas2/Target.lean)
+#print axioms IntegerComplexity.Atlas.many_unstable

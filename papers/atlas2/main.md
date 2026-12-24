@@ -954,7 +954,8 @@ without proof; the note recommends closing this track. Nothing was submitted to 
 3. **The constant in $\exp(c(\ln\ln X)^2)$.** For the separation method $c\in[0.1547,1.524]$ (R-0350, R-0319); R-0350
    recovered the factor 2 lost in $s(c_r)+s(b)\approx2r$. The machine-checked constant is $\approx0.0076$ (R-0351).
 4. **K versus $\delta_{st}$.** H-0008 ($K\le2\delta_{st}-2$) holds for $\delta_{st}<4.61$ (R-0344) but is false in general (R-0365,
-   R-0366). Open: is $K$ polynomial in $\delta_{st}$ (no, if H-0014 holds), and is $K_{\max}(N)$ polylogarithmic? See Section 8.2.
+   R-0366); unconditionally $K\ge(\delta_{st}-2)^2/8$ on an infinite family, machine-checked (R-0372, R-0373). Open: is $K$ polynomial in
+   $\delta_{st}$ (no, if H-0014 holds), and is $K_{\max}(N)$ polylogarithmic? See Section 8.2.
 5. **H-0010 with the exact constant** ($s(n)\le2^{\delta(n)+3}$). Proven up to a factor polynomial in $\delta$ (R-0356), which
    already gives the base 2 of the onset (R-0358). Open: the constant; a proof must avoid multiplicative treatment of small
    factors (R-0348).
@@ -1033,7 +1034,15 @@ $a\equiv-1\pmod{3^h}$, $A=(a+1)/3^h$ and $\Delta(a)+2<\min(s(A),\gamma(a))$, the
 $\delta_{st}(N)<\delta(a)+2$, because $3^hN=a(3^{k+h}+1)+1$. The prime $a=482\cdot3^{14}-1$ with $\|a\|\le64$ gives $K\ge14$,
 $\delta_{st}<7.13$. The family $a_m=(2\cdot3^m-4)3^{3m-1}-1$ with $\delta(a_m)=O(\log m)$ has proved primes for $m=5,7,18,155,295$,
 giving up to $K\ge884$ with $\delta_{st}<16.11$. With infinitely many primes in it (H-0014), $K$ would be exponential in
-$\delta_{st}$ along a sequence, matching R-0358 up to the constant in the exponent. The text below is the pre-T0040 analysis.
+$\delta_{st}$ along a sequence, matching R-0358 up to the constant in the exponent.
+
+*Update 24 Dec (T0044, R-0372–R-0374).* Without primes: for $n,q\ge1$ take $U=(3^n-1)/2$, $c_0=2\sum_{i<q}3^{in}$ (so
+$Uc_0+1=3^{qn}$), the seed head $a=3^\ell+3^{qn}+c_0$ (gap $n+1$ from the seed lemma) and $b=3^{\ell-qn}U+U+1$, so that
+$3^{qn}b=Ua+1$. Every path from $(a,3^jb)$, $j<qn$, costs at least $C_*(a)+n+2$ (peeling a whole multiple of $a$ costs
+$s(T)+s(y)\ge n+2$ by a carry argument), while the wrap costs $C_*(a)+n+1$. Hence $N=3^ka+b$ has $K(N)\ge qn$ and
+$\delta_{st}(N)\le2q+n+2$, so $K\ge(\delta_{st}-2)^2/8$ infinitely often. Lean (`Atlas2/Quadratic.lean`) proves this and the
+negation of H-0008 (a) with no axioms beyond the standard three. A carry count shows this one-wrap scheme cannot do better
+than quadratic. The text below is the pre-T0040 analysis.
 
 H-0008 ($K(n)\le2\delta_{st}(n)-2$) is proven for $\delta_{st}<4.61$ (R-0344); in general only $K(n)\le2^{\delta_{st}+O(\log\delta_{st})}$ is
 known (R-0358), and the base 2 there is what the weight bound gives. A polynomial bound $K\le\mathrm{poly}(\delta_{st})$ would already

@@ -753,3 +753,20 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   „Oponentura“ and „Oprava po oponentuře“): the "overestimated δ_st^obs" excuse withdrawn, pre-registered meaning of Q2 and
   the departure from the decision rule stated, all post-hoc changes listed, (RP) regime doubled, `good` with l ≥ 4.
 - Compute under 3 CPU-min total. Nothing sent anywhere.
+
+## 2026-12-24: Atlas II loop T0044 (reviewer task) — K vs δ_st without primes: an unconditional quadratic family (Claude Code)
+
+- Task `…/loop/tasks/T0044.md` (high). Note `research/atlas2/T0044-quadratic-K/` (Czech), Lean
+  `lean/IntegerComplexity/Atlas2/Quadratic.lean`. Outcome A for the minimal goal (K/δ_st → ∞ unconditionally); the
+  superpolynomial goal is not met.
+- `FORMALLY VERIFIED` (R-0372): for n, q ≥ 1 there are arbitrarily large N with K(N) ≥ qn and δ_st(N) ≤ 2q+n+2 (seed head
+  a = 3^ℓ + 3^(qn) + 2Σ_{i<q}3^(in) with Gap a (n+1), wrap 3^(qn)·b = ((3^n−1)/2)·a + 1). Key new lemma `F_gen_lower`: the
+  gap lower bound for offsets above the coefficient, where a path may peel off a whole multiple of a; the extra digit 3^(qn)
+  forces every peeling to cost ≥ n+2 (no power of 3 among (cm+1)/3^i). With n = 2q: K ≥ (δ_st − 2)²/8.
+- `FORMALLY VERIFIED` (R-0373): `not_linear` (no K ≤ c·δ_st) and `not_H0008` (H-0008 (a) refuted again, now without R-0308
+  and without a prime certificate). Axioms propext, Classical.choice, Quot.sound; no sorry, no native_decide.
+- `PROVEN` (R-0374): carry bound s(T) + s(a′)s(y) ≥ 2h+1, so the one-wrap scheme with seed heads is at most quadratic; the
+  general version is `CONJECTURE`. Barrier analysis for prime/μ/digit-sum routes recorded in the note. Heuristic next step:
+  heads that are products of seeds (degree r+1, possibly 2^(0.53 δ_st)).
+- Brute-force check of the arithmetic step (n ≤ 5, q ≤ 4; 1356 peelings, 0 violations; control without the 3^(qn) digit
+  fails in all 12 sets), under 0.1 s. Nothing sent anywhere.

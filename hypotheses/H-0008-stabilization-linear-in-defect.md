@@ -1,7 +1,7 @@
 # H-0008: the stabilization length is at most linear in the stable defect
 
 - **Status:** REFUTED (2026-12-24, loop task T0040, R-0365), relative to the affine recurrence (Theorem A, R-0308) and T0030
-  Lemma 4. Registered as CONJECTURE 2026-12-23T22:31Z, before the held-out test below. The record is kept.
+  Lemma 4. Refuted again the same day unconditionally and `FORMALLY VERIFIED` (loop task T0044, R-0373, Lean `not_H0008`). Registered as CONJECTURE 2026-12-23T22:31Z, before the held-out test below. The record is kept.
 - **Related:** loop tasks T0006, T0013; R-0314 (proven K(n) ≤ n^{3.27+o(1)}).
 - **Statement.** (a) For every **unstable** n ≠ 1: K(n) ≤ 2·δ_st(n) − 2. (b) Stronger, local form: every terminal factor w of a
   leader (w ≥ 2, w ≠ 3, no tight product) satisfies ν₃(w) ≤ 2·δ(w) − 2.
@@ -31,3 +31,8 @@
   The family a_m of T0040 gives up to K ≥ 884 with δ_st < 16.11 (R-0366). The counterexamples are far beyond the tested range
   (R-0321), so the held-out tests are not contradicted. R-0344 (the statement for δ_st < 4.61) stays valid. Whether K is
   bounded by any polynomial in δ_st is open; H-0014 would say no.
+- **Formal, unconditional refutation (2026-12-24, T0044, R-0372/R-0373).** An infinite family without primes: for n, q ≥ 1
+  there are N with K(N) ≥ qn and δ_st(N) ≤ 2q+n+2 (head a = 3^ℓ + 3^(qn) + 2(1+3^n+…+3^((q−1)n)) with a large gap from the
+  seed lemma, wrap 3^(qn)·b = ((3^n−1)/2)·a + 1). Lean `not_H0008` proves the negation of the integer form
+  ∀ n ≠ 1 unstable: 3^(K(n)+2)·n^6 ≤ 3^(2C_*(n)) (q = n = 7: K ≥ 49, δ_st ≤ 23), relying only on the formal affine recursion
+  (`trajectory`) and the formal seed lemma. With n = 2q also K ≥ (δ_st − 2)²/8, so no linear bound K ≤ c·δ_st holds.

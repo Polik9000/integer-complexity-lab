@@ -74,3 +74,13 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.tight_sum_small
 #print axioms IntegerComplexity.Atlas.F_of_digit_bounds
 #print axioms IntegerComplexity.Atlas.F_of_digit_bound
+#print axioms IntegerComplexity.Atlas.F_gen_lower
+#print axioms IntegerComplexity.Atlas.qTail_spec
+#print axioms IntegerComplexity.Atlas.no_pow
+#print axioms IntegerComplexity.Atlas.wrap_cond
+#print axioms IntegerComplexity.Atlas.quad_lower
+#print axioms IntegerComplexity.Atlas.wrap_upper
+#print axioms IntegerComplexity.Atlas.K_of_columns
+#print axioms IntegerComplexity.Atlas.quad_family
+#print axioms IntegerComplexity.Atlas.not_linear
+#print axioms IntegerComplexity.Atlas.not_H0008

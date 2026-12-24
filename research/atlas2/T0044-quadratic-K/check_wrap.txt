@@ -1,0 +1,2 @@
+cases 1356 bad 0
+control without 3^h digit: parameter sets 12 with min cost <= n+1: 12

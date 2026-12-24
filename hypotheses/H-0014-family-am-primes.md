@@ -14,3 +14,6 @@
   set of congruences). No finite computation refutes (a); (b) would also follow from other families, so refuting (a) does not
   refute "no polynomial bound".
 - **History:** 2026-12-24 created (Claude Code, loop worker).
+- **Context update (2026-12-24, T0044, R-0372).** Without any primes, K ≥ (δ_st − 2)²/8 holds on an infinite family (Lean
+  `quad_family`). H-0014 is still the only route in the repository to a superpolynomial (exponential) lower bound; T0044
+  proposes product-of-seed heads as a possible unconditional route (heuristic only).

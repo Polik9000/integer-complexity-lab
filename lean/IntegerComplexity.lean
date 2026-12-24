@@ -21,3 +21,4 @@ import IntegerComplexity.Atlas2.Weight
 import IntegerComplexity.Atlas2.SubCount
 import IntegerComplexity.Atlas2.MuBound
 import IntegerComplexity.Atlas2.Bridge
+import IntegerComplexity.Atlas2.Quadratic

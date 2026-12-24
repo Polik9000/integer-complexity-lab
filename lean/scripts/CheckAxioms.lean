@@ -57,3 +57,10 @@ import IntegerComplexity
 -- Atlas II, loop T0039: counting reduction for a selected sub-family
 #print axioms IntegerComplexity.Atlas.l1star_count_sub
 #print axioms IntegerComplexity.Atlas.goodBlk_all
+-- Atlas II, loop T0042: the mu-refinement of the gap lower bound (T0039 Věta 1, Lemma 1a, Lemma 2b)
+#print axioms IntegerComplexity.Atlas.Path.one_lower
+#print axioms IntegerComplexity.Atlas.Path.mu_lower
+#print axioms IntegerComplexity.Atlas.F_mu_lower
+#print axioms IntegerComplexity.Atlas.muGe_two
+#print axioms IntegerComplexity.Atlas.muGe_prime
+#print axioms IntegerComplexity.Atlas.gap_prime

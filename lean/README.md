@@ -26,6 +26,7 @@ lake env lean scripts/CheckAxioms.lean      # axiom report for headline theorems
 | `IntegerComplexity/Atlas2/Reduction.lean` | T0034: `L1StarAt G P` (the one-point margin (L1*) of T0025 at k = P ℓ r), `triple_cost` (T0025 Lemma 1: C(3N) ≤ 3k + C(a) + 5), `l1star_count` (polynomial point ⇒ 2^n distinct unstable numbers ≤ X whenever A((5G+2)(n+1))^d < len3 X), `l1star_power` (linear point ⇒ X ≤ B·|l|^A, i.e. #U(X) ≥ X^c) |
 | `IntegerComplexity/Atlas2/Weight.lean` | T0035: `s_sum_terms` (s(Σ cᵢ3^eᵢ) ≤ Σ s cᵢ), `s_terms_bound` (all cᵢ < 3^B ⇒ s ≤ #terms·2B): the combinatorial step of the weight bound R-0356 (the covering inputs are not formalized) |
 | `IntegerComplexity/Atlas2/SubCount.lean` | T0039: `L1StarOn` ((L1*) only on members passing a test `good`), `l1star_count_sub` (then as many distinct unstable numbers ≤ X as selected members of the block family, at a polynomial point), `goodBlk_all` (all selected: 2^n) |
+| `IntegerComplexity/Atlas2/MuBound.lean` | T0042: `Path.one_lower` (T0039 Lemma 1a: offsets 1 ≤ x < e cost ≥ C_*(e)+1), `Path.mu_lower` / `F_mu_lower` (T0039 Věta 1: F(a,b) ≥ C_*(a) + min(s b, M+H+2) for 3b = a+1, `Gap a H`, `MuGe a b M`), `muGe_two` (Lemma 2b, sufficient direction), `muGe_prime`, `gap_prime` |
 
 Roadmap (RQ-5): formalize ‖n‖ ≥ 3 log₃ n in the integer form n³ ≤ 3^‖n‖ (this needs E(k) = max value
 with k ones), then decide whether to move to Mathlib.

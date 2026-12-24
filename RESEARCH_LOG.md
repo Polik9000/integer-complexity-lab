@@ -714,3 +714,12 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   m ≥ 3 in Věta 3(b), δ_st → ∞ in the conditional corollary, conditional wording, Lean names for the dependencies, missing
   outputs and H-0014 file). Suggested next step: Lean formalization of the refutation. papers/atlas2 updated (6.2, 8.2,
   open items) and PREHLED. Nothing sent anywhere.
+
+## 2026-12-24: Atlas II loop T0042 (reviewer task) — Lean: the μ-bound of T0039 (Claude Code)
+
+- Task `…/loop/tasks/T0042.md`. Output `lean/IntegerComplexity/Atlas2/MuBound.lean`, note `research/atlas2/T0042-lean-mu/`.
+- `Path.mu_lower` / `F_mu_lower` (T0039 Věta 1), `Path.one_lower` (Lemma 1a), `muGe_two` (Lemma 2b, the direction used),
+  `muGe_prime`, `gap_prime`. `FORMALLY VERIFIED` (R-0367): `lake build` 38 jobs, `CheckAxioms` without sorryAx, axioms
+  propext, Classical.choice, Quot.sound. The paper proof splits a path into prefix, shifts and first divisor; the Lean
+  proof instead carries the accumulated prefix T (b = T + 3^w·y) through the induction on `Path`.
+- Done while red team V (T0041) was running. Nothing sent anywhere.

@@ -68,10 +68,13 @@ této metody (asi 1,524, náčrt níže).
   certifikovaných celým Důsledkem B ($k\ge\kappa_B$ s $\Lambda_0\approx2r+4$). Nová čísla mají $k\approx3\Phi(r+5)+5\ell_r$, což je pro
   $\theta>1/2$ hluboko pod $2M(2r+4)$, takže v $S_{sep}$ nejsou. Mimo Důsledek C′ z T0002 jsou také, protože certifikát je
   jednostranný.
-- *Strop pro tuto metodu (náčrt oponenta N, `CONJECTURE`, nepřezkoumáno řádek po řádku):* z $k\ge2M(\delta(a)+2)$ a $N\le X$ plyne
-  $\delta(a)<e(\log_2\log_3X-1)-2$. Číslo $N$ je určené dvojicí $(a,k)$ a Věta 1 z T0008, použitá na $a$, dává počet nejvýš
-  $\exp((\beta+o(1))(\ln\ln X)^2)$ se stejným $\beta\approx1{,}524$. Mezi 0,1547 a 1,524 by tak zbýval faktor asi 10. Stejnou
-  úvahou zůstává i tato metoda u nulové hustoty.
+- **Tvrzení 6 (PROVEN; z Věty 1 T0008, strop této metody).** Nechť $S_1(X)$ je množina čísel $N=a3^k+(a+1)/3\le X$
+  s $k\ge\kappa(\delta(a)+2,a,(a+1)/3)$, tedy těch, která certifikuje Lemma 1. Pak
+  $\#S_1(X)\le\exp((\beta+o(1))(\ln\ln X)^2)$ s $\beta=(\ln2+e\ln3/3)/(\ln2)^2\approx1{,}524$.
+  *Důkaz.* $\kappa\ge2M(\delta(a)+2)\ge2\cdot2^{(\delta(a)+2)/e}$ a $k\le\log_3X$, tedy $\delta(a)\le e(\lambda-1)-2<e\lambda$,
+  $\lambda=\log_2\log_3X$. $N$ je určené dvojicí $(a,k)$, kde $a\le X$ a $k\le\log_3X$. Věta 1 z T0008 s $s=e\lambda$ omezuje počet $a$
+  stejně jako v Důsledku 2 tamtéž a činitel $\log_3X+1$ za $k$ se pohltí do $o(1)$. ∎ (Navrhl oponent N.)
+  Mezi 0,1547 a 1,524 tedy pro tuto metodu zbývá faktor asi 10. Kladnou hustotu U jí dokázat nelze.
 - Náčrt oponenta v T0007/T0012 (`UNVERIFIED`) pro čísla s $\delta<e\log_2\log_3n$ dává stejnou konstantu $e/\ln2$. Zde jde
   o nestabilní čísla s důkazem.
 - Lean (R-0331) formalizuje jen slabší $(\log X)^{r+1}$; nová konstanta formalizovaná není.

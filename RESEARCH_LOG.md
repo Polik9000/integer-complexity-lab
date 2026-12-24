@@ -469,3 +469,11 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   ‖3^k + b‖ < 3k + F(1, b) up to k ≈ 2^{s(b)−2} (R-0329). The onset of the affine recurrence is necessarily exponential in
   the defect; hypothesis (L1) of T0011 is refuted; Theorem A's exponential is sharp up to the constant in the exponent.
 - The literal product part of separation also fails in the data (R-0330).
+
+## 2026-12-24: Atlas II loop T0010 — Lean formalization of #U(X) ≥ c (log X)^{r+1} (Claude Code)
+
+- Copied the F3 Lean library (PR #29, 3d8bf16) unchanged and added `lean/IntegerComplexity/Atlas2/` (964 lines, core
+  Lean 4.35.0): logarithmic-width separation, explicit Theorem A / Corollary B, explicit Lemma C(ii), Lemma 1 of T0007,
+  the T0007 family, and the counting theorem `many_unstable` with its statement in a separate file `Target.lean` (R-0331,
+  FORMALLY VERIFIED; axioms propext, Classical.choice, Quot.sound). The parts were written by subagents in a scratch
+  copy and rebuilt and checked here before each commit.

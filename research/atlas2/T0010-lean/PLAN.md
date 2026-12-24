@@ -69,3 +69,13 @@ Další krok (T0010b): explicitní verze `Factors.seed` (stabilita a rezerva $\g
   $l\ge2(3^{2r+8})^{13}+2M+1$ a $k\ge(3^{2r+8})^{13}+3l+1$ je $N$ nestabilní, $K(N)=1$ a $\Delta(N)=r$.
 Prahy jsou lineární v $M$ (horní mez exponentů) a v $l$; konstanty jsou exponenciální jen v $r$. Zbývá T0010b část 2:
 různost (jednoznačnost trojkového zápisu) a počítání, cílové znění `#U(X) ≥ c(log X)^{r+1}` v samostatném souboru.
+
+**2026-12-24, T0010 hotovo (cíl zadání).** `lean/IntegerComplexity/Atlas2/Target.lean` (22 řádků, jen definice) obsahuje
+znění `ManyUnstable`: pro každé $r$ existují $c>0$ a $X_0$, že pro $X\ge X_0$ existuje seznam navzájem různých nestabilních
+$n\le X$ (nestabilní: $0<n$ a $C_*(n)<C(n)$) délky aspoň $(\mathrm{len3}\,X)^{r+1}/c$. Důkaz `many_unstable` je
+v `Atlas2/Count.lean` (194 řádků): bloky exponentů `blk`, jednoznačnost součtů mocnin 3 (`val_inj`), prostota
+`famN_inj`, odhad velikosti a počet. Nové soubory Atlas2 mají celkem 964 řádků, napsali je subagenti v kopii projektu,
+každou část jsem přestavěl a zkontroloval (zakázané konstrukce, axiomy, smysluplnost definic). `#print axioms
+many_unstable`: `propext`, `Classical.choice`, `Quot.sound`. Odhad z bodu 1 (1 100–1 300 řádků, 3–5 sezení) se splnil
+v jednom sezení a v menším rozsahu.
+

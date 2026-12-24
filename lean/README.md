@@ -12,6 +12,12 @@ lake env lean scripts/CheckAxioms.lean      # axiom report for headline theorems
 |------|----------|
 | `IntegerComplexity/Basic.lean` | `Expr`, `eval`, `ones`; `UpperBound`, `LowerBound`, `HasComplexity`; basic lemmas (sub-additivity, sub-multiplicativity, ‖n‖ ≤ n) |
 | `IntegerComplexity/Certificates/M61.lean` | **Generated** by `scripts/gen_certificates.py`: kernel-checked `UpperBound (2^61-1) 127` (two independent certificates) and `150` |
+| `IntegerComplexity/Atlas/*.lean` | Structure Atlas F3 (PR #29, copied unchanged from commit `3d8bf16`): Theorem E (realization of drop patterns) and its supporting library |
+| `IntegerComplexity/Atlas2/Width.lean` | Atlas II, loop T0010: `len3`; separation lemmas with logarithmic width and a threshold depending only on the defect (`sep_add_log`, `sep_mul_log`) |
+| `IntegerComplexity/Atlas2/Onset.lean` | Explicit onset of the affine recurrence (Theorem A of T0003): `capture_explicit`, `affine_explicit`, `trajectory_explicit`, with `DefectLe N D := 3^(C N) ≤ 3^D * N^3` |
+| `IntegerComplexity/Atlas2/Family.lean` | Explicit stability and γ-margin of 3^ℓ + c (`seed_explicit`), Lemma 1 of T0007 (`single_prices_explicit`), the T0007 family (`family_unstable`) |
+| `IntegerComplexity/Atlas2/Target.lean` | **Statement only**: `Unstable`, `ManyUnstable` (for every r, at least (len3 X)^(r+1)/c distinct unstable n ≤ X) |
+| `IntegerComplexity/Atlas2/Count.lean` | Proof `many_unstable : ManyUnstable` (block lists of exponents, uniqueness of base-3 sums, counting) |
 
 Roadmap (RQ-5): formalize ‖n‖ ≥ 3 log₃ n in the integer form n³ ≤ 3^‖n‖ (this needs E(k) = max value
 with k ones), then decide whether to move to Mathlib.

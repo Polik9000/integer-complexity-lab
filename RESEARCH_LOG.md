@@ -619,3 +619,11 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - R-0353: longest certified-unstable run below 4·10⁹/3 has length 22 (from 169 866 667).
 - Red team O: no mathematical error; fixes to the data description (3 of the 22 drop only at step 2), to the list of first
   runs and to `runs.c` (open run at the end), and the remark that the stable part is qualitatively immediate.
+
+## 2026-12-24: Atlas II loop T0032 (reviewer task, was T0030) — H-0013 not proven (Claude Code)
+
+- Outcome B. R-0354: a polynomial threshold for the one-point margin (L1*) would already give #U(X) ≥ exp(c(log X)^(1/d));
+  barrier for absolute certificates (explicit lower bounds would need explicit numbers with proven defect of order
+  (ln X)^(c/2)); (L1*) for r = 1. The remaining obstruction (bridging the zero block of N by carry chains, relative
+  accounting needed) is described as analysis only. Red team P fixed the d = 1 case of the counting, the n = 1 case of the
+  barrier, a wrong chain identity and unsupported sentences in the analysis.

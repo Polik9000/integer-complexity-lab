@@ -18,7 +18,11 @@ int main(int argc,char**argv){
     if(u){ if(cur==0) cs=n; cur++; }
     else { if(cur){ if(cur<64){hist[cur]++; if(!firstlen[cur]) firstlen[cur]=cs;} if(cur>best){best=cur;start=cs;} } cur=0; }
   }
+  if(cur){ if(cur<64){hist[cur]++; if(!firstlen[cur]) firstlen[cur]=cs;} if(cur>best){best=cur;start=cs;} } /* run still open at lim */
   printf("NMAX=%llu lim=%llu longest=%llu start=%llu\n",(unsigned long long)NMAX,(unsigned long long)lim,(unsigned long long)best,(unsigned long long)start);
   for(int L=1;L<64;L++) if(hist[L]) printf("L=%d count=%llu first=%llu\n",L,(unsigned long long)hist[L],(unsigned long long)firstlen[L]);
+  /* least start of a run of length >= L: minimum over the first maximal runs of length >= L */
+  for(int L=1;L<64;L++){ uint64_t m=0; for(int l=L;l<64;l++) if(firstlen[l] && (!m || firstlen[l]<m)) m=firstlen[l];
+    if(m) printf("least start of a run of length >= %d: %llu\n",L,(unsigned long long)m); }
   return 0;
 }

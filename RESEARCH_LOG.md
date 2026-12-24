@@ -609,3 +609,13 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 
 - New Lean file `Atlas2/SuperCount.lean`: `super_unstable` proves #U(X) ≥ exp((1/(120 ln 3) − o(1))(ln ln X)²) (stated as
   (len3 X)^(len3(len3 X)/60 − 5) ≤ |l|²), by the construction of `many_unstable` with r growing like log₃ log₃ X (R-0351).
+
+## 2026-12-24: Atlas II loop T0030 (self) — long runs in U and in S (Claude Code)
+
+- R-0352: U and the set S of stable numbers both contain arbitrarily long runs of consecutive integers, so both have upper
+  Banach density 1 and lower Banach density 0 and neither is syndetic. Unstable runs from the T0007 family with offsets
+  b + i (cheap triple a(3^(k+1)+1) + 3i + 1, lower bound from Theorem A by contradiction); stable runs 3^k + b from
+  Corollary B with F(1, ·) = s. Qualitative form machine-checked (Lean `unstable_runs`, `stable_runs`).
+- R-0353: longest certified-unstable run below 4·10⁹/3 has length 22 (from 169 866 667).
+- Red team O: no mathematical error; fixes to the data description (3 of the 22 drop only at step 2), to the list of first
+  runs and to `runs.c` (open run at the end), and the remark that the stable part is qualitatively immediate.

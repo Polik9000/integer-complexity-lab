@@ -8,11 +8,13 @@ $\kappa_B$ jako v T0003, $e=\delta(2)$.
 
 **Věta 1 (dlouhé úseky nestabilních čísel; `PROVEN` za stejných předpokladů jako R-0317).** Pro každé $L\ge1$ existuje
 nekonečně mnoho $N$ takových, že $N,N+1,\dots,N+L-1\in U$. Nejmenší takové $N$ splňuje $\log_3N\le L^{6/e+o(1)}$
-($6/e\approx55{,}97$).
+($6/e\approx55{,}96$).
 
 **Věta 2 (dlouhé úseky stabilních čísel; `PROVEN`, tytéž předpoklady).** Pro každé $L\ge1$ a každé
 $k\ge k_0(L):=\max_{1\le b\le L}\kappa_B(1,b)$ jsou čísla $3^k,3^k+1,\dots,3^k+L$ všechna stabilní. Přitom
-$k_0(L)\le L^{2\log_32/e+o(1)}$ ($2\log_32/e\approx11{,}77$).
+$k_0(L)\le L^{2\log_32/e+o(1)}$ ($2\log_32/e\approx11{,}77$). Kvalitativně je Věta 2 bezprostřední důsledek Lemmatu 4.2
+rukopisu (každé pevné $c\ge1$ dává pro velká $\ell$ stabilní $3^\ell+c$): stačí vzít maximum konečně mnoha prahů. Nové je
+jen explicitní $k_0(L)$ (upozornil oponent O).
 
 **Důsledek 3.** Horní Banachovy hustoty $U$ i $S$ jsou rovny 1 a dolní jsou rovny 0. Žádná z množin $U$, $S$ není syndetická:
 mezery mezi po sobě jdoucími nestabilními čísly i mezi po sobě jdoucími stabilními čísly jsou neomezené. Pro nejdelší úsek
@@ -47,7 +49,7 @@ v Leanu je jednodušší než v textu a hodnotu $C(3i+1)$ odhaduje hrubě, přes
 
 ## Lemma 4 (obecný tvar Lemmatu 2 z T0028; `PROVEN`)
 
-Nechť $a\ge2$, $3\nmid a$ a $1\le x<a$. Pak $F(a,x)\ge C_*(a)+\min(s(x),\gamma(a))$. Navíc $F(a,x)\le C_*(a)+s(x)$.
+Nechť $a\ge2$ a $1\le x<a$ (předpoklad $3\nmid a$ není potřeba; Lean `Path.gap_lower` ho nemá). Pak $F(a,x)\ge C_*(a)+\min(s(x),\gamma(a))$. Navíc $F(a,x)\le C_*(a)+s(x)$.
 
 *Důkaz.* Případy (i)–(iii) z důkazu Lemmatu 1 v T0007 (všechny dosažené offsety jsou $\le x<a$):
 - (i) Cesta jen s mocninami 3 jako násobiteli stojí aspoň $C_*(a)+s(x)$ (Lemma 4.1 rukopisu).
@@ -110,13 +112,25 @@ leží pod $3^{L^{6/e+o(1)}}$, z Věty 2 pod $3^{k_0(L)+1}$. Inverzí dostaneme 
 `runs.c` projde všechna $n\le4\cdot10^9/3$. Za *certifikovaně nestabilní* považuje $n$, u něhož tabulka ukazuje pokles
 $C(3^jn)<C(n)+3j$ pro nějaké $j$ s $3^jn\le4\cdot10^9$; to je rigorózní důkaz $n\in U$. Výstup (`runs.txt`, 19 s):
 - nejdelší úsek po sobě jdoucích certifikovaně nestabilních čísel má délku **22**: $169\,866\,667,\dots,169\,866\,688$;
-- nezávislá kontrola v Pythonu (`check_run.py`) to potvrdila. Mechanismus je stejný jako ve Větě 1:
-  $3n=509\,600\,000+3i+1$ s levným $C(509\,600\,000)=59$;
-- první úsek délky $L$ začíná na 1, 1366, 6297, 30235, 18891, 691734, 750934, 323632, … pro $L=1,2,3,\dots$ (úplný seznam
-  v `runs.txt`).
+- `check_run.py` (Python) nezávisle potvrdil, že všech 22 čísel je certifikovaně nestabilních a že oba sousedé pokles
+  v tabulce nemají. Maximalitu nezávisle potvrdil oponent O vlastním skenem (`red-team/myruns.c`) nad vlastní tabulkou
+  do $5{,}2\cdot10^8$, která se shoduje s prefixem tabulky R-0303;
+- mechanismus Věty 1 vysvětluje 19 z 22 čísel: $3n=509\,600\,000+3i+1$ s levným $C(509\,600\,000)=59$. Pro $i=14,18,20$ je
+  $C(3n)=C(n)+3$ a pokles je až v kroku 2: $C(9n)=64<C(n)+6$ (opraveno po oponentuře O, `check_run.py` to vypisuje).
+  Oponent pro ně našel rozklady $9(s+14)=1+4\cdot382\,200\,032$, $9(s+18)=5\cdot305\,760\,033$, $9(s+20)=1+7\cdot218\,400\,026$;
+- nejmenší začátek úseku délky aspoň $L$ je 1, 1366, 6297, 18891, 18891, 323632 ($L=6$–8), 1557334 ($L=9$–11),
+  12395861, 49554774, 55814827 ($L=14$–15), 79653547 ($L=16$–17) a 169866667 ($L=18$–22). Seznam „první maximální úsek
+  délky přesně $L$“ je v `runs.txt` (není monotónní). Opraveno po oponentuře O; `runs.c` teď započítá i úsek otevřený na
+  konci rozsahu, výsledek se tím nezměnil.
 
 Data dávají jen dolní meze délek úseků v $U$ (sousedé úseku nemusí být stabilní). Pro $S$ data nic nedokazují, protože
 stabilitu z konečné tabulky certifikovat nelze.
+
+## Oponentura O (independent-context AI check, same model)
+
+`red-team/`: fáze 1 (rekonstrukce před čtením README), fáze 2, vlastní sken. Verdikt: Lemma 4, Věty 1–2 a Důsledek 3 jsou
+správné, žádná matematická chyba. Opraveno: popis mechanismu u 3 z 22 čísel, seznam prvních úseků, otevřený úsek
+v `runs.c`, citace u Věty 2, zaokrouhlení $6/e$. Lean soubory oponent O nečetl (předběžně je sestavil recenzent).
 
 ## Co to nedokazuje
 

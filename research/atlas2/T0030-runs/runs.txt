@@ -19,3 +19,25 @@ L=17 count=7 first=79653547
 L=18 count=1 first=334439766
 L=19 count=1 first=388266667
 L=22 count=1 first=169866667
+least start of a run of length >= 1: 1
+least start of a run of length >= 2: 1366
+least start of a run of length >= 3: 6297
+least start of a run of length >= 4: 18891
+least start of a run of length >= 5: 18891
+least start of a run of length >= 6: 323632
+least start of a run of length >= 7: 323632
+least start of a run of length >= 8: 323632
+least start of a run of length >= 9: 1557334
+least start of a run of length >= 10: 1557334
+least start of a run of length >= 11: 1557334
+least start of a run of length >= 12: 12395861
+least start of a run of length >= 13: 49554774
+least start of a run of length >= 14: 55814827
+least start of a run of length >= 15: 55814827
+least start of a run of length >= 16: 79653547
+least start of a run of length >= 17: 79653547
+least start of a run of length >= 18: 169866667
+least start of a run of length >= 19: 169866667
+least start of a run of length >= 20: 169866667
+least start of a run of length >= 21: 169866667
+least start of a run of length >= 22: 169866667

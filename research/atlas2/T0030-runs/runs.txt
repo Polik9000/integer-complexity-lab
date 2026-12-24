@@ -1,0 +1,21 @@
+NMAX=4000000000 lim=1333333333 longest=22 start=169866667
+L=1 count=48344715 first=1
+L=2 count=6644868 first=1366
+L=3 count=779758 first=6297
+L=4 count=202281 first=30235
+L=5 count=45410 first=18891
+L=6 count=16065 first=691734
+L=7 count=7090 first=750934
+L=8 count=1883 first=323632
+L=9 count=692 first=9333334
+L=10 count=307 first=3789483
+L=11 count=88 first=1557334
+L=12 count=42 first=12395861
+L=13 count=26 first=49554774
+L=14 count=23 first=78394027
+L=15 count=9 first=55814827
+L=16 count=6 first=99166891
+L=17 count=7 first=79653547
+L=18 count=1 first=334439766
+L=19 count=1 first=388266667
+L=22 count=1 first=169866667

@@ -52,3 +52,5 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.triple_cost
 #print axioms IntegerComplexity.Atlas.l1star_count
 #print axioms IntegerComplexity.Atlas.l1star_power
+-- Atlas II, loop T0035: combinatorial step of the weight bound
+#print axioms IntegerComplexity.Atlas.s_terms_bound

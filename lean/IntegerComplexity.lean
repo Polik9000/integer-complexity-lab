@@ -17,3 +17,4 @@ import IntegerComplexity.Atlas2.DipsPrime
 import IntegerComplexity.Atlas2.SuperCount
 import IntegerComplexity.Atlas2.Runs
 import IntegerComplexity.Atlas2.Reduction
+import IntegerComplexity.Atlas2.Weight

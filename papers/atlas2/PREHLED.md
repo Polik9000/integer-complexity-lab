@@ -1,6 +1,6 @@
 # Atlas II – přehled pro vedoucího projektu
 
-*Interní, tj. neodesílat (časopisy, arXiv, autorům); tajné to není, je to ve veřejném repozitáři. Stav k 24. 12. 2026 (větev `research/loop`, RESULTS.md řádky R-0300 až R-0342). Podrobné
+*Interní, tj. neodesílat (časopisy, arXiv, autorům); tajné to není, je to ve veřejném repozitáři. Stav k 24. 12. 2026 (větev `research/loop`, RESULTS.md řádky R-0300 až R-0347). Podrobné
 anglické shrnutí s přesnými zněními je v `main.md`.*
 
 **O co jde.** Složitost $\|n\|$ je nejmenší počet jedniček, kterými lze zapsat číslo $n$ pomocí sčítání a násobení.
@@ -44,7 +44,8 @@ uvádím.
 - **Podmíněný výsledek (R-0326).** Kdyby určité prahy byly lineární místo exponenciálních, bylo by nestabilních čísel aspoň
   $X^c$. Předpoklad v obecné podobě ale **neplatí** (R-0329, R-0333). I pro konkrétní rodinu z T0007 neplatí (R-0339,
   protipříklad se 47místným prvočíslem; ověřeno počítačem nad větou z Leanu). Otevřená zůstává jen verze pro členy rodiny
-  s velkou mezerou mezi exponenty, kterou Věta 7 skutečně používá; potřebný je i druhý předpoklad (L2_G), také otevřený.
+  s velkou mezerou mezi exponenty, kterou Věta 7 skutečně používá. Ta se navíc dá zúžit na jedinou jednostrannou mez
+  v jednom bodě (R-0346); data a předregistrovaný test ji podporují (H-0013); potřebný je i druhý předpoklad (L2_G), také otevřený.
 - **Menší výsledky:** obrovské, ale explicitní horní meze pro nejmenší čísla s daným průběhem (R-0309, R-0310);
   ekvivalence dvou forem hypotézy H-0008 (R-0320); hypotéza H-0009 platí pro nekonečnou třídu čísel, za předpokladu jedné
   věty z literatury (R-0328).
@@ -78,7 +79,8 @@ Platí jen pro čísla, která program skutečně prošel. O všech číslech ni
   růst se zpomaluje. Data nerozliší, jestli se blíží nějaké hranici, nebo roste dál.
 - **H-0006, H-0007** (`OBSERVATION`, pracovní hypotézy podle dat do $4\cdot10^9$): nejmenší svědci rostou „jen“
   jednoexponenciálně; největší celkové zlevnění do $N$ roste jako $\log N$.
-- **H-0008** (`CONJECTURE`): délka zlevňování je nejvýš lineární v defektu ($K\le2\delta_{st}-2$). Pokud platí, je
+- **H-0008** (`CONJECTURE`): délka zlevňování je nejvýš lineární v defektu ($K\le2\delta_{st}-2$). Pro čísla se stabilním defektem pod 4,61
+  je už dokázaná (R-0344). Pokud platí, je
   $K$ nanejvýš logaritmické, ne mocninné.
 - **H-0009** (`CONJECTURE`): čísla těsně pod $a\cdot3^k$ nejsou levná. To by dalo „součtovou“ polovinu separace
   s lineárním prahem.

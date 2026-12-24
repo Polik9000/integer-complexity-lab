@@ -3,7 +3,7 @@
 *Internal working document of the Integer Complexity Lab. "Internal" means: not to be submitted, posted or sent
 anywhere outside the project. It is not secret: it lives on a branch of a public repository.*
 *Compiled 2026-12-24 from the repository state of branch `research/loop` at commit `f161581` plus consistency fixes `e47cc99` (RESULTS.md, eleventh
-update, rows R-0300–R-0342), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
+update, rows R-0300–R-0347), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
 `lean/IntegerComplexity/Atlas2/`, and the project manuscript on drop patterns at commit `3276432`.*
 
 ---
@@ -85,7 +85,7 @@ As a corollary the set of values of $(K,\Delta)$ is $\{(0,0)\}\cup\mathbb Z_{>0}
 and both can be large on the same input. The manuscript states that this answers the unboundedness part of Altman's
 Question 2 (Integers 18 (2018) A45, §2.4); the density part of that question remains open.
 
-*Status.* Theorem E has no row in RESULTS.md R-0300–R-0342, so no label is assigned to it here. The manuscript states
+*Status.* Theorem E has no row in RESULTS.md R-0300–R-0347, so no label is assigned to it here. The manuscript states
 that it is formalized in Lean (development "F3", PR #29, revision `3d8bf16`, audited in "F5"), and it states that
 independent human review is pending. Atlas II uses the following tools of the manuscript as inputs; the Atlas II results
 that use them are only as reliable as these lemmas:
@@ -335,7 +335,14 @@ theorem dipA (a j p q m b S : Nat) (ha : 0 < a) (hj : K a ≤ j) (hp : 1 ≤ p)
     gapped members Theorem 7 uses ($\ell\ge c_1(2r+5)+c_0(\ell_{r-1}+2)$); **that version stays open**.
   - **R-0340.** Partial obstruction for gapped members (only when $B<3^y$, a case never observed; all 104 identities found
     have $B\ge3^y$). — first part `PROVEN`; search `OBSERVATION`. A dip scan of 797 members with $r\le4$, $k\le40$
-    (EXP-0014) found the onset to be about $2\ell+O(r)$ in that range *(`OBSERVATION`)*.
+    (EXP-0014) found the onset to be about $2\ell+O(r)$ in that range *(`OBSERVATION`)*.  - **R-0346.** Theorem 7 needs much less: $\#U(X)\ge X^{c}$ follows from the one-point margin (L1\*)
+    $C(a3^k+b)\ge3k+C(a)+3$ at one $k\ge c_1(r+1)+c_0(\ell+1)$ per gapped member, since $3N=a(3^{k+1}+1)+1$ bounds $L_1(N)$;
+    (L2$_G$) is not needed. — `PROVEN` (conditional theorem).
+  - **R-0347.** The threshold $\ell+6$ for (L1\*) (H-0012, pre-registered) is false (certificate); all violations found have
+    $k<\ell+\ell_{r-1}$ and a small top gap, via a crossing factor $3^{\ell_1}+1$. H-0013 (threshold $\ell+\ell_{r-1}$, formulated
+    after the data) passed a fresh pre-registered test. If true, it gives $X^c$ through R-0346. Proving (L1\*) needs a lower
+    bound for defects of size about $r+5$, beyond current methods.
+
 - **The base of the exponential.** Lower bound $2^{\Lambda-1}-O(\Lambda)$ (R-0329); the threshold $\kappa$ of R-0308 is
   of order $2^{\Lambda/e+O(\log\Lambda)}$ (terms $2M(\Lambda)$ and $V(\Lambda+1)$), with $1/e\approx9.33$. If H-0010 (Section 4.5) holds, a sketch in T0017 gives
   $2^{\Lambda+O(\log\Lambda)}$, i.e. base 2 *(note only; `CONJECTURE` in the note)*.
@@ -465,6 +472,9 @@ $2^\alpha\prod(3^{2^i}+1)\prod(3^e+1)\mu$ with an *upper* bound for $\|n\|$, hen
   R-0329 the base of the exponential is exactly 2; unconditionally, for $\Lambda<3.61$ the threshold is of order $2^{\Lambda+O(1)}$
   (about $3.5\cdot10^3$ instead of $1.7\cdot10^{14}$ at $\Lambda=3.6$). — `PROVEN` conditional on H-0010, resp. under the
   conditions of R-0341.
+- **R-0343.** H-0010 holds for all $n<3^{97}$ and, with Konyagin–Oganesyan Thm 2, for all $n$ outside a set of density zero;
+  a counterexample needs $n\ge3^{97}$ and $4.61\le\delta(n)<\log_2s(n)-3$. — `PROVEN` under the conditions of R-0341;
+  density part relative to `LITERATURE`.
 
 ---
 
@@ -605,6 +615,9 @@ R-0336):
 - **R-0337.** $C_*(217697)=39$, so $K(217697)=8$ with drop pattern $(0,0,0,0,0,0,0,1)$, and 217697 is the least $n$
   with $K(n)=8$. — `COMPUTATIONALLY VERIFIED` (B-6 certificate at level 42, accepted by both implementations; same
   literature conditions as R-0332).
+- **R-0345.** $\Delta(n)\le3$ for every $n<1081079$; the least $n$ with $\Delta=4$ lies in $[1081079,4721323]$. A full decision
+  needs covering level 53; per the tightened strategy (no level increases for single numbers) it is not attempted. —
+  `COMPUTATIONALLY VERIFIED` (B-6, level 44; two implementations for the level-43/44 items).
 
 All of these are finite statements about specific numbers.
 
@@ -720,6 +733,12 @@ $w=x+y$ directly; numbers such as $3^{2^r}-1$ show that the congruence $y\equiv-
 defect only gives an exponential bound, so terminality itself must be used.
 
 ---
+
+- **R-0344.** H-0008 holds for all $n$ with $\delta_{st}(n)<43\delta(2)\approx4.61$: every unstable $n\ne1$ there has
+  $K(n)\le2\delta_{st}(n)-2$, so $K(n)\le7$. Same region method over the coverings; non-efficient points discarded only with
+  explicit cheaper expressions. — `PROVEN` conditional on the covering $S_{43}$ (finite step in two implementations;
+  independent-context AI referee re-checked all regions exactly).
+
 
 ## 7. Density data, the subtraction inequality, and the product part
 
@@ -842,7 +861,7 @@ without proof; the note recommends closing this track. Nothing was submitted to 
 
 ---
 
-## Appendix A. Index of RESULTS rows R-0300–R-0342
+## Appendix A. Index of RESULTS rows R-0300–R-0347
 
 Short form of the status; the full text is quoted in the section given.
 
@@ -891,9 +910,14 @@ Short form of the status; the full text is quoted in the section given.
 | R-0340 | 3.5 | first part `PROVEN`; search `OBSERVATION` |
 | R-0341 | 4.5 | `PROVEN` conditional on the covering $S_{43}$ (finite step by two implementations) |
 | R-0342 | 4.5 | `PROVEN` conditional on H-0010; small-$\Lambda$ part conditional as R-0341 |
+| R-0343 | 4.5 | `PROVEN` under R-0341's conditions; density part relative to `LITERATURE` |
+| R-0344 | 6.2 | `PROVEN` conditional on the covering $S_{43}$ (finite step `COMPUTATIONALLY VERIFIED`) |
+| R-0345 | 5.4 | `COMPUTATIONALLY VERIFIED` (B-6, level 44) |
+| R-0346 | 3.5 | `PROVEN` (conditional theorem) |
+| R-0347 | 3.5 | refutation `COMPUTATIONALLY VERIFIED`; H-0012 `REFUTED`; H-0013 `CONJECTURE` |
 
 Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `CONJECTURE`; H-0009
-`CONJECTURE`; H-0010 `CONJECTURE`; H-0011 `REFUTED`.
+`CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`.
 
 ## Appendix B. Sources read (from BIBLIOGRAPHY.md) — basis of the "not found" statements
 

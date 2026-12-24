@@ -233,5 +233,5 @@ $70{,}39$, $90{,}46$, $80{,}94$).
 - *Bez $\Lambda$ to nejde*: $C(3^{14}+17)=46<47=3\cdot14+s(17)$, protože $3^{14}+17=26\cdot(9(1+27+27^2+27^3)+1)$
   (`COMPUTATIONALLY VERIFIED`, tabulka); vyvrací např. práh $2\log_3(ab)+8$.
 - Empiricky nalezené dolní meze funkce $f(\Lambda)$ jsou malé ($f(3)\ge4{,}3$, $f(4)\ge6{,}2$) a nic nenaznačuje, že by
-  exponenciální $f$ bylo nutné (`OBSERVATION`, omezeno rozsahem $N\le10^7$).
+  exponenciální $f$ bylo nutné (`OBSERVATION`, omezeno rozsahem $N\le10^7$). *Překonáno v T0014: exponenciální nástup je pro $a=1$ nutný (R-0329), v T0016 pro každé pevné $a\ge2$ (R-0333).*
 

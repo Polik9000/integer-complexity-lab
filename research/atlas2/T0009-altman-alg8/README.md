@@ -52,3 +52,6 @@ $w((1))=1$, $w((2))=683$ a $w((3))=166571$, z Altmanovy Věty 9(2).
   v `experiments/EXP-0012-alg8-3019/README.md`.
 - Pro štítek `COMPUTATIONALLY VERIFIED` by bylo potřeba, aby program vypisoval pokrytí (dobré pokrytí $B_r$ z §3 Altmana),
   a k tomu nezávislý checker. To je samostatný úkol.
+
+*Doplněk (2026-12-24):* štítek R-0327 byl v T0015 povýšen na `COMPUTATIONALLY VERIFIED` (vlastní certifikáty podle B-6,
+shoda s Altmanovým programem) a 3019 bylo rozhodnuto: $w((0,1))=3019$ (R-0332).

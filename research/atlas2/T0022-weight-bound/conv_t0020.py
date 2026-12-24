@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from ldp import t_const, t_mul, t_lin, fmt
 def parse(s):
     toks = re.findall(r'\d+|x\+|[()*]', s); i = 0
+    assert ''.join(toks) == s.replace(' ', ''), 'unrecognised characters in %r' % s
     def E():
         nonlocal i
         p = P()

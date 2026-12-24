@@ -33,17 +33,18 @@ def v3(n):
     v = 0
     while n % 3 == 0: n //= 3; v += 1
     return v
-def irrelevant_region(poly, Lmask, small, ev, nu, P0, C):
+def irrelevant_region(poly, Lmask, small, ev, nu, P0, C, E=None):
     """True if the region cannot contain an efficient representation of a leader (proved by a cheaper expression)."""
     if not Lmask:                                   # a single number m = P0
         m = P0; esum0 = sum(ev.values())
         if m == 3: return True                      # n = 1, the exception in H-0008
         if m <= NT:
             eff = TAB[m] == C + 3 * esum0
-            leader = TAB[m] < TAB[m // 3] + 3
+            leader = m % 3 != 0 or TAB[m] < TAB[m // 3] + 3
             return not (eff and leader)
         return not_efficient_point(m, C + 3 * esum0)
     if bin(Lmask).count('1') == 1:
+        assert E is not None and nu <= E   # test 4 needs e_x >= E + 1 > nu (the caller skips nu > E)
         # one large variable x: m = P_0 + x P_x; if 3^nu | P_x, then m = 3^nu (c0 + c1 x),
         # C(m) <= 3 nu + C(c0) + C(c1) + 3 e_x, and C(m/3) + 3 <= the same bound
         Px = 0
@@ -119,7 +120,7 @@ def pair_check(t, C, E):
             esum = sum(ev.values()) + (E + 1) * bin(Lmask).count('1')
             delta = C + 3 * esum - 3 * math.log(fx) / L3
             slack = (2 * delta - 2) - nu
-            if slack < 0 and (irrelevant_region(poly, Lmask, small, ev, nu, P0, C) or factor_nonleader(t, C, Lmask, ev)): continue
+            if slack < 0 and (irrelevant_region(poly, Lmask, small, ev, nu, P0, C, E) or factor_nonleader(t, C, Lmask, ev)): continue
             if slack < worst: worst, arg = slack, (Lmask, vals, nu, round(delta, 4))
     return worst, arg, unresolved
 if __name__ == '__main__':
@@ -138,3 +139,4 @@ if __name__ == '__main__':
     bad = [r for r in res if r[0] < 0]; unres = [r for r in res if len(r) > 5]
     print('pairs', len(pairs), 'min slack', round(res[0][0], 4), 'violating pairs', len(bad), 'pairs with unresolved regions', len(unres))
     for r in res[:12]: print(r)
+    sys.exit(1 if bad or unres else 0)

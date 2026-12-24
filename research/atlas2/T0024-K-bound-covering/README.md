@@ -5,13 +5,14 @@ Vlastní úkol `…/loop/tasks/T0024-self.md`. Hypotéza [H-0008](../../../hypot
 
 ## Věta
 
-**Věta 1 (`PROVEN` za podmínky, že použité pokrytí je správné; konečný výpočetní krok nad pokrytími obou implementací).**
+**Věta 1 (`PROVEN` za podmínky, že použité pokrytí je správné; konečný výpočetní krok `COMPUTATIONALLY VERIFIED` nad
+pokrytími obou implementací).**
 Pro každé nestabilní $n\ne1$ s $\delta_{st}(n)<43\delta(2)\approx4{,}61$ platí $K(n)\le2\delta_{st}(n)-2$. V tomto rozsahu je tedy
 $K(n)\le7$.
 
 *Důkaz.* Pro nestabilní $n$ je $m=3^{K(n)}n$ vůdce (první dosažení minima) a $\delta(m)=\delta_{st}(n)$. Platí $K(n)\le\nu_3(m)$.
-Pokrytí $S_{43}$ reprezentuje $m$ efektivně, $m=f(3^{e})$. Násobitel $3^i$ u vůdce být nemůže, protože jinak by
-$C(m/3)\le C(m)-3$. Pro každou dvojici a každou oblast (velké proměnné $e_i>E$, malé pevně v $0..E$) platí
+Pokrytí $S_{43}$ reprezentuje $m$ efektivně, $m=f(3^{e})$. Prefaktor $3^i$ s $i\ge1$ v efektivní 3-reprezentaci
+$m=3^if(\dots)$ u vůdce být nemůže, protože jinak by $C(m/3)\le C(m)-3$. Vůdce sám dělitelný třemi být může. Pro každou dvojici a každou oblast (velké proměnné $e_i>E$, malé pevně v $0..E$) platí
 $f(3^e)=P_0+\sum_{S\ne\emptyset}3^{\sum_Se_i}P_S$ s $P_0>0$.
 - Je-li $\nu:=\nu_3(P_0)\le E$, je $\nu_3(m)=\nu$ přesně. Jinak se oblast zjemní, tj. v kódu se zvětší $E$ až do 24. Nakonec
   nezůstala žádná nevyřešená oblast.
@@ -61,3 +62,23 @@ python3 cover_K.py S43_t0015.txt                                    # 19 s (S_43
 python3 cover_K.py S43_t0020_alt.txt                                # 98 s (T0022 conv_t0020.py)
 python3 test_K.py                                                   # kontrola bod po bodu
 ```
+
+Kontrolní součty vstupů: `covering_S34.txt` (T0015, commitnutý); $S_{43}$ z T0015 `8f56247c869ac813…` (z `dump_cover.py 43`,
+viz T0022); $S_{43}$ z T0020 `26e7896b…37a50`, po převodu `conv_t0020.py` `9d866d96…`; $S_{34}$ z T0020: `python3
+../T0022-weight-bound/conv_t0020.py ../T0020-second-implementation/S34.txt > S34_t0020_alt.txt`. Prostředí: 4 vCPU, Python 3,
+tabulka EXP-0011. Návratový kód `cover_K.py` je 1, pokud najde porušení nebo nevyřešenou oblast.
+
+## Oponentura K (independent-context AI check, same model)
+
+`red-team/`: všech pět vyřazovacích testů je korektních a implementace odpovídá. Oponent přepočítal všechny oblasti přesným
+celočíselným testem ($3^{2C'-2-\nu}$ proti $f^6$, 0 rozdílů ve znaménku). Ověřil 34 445 vyřazených bodů do $4\cdot10^9$ proti
+tabulce (žádný není efektivní vůdce) a fuzzingem asi 83 tisíc náhodných dvojic nenašel žádné neoprávněné vyřazení. Přímým
+skenem tabulky ověřil, že všech 174 826 vůdců $m\le4\cdot10^9$ s $3\mid m$, $m\ne3$ a $\delta<43\delta(2)$ splňuje
+$\nu_3\le2\delta-2$. Opraveno podle něj:
+- formulace o prefaktoru $3^i$;
+- zpevněný test vůdce a assert v testu 4;
+- nenulový návratový kód při porušení;
+- přísnější tokenizer v `conv_t0020.py`;
+- štítek;
+- kontrolní součty.
+

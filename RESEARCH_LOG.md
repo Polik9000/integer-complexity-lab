@@ -566,3 +566,9 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   order 2^{Λ+O(1)} for Λ < 3.61.
 - Independent-context red team J (same model): all claims hold; suggested the refinement from 2.69 to 2.393 and fixed the
   label of the infinite statement, the dependency on the T0020 pruning rules, and min(κ, κ_H). EXP-0015 recorded.
+
+## 2026-12-24: Atlas II loop T0024 (self) — H-0008 on a range via coverings (Claude Code)
+
+- R-0344: K(n) ≤ 2δ_st(n) − 2 for every unstable n ≠ 1 with δ_st(n) < 43δ(2) (so K ≤ 7 there), by the region method of T0022
+  applied to ν₃ of the stable leader; spurious violations at non-efficient points were removed only with explicit cheaper
+  expressions. Coverings of both implementations; independent-context red team K: sound (exact re-check, fuzzing).

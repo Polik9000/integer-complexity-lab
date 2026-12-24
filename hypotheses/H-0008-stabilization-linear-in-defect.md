@@ -21,4 +21,6 @@
   Same day, own check: (a) as first registered ("for every n ≠ 1") is **REFUTED** literally by every stable n with
   δ_st(n) < 1, e.g. n = 2 (K = 0, 2δ_st − 2 < 0). The intended statement is for unstable n, which is what T1 tested;
   restated above. (b) is unchanged.
+- **Partial proof (2026-12-24, T0024, R-0344).** H-0008 holds for every n with δ_st(n) < 43δ(2) ≈ 4.61 (conditional on the
+  covering S_43); in this range K(n) ≤ 7. The statement for larger δ_st stays `CONJECTURE`.
 

@@ -37,7 +37,7 @@ v Altman–Zelinsky 2012, s. 5, přečteno v `az.txt`; Stewartův článek sám 
 $\|2^k\|-3k\log_32\ge\log_2\Omega(\log k/\log\log k)-3\to\infty$. Stav literatury podle přečtených zdrojů: $\|2^k\|=2k$ je ověřeno pro
 $k\le48$ (A45 Thm 1.6). Obecně je to podle Altmana „quite far from being proven“ (A45, s. 4). AZ2012 (s. 5) zdůrazňuje, že
 by to znamenalo silnou aritmetickou nezávislost mocnin 2 a 3. Že $\|2^k\|-3k\log_32\to\infty$, jsme v přečtených zdrojích
-nenašli. Plyne by to nejspíš z Altmanova pokrytí a věty o podprostoru pro S-jednotkové rovnice (náčrt, `UNVERIFIED`), ale
+nenašli. Plynulo by to nejspíš z Altmanova pokrytí a věty o podprostoru pro S-jednotkové rovnice (náčrt, `UNVERIFIED`), ale
 kvantitativní tvar, který vyžaduje H-0010, je výrazně silnější. H-0010 tedy v sobě nese netriviální tvrzení
 o dolních mezích složitosti mocnin dvojky, což ukazuje, proč je obecný důkaz těžký. Data mu neodporují (do $k\le31$ je
 $\|2^k\|=2k$).

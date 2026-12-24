@@ -21,4 +21,6 @@
   S_43): there s(n) ≤ 2^{δ(n)+2.39267}, and the supremum of log₂ s − δ in that range is in [2.391885, 2.39267]. Stronger
   form suggested by these data (formulated after seeing them, not pre-registered): sup_n (log₂ s(n) − δ(n)) < 2.393 for all n.
   Status of H-0010 stays `CONJECTURE` (the asymptotic statement for δ → ∞ is open).
+- **Consequences (R-0343).** H-0010 holds for all n < 3^97 and for all n outside a set of density zero (with Konyagin–Oganesyan
+  Thm 2). A counterexample needs n ≥ 3^97 with 4.61 ≤ δ(n) < log₂ s(n) − 3.
 

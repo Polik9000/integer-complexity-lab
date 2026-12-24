@@ -46,6 +46,18 @@ jen pod $4\cdot10^9$, ne formálně.
 **Co to neříká.** Pro omezené $\delta$ je každá mez $s(n)\le$ konst. triviálně „exponenciální s libovolným exponentem“.
 Asymptotiku H-0010 (pro $\delta\to\infty$) Věta 1 neřeší. Ukazuje jen, že konstanta 3 platí všude, kam dnes pokrytí dosáhne.
 
+**Důsledek 1a (za podmínek Věty 1; elementární).** H-0010 platí pro všechna $n<3^{97}\approx10^{46}$ a mez
+$s(n)\le2^{\delta(n)+2{,}39267}$ pro všechna $n<3^{64}$.
+*Důkaz.* Pro $\delta(n)<43\delta(2)$ jde o Větu 1. Jinak $2^{\delta(n)+3}\ge2^{43\delta(2)+3}>195{,}3$, zatímco
+$s(n)\le2(\lfloor\log_3n\rfloor+1)\le194$ pro $n<3^{97}$. Pro konstantu 2,39267: $2^{43\delta(2)+2{,}39267}>128{,}2$ a
+$s(n)\le128$ pro $n<3^{64}$. ∎
+
+**Důsledek 1b (za podmínek Věty 1 a `LITERATURE`: Konyagin–Oganesyan 2026, Thm 2).** H-0010 platí pro všechna $n$ až na
+množinu nulové hustoty. Podle Thm 2 je $\|n\|>3{,}06\log_3n$, tedy $\delta(n)>0{,}06\log_3n$, pro všechna $n$ mimo množinu
+nulové hustoty. Pro $\log_3n\ge69$ je $0{,}06\log_3n\ge\log_2(2\log_3n+2)-3\ge\log_2s(n)-3$, a menší $n$ pokrývá Důsledek 1a.
+H-0010 tak může selhat jen pro $n\ge3^{97}$ z výjimečné množiny Konyagina–Oganesyana, tj. pro čísla s neobvykle malým defektem
+$4{,}61\le\delta(n)<\log_2s(n)-3$.
+
 ## 2. H-0010 ⇒ ostrý základ 2 v prahu Věty A
 
 **Věta 2 (PROVEN za předpokladu H-0010).** Položme $M_H(D)=2^{D+6}$ a $V_H(D)=\lfloor D/e\rfloor\bigl(B(D)+2^{D+2}\bigr)$. Platí-li

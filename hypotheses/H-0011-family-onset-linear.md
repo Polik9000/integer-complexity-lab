@@ -18,3 +18,6 @@
 - **Refutation (2026-12-24).** R-0339: a = 999·(81²⁴−1)/80 + 11 is prime, so F(a,b) = C_*(a) + s(b) by R-0338(a), and dips occur at
   k = 1 + 98·2^q for q ≤ 45, far beyond 2ℓ + 2r + 2 = 342. The member has consecutive top exponents (no gap). Whether a version
   restricted to gapped members (ℓ much larger than ℓ_(r−1)) holds is open; test T1 (r ≤ 4) is reported in EXP-0014.
+- **Test T1 result (EXP-0014).** Passed in its range (797 members, r ≤ 4, k ≤ 40): no non-persistent member has a dip at
+  k ≥ 2ℓ + 2r + 2 (largest last dip 3 below). The hypothesis is nevertheless refuted for large r (R-0339).
+

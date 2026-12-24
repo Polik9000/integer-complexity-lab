@@ -84,7 +84,10 @@ $B\ge3^y$ pro členy s mezerou.
 Mechanismus poklesů v tabulce je řetězec malých dělitelů a odečtení 1 (`tree.py`). Například pro $r=2$, $\ell=6$, $k=13$:
 $N-1=3\cdot4\cdot X$ a dál opakovaně $\cdot3$, $\cdot2$, $+1$. Prohledávání `ubsearch.py` hledá právě takové rozklady až
 k tabulce, s prořezáváním podle Selfridgovy meze. Na známých poklesech najde přesnou cenu v 93–95 % případů, i když tabulku
-zkrátíme na $4\cdot10^3$ až $4\cdot10^7$. Výsledek testu T1 je v `experiments/EXP-0014-family-onset-scan/README.md`.
+zkrátíme na $4\cdot10^3$ až $4\cdot10^7$. Výsledek testu T1 (`experiments/EXP-0014-family-onset-scan/`, 797 členů s $r\le4$, $k\le40$, asi 3 CPU-h): žádný
+pokles při $k\ge2\ell+2r+2$. Největší poslední pokles leží 3 pod tímto prahem (pro $r=4$ až $k=2\ell+7$), v rozsahu
+tedy nástup asi $2\ell+O(r)$ (`OBSERVATION`). H-0011 tím zachráněná není, protože ji vyvrací konstrukce z §2 s $r=72$. Ta
+potřebuje velké $r$ ($s(b)=r+2$ musí převýšit cenu levných činitelů), kam sken nedosáhne.
 
 ## Verdikt
 

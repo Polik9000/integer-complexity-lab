@@ -3,7 +3,7 @@
 *Internal working document of the Integer Complexity Lab. "Internal" means: not to be submitted, posted or sent
 anywhere outside the project. It is not secret: it lives on a branch of a public repository.*
 *Compiled 2026-12-24 from the repository state of branch `research/loop` at commit `f161581` plus consistency fixes `e47cc99` (RESULTS.md, eleventh
-update, rows R-0300–R-0351), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
+update, rows R-0300–R-0353), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
 `lean/IntegerComplexity/Atlas2/`, and the project manuscript on drop patterns at commit `3276432`.*
 
 ---
@@ -85,7 +85,7 @@ As a corollary the set of values of $(K,\Delta)$ is $\{(0,0)\}\cup\mathbb Z_{>0}
 and both can be large on the same input. The manuscript states that this answers the unboundedness part of Altman's
 Question 2 (Integers 18 (2018) A45, §2.4); the density part of that question remains open.
 
-*Status.* Theorem E has no row in RESULTS.md R-0300–R-0351, so no label is assigned to it here. The manuscript states
+*Status.* Theorem E has no row in RESULTS.md R-0300–R-0353, so no label is assigned to it here. The manuscript states
 that it is formalized in Lean (development "F3", PR #29, revision `3d8bf16`, audited in "F5"), and it states that
 independent human review is pending. Atlas II uses the following tools of the manuscript as inputs; the Atlas II results
 that use them are only as reliable as these lemmas:
@@ -239,6 +239,22 @@ $(\mathrm{len3}\,X)^{\mathrm{len3}(\mathrm{len3}\,X)/60-5}\le|l|^2$ for a list $
 $\#U(X)\ge\exp((1/(120\ln3)-o(1))(\ln\ln X)^2)$, constant $\approx0.0076$. — `PROVEN` + `FORMALLY VERIFIED` (axioms propext,
 Classical.choice, Quot.sound). The form $\exp(c(\ln\ln X)^2)$ is thus machine-checked; the better constants of R-0317 and
 R-0350 are not.
+
+### 2.3 Long runs in $U$ and in $S$; Banach densities (R-0352, R-0353)
+
+**Theorem (T0030).** For every $L$ there are infinitely many $N$ with $N,\dots,N+L-1\in U$, and for every $L$ and every
+$k\ge\max_{b\le L}\kappa_B(1,b)$ the numbers $3^k,\dots,3^k+L$ are all stable. Hence the upper Banach densities of $U$ and of
+$S=\mathbb N\setminus U$ are both $1$, the lower ones are both $0$, and neither set is syndetic. The longest run of unstable
+(stable) numbers in $[1,X]$ is at least $(\log_3X)^{e/6-o(1)}$ (resp. $(\log_3X)^{e/(2\log_32)-o(1)}$).
+
+*Proof idea.* Unstable runs: $a=\sum_{j\le r}3^{\ell_j}+11$, $b=(a+1)/3$, $N_i=a3^k+b+i$. Then
+$3N_i=a(3^{k+1}+1)+(3i+1)$ is cheap, while $C(N_i)\ge3k+C(a)+2+C(3i+1)$ follows from Theorem A applied by contradiction
+(as in R-0350), because the digit sums $s(b+i)=r+s(4+i)$ and the gap $\gamma(a)$ are large. Stable runs: $F(1,x)=s(x)$ and
+Corollary B (qualitatively already a consequence of Lemma 4.2 of the manuscript; only the explicit threshold is new). — `PROVEN` (quantitative form under the conditions of R-0317) and `FORMALLY VERIFIED` in qualitative form
+(`lean/IntegerComplexity/Atlas2/Runs.lean`: `unstable_runs`, `stable_runs`); checked by an independent-context AI referee (same model).
+
+Contrast: $U$ contains no infinite arithmetic progression (R-0323). Data: the longest run of certified-unstable numbers
+below $4\cdot10^9/3$ has length 22 (from 169 866 667; R-0353), far longer than the theorem guarantees at that size.
 
 ## 3. Explicit onset of the affine recurrence and its sharpness
 
@@ -880,7 +896,7 @@ without proof; the note recommends closing this track. Nothing was submitted to 
 
 ---
 
-## Appendix A. Index of RESULTS rows R-0300–R-0351
+## Appendix A. Index of RESULTS rows R-0300–R-0353
 
 Short form of the status; the full text is quoted in the section given.
 
@@ -938,6 +954,8 @@ Short form of the status; the full text is quoted in the section given.
 | R-0349 | 4.5 | `PROVEN` (relying on two peer-reviewed theorems) |
 | R-0350 | 2.1 | `PROVEN` (same conditions as R-0317) |
 | R-0351 | 2.2 | `PROVEN` + `FORMALLY VERIFIED` |
+| R-0352 | 2.3 | `PROVEN` + `FORMALLY VERIFIED` (qualitative) |
+| R-0353 | 2.3 | `COMPUTATIONALLY VERIFIED` |
 
 Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `CONJECTURE`; H-0009
 `CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`.

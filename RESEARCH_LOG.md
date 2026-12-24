@@ -578,3 +578,11 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - EXP-0016: S_44 (179 701 pairs) and certificates for all n < 1081079: Δ ≤ 3 everywhere; least n with Δ = 4 in
   [1081079, 4721323] (R-0345). The second implementation confirms the level-43/44 items. A full decision needs level 53
   (≈ 110 CPU-h), not attempted; per the tightened strategy rule, no further level increases for single numbers.
+
+## 2026-12-24: Atlas II loop T0025 — X^c via a one-point margin (Claude Code)
+
+- R-0346: T0011 Věta 7 needs only (L1*): C(a3^k + b) ≥ 3k + C(a) + 3 at one k per member (3N = a(3^(k+1)+1) + 1 bounds L₁);
+  (L2_G) is unnecessary.
+- H-0012 (threshold ℓ + 6, pre-registered) refuted by EXP-0017 (16 violations, certificate); all violations have
+  k < ℓ + ℓ_(r−1) and small top gaps (crossing factor 3^(ℓ_1)+1). H-0013 (threshold ℓ + ℓ_(r−1)) passed a fresh
+  pre-registered test (EXP-0018) with a power check. Proving (L1*) needs a new lower-bound method (defect ≈ r + 5).

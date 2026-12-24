@@ -40,7 +40,27 @@ $\ge C(a)+3\le307$.
 $k-\ell$ mezi porušeními je pro $r=1,\dots,5$ postupně 2, 5, 1, 4, 2. Pozorovatelný rozsah $k-\ell$ je postupně 13, 11, 9, 7, 5,
 takže data jsou pro větší $r$ silně cenzurovaná.
 
-## 3. Test mimo tabulku
+## 3. Testy mimo tabulku
 
-Hypotéza [H-0012](../../../hypotheses/H-0012-family-instability-margin.md), předregistrovaná před testem. Výsledek je
-v EXP-0017.
+**H-0012** (práh $k\ge\ell+6$, předregistrovaná, EXP-0017): **vyvrácena.** Mezi 1 305 členy je 16 případů s výrazem
+o přesně $3k+C(a)+2$ jedničkách, ověřeno striktním parserem (`ub2expr.py`). Certifikát nejmenšího je
+`certificates/atlas2/ATLAS2-T0025-H0012-l10-k16.json` ($a=3^{10}+3^7+11$, $k=16$). Struktura (`OBSERVATION`): všechna porušení
+mají $k\le\ell+\ell_{r-1}-1$ a malou horní mezeru $\ell-\ell_{r-1}\in\{2,\dots,5\}$. Mechanismus pro $r=2$, $\ell=\ell_1+2$,
+$k=2\ell_1-1$ je identita
+$$\frac{N-1}{3}=(3^{\ell_1}+1)\bigl(3^{2\ell_1}+3^{2\ell_1-2}+3^{\ell_1-2}+1\bigr)$$
+(ověřeno algebraicky, protože $11\cdot3^{2\ell_1-2}=3^{2\ell_1}+2\cdot3^{2\ell_1-2}$). Je to „křížící“ činitel $3^{\ell_1}+1$, který
+potřebuje $k\approx\ell+\ell_1$.
+
+**H-0013** (práh $k\ge\ell+\ell_{r-1}$, formulovaná po datech T1, test T2 předregistrovaný, EXP-0018): **prošla.** U 448
+čerstvých členů s $\ell\in\{17,18,19\}$ není žádné porušení pro $k\in[\ell+\ell_{r-1},\ \ell+\ell_{r-1}+8]$. Prohledávání přitom ve
+stejné velikosti najde očekávaná porušení těsně pod prahem.
+
+## 4. Verdikt a co zbývá
+
+**Outcome B.** Cesta k $\#U(X)\ge X^c$ teď vede přes jedinou jednostrannou mez (L1\*) v jednom bodě na člena (R-0346),
+bez (L2$_G$). Naivní práh $\ell+6$ je vyvrácený (R-0347). Data a předregistrovaný test podporují práh $\ell+\ell_{r-1}$ (H-0013).
+Pro členy s mezerou $\ell\ge c\,\ell_{r-1}$ je to nejvýš $(1+1/c)\ell$, což by s Větou 2 dalo $X^c$ (stačí $c_0=2$).
+
+Zbývá dokázat (L1\*), tedy $\delta(N)\ge\delta(a)+3$ pro $k\ge\ell+\ell_{r-1}$. To je dolní mez složitosti s defektem kolem $r+5$,
+rostoucím s $r$. Altmanovy metody pokrytí zvládají jen omezený defekt (R-0341, R-0344 do 4,61) a ciferné argumenty dávají jen
+logaritmické meze ($\delta\ge\log_2s-3$). Potřebná je nová dolní mez pro řídká čísla se strukturou $N=(a(3^{k+1}+1)+1)/3$.

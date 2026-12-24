@@ -11,3 +11,6 @@
 - **Test T2 (pre-registered).** Members with ℓ ∈ {17, 18, 19} (disjoint from T1, which had ℓ ≤ 16): all with r ≤ 2 and 100
   random per r = 3..6 (seed 34), k from ℓ + ℓ_(r−1) to ℓ + ℓ_(r−1) + 8 (at most 45); `ubsearch.py` with budget 3k + C(a) + 2.
   A pass is weak evidence (heuristic search).
+- **Result of T2 (EXP-0018).** Passed: 448 fresh members, no violation for k ∈ [ℓ + ℓ_(r−1), ℓ + ℓ_(r−1) + 8]; the search
+  re-finds the known violations just below the threshold at the same sizes. Status stays `CONJECTURE`.
+

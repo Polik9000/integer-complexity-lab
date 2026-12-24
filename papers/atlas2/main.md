@@ -5,6 +5,8 @@ anywhere outside the project. It is not secret: it lives on a branch of a public
 *Compiled 2026-12-24 from the repository state of branch `research/loop` at commit `f161581` plus consistency fixes `e47cc99` (RESULTS.md, eleventh
 update, rows R-0300–R-0361), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
 `lean/IntegerComplexity/Atlas2/`, and the project manuscript on drop patterns at commit `3276432`.*
+*Updated 2026-12-24 (loop task T0038): rows R-0349–R-0362 integrated, a table of all formally verified statements with their
+axioms (Section 2.4), and the open problems restructured around the route to $X^c$ (Section 8.1).*
 
 ---
 
@@ -27,7 +29,8 @@ appears.
 **Review status.** **No human has reviewed any result in this document**: not the proofs, not the Lean target statements,
 not the certificate checker. Independent checks were done by AI referees in fresh contexts with the same model (Claude):
 red-team subagents in tasks T0003, T0007, T0011 (referee "D"), T0012 (referees A, B, C), T0014 ("E"), T0016 ("F") and
-T0015/T0018 ("G"), and the reviewer of the Atlas II research loop (a Claude instance in a claude.ai project, as set up in the loop's
+T0015/T0018 ("G"), further referees in later loop tasks T0021–T0037 (their phase-1 and phase-2 notes are in the
+`red-team/` folders of the task directories), and the reviewer of the Atlas II research loop (a Claude instance in a claude.ai project, as set up in the loop's
 README in the project's private control repository; this is not the ChatGPT reviewer of CLAUDE.md §2, who has not seen
 these results). When RESULTS.md says
 "independent AI review", "loop reviewer" or "independent-context AI check (same model)", it means such a check. The
@@ -163,7 +166,7 @@ contexts with the same model.
 
 **What it does not show.** It does not give positive density, and by R-0307 (Section 4.2) no construction certified through
 the separation lemma can. The constant $e/(2\ln2)$ is not known to be optimal: for the separation method the true constant
-lies in $[0.0773,1.524]$ (R-0319, Section 4.3). A referee's sketch suggests that numbers with
+lies in $[0.0773,1.524]$ (R-0319, Section 4.3); the lower end is now $0.1547$ (R-0350). A referee's sketch suggests that numbers with
 $\delta<e\log_2\log_3n$ number at least $\exp((e/\ln2-o(1))(\ln\ln X)^2)$, $e/\ln2\approx0.1546$ — *(note only, no
 RESULTS row; labelled `UNVERIFIED` in the T0007 note)*.
 
@@ -255,6 +258,44 @@ Corollary B (qualitatively already a consequence of Lemma 4.2 of the manuscript;
 
 Contrast: $U$ contains no infinite arithmetic progression (R-0323). Data: the longest run of certified-unstable numbers
 below $4\cdot10^9/3$ has length 22 (from 169 866 667; R-0353), far longer than the theorem guarantees at that size.
+— R-0353: `COMPUTATIONALLY VERIFIED` (R-0303 table; full scan `runs.c`, the run itself re-checked by `check_run.py`,
+maximality re-checked by the referee's own scan and own table up to $5.2\cdot10^8$).
+
+- **R-0355 (runs in progressions, T0033).** For every arithmetic progression $\rho+q\mathbb N$ and every $L$ there are
+  arbitrarily large $M\equiv\rho\pmod q$ with $M,M+q,\dots,M+(L-1)q$ all unstable, and likewise all stable. So $U\cap P$ and
+  $S\cap P$ have relative upper Banach density 1 in every infinite progression $P$, although $U$ contains no infinite
+  progression (R-0323). The proof is immediate from R-0352: a run of $qL$ consecutive integers contains $L$ consecutive terms
+  of every residue class. Data: the longest run of consecutive certified-unstable terms below $4\cdot10^9/3$ is 22 for even
+  numbers, 16 for odd numbers, and 9/14/16 for the classes mod 3. — `PROVEN` + `FORMALLY VERIFIED`
+  (`unstable_runs_progression`, `stable_runs_progression`); data `COMPUTATIONALLY VERIFIED` (`runsq.c`, one implementation).
+
+### 2.4 What is formally verified (table)
+
+All theorems are in namespace `IntegerComplexity.Atlas`, files under `lean/IntegerComplexity/Atlas2/`, Lean 4.35.0 core
+(no Mathlib), no `sorry`, no `native_decide`, no new axioms. Axioms as printed by `lake env lean scripts/CheckAxioms.lean`
+on branch `research/loop` after `lake build` (36 jobs, rebuilt 2026-12-24 for T0038): **pCQ** = `propext, Classical.choice,
+Quot.sound`; **pQ** = `propext, Quot.sound`.
+
+| Lean theorem | File | What it says (informally) | Row | Axioms |
+|---|---|---|---|---|
+| `many_unstable` (target `ManyUnstable`, `Target.lean`) | `Count.lean` | for every $r$: $\#U(X)\ge(\mathrm{len3}\,X)^{r+1}/c$ for large $X$ | R-0331 | pCQ |
+| `super_unstable` | `SuperCount.lean` | $(\mathrm{len3}\,X)^{\mathrm{len3}(\mathrm{len3}\,X)/60-5}\le\#$list$^2$, i.e. $\#U(X)\ge\exp(c(\ln\ln X)^2)$, $c\approx0.0076$ | R-0351 | pCQ |
+| `sep_add_log`, `sep_mul_log` / `sep_weight_log` | `Width.lean` | separation with logarithmic width (input of the counting theorems) | R-0331 | pCQ / pQ |
+| `capture_explicit`, `affine_explicit`, `trajectory_explicit` | `Onset.lean` | explicit Theorem A / Corollary B (own Lean proof, crude constants) | R-0331 (cf. R-0308) | pCQ |
+| `seed_explicit`, `single_prices_explicit`, `family_unstable` | `Family.lean` | Lemma C(ii), Lemma 1 of T0007, instability of the T0007 family | R-0331 | pCQ |
+| `dip`, `dip_corollary` | `Dips.lean` | cost inequalities behind the exponential onset for $a=1$ | R-0329 | pCQ |
+| `F_lower`, `dipA` | `DipsA.lean` | lower bound for $F$; dips for every $a>0$ | R-0333 | pCQ |
+| `F_prime`, `dipG` | `DipsPrime.lean` | $F(a,b)=C_*(a)+s(b)$ for $a$ without proper divisors, $b<a$; dips from $DR+1=3^M$ | R-0338 (used in R-0339) | pCQ |
+| `Path.gap_lower`, `unstable_runs`, `stable_runs` | `Runs.lean` | arbitrarily long runs of consecutive unstable / stable numbers | R-0352 | pCQ |
+| `unstable_runs_progression`, `stable_runs_progression` | `Runs.lean` | the same inside every arithmetic progression | R-0355 | pCQ |
+| `triple_cost` | `Reduction.lean` | $C(3N)\le3k+C(a)+5$ for family members (T0025 Lemma 1) | R-0359 | pCQ |
+| `l1star_count`, `l1star_power` | `Reduction.lean` | (L1\*) at a polynomial point $\Rightarrow$ $2^n$ unstable numbers $\le X$ when $A((5G+2)(n+1))^d<\mathrm{len3}\,X$; at a linear point $\Rightarrow\#U(X)\ge(X/B)^{1/A}$ | R-0359 | pCQ |
+| `s_terms_bound` | `Weight.lean` | $s(\sum c_i3^{e_i})\le\#\text{terms}\cdot2B$ if all $c_i<3^B$ (last step of Věta W) | R-0360 | pQ |
+
+**What the table does not say.** `l1star_count` and `l1star_power` are *conditional*: their hypothesis `L1StarAt G P` (the
+one-point margin (L1\*)) is open. No human has read the Lean target statements (`ManyUnstable`, `L1StarAt`, `Unstable`,
+`Stable`, and the F3 definitions of `C`, `L`, `star`, `len3` they rest on). Věta W itself (R-0356) is *not* formalized; only its
+last combinatorial step is. The quantitative constants of R-0317, R-0350 and R-0352 are not formalized.
 
 ## 3. Explicit onset of the affine recurrence and its sharpness
 
@@ -371,6 +412,8 @@ theorem dipA (a j p q m b S : Nat) (ha : 0 < a) (hj : K a ≤ j) (hp : 1 ≤ p)
     $k<\ell+\ell_{r-1}$ and a small top gap, via a crossing factor $3^{\ell_1}+1$. H-0013 (threshold $\ell+\ell_{r-1}$, formulated
     after the data) passed a fresh pre-registered test. If true, it gives $X^c$ through R-0346. Proving (L1\*) needs a lower
     bound for defects of size about $r+5$, beyond current methods.
+  - **R-0354, R-0359, R-0361, R-0362** (polynomial thresholds, the Lean reduction, shift transfer, conditions (A)/(B)): see
+    Section 8.1.
 
 - **The base of the exponential.** Lower bound $2^{\Lambda-1}-O(\Lambda)$ (R-0329); the threshold $\kappa$ of R-0308 is
   of order $2^{\Lambda/e+O(\log\Lambda)}$ (terms $2M(\Lambda)$ and $V(\Lambda+1)$), with $1/e\approx9.33$. If H-0010 (Section 4.5) holds, a sketch in T0017 gives
@@ -508,24 +551,42 @@ $2^\alpha\prod(3^{2^i}+1)\prod(3^e+1)\mu$ with an *upper* bound for $\|n\|$, hen
   nodes contribute and "+β" bounds are not closed under products; the extremal constant is $2^{15}$. — (a), (b) `PROVEN`;
   (c) `COMPUTATIONALLY VERIFIED`.
 - **R-0349.** For every finite set of primes $P$, the $P\cup\{3\}$-units of defect $<D$ are $3^j$ times finitely many numbers;
-  hence $\|2^a3^b\|-3\log_3(2^a3^b)\to\infty$ as $a\to\infty$ (ineffective). — `PROVEN` (Altman 2015 Thm 4.10;
-  Evertse–Schlickewei–Schmidt 2002, statement read in the abstract).
+  hence $\|2^a3^b\|-3\log_3(2^a3^b)\to\infty$ as $a\to\infty$ (ineffective). — `PROVEN` relative to `LITERATURE` (Altman
+  2015 Thm 4.10, read in the source; Evertse–Schlickewei–Schmidt 2002, statement taken from the abstract only); checked by an
+  independent-context AI referee (same model). An effective version is R-0357.
 
 ---
 
 
-**Update (R-0356–R-0358, T0031).** H-0010 is now proven up to a factor polynomial in $\delta$:
-$s(n)\le2^{\delta(n)+1}(\delta(n)+2)^2(14.5+2.53\log_2(\delta(n)+2))$ for all $n$. The proof uses Altman's building-up covering (2015,
-Thm 4.10): it has degree $\le k-1$ for leaders of defect $<k\alpha$ and explicit bounded constants, so coefficients are
-$\le3^{O(k^2)}$. The base 2 is sharp ($3^{2^r}-1$). Consequences:
-- Theorem A holds with threshold $2^{\Lambda+O(\log\Lambda)}$, so the onset base is exactly 2 (R-0358);
-- $K(n)\le n^{0.3503+o(1)}$;
-- effective growth $\|2^a3^b\|-3\log_3(2^a3^b)\ge(1-o(1))\log_2\log a$ via Stewart's theorem (R-0357; effectivity from a secondary
-  source);
-- $\delta((3^m-1)/2)=\Theta(\log m)$.
+**Update 2026-12-24 (T0031, T0035): H-0010 up to a polynomial factor.**
 
-The obstruction described above (R-0348) concerns only the exact constant 3. — `PROVEN` relative to `LITERATURE`; checked by an
-independent-context AI referee (same model).
+- **R-0356 (Věta W).** For every $n\ge1$:
+  $s(n)\le2^{\delta(n)+1}(\delta(n)+2)^2(14.5+2.53\log_2(\delta(n)+2))$. So H-0010 holds up to a factor polynomial in $\delta$, and
+  $\log_2\max\{s(n):\delta(n)<D\}=D+O(\log D)$ (sharp by $n=3^{2^r}-1$, R-0324). *Proof idea:* Altman's building-up covering
+  (2015, Thm 4.10) has degree $\le k-1$ for leaders of defect $<k\alpha$ and explicit bounded constants ($B_\alpha$, $T_\alpha$, a
+  solid $b$), so its coefficients are $\le3^{c_\alpha k^2}$ and it has $\le2^{k-1}$ monomials; take $\alpha=1-1/(\delta+2)$. — `PROVEN`
+  relative to `LITERATURE` (Altman 2015 Thm 4.10 with proof, read; Altman–Zelinsky 2012 Thm 4.4 (= Altman 2015 Thm 2.9) and
+  Thm 1.6, read); checked by an independent-context AI referee (same model).
+- **R-0357 (effective growth).** $\|2^a3^b\|-3\log_3(2^a3^b)\ge\log_2N_3(2^a)-(2+o(1))\log_2\log_2N_3(2^a)$, where $N_3$ is the number
+  of nonzero ternary digits, hence $\ge(1-o(1))\log_2\log a$ by Stewart's theorem. More generally, for a finite set $P$ of primes
+  ($3\notin P$), a $P$-unit $m$ and $j\ge0$: $\delta(3^jm)\ge(1-\varepsilon)\log_2\log\log m$ for $m\ge m_0(P,\varepsilon)$, with $m_0$
+  effectively computable (effective version of R-0349). Also $\delta((3^m-1)/2)=\Theta(\log m)$. — `PROVEN` relative to
+  `LITERATURE` (R-0356; Bugeaud–Kaneko, arXiv:1704.00432, Cor. 1.5, effective, statement read in the source; Stewart 1980
+  cited via Altman–Zelinsky 2012 p. 5).
+- **R-0358 (base 2).** Theorem A holds unconditionally with threshold $2^{\Lambda+O(\log(\Lambda+2))}+O(\log(a+b))$; with R-0329
+  the base of the exponential onset is exactly 2 (previously conditional on H-0010, R-0342). Also
+  $K(n)\le2^{\delta_{st}(n)+O(\log(\delta_{st}(n)+2))}$, hence $K_{\max}(N)\le N^{0.3503+o(1)}$ (was $N^{3.268}$, R-0314). — `PROVEN`
+  relative to `LITERATURE` (R-0356 and the list of the three uses of the weight bound in Theorem A from T0022 Věta 2); checked
+  by an independent-context AI referee (same model).
+- **R-0360 (checks of the input).** Lemma W1 (the list of leaders with $\delta<1$ used in R-0356) agrees with the table: every
+  leader $2\le n\le4\cdot10^9$ with $\delta(n)<1$ is one of $3$, $2^a$ ($a\le9$), $5\cdot2^a$ ($a\le3$), $7\cdot2^a$ ($a\le2$), $13$, $19$,
+  $3^j+1$ (36 numbers), as Altman–Zelinsky 2012 Thm 1.6 predicts; the last combinatorial step is machine-checked
+  (`s_terms_bound`). — `COMPUTATIONALLY VERIFIED` (R-0303 table, `w1scan.c`) + `FORMALLY VERIFIED` (axioms propext, Quot.sound).
+
+**Corrections of earlier notes.** T0022 (§3) and T0026 had concluded that this route to H-0010 was blocked; it is not, because
+the building-up covering has degree $\le k-1$ with explicit constants. Their task notes now carry correction sections
+("Doplnění po T0031", "Oprava po T0031"), and RESULTS rows R-0314, R-0342 and R-0348 carry pointer notes. The obstruction of
+R-0348 concerns only the exact constant 3 in H-0010. Exact H-0010 remains `CONJECTURE`.
 
 ## 5. Least witnesses
 
@@ -739,6 +800,7 @@ Let $K_{\max}(N)=\max_{n\le N}K(n)$, $D_{\max}(N)=\max_{n\le N}\Delta(n)$, $\lam
   $\min(K,\Delta)\ge\lfloor(e/4)(\lambda-\log_2\lambda-5.65)-3/4\rfloor$ on one $n\le N$. — `PROVEN` relative to
   `LITERATURE` (Konyagin–Oganesyan 2026, Thm 1, statement read in the source; numerical value $C_{avg}\approx3.236$ as
   read, its closed form was garbled in extraction and not re-checked) and R-0309.
+  *Update:* the bound for $K$ is superseded by $K_{\max}(N)\le N^{0.3503+o(1)}$ (R-0358, Section 4.5).
 
 The upper bounds insert Konyagin–Oganesyan's Thm 1 ($\|n\|\le C_{avg}\ln n+C(\ln n)^{2/3}(\ln\ln n)^{4/3}$,
 $C_{avg}\approx3.23606$) into Lemma 2.2 and $V(D)\le\Phi(D)$; this is a substitution of a stronger literature bound, not a new
@@ -765,7 +827,7 @@ against it:* the least $n$ with $d_1\ge6$ above $3^{28}$ once a larger table exi
 **H-0008** (`CONJECTURE`, registered before its test). (a) For every **unstable** $n\ne1$: $K(n)\le2\delta_{st}(n)-2$.
 (b) Every terminal factor $w$ of a leader ($w\ge2$, $w\ne3$, no tight product) with $3\mid w$ satisfies
 $\nu_3(w)\le2\delta(w)-2$. Consequence of (a): $K(n)=O(\log n)$ and $K_{\max}(N)=O(\log N)$, against the proven
-$N^{3.27}$. (As first registered, (a) read "for every $n\ne1$"; that version is `REFUTED` by every stable $n$ with
+$N^{3.27}$ (now $N^{0.3503+o(1)}$, R-0358). (As first registered, (a) read "for every $n\ne1$"; that version is `REFUTED` by every stable $n$ with
 $\delta_{st}<1$, e.g. $n=2$, and was restated.)
 
 - **R-0320.** If $w=3^vw'$ ($v\ge1$, $3\nmid w'$) has no tight product, then $d_v(w')>0$, so $K(w')\ge v$ and
@@ -882,46 +944,93 @@ without proof; the note recommends closing this track. Nothing was submitted to 
 ## 8. Open questions
 
 1. **Density of $U$** (Altman's Question 2, first part; RQ-10). Does $U$ have a natural density, and is it positive?
-   Known: $\#U(X)\ge\exp((0.0773-\varepsilon)(\ln\ln X)^2)$ (R-0317); every certificate of bounded level, and every
+   Known: $\#U(X)\ge\exp((0.1547-\varepsilon)(\ln\ln X)^2)$ (R-0350; $0.0773$ in R-0317); $U$ and $S$ both have upper
+   Banach density 1 and lower Banach density 0, also inside every progression (R-0352, R-0355); every certificate of bounded level, and every
    separation-based certificate, covers a density-0 set (R-0306, R-0307); data give only lower bounds of about 6–8 % per
    block (R-0305). By R-0306 a density statement needs certificates of unbounded level, i.e. lower bounds for $\|n\|$ at
    unbounded defect (typically with error below 1, T0002).
-2. **A power of $X$.** Is $\#U(X)\ge X^c$ for some $c>0$? Conditional route: the T0007-family versions of (L1) and
-   (L2$_G$) (R-0326). Alternatives: a construction whose own thresholds are provably linear (e.g. with prime coefficients,
-   which removes the need for a $\gamma$-margin but needs counts of primes with few nonzero ternary digits), or a
-   non-separation lower-bound method (R-0323 says such a method must reach level $s\gtrsim(c\ln X/63.7)^{1/2}$).
-3. **The constant in $\exp(c(\ln\ln X)^2)$.** For the separation method $c\in[0.0773,1.524]$ (R-0317, R-0319); can the
-   factor 2 lost in $s(c_r)+s(b)\approx2r$ be recovered?
-4. **H-0008** ($K(n)\le2\delta_{st}(n)-2$ for unstable $n\ne1$). It would give $K_{\max}(N)=O(\log N)$ instead of
-   $N^{3.27}$. Needed: a direct bound for $\nu_3$ of terminal factors that uses terminality.
-5. **H-0010** ($s(n)\le2^{\delta(n)+3}$). By the unchecked sketch in T0017 (`CONJECTURE`) it would make the base of the onset
-   exponential 2, matching R-0329. A proof
-   must avoid multiplicative treatment of small factors.
+2. **A power of $X$.** Is $\#U(X)\ge X^c$ for some $c>0$, or at least $\exp(c(\log X)^{1/d})$? This is the main open target;
+   what is known and what remains is in Section 8.1.
+3. **The constant in $\exp(c(\ln\ln X)^2)$.** For the separation method $c\in[0.1547,1.524]$ (R-0350, R-0319); R-0350
+   recovered the factor 2 lost in $s(c_r)+s(b)\approx2r$. The machine-checked constant is $\approx0.0076$ (R-0351).
+4. **H-0008** ($K(n)\le2\delta_{st}(n)-2$ for unstable $n\ne1$). Proven for $\delta_{st}<4.61$ (R-0344). In general it would give
+   $K_{\max}(N)=O(\log N)$ instead of $N^{0.3503+o(1)}$ (R-0358). See Section 8.2.
+5. **H-0010 with the exact constant** ($s(n)\le2^{\delta(n)+3}$). Proven up to a factor polynomial in $\delta$ (R-0356), which
+   already gives the base 2 of the onset (R-0358). Open: the constant; a proof must avoid multiplicative treatment of small
+   factors (R-0348).
 6. **H-0009 in general**, and a cost-based replacement for the product part of separation (R-0325, R-0328, R-0330).
 7. **$D_{\max}$ and $K_{\max}$ in order.** $\log\log N$ (proven lower) vs $\log N$ (upper, and H-0007 data) for
-   $\Delta$; $\log\log N$ vs $N^{3.27}$ for $K$.
+   $\Delta$; $\log\log N$ vs $N^{0.3503+o(1)}$ for $K$ (R-0358).
 8. **Least witnesses.** Single-exponential growth $\log_3w(d)=O(K+\Delta)$ (H-0006)? Finite items: patterns 12, 22, 31,
    111 (coverings of level 45–54), the least $n$ with $\Delta=4$ (590399 needs level 44, a full decision at least
    level 48), and the least $n$
    with $d_1\ge6$ (none $\le4\cdot10^9/3$, R-0312).
 9. **Review and literature.** Human review of R-0308, R-0310, R-0317 (hand proofs) and of the Lean targets
-   (`ManyUnstable`, `dip`, `dipA`, and the F3 definitions they rely on); human check of the pruning lemmas behind R-0332;
+   (`ManyUnstable`, `L1StarAt`, `Unstable`, `Stable`, `dip`, `dipA`, and the F3 definitions they rely on; Section 2.4); human check of the pruning lemmas behind R-0332;
    reading the literature theorems in (A1); finding out what the announced work "The Complexity of $q3^k+r$" contains.
 
 ---
 
-**Machine-checked target (R-0359).** `L1StarAt G P` in `lean/IntegerComplexity/Atlas2/Reduction.lean` states the one-point
-margin (L1*) of T0025 at k = P(ℓ, r). Lean proves that it implies #U(X) ≥ X^c for the linear point and
-#U(X) ≥ exp(c(log X)^(1/d)) for a polynomial point. A proof of (L1*), even with a polynomial point, would therefore give a
-machine-checked change of order (T0032, T0034).
+### 8.1 The route to $X^c$: what is proved and what is open
 
-**Shift transfer (R-0361).** If an efficient low-defect representation of N = a3^k + b carries a3^k in one variable, then
-shifting that exponent and using Theorem A at large k gives C(N) ≥ 3k + F(a,b) with no threshold. Above k = 3ℓ + O(r² log r)
-only one big variable is possible unless the monomials bridge the zero block of N. So violations of (L1*) above a threshold
-polynomial in r need either F(a,b) ≤ C(a) + 2 or a long bridge. The bottleneck is now the stability and gap of sparse a with
-constant gaps.
+*Reduction to one inequality.* Theorem 7 of T0011 needs only the one-point margin
+$$\text{(L1*)}\qquad C(a3^k+b)\ \ge\ 3k+C(a)+3$$
+at one point $k=P(\ell,r)$ for every member $a=3^\ell+\sum_{i<r}3^{\ell_i}+11$, $b=(a+1)/3$, with gaps $\ge G$ (R-0346).
+- **R-0359.** In Lean: `L1StarAt G P` (the statement of (L1\*)) implies $\#U(X)\ge(X/B)^{1/A}$ for a linear point
+  $P=c_1(r+1)+c_0(\ell+1)$ (`l1star_power`) and $2^n$ distinct unstable numbers $\le X$ whenever $A((5G+2)(n+1))^d<\mathrm{len3}\,X$
+  for a polynomial point (`l1star_count`). — `FORMALLY VERIFIED` (axioms propext, Classical.choice, Quot.sound); the
+  hypothesis (L1\*) itself is open.
+- **R-0354.** By hand, with explicit constants: a polynomial threshold of degree $d$ gives $\#U(X)\ge\exp(c(\log X)^{1/d})$;
+  exponential thresholds (all that is known) give only $\exp(\Theta((\ln\ln X)^2))$. Barrier: a set of unstable numbers with
+  *absolute* lower-bound certificates and $\ge\exp((\ln X)^c)$ elements up to $X$ must contain numbers of defect
+  $\ge(0.125-o(1))(\ln X)^{c/2}$; (L1\*) is a *relative* inequality and is not restricted by this. (L1\*) holds for $r=1$ from
+  $k\ge4\ell+2M(5)+V(6)+8$. — `PROVEN` ((a) conditional on (L1\*)$_P$; (b) from R-0319 and Lemma 2.2′; (c) under the conditions
+  of R-0317); checked by an independent-context AI referee (same model).
+- **H-0013** (`CONJECTURE`): (L1\*) holds for every $k\ge\ell+\ell_{r-1}$. For members with $\ell\ge c\,\ell_{r-1}$ this is a linear
+  threshold, so H-0013 implies $\#U(X)\ge X^c$ via R-0346/R-0359. Evidence: formulated after the data of T0025, then passed a
+  fresh pre-registered test (EXP-0018: 448 members, $\ell\in\{17,18,19\}$, $r\le6$, $k\le45$, no violation; the power check
+  re-finds the known violations just below the threshold). *Would refute it:* one member and $k\ge\ell+\ell_{r-1}$ with an
+  expression of at most $3k+C(a)+2$ ones.
 
-## Appendix A. Index of RESULTS rows R-0300–R-0361
+*Where a violation must come from.*
+- **R-0361 (shift transfer).** If an efficient low-defect representation of $N=a3^k+b$ has a variable carrying exactly $a3^k$,
+  then $C(N)\ge3k+F(a,b)$ with no threshold on $k$. For members and $k\ge3\ell+4\sigma+3+\delta(a)/3$ with $\sigma=O(r^2\log r)$, a
+  violation of (L1\*) forces
+  **(A)** $F(a,b)\le C(a)+2$, or
+  **(B)** a *bridge*: monomials of the representation whose exponents cover the zero block of $N$ in $[\ell,k)$ with at least
+  $(k-3\ell-2-\delta(a)/3)/(2\sigma)-3$ distinct exponents.
+  — `PROVEN` relative to `LITERATURE` (Altman 2015 Prop. 4.2, 4.5, Thm 4.10; Theorem A; Lemma W2 of T0031); checked by an
+  independent-context AI referee (same model).
+- **R-0362 (T0037).** For members with $r\ge19$ (any gaps), $\Delta(a)=C(a)-C_*(a)\le r-1$ (the weight bound forces
+  $\delta_{st}(a)\ge2$), so paths without divisor multipliers cannot produce (A); for prime $a$ (A) is excluded. For composite $a$,
+  (A) is excluded if the relative inequality
+  $P+\min(s(b''),\gamma(a/d))\ge3+\Delta(d)+\Delta(a/d)$ holds for every divisor path (a sufficient condition) ($P\ge\max(1,s(t))$ the cost of the prefix). Carry
+  lemma: in a tight sum $Z=x+y$ with $x<3^\alpha$, a zero block of $Z$ on $[\alpha,\beta)$ is inherited by $y$ or becomes a block of
+  2's, which costs $\delta(Z)>\log_2(2W)-(2+o(1))\log_2\log_2(2W)$, $W=\beta-\alpha$. Data at $\ell\le19$: most members have a
+  factorization with $C_*(d)+C_*(a/d)\le C(a)+1$ (a small-size effect). The natural block-additivity candidate for (B),
+  $\delta(A3^K+B)\ge\delta_{st}(A)+\delta(B)-O(1)$, is false ($A=B=(3^m-1)/2$). — `PROVEN` ($r\ge19$ conditional on the covering
+  as R-0341; $r\ge2501$ relative to `LITERATURE` via R-0356); data `COMPUTATIONALLY VERIFIED` (upper bounds); checked by an
+  independent-context AI referee (same model).
+
+*What is open, precisely* (analysis, no claims):
+- **(A) for composite $a$**: the relative inequality above, in particular for $d=2$ when $r$ is odd. It needs lower bounds for
+  $\Delta$ and $\gamma$ of the dense cofactor $a/d$ that are tied to the structure of $a$; absolute bounds are too weak, since
+  Věta W gives only $\delta\gtrsim\log_2s(a/d)\approx\log_2\ell$ and no explicit numbers of defect $(\log n)^\varepsilon$ are known.
+- **(B)**: a form of additivity of the defect over separated digit blocks that survives the repunit counterexample, or a family
+  whose upper part cannot share structure with a carry block. The case of tight *products* has not been analysed.
+- **Alternatives**: restrict to prime $a$ (needs counts of primes with prescribed sparse ternary digits, beyond current methods),
+  or replace "prime" by "no small divisors" and exclude divisor paths with large $d$ by the weight bound.
+
+### 8.2 H-0008 in general
+
+H-0008 ($K(n)\le2\delta_{st}(n)-2$) is proven for $\delta_{st}<4.61$ (R-0344); in general only $K(n)\le2^{\delta_{st}+O(\log\delta_{st})}$ is
+known (R-0358), and the base 2 there is what the weight bound gives. A polynomial bound $K\le\mathrm{poly}(\delta_{st})$ would already
+give $K_{\max}(N)\le(\log N)^{O(1)}$. *Analysis (T0036, no claim):* the obstruction is of the same kind as (B) above. Long
+stabilization would require an optimal expression for $3^jn$ to keep paying for a carry chain, and we have no lemma saying that
+carry chains do not pay. Dense numbers do have long bridges (the dips of R-0329), so any such lemma must use sparsity or the
+leader structure.
+
+## Appendix A. Index of RESULTS rows R-0300–R-0362
 
 Short form of the status; the full text is quoted in the section given.
 
@@ -976,22 +1085,23 @@ Short form of the status; the full text is quoted in the section given.
 | R-0346 | 3.5 | `PROVEN` (conditional theorem) |
 | R-0347 | 3.5 | refutation `COMPUTATIONALLY VERIFIED`; H-0012 `REFUTED`; H-0013 `CONJECTURE` |
 | R-0348 | 4.5 | (a), (b) `PROVEN`; (c) `COMPUTATIONALLY VERIFIED` |
-| R-0349 | 4.5 | `PROVEN` (relying on two peer-reviewed theorems) |
+| R-0349 | 4.5 | `PROVEN` relative to `LITERATURE` (ESS statement from the abstract) |
 | R-0350 | 2.1 | `PROVEN` (same conditions as R-0317) |
 | R-0351 | 2.2 | `PROVEN` + `FORMALLY VERIFIED` |
 | R-0352 | 2.3 | `PROVEN` + `FORMALLY VERIFIED` (qualitative) |
 | R-0353 | 2.3 | `COMPUTATIONALLY VERIFIED` |
-| R-0354 | 8 | `PROVEN` (conditional part (a)) |
+| R-0354 | 8.1 | `PROVEN` (conditional part (a)) |
 | R-0355 | 2.3 | `PROVEN` + `FORMALLY VERIFIED` |
 | R-0356 | 4.5 | `PROVEN` relative to `LITERATURE` |
-| R-0357 | 4.5 | `PROVEN` relative to `LITERATURE` (Stewart via a secondary source) |
+| R-0357 | 4.5 | `PROVEN` relative to `LITERATURE` (effective via Bugeaud–Kaneko Cor. 1.5) |
 | R-0358 | 4.5 | `PROVEN` relative to `LITERATURE` |
-| R-0359 | 8 | `FORMALLY VERIFIED` (conditional on (L1*)) |
-| R-0360 | 4.5 | `COMPUTATIONALLY VERIFIED` + `FORMALLY VERIFIED` |
-| R-0361 | 8 | `PROVEN` relative to `LITERATURE` |
+| R-0359 | 8.1, 2.4 | `FORMALLY VERIFIED` (conditional on (L1*)) |
+| R-0360 | 4.5, 2.4 | `COMPUTATIONALLY VERIFIED` + `FORMALLY VERIFIED` |
+| R-0361 | 8.1 | `PROVEN` relative to `LITERATURE` |
+| R-0362 | 8.1 | `PROVEN` (conditional on the covering as R-0341; unconditional for $r\ge2501$ rel. to `LITERATURE`); data `COMPUTATIONALLY VERIFIED` |
 
 Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `CONJECTURE`; H-0009
-`CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`.
+`CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$, and up to a polynomial factor for all $n$, R-0356); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`.
 
 ## Appendix B. Sources read (from BIBLIOGRAPHY.md) — basis of the "not found" statements
 

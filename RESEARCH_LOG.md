@@ -670,3 +670,13 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   a/d. Carry lemma for tight sums. Data at ℓ ≤ 19: cheap-looking factorizations are common (small-size effect). The natural
   block-additivity candidate for (B) is false. Red team S fixed an arithmetic slip (r ≥ 39 → r ≥ 19 after the fix), the
   prefix cost, the data counting, a wrong citation and the (BA) claim.
+
+## 2026-12-24: Atlas II loop T0038 (reviewer task) — papers/atlas2 brought up to R-0362 (Claude Code)
+
+- `papers/atlas2/main.md`: new Section 2.4 (table of every formally verified Atlas II theorem with file, row and axioms, from
+  a fresh `lake build` and `CheckAxioms.lean`); R-0353/R-0355 in 2.3; Section 4.5 rewritten with R-0356–R-0358, R-0360 and the
+  corrections of T0022/T0026 (R-0357 effectivity via Bugeaud–Kaneko, R-0349 label as in RESULTS); Section 8 restructured: 8.1 the
+  route to X^c (R-0346, R-0354, R-0359, H-0013, R-0361, R-0362, what is open), 8.2 H-0008 in general; stale constants (0.0773,
+  N^3.27) pointed to R-0350/R-0358; Appendix A to R-0362.
+- `papers/atlas2/PREHLED.md` (Czech overview): same content in short form, new Section 1a (Lean table), fixed the stale claim
+  that (L2_G) is still needed (R-0346 says it is not). Nothing sent anywhere.

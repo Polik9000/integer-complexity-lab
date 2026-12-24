@@ -67,3 +67,9 @@ $q$ není mocnina 3, je $q^a/3^{\nu_3(q^a)}\to\infty$. ∎
 Oponent poznamenává, že pro $\mathbb Q$ by stačily i starší výsledky (van der Poorten–Schlickewei 1982, Evertse 1984; z paměti,
 neověřeno). Větu 1 si v přečtených zdrojích také nevybavuje.
 
+
+## Oprava po recenzi (24. 12.)
+
+Recenzent: štítek hlavního tvrzení má znít „`PROVEN` relativně k `LITERATURE` (ESS 2002, znění z abstraktu)“. Upraveno
+v RESULTS (R-0349). Doplnění z T0031: efektivní (a silnější) tvar pro $2^a3^b$ a $q^a3^b$ plyne z ciferného součtu a Stewartovy
+věty, viz `../T0031-effective-defect/README.md`. Tato jednoduchá cesta zde byla přehlédnuta.

@@ -3,7 +3,7 @@
 *Internal working document of the Integer Complexity Lab. "Internal" means: not to be submitted, posted or sent
 anywhere outside the project. It is not secret: it lives on a branch of a public repository.*
 *Compiled 2026-12-24 from the repository state of branch `research/loop` at commit `f161581` plus consistency fixes `e47cc99` (RESULTS.md, eleventh
-update, rows R-0300–R-0337), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
+update, rows R-0300–R-0340), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
 `lean/IntegerComplexity/Atlas2/`, and the project manuscript on drop patterns at commit `3276432`.*
 
 ---
@@ -85,7 +85,7 @@ As a corollary the set of values of $(K,\Delta)$ is $\{(0,0)\}\cup\mathbb Z_{>0}
 and both can be large on the same input. The manuscript states that this answers the unboundedness part of Altman's
 Question 2 (Integers 18 (2018) A45, §2.4); the density part of that question remains open.
 
-*Status.* Theorem E has no row in RESULTS.md R-0300–R-0337, so no label is assigned to it here. The manuscript states
+*Status.* Theorem E has no row in RESULTS.md R-0300–R-0340, so no label is assigned to it here. The manuscript states
 that it is formalized in Lean (development "F3", PR #29, revision `3d8bf16`, audited in "F5"), and it states that
 independent human review is pending. Atlas II uses the following tools of the manuscript as inputs; the Atlas II results
 that use them are only as reliable as these lemmas:
@@ -324,9 +324,18 @@ theorem dipA (a j p q m b S : Nat) (ha : 0 < a) (hj : K a ≤ j) (hp : 1 ≤ p)
 
 - **(L1) for the T0007 family.** Hypothesis (L1) (stated in Section 4.4) asks for Corollary B with a threshold
   *linear* in $\Lambda_0$ and $\log_3(a+b)$. In its universal form it is refuted (R-0329, R-0333). Theorem 7 of T0011
-  (R-0326) needs it only for $a=3^{\ell}+c_r$, $b=(a+1)/3$, where $b$ is tied to $a$. This version is open. Data for the
-  family ($\ell\le12$, $r\le3$, table range) converge slowly and with dips and cannot distinguish a linear from an
-  exponential onset *(note only, no RESULTS row; `OBSERVATION` in T0016)*.
+  (R-0326) needs it only for $a=3^{\ell}+c_r$, $b=(a+1)/3$.
+  - **R-0338.** If $a$ has no divisors other than 1 and $a$, and $b<a$, then $F(a,b)=C_*(a)+s(b)$; and any factorization
+    $D\cdot R+1=3^M$ (odd $D$ included) gives dips $C(a3^k+b)<3k+F(a,b)$ at $k=j+M2^q$ under an explicit cost inequality.
+    — `PROVEN` + `FORMALLY VERIFIED` (Lean `F_prime`, `dipG`).
+  - **R-0339.** (L1) restricted to the family fails for all constants with $84.11c_1+99.56c_0\le3.4\cdot10^{15}$: the member
+    with $a=999(81^{24}-1)/80+11$ (a 47-digit prime, $\ell=98$, $r=72$) has dips at $k=1+98\cdot2^q$, $q\le45$. —
+    `COMPUTATIONALLY VERIFIED` (the hypotheses of the formally verified `dipG`: Pocklington certificate, strict-parser
+    expressions, Selfridge's bound). This also refutes H-0011. The member has $\ell_{r-1}=\ell-1$, so it is not among the
+    gapped members Theorem 7 uses ($\ell\ge c_1(2r+5)+c_0(\ell_{r-1}+2)$); **that version stays open**.
+  - **R-0340.** Partial obstruction for gapped members (only when $B<3^y$, a case never observed; all 104 identities found
+    have $B\ge3^y$). — first part `PROVEN`; search `OBSERVATION`. A dip scan of 797 members with $r\le4$, $k\le40$
+    (EXP-0014) found the onset to be about $2\ell+O(r)$ in that range *(`OBSERVATION`)*.
 - **The base of the exponential.** Lower bound $2^{\Lambda-1}-O(\Lambda)$ (R-0329); the threshold $\kappa$ of R-0308 is
   of order $2^{\Lambda/e+O(\log\Lambda)}$ (terms $2M(\Lambda)$ and $V(\Lambda+1)$), with $1/e\approx9.33$. If H-0010 (Section 4.5) holds, a sketch in T0017 gives
   $2^{\Lambda+O(\log\Lambda)}$, i.e. base 2 *(note only; `CONJECTURE` in the note)*.
@@ -438,7 +447,7 @@ $s(n)\le2^{\delta(n)/e}$.
   manuscript's exponent is optimal for its inductive method; with a constant, $s(n)\le2^{\delta(n)+3}$ (H-0010) held in a
   pre-registered falsification test on 2,279,679 structured numbers beyond the table (max $\log_2s-\delta_{upper}=2.392$)
   and in the table to $4\cdot10^9$ (max 2.392). — first part `PROVEN` (elementary); test `COMPUTATIONALLY VERIFIED`
-  (finite); H-0010 `CONJECTURE`.
+  (finite); H-0010 `CONJECTURE`; H-0011 `REFUTED`.
 
 **H-0010** (`CONJECTURE`): $s(n)\le2^{\delta(n)+3}$ for all $n\ge1$. A bound with a constant cannot be proved by the
 manuscript's induction, because products would square the constant. The family $3^{2^r}-1$ gives
@@ -822,7 +831,7 @@ without proof; the note recommends closing this track. Nothing was submitted to 
 
 ---
 
-## Appendix A. Index of RESULTS rows R-0300–R-0337
+## Appendix A. Index of RESULTS rows R-0300–R-0340
 
 Short form of the status; the full text is quoted in the section given.
 
@@ -866,9 +875,12 @@ Short form of the status; the full text is quoted in the section given.
 | R-0335 | 5.4 | `COMPUTATIONALLY VERIFIED` (B-6; same conditions as R-0332) |
 | R-0336 | 5.4 | `COMPUTATIONALLY VERIFIED` (B-6; same conditions as R-0332; negative controls at 40–43 in EXP-0013 run 3; two implementations) |
 | R-0337 | 5.4 | `COMPUTATIONALLY VERIFIED` (B-6, level 42, both implementations) |
+| R-0338 | 3.5 | `PROVEN` + `FORMALLY VERIFIED` |
+| R-0339 | 3.5 | `COMPUTATIONALLY VERIFIED` (hypotheses of the FV theorem `dipG`) |
+| R-0340 | 3.5 | first part `PROVEN`; search `OBSERVATION` |
 
 Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `CONJECTURE`; H-0009
-`CONJECTURE`; H-0010 `CONJECTURE`.
+`CONJECTURE`; H-0010 `CONJECTURE`; H-0011 `REFUTED`.
 
 ## Appendix B. Sources read (from BIBLIOGRAPHY.md) — basis of the "not found" statements
 

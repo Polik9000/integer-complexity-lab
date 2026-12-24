@@ -1,6 +1,6 @@
 # Atlas II – přehled pro vedoucího projektu
 
-*Interní, tj. neodesílat (časopisy, arXiv, autorům); tajné to není, je to ve veřejném repozitáři. Stav k 24. 12. 2026 (větev `research/loop`, RESULTS.md řádky R-0300 až R-0337). Podrobné
+*Interní, tj. neodesílat (časopisy, arXiv, autorům); tajné to není, je to ve veřejném repozitáři. Stav k 24. 12. 2026 (větev `research/loop`, RESULTS.md řádky R-0300 až R-0340). Podrobné
 anglické shrnutí s přesnými zněními je v `main.md`.*
 
 **O co jde.** Složitost $\|n\|$ je nejmenší počet jedniček, kterými lze zapsat číslo $n$ pomocí sčítání a násobení.
@@ -42,8 +42,9 @@ uvádím.
   výsledku z literatury (Konyagin–Oganesyan 2026; jeho důkaz jsme nekontrolovali). Dolní meze rostou jen jako
   $\log\log N$. Mezi dolní a horní mezí je velká mezera.
 - **Podmíněný výsledek (R-0326).** Kdyby určité prahy byly lineární místo exponenciálních, bylo by nestabilních čísel aspoň
-  $X^c$. Předpoklad v obecné podobě ale **neplatí** (R-0329, R-0333). Otevřená zůstává úzká verze pro jednu konkrétní
-  rodinu čísel; potřebný je i druhý předpoklad (L2_G), který je také otevřený.
+  $X^c$. Předpoklad v obecné podobě ale **neplatí** (R-0329, R-0333). I pro konkrétní rodinu z T0007 neplatí (R-0339,
+  protipříklad se 47místným prvočíslem; ověřeno počítačem nad větou z Leanu). Otevřená zůstává jen verze pro členy rodiny
+  s velkou mezerou mezi exponenty, kterou Věta 7 skutečně používá; potřebný je i druhý předpoklad (L2_G), také otevřený.
 - **Menší výsledky:** obrovské, ale explicitní horní meze pro nejmenší čísla s daným průběhem (R-0309, R-0310);
   ekvivalence dvou forem hypotézy H-0008 (R-0320); hypotéza H-0009 platí pro nekonečnou třídu čísel, za předpokladu jedné
   věty z literatury (R-0328).

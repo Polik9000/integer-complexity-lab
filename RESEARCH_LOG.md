@@ -572,3 +572,9 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - R-0344: K(n) ≤ 2δ_st(n) − 2 for every unstable n ≠ 1 with δ_st(n) < 43δ(2) (so K ≤ 7 there), by the region method of T0022
   applied to ν₃ of the stable leader; spurious violations at non-efficient points were removed only with explicit cheaper
   expressions. Coverings of both implementations; independent-context red team K: sound (exact re-check, fuzzing).
+
+## 2026-12-24: Atlas II loop T0023 — least Δ = 4 with S_44 (Claude Code)
+
+- EXP-0016: S_44 (179 701 pairs) and certificates for all n < 1081079: Δ ≤ 3 everywhere; least n with Δ = 4 in
+  [1081079, 4721323] (R-0345). The second implementation confirms the level-43/44 items. A full decision needs level 53
+  (≈ 110 CPU-h), not attempted; per the tightened strategy rule, no further level increases for single numbers.

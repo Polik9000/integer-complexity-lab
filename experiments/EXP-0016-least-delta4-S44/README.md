@@ -16,6 +16,16 @@
   (the 4 GB table is memory-mapped), one background job of at most 2 h wall.
 - **Second implementation (task item 4).** Afterwards, T0020's checker on its own S_44 for 590399 and 907199 and a sample.
 
-## Results
+## Results (2026-12-24)
 
-(pending)
+- **Main run** (`delta4_S44.log`, `delta4_S44.summary.json`): build of S_2..S_44 in 2306 s (|S_44| = 179 701, canonical SHA-256
+  `2dab70db…6d7f19`; S_34, S_40, S_43 hashes equal to T0015/EXP-0013). For every n < 1081079: 266 722 trivial,
+  219 593 derived from n/3, 594 763 Algorithm-7 certificates ACCEPT (594 443 per n with both implementations, 320 via the
+  shared enumeration at levels 32–44, among them 590399 at level 44 and 907199 at level 43), **0 REJECT, 0 infeasible,
+  0 disagreements**. 1081079 itself needs level 48: infeasible, as planned. Wall 5176 s, about 3.8 CPU-h (below the cap).
+  Per-n records: `delta4_S44.jsonl` (not committed; 76 164 220 bytes, SHA-256 `f064c146…145149e`).
+- **Second implementation (T0020, task item 4):** its S_44 (1 677 694 pairs, built from its S_43 in 408 s with
+  `T0020-second-implementation/build_resume.py`): 590399 and 907199 ACCEPT (`t0020_check44.jsonl`); three false claims at
+  level 44 (94454, 94456, 94457) REJECT with the table value found (`t0020_neg44.jsonl`).
+- **Conclusion:** Δ(n) ≤ 3 for all n < 1081079, so **the least n with Δ(n) = 4 lies in [1081079, 4721323]** (was
+  [590399, 4721323]); Δ(590399) = 3 exactly (C_* = 42). Same conditions as R-0335.

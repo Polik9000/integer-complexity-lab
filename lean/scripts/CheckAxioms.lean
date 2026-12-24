@@ -36,3 +36,6 @@ import IntegerComplexity
 -- Atlas II, loop T0016 (F lower bound; dips for every a > 0)
 #print axioms IntegerComplexity.Atlas.F_lower
 #print axioms IntegerComplexity.Atlas.dipA
+-- Atlas II, loop T0021: F(a,b) = C_*(a) + s(b) for prime a and b < a; dips from any factorization D*R + 1 = 3^M
+#print axioms IntegerComplexity.Atlas.F_prime
+#print axioms IntegerComplexity.Atlas.dipG

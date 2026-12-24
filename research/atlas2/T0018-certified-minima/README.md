@@ -78,3 +78,11 @@ $C_*(103319)\ge37$, tedy $\Delta(103319)\le2$. **Nejmenší $n$ s $\Delta(n)=3$ 
 $w((2,0,2))=54208439$, $w((0,0,1,2))=36727331$, $w((0,0,1,1))=2671367$ a $w((0,1,0,1))=1902899$, takže certifikovaných vzorů je
 27 z 31. Mimo dosah zůstávají 22 (45), 111 (46), 12 (48), 31 (54) a nejmenší $\Delta=4$ (590 399 potřebuje $K=44$).
 
+## Co by stálo rozhodnout nejmenší Δ = 4 (`needK.py`)
+
+V intervalu $(590\,399,\ 4\,721\,323)$ je 2 613 766 netriviálních čísel nedělitelných třemi, pro která je potřeba
+certifikovat $C_*(n)\ge C(n)-3$. Úroveň nad 40 z nich potřebuje 91, nad 44 jich potřebuje 8 a nad 48 dvě. První překážka
+je 1 081 079 (realizace vzoru 12), které potřebuje $K=48$. Úroveň 44 by tedy zvedla dolní mez nanejvýš na 1 081 079.
+K úplnému rozhodnutí je potřeba aspoň $S_{48}$. Odhad podle růstu $\times1{,}4$ párů a $\times1{,}7$ času na úroveň je přes 3 h
+jen na sestavení, což se do jednoho běhu s limitem 2 h nevejde bez ukládání úrovní.
+

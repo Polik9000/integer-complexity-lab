@@ -633,3 +633,12 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - R-0355: every progression ρ + qℕ contains arbitrarily long runs of consecutive terms in U and in S; a one-line corollary of
   R-0352 (a run of qL consecutive integers contains L consecutive terms of each class), machine-checked in Lean. A first
   draft proved it by a direct construction, which was unnecessary and has been replaced.
+
+## 2026-12-24: Atlas II loop T0031 (reviewer task) — weight bound and effective defect growth (Claude Code)
+
+- R-0356: s(n) ≤ 2^(δ+1)(δ+2)²(14.5 + 2.53 log₂(δ+2)) for all n, from Altman's building-up covering (degree ≤ k−1, explicit
+  bounded constants). H-0010 holds up to a factor polynomial in δ; base 2 is sharp.
+- R-0357: effective growth ‖2^a 3^b‖ − 3log₃(2^a 3^b) ≥ (1 − o(1)) log₂ log a via Stewart; δ of ternary repunits is Θ(log m).
+  The weaker e·log₂ N₃ bound already followed from the manuscript's Lemma 2.1; T0026 and T0027 missed this simple route.
+- R-0358: Theorem A with threshold 2^(Λ+O(log Λ)) unconditionally (onset base exactly 2); K(n) ≤ n^(0.3503+o(1)).
+- Red team Q: correct; wording, dependency labels, explicit threshold and UNVERIFIED marks for Stewart's effectivity fixed.

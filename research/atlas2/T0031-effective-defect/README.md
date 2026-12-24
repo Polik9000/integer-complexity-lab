@@ -6,28 +6,35 @@ Zadání `…/loop/tasks/T0031.md`. Navazuje na T0022 (H-0010 pro $\delta<4{,}61
 
 ## Výsledek
 
-**Věta W (`PROVEN` vůči `LITERATURE`: Altman, Michigan Math. J. 64 (2015), Thm 4.10 s důkazem; Altman–Zelinsky 2012, Thm 1.6).**
+**Věta W (`PROVEN` vůči `LITERATURE`: Altman, Michigan Math. J. 64 (2015), Thm 4.10 s důkazem; Altman–Zelinsky 2012, Thm 4.4
+(= Thm 2.9 u Altmana 2015) a Thm 1.6).**
 Pro každé $n\ge1$ platí
 $$s(n)\ \le\ 2^{\delta(n)+1}\,(\delta(n)+2)^2\,\bigl(14{,}5+2{,}53\log_2(\delta(n)+2)\bigr).$$
-Hypotéza H-0010 ($s(n)\le2^{\delta(n)+3}$) tedy platí až na polylogaritmický činitel. Ekvivalentně
-$\delta(n)\ge\log_2s(n)-(2+o(1))\log_2\log_2s(n)$.
+Hypotéza H-0010 ($s(n)\le2^{\delta(n)+3}$) tedy platí až na činitel $(\delta+2)^2\log\delta$, polynomiální v $\delta$. V důsledku
+$\delta(n)\ge\log_2s(n)-(2+o(1))\log_2\log_2s(n)$. Báze 2 je ostrá: pro $n=3^{2^r}-1$ je $s=2^{r+1}$ a $\delta\to r$ (Důsledek 4).
 
 **Důsledek 1 (efektivní růst; `PROVEN` vůči `LITERATURE`).** Pro všechna $a\ge1$, $b\ge0$:
 $$\|2^a3^b\|-3\log_3(2^a3^b)\ \ge\ \log_2N_3(2^a)-(2+o(1))\log_2\log_2N_3(2^a).$$
-Podle Stewartovy věty (J. reine angew. Math. 319 (1980) 63–72; `LITERATURE`, citováno v Altman–Zelinsky 2012, s. 5:
-$N_3(2^a)=\Omega(\log a/\log\log a)$; Mittal–Sharma, arXiv:2409.06232, úvod: „Stewart proved an effective version“; Stewartův
-text jsme nečetli) je pravá strana efektivně $\ge(1-o(1))\log_2\log a$. Totéž platí pro $q^a3^b$ s každým prvočíslem $q\ne3$.
+Podle Stewartovy věty (J. reine angew. Math. 319 (1980) 63–72; citováno v Altman–Zelinsky 2012, s. 5:
+$N_3(2^a)=\Omega(\log a/\log\log a)$; `LITERATURE` ze sekundárního zdroje, Stewartův text jsme nečetli) je pravá strana
+$\ge(1-o(1))\log_2\log a$. Že je Stewartova konstanta efektivní, víme jen z úvodu Mittal–Sharma (arXiv:2409.06232: „Stewart
+proved an effective version“); to je `UNVERIFIED`. Stejně tak rozšíření na $q^a3^b$ ($q\ne3$ prvočíslo), které potřebuje
+Stewartovu větu pro obecné báze (`UNVERIFIED`).
 
 To je explicitní rostoucí funkce $f(a)\to\infty$ s $\|2^a\|\ge3a\log_32+f(a)$, o kterou žádá zadání. Řádově je slabá
 ($\log\log a$), ale efektivní. V přečtených zdrojích (Altman A45, AZ2012, Altman 2015, Altman TCS 2016, Altman–Arias de Reyna
 2025, rukopis PR #30) jsme ji nenašli.
 
 **Poctivá poznámka.** Slabší tvar Důsledku 1 plyne už z rukopisné meze $s(y)\le2^{\delta(y)/e}$ (Lemma 2.1 rukopisu PR #30):
-$\delta(2^a3^b)\ge e\log_2N_3(2^a)$. T0026 i T0027 tuto jednoduchou cestu přehlédly; T0026 tvrdil, že $\|2^k\|-3k\log_32\to\infty$
-jsme „nenašli“, a T0027 dokazoval jen neefektivní tvar. Věta W zlepšuje konstantu z $e\approx0{,}107$ na $1-o(1)$.
+$\delta(2^a3^b)\ge e\log_2N_3(2^a)$. Kvalitativní tvar ($\to\infty$) plyne i přímo z pokrytí: pro každé pevné $r$ omezuje
+Altman 2015, Thm 4.10, ciferný součet na $\{\delta<r\}$, a $N_3(2^a)\to\infty$ (Senge–Straus, Stewart). Věta o podprostoru
+k tomu není potřeba. T0026 i T0027 tyto jednoduché cesty přehlédly; T0026 tvrdil, že $\|2^k\|-3k\log_32\to\infty$ jsme „nenašli“,
+a T0027 dokazoval jen neefektivní tvar. Věta W zlepšuje konstantu z $e\approx0{,}107$ na $1-o(1)$, ale jen asymptoticky: pro
+$s\lesssim2^{10}$ je rukopisná mez lepší (upozornil oponent Q).
 
 **Důsledek 2 (báze 2 v nástupu afinní rekurence, nepodmíněně; `PROVEN` vůči `LITERATURE`).** Věta A (R-0308) platí s prahem
-$\kappa_W(\Lambda,a,b)=2^{\Lambda+O(\log(\Lambda+2))}+3\log_3(b+1)+\log_3(a+b)+3$. Spolu s R-0329 je tedy báze exponenciálního
+$$\kappa_W(\Lambda,a,b)=2M'(\Lambda)+V_W(\Lambda+1)+3\log_3(b+1)+\log_3(a+b)+3,\qquad M'(D)=\lceil2^{D+2}P(D)^2\rceil,$$
+$P(D)=(D+2)^2(14{,}5+2{,}53\log_2(D+2))$, $V_W(D)=\lfloor D/e\rfloor(B(D)+\lfloor2^{D}P(D)\rfloor)$; tedy $\kappa_W=2^{\Lambda+O(\log(\Lambda+2))}+O(\log(a+b))$. Spolu s R-0329 je tedy báze exponenciálního
 nástupu přesně 2. To je dosud podmíněný závěr R-0342 (za H-0010), teď bez podmínky.
 
 **Důsledek 3 (`PROVEN` vůči `LITERATURE` a R-0314).** $K(n)\le2^{\delta_{st}(n)+O(\log(\delta_{st}(n)+2))}$ pro $n\ne1$. Proto
@@ -104,9 +111,36 @@ Všechny prahy jsou tedy $2^{\Lambda+O(\log(\Lambda+2))}$. Dolní mez $2^{\Lambd
 *Důsledek 3.* Lemma 2.2′ s $V_W$: $K(n)\le V_W(\delta_{st}(n))=2^{\delta_{st}(n)+O(\log(\delta_{st}+2))}$. S R-0314
 ($\delta(n)\le0{,}5552\log_3n+o(\log n)$) dostaneme $K(n)\le n^{0{,}5552\ln2/\ln3+o(1)}=n^{0{,}3503+o(1)}$.
 
-*Poznámka (náčrt, nepřezkoumáno řádek po řádku).* Stejná záměna v Lemmatu C(ii) a ve Větě 3 z T0028 by zlepšila konstantu hlavní
+**Důsledek 4 (ostrost; `PROVEN` vůči `LITERATURE`).** $\log_2\max\{s(n):\delta(n)<D\}=D+O(\log D)$. Horní mez je Věta W. Dolní
+mez dává $n=3^{2^r}-1=2\prod_{i<r}(3^{2^i}+1)$ se $s(n)=2^{r+1}$ a $\delta(n)\le r-1+3\log_3(3^{2^r}/(3^{2^r}-1))$ (cena $2+\sum_{i<r}(3\cdot2^i+1)=3\cdot2^r+r-1$; R-0324).
+Tabulka: $\delta=0{,}32;\ 1{,}034;\ 2{,}0004;\ 3{,}0000$ pro $r=1,\dots,4$ (ověřil oponent Q).
+
+**Důsledek 5 (opakované jedničky; `PROVEN` vůči `LITERATURE`).** Pro $R_m=(3^m-1)/2$ je
+$\log_2m-(2+o(1))\log_2\log_2m\le\delta(R_m)\le2\log_2m+O(1)$, a pro $m=2^r$ je $\delta(R_{2^r})=r+O(\log r)$. Jde o přirozená
+explicitní čísla s dokázaným defektem $\to\infty$ řádu $\log\log n$, s řádem určeným až na konstantu (pro $m=2^r$ až na
+$O(\log r)$).
+*Důkaz.* Dolní mez: Věta W a $s(R_m)=m$. Horní mez: $R_{m+1}=3R_m+1$ a $R_{2m}=R_m(3^m+1)$ dávají pro $E(m)=C(R_m)-3m$
+nerovnosti $E(m+1)\le E(m)+1$ a $E(2m)\le E(m)+1$. Podle binárního zápisu $m$ je $E(m)\le-2+2\lfloor\log_2m\rfloor$ a
+$\delta(R_m)=E(m)+3\log_32+o(1)$. Pro $m=2^r$ dává $R_{2^r}=\prod_{i<r}(3^{2^i}+1)$ přímo $\delta\le r-1{,}107+o(1)$. Tabulka:
+$\delta(R_8)=1{,}893$, $\delta(R_{16})=2{,}893$ (rovnost s touto mezí). ∎
+
+*Poznámka (náčrt, nepřezkoumáno řádek po řádku; do RESULTS ji nedáváme).* Stejná záměna v Lemmatu C(ii) a ve Větě 3 z T0028 by zlepšila konstantu hlavní
 počítací věty z $0{,}155$ na $1/\ln2-\varepsilon\approx1{,}443$ (Poznámka 5 v T0028 bez podmínky H-0010). Strop této metody je asi
 1,524 (T0028 Tvrzení 6). Řád $\exp(\Theta((\ln\ln X)^2))$ se nemění (viz T0032).
+
+## Kontroly
+
+- Seznam vůdců s $\delta<1$ (Lemma W1) souhlasí s tabulkou do $10^8$ (výzkumník) i do $10^9$ (oponent Q, 34 čísel):
+  $3$, $2^a$ ($a\le9$), $5\cdot2^a$ ($a\le3$), $7\cdot2^a$ ($a\le2$), $13$, $19$, $3^j+1$.
+- Konstanty kroku 5 oponent Q přepočítal pro $D\in[0,10^6]$ s rezervou. Simulace rekurze z Lemmatu W2 roste jen jako asi
+  $k^2/6$.
+
+## Oponentura Q (independent-context AI check, same model)
+
+`red-team/`: Věta W správná; Důsledky 1–3 správné (Důsledek 2 za předpokladu výčtu tří míst z T0022 Věty 2, rukopis oponent
+nečetl). Opraveno: „ekvivalentně“ → „v důsledku“; popis činitele (polynomiální v $\delta$); doplněna AZ Thm 4.4; explicitní
+práh v Důsledku 2; efektivita Stewartovy věty a rozšíření na $q^a$ označeny jako neověřené; poznámka, že zlepšení $e\to1-o(1)$ je
+jen asymptotické; doplněna přímá kvalitativní cesta a oddíl kontrol; poznámka o konstantě 1,443 zůstává mimo RESULTS.
 
 ## Co to nedokazuje
 

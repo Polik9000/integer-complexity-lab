@@ -681,7 +681,7 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - `papers/atlas2/PREHLED.md` (Czech overview): same content in short form, new Section 1a (Lean table), fixed the stale claim
   that (L2_G) is still needed (R-0346 says it is not). Nothing sent anywhere.
 
-## 2026-12-24 — T0039 (loop): members without small divisors, (A) and counting (Outcome C)
+## 2026-12-24: Atlas II loop T0039 (reviewer task) — members without small divisors, (A) and counting (Claude Code)
 
 - Task `…/loop/tasks/T0039.md`. Output `research/atlas2/T0039-rough-members/` (README in Czech, scripts `mu_data.py`,
   `mu_exact.py`, `stab_data.py` with outputs, `red-team/`). Lean `lean/IntegerComplexity/Atlas2/SubCount.lean`.

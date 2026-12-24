@@ -37,3 +37,15 @@ Algorithm-7 implementations:
 
 Conclusions (with T0018): **the least n with Δ(n) = 3 is 166571**; w((2,0,2)) = 54208439, w((0,0,1,2)) = 36727331,
 w((0,0,1,1)) = 2671367, w((0,1,0,1)) = 1902899. Same labels and conditions as R-0335. Logs: `batch43.log`, `batch43.jsonl`.
+
+## Run 3 — negative controls at levels 40–43 (plan, registered before the run)
+
+Red team H (T0019) found that tampered copies and negative controls had been run only at levels ≤ 34 (T0015: tampered
+certificates for n = 1787 at level 34) and 23–30 (T0018 `negctl.log`), not at the levels 40–43 used for R-0332 (249779),
+R-0335 (seven patterns) and R-0336. A false claim v_obs + 1 for the certified items themselves would need level ≥ 46, so the
+controls use other numbers whose false claim C_* ≥ v_obs + 1 is feasible exactly at the level to be tested
+(`negctl_items.txt`): 110516:37 (level 40), 106261:37 (41), 102173:37 (42), 100001:37 (43); each has a table expression
+showing C_* ≤ 36, so every claim is false. **Prediction:** all four REJECT, with Algorithm 7 finding value 36. Batch mode
+builds its own coverings and does not read a covering file, so the "tampered covering" class of T0015 does not apply here;
+a false statement is the tampering. Cost: as run 2 (about 1.5–2 CPU-h), `ulimit -v 12000000`.
+

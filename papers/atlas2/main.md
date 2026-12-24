@@ -1,6 +1,7 @@
 # Atlas II: instability, stabilization and least witnesses for integer complexity (internal summary)
 
-*Internal working document of the Integer Complexity Lab. Not for publication; not to be sent outside the project.*
+*Internal working document of the Integer Complexity Lab. "Internal" means: not to be submitted, posted or sent
+anywhere outside the project. It is not secret: it lives on a branch of a public repository.*
 *Compiled 2026-12-24 from the repository state of branch `research/loop` at commit `f161581` plus consistency fixes `e47cc99` (RESULTS.md, eleventh
 update, rows R-0300–R-0336), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
 `lean/IntegerComplexity/Atlas2/`, and the project manuscript on drop patterns at commit `3276432`.*

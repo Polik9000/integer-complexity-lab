@@ -586,3 +586,9 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - H-0012 (threshold ℓ + 6, pre-registered) refuted by EXP-0017 (16 violations, certificate); all violations have
   k < ℓ + ℓ_(r−1) and small top gaps (crossing factor 3^(ℓ_1)+1). H-0013 (threshold ℓ + ℓ_(r−1)) passed a fresh
   pre-registered test (EXP-0018) with a power check. Proving (L1*) needs a new lower-bound method (defect ≈ r + 5).
+
+## 2026-12-24: Atlas II loop T0026 — H-0010 in general (Claude Code)
+
+- Outcome C (R-0348): a general proof of H-0010 would imply ‖2^k‖ ≥ 3k log₃2 + log₂ s(2^k) − 3, an improvement of Selfridge's
+  bound for powers of two not found in the sources read; the separated-regime lemma shows that only constant nodes contribute
+  and that "+β" bounds are not closed under products; 2^15 is the extremal constant (2.3918). No counterexample.

@@ -1,0 +1,54 @@
+# T0026 · H-0010 obecně: proč chybí důkaz a co by znamenal
+
+Zadání `…/loop/tasks/T0026.md`. Hypotéza [H-0010](../../../hypotheses/H-0010-weight-exponent-one.md). Stav před úkolem:
+H-0010 platí pro $\delta(n)<43\delta(2)$, pro $n<3^{97}$ a pro skoro všechna $n$ (R-0341, R-0343).
+
+## 1. Extrémní konstanta $2^{15}$
+
+**Tvrzení 1 (`COMPUTATIONALLY VERIFIED`, konečné; tabulka EXP-0011).** Pro $k\le31$ je $C(2^k)=2k$ a
+$\max_{k\le31}\bigl(\log_2s(2^k)-\delta(2^k)\bigr)=\log_2 16-15\delta(2)=2{,}3918$, nabyté jen v $k=15$ ($s(2^{15})=16$). Dále
+$\log_2s(2^k)-\delta(2^k)<2{,}39$ pro každé $k\ge25$ s $C(2^k)=2k$, protože tam stačí triviální $s(2^k)\le2(\lfloor k\log_32\rfloor+1)$.
+
+Všechny extrémní dvojice pokrytí (T0022) mají tvar $2^{15}\prod(\dots)$. Rodina $2^{15}\prod_{i<t}(3^{a_i}+1)$ s oddělenými
+exponenty dává $\log_2s-\delta\to\log_2s(2^{15})-15\delta(2)$ pro každé $t$, tedy i pro libovolně velký defekt
+($\delta\approx1{,}61+t$). Konstanta 2,3918 je tak přirozený kandidát na přesné supremum.
+
+## 2. Proč indukce nefunguje: lemma o asymptotickém režimu
+
+**Lemma 2 (PROVEN, elementární).** Pro low-defect strom $f$ označme $W(f)$ součet ciferných součtů koeficientů a
+$\delta_\infty(f)=C-3\log_3(\text{vedoucí koeficient})$, tedy limitu $\delta_{f,C}(e)$ pro všechna $e_i\to\infty$. Pro
+$\beta_\infty(f):=\log_2W(f)-\delta_\infty(f)$ platí:
+- pro součin konstanty $K$ a lineárních činitelů je $\beta_\infty(K\prod g_i)\le\beta(K)+\sum\beta_\infty(g_i)$, kde
+  $\beta(K)=\log_2s(K)-\delta(K)$;
+- pro lineární krok je $\beta_\infty(hx+c)\le\beta_\infty(h)$, protože $\log_2(1+s(c))\le C(c)$.
+
+Kladné příspěvky tedy dávají jen konstantní uzly ($K=2^{15}$: 2,39; $K=2$: 0,89). Mez ale *sčítá* příspěvky konstant
+z různých větví, ačkoli se tyto konstanty v číslech násobí ($s(2^{15}\cdot2^{15})=s(2^{30})$, ne $16^2$). Proto žádná mez
+tvaru $s(n)\le2^{\delta(n)+\beta}$ s konstantou $\beta>0$ není uzavřená na těsné součiny. To je přesná podoba překážky
+z T0017 a T0022: indukce musí sledovat, jak se konstanty slučují, nejen jejich počet.
+
+## 3. Co by obecná H-0010 znamenala pro $\|2^k\|$
+
+**Tvrzení 3 (PROVEN, triviální).** H-0010 pro $n=2^k$ je ekvivalentní s
+$$\|2^k\|\ \ge\ 3k\log_32+\log_2s(2^k)-3 .$$
+Obecný důkaz H-0010 by tedy dal dolní mez pro $\|2^k\|$ lepší než Selfridgova $3\log_3n$ o $\log_2s(2^k)-3$. Protože
+$s(2^k)$ není omezené (číslo s omezeným počtem nenulových trojkových cifer je mocninou dvojky jen konečněkrát, jde o S-jednotkovou
+rovnici; `UNVERIFIED`, z paměti, nekontrolováno ve zdroji), plynulo by z H-0010 $\|2^k\|-3k\log_32\to\infty$. V přečtených
+zdrojích jsme takový výsledek nenašli. Hypotéza $\|2^k\|=2k$ je otevřená. H-0010 tedy v sobě nese netriviální tvrzení
+o dolních mezích složitosti mocnin dvojky, což ukazuje, proč je obecný důkaz těžký. Data mu neodporují (do $k\le31$ je
+$\|2^k\|=2k$).
+
+## 4. Protipříklady
+
+Strukturovaní kandidáti s $\delta\ge4{,}61$ a velkým $s$, jak navrhuje zadání: $2^i\prod(3^{a}+1)\prod(2\cdot3^{b}+1)$,
+$(3^{2^i}+1)$ se čtyřkami a dvojkami. Podle Lemmatu 2 mají v asymptotickém režimu $\beta_\infty\le\beta(K_{\text{celk}})$, kde
+$K_{\text{celk}}$ je součin konstant. Činitel $(2\cdot3^b+1)$ přispívá $+0{,}48$, ale jeho dvojky se slučují s ostatními
+konstantami a přenosy ciferný součet sníží: pro $t$ činitelů je $s\approx2^t\cdot0{,}3t$ a $\log_2s-\delta\approx-0{,}107t+\log_2(0{,}3t)$,
+nejvýš asi 0,6. Protipříklad by potřeboval konstantu $K$ s $\log_2s(K)-\delta(K)>3$ a $K\ge3^{97}$ (R-0343). Mezi mocninami
+dvojky do $2^{31}$ takové $K$ není a pro $k\ge25$ to vylučuje triviální mez (pokud $C(2^k)=2k$).
+
+## Verdikt
+
+**Outcome C** (přesná překážka): obecná H-0010 implikuje dolní mez $\|2^k\|\ge3k\log_32+\log_2s(2^k)-3$, kterou v přečtených
+zdrojích neznáme (Tvrzení 3). Indukce přes součiny selhává kvůli slučování konstant (Lemma 2). Extrémní konstanta je $2^{15}$
+(Tvrzení 1). Protipříklad jsme nenašli a podle analýzy by musel mít konstantu s neobvykle velkým ciferným součtem.

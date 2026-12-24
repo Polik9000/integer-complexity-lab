@@ -23,4 +23,6 @@
   Status of H-0010 stays `CONJECTURE` (the asymptotic statement for δ → ∞ is open).
 - **Consequences (R-0343).** H-0010 holds for all n < 3^97 and for all n outside a set of density zero (with Konyagin–Oganesyan
   Thm 2). A counterexample needs n ≥ 3^97 with 4.61 ≤ δ(n) < log₂ s(n) − 3.
+- **Obstruction (R-0348).** A general proof would give ‖2^k‖ ≥ 3k log₃2 + log₂ s(2^k) − 3; induction over products fails because
+  constants from different branches merge. The extremal constant is 2^15 (2.3918).
 

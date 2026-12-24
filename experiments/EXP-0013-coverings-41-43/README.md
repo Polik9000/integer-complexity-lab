@@ -49,3 +49,11 @@ showing C_* ≤ 36, so every claim is false. **Prediction:** all four REJECT, wi
 builds its own coverings and does not read a covering file, so the "tampered covering" class of T0015 does not apply here;
 a false statement is the tampering. Cost: as run 2 (about 1.5–2 CPU-h), `ulimit -v 12000000`.
 
+
+## Run 4 — C_*(217697) ≥ 39 with the T0015 implementation (plan, registered before the run)
+
+The independent second implementation (T0020) accepted C_*(217697) ≥ 39 with its S_42. With the table (L_8 = 39) this gives
+C_*(217697) = 39 and K(217697) = 8, so 217697 would be the least n with K(n) = 8: every smaller n has 3^8·n < 4·10^9 and
+no drop at step 8 in the table. Run 4 checks the same claim with the T0015 implementation: `batch_cert.py
+items_run4.txt --kmax 42 --policy min --workers 1` (level 42). No prediction on the outcome; a REJECT would be a
+disagreement between the implementations and would be investigated. Cost about 25 CPU-min.

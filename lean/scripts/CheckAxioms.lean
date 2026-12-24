@@ -39,3 +39,5 @@ import IntegerComplexity
 -- Atlas II, loop T0021: F(a,b) = C_*(a) + s(b) for prime a and b < a; dips from any factorization D*R + 1 = 3^M
 #print axioms IntegerComplexity.Atlas.F_prime
 #print axioms IntegerComplexity.Atlas.dipG
+-- Atlas II, loop T0029: superpolylogarithmically many unstable numbers
+#print axioms IntegerComplexity.Atlas.super_unstable

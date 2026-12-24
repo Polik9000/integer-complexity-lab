@@ -604,3 +604,8 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - R-0350: #U(X) ≥ exp((δ(2)/ln 2 − ε)(ln ln X)²), twice the constant of R-0317: instability needs only the one-sided margin
   C(N) ≥ 3k + C(a) + 3, obtained from Theorem A by contradiction with Λ = δ(a) + 2, and only γ(a) ≥ 3. Red team N: correct;
   the comparison with the barrier R-0319 was re-scoped (that barrier is for numbers certified by Corollary B).
+
+## 2026-12-24: Atlas II loop T0029 (self) — superpolylog count in Lean (Claude Code)
+
+- New Lean file `Atlas2/SuperCount.lean`: `super_unstable` proves #U(X) ≥ exp((1/(120 ln 3) − o(1))(ln ln X)²) (stated as
+  (len3 X)^(len3(len3 X)/60 − 5) ≤ |l|²), by the construction of `many_unstable` with r growing like log₃ log₃ X (R-0351).

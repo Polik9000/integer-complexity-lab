@@ -14,3 +14,4 @@ import IntegerComplexity.Atlas2.Count
 import IntegerComplexity.Atlas2.Dips
 import IntegerComplexity.Atlas2.DipsA
 import IntegerComplexity.Atlas2.DipsPrime
+import IntegerComplexity.Atlas2.SuperCount

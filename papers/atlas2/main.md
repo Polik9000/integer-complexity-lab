@@ -3,7 +3,7 @@
 *Internal working document of the Integer Complexity Lab. "Internal" means: not to be submitted, posted or sent
 anywhere outside the project. It is not secret: it lives on a branch of a public repository.*
 *Compiled 2026-12-24 from the repository state of branch `research/loop` at commit `f161581` plus consistency fixes `e47cc99` (RESULTS.md, eleventh
-update, rows R-0300–R-0350), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
+update, rows R-0300–R-0351), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
 `lean/IntegerComplexity/Atlas2/`, and the project manuscript on drop patterns at commit `3276432`.*
 
 ---
@@ -85,7 +85,7 @@ As a corollary the set of values of $(K,\Delta)$ is $\{(0,0)\}\cup\mathbb Z_{>0}
 and both can be large on the same input. The manuscript states that this answers the unboundedness part of Altman's
 Question 2 (Integers 18 (2018) A45, §2.4); the density part of that question remains open.
 
-*Status.* Theorem E has no row in RESULTS.md R-0300–R-0350, so no label is assigned to it here. The manuscript states
+*Status.* Theorem E has no row in RESULTS.md R-0300–R-0351, so no label is assigned to it here. The manuscript states
 that it is formalized in Lean (development "F3", PR #29, revision `3d8bf16`, audited in "F5"), and it states that
 independent human review is pending. Atlas II uses the following tools of the manuscript as inputs; the Atlas II results
 that use them are only as reliable as these lemmas:
@@ -233,6 +233,12 @@ powers), which does not matter for the statement.
 - This summary did not rebuild the Lean project; the build facts are as recorded in RESULTS.md.
 
 ---
+
+**Superpolylog in Lean (R-0351).** `super_unstable` (`Atlas2/SuperCount.lean`) proves, for all large $X$,
+$(\mathrm{len3}\,X)^{\mathrm{len3}(\mathrm{len3}\,X)/60-5}\le|l|^2$ for a list $l$ of distinct unstable numbers $\le X$, i.e.
+$\#U(X)\ge\exp((1/(120\ln3)-o(1))(\ln\ln X)^2)$, constant $\approx0.0076$. — `PROVEN` + `FORMALLY VERIFIED` (axioms propext,
+Classical.choice, Quot.sound). The form $\exp(c(\ln\ln X)^2)$ is thus machine-checked; the better constants of R-0317 and
+R-0350 are not.
 
 ## 3. Explicit onset of the affine recurrence and its sharpness
 
@@ -874,7 +880,7 @@ without proof; the note recommends closing this track. Nothing was submitted to 
 
 ---
 
-## Appendix A. Index of RESULTS rows R-0300–R-0350
+## Appendix A. Index of RESULTS rows R-0300–R-0351
 
 Short form of the status; the full text is quoted in the section given.
 
@@ -931,6 +937,7 @@ Short form of the status; the full text is quoted in the section given.
 | R-0348 | 4.5 | (a), (b) `PROVEN`; (c) `COMPUTATIONALLY VERIFIED` |
 | R-0349 | 4.5 | `PROVEN` (relying on two peer-reviewed theorems) |
 | R-0350 | 2.1 | `PROVEN` (same conditions as R-0317) |
+| R-0351 | 2.2 | `PROVEN` + `FORMALLY VERIFIED` |
 
 Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `CONJECTURE`; H-0009
 `CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`.

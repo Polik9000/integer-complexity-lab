@@ -1,6 +1,6 @@
 # Atlas II – přehled pro vedoucího projektu
 
-*Interní, tj. neodesílat (časopisy, arXiv, autorům); tajné to není, je to ve veřejném repozitáři. Stav k 24. 12. 2026 (větev `research/loop`, RESULTS.md řádky R-0300 až R-0350). Podrobné
+*Interní, tj. neodesílat (časopisy, arXiv, autorům); tajné to není, je to ve veřejném repozitáři. Stav k 24. 12. 2026 (větev `research/loop`, RESULTS.md řádky R-0300 až R-0351). Podrobné
 anglické shrnutí s přesnými zněními je v `main.md`.*
 
 **O co jde.** Složitost $\|n\|$ je nejmenší počet jedniček, kterými lze zapsat číslo $n$ pomocí sčítání a násobení.
@@ -24,7 +24,7 @@ uvádím.
   O tom, jestli nestabilní čísla tvoří kladný podíl, to neříká nic. Důkaz stojí na Větě A (následující bod) a na lemmatech
   rukopisu.
   - **V Leanu (počítačová kontrola důkazu):** slabší, kvalitativní verze „pro každé $r$ je jich aspoň konst.·$(\log X)^{r+1}$“
-    je strojově ověřená (R-0331, `FORMALLY VERIFIED`). Silnější část s $\exp(\dots)$ v Leanu není. Že znění v Leanu opravdu
+    je strojově ověřená (R-0331, `FORMALLY VERIFIED`). Od T0029 je v Leanu ověřený i tvar s $\exp(\dots)$, jen s menší konstantou ($0{,}0076$, R-0351). Že znění v Leanu opravdu
     říká to, co chceme, musí ještě přečíst člověk.
 - **Kdy začne platit vzorec pro čísla tvaru $a\cdot3^k+b$ (Věta A, R-0308).** Rukopis říká jen „pro dost velká $k$“.
   Máme explicitní práh. Je obrovský (exponenciální v tzv. defektu čísla, zhruba $2^{9{,}3\Lambda}$). **Exponenciála je nutná**, jen základ

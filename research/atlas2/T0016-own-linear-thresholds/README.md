@@ -20,7 +20,7 @@ $$C(a3^k+b)\ \le\ 3k+C_*(a)+p+q+1\ <\ 3k+F(a,b).$$
 *Důkaz.* Identita $(3^m-1)(a3^jR+1)=a3^k+b$ s $R=\sum_{i<2^q}3^{mi}$; $C(3^m-1)\le3m+p-1$, $C(R)\le3m(2^q-1)+q+1$ (T0014),
 $C(a3^j)=C_*(a)+3j$ pro $j\ge K(a)$. Odtud horní mez. Dolní mez $F(a,b)\ge C_*(a)+(2m-s(a))/\sigma(a)>C_*(a)+p+q+1$ je
 Lemma 2. ∎
-**Důsledek.** Pro pevné $a$ je nástup vzorce $C(a3^k+b)=3k+F(a,b)$ pro tato $b$ větší než $m2^{(2m-s(a))/\sigma(a)-p-2}$,
+**Důsledek.** Pro pevné $a$ je nástup vzorce $C(a3^k+b)=3k+F(a,b)$ pro tato $b$ větší než $j+m2^{\lfloor(2m-s(a))/\sigma(a)\rfloor-p-2}\ge2^{s(b)/\sigma(a)-3}$ (dolní celá část doplněna po oponentuře F),
 tedy exponenciální v $\Lambda_0=\delta_{st}(a)+s(b)\approx2m$. Přitom $\log_3(a+b)<m$. Pro libovolné konstanty $c_0,c_1$
 proto existují $b$ a $k\ge c_1(\Lambda_0+1)+c_0(\log_3(a+b)+1)$, kde vzorec neplatí: **předpoklad (L1) z T0011 je v univerzálním
 znění `REFUTED` i pro $a\ge2$**, a to pro každé pevné $a$. Otevřená zůstává jen verze pro rodinu z T0007, kde je
@@ -28,9 +28,10 @@ $b=(a+1)/3$ pevně svázané s $a$, a Věta 7 z T0011 nic víc nepotřebuje.
 *Lean* (`lean/IntegerComplexity/Atlas2/DipsA.lean`, 163 řádků): `F_lower` je Lemma 2 (s libovolnou mezí $S\ge s(U)$ pro
 dělitele $U$), `dipA` je nerovnost z Věty 1 pro každé $a>0$ (`FORMALLY VERIFIED`, axiomy `propext`, `Classical.choice`,
 `Quot.sound`). Podmínka $j\ge1$ v Leanu chybí, protože je potřeba jen pro $3\nmid b$ v (L1).
-*Tabulka* (`dips_a.py`): 18 případů s $a<60$, $p\le3$, které se vejdou do $4\cdot10^9$, splňuje horní mez. Pro $a=2,4$,
-$m=8$ jsou poklesy přesně v předpovězených $k=9$ a $17$ a hodnota $C(N)-3k$ zůstává do $k=19$ pod dolní mezí pro $F$
-(pro $(2,6554)$ je $F\ge9$, tabulka dává nejvýš 8).
+*Tabulka* (`dips_a.py`): 18 případů s $a<60$, $p\le3$, které se vejdou do $4\cdot10^9$, splňuje horní mez. Všechny mají
+$a\in\{2,4\}$ a $m=8$: pro $p=2$ nevyhovuje žádné $q$ a pro $p=3$ vylučuje $\sigma\ge3$ ostatní $a$. Pro $(2,6554)$ je
+$F(2,6554)=9$ (přesný výpočet oponenta F), přitom tabulka dává $C(N)-3k\le8$ pro všechna $k=7..19$ s lokálními minimy při
+$k=9,13,17$ (5 při $k=9$, 6 při $k=17$). Pro $(4,6548)$ je $F=12$ a při $k=9,17$ vychází 7 a 8.
 
 ## Bod 3: data pro rodinu z T0007 (OBSERVATION)
 
@@ -46,6 +47,15 @@ rozsahu nemá smysl (cenzura u $r\ge2$).
 
 ## Další postup
 
-- Dolní mez pro $F(a,b)$ při prvočíselném $a$ i bez podmínky $b<a$ (cesty s plným násobitelem $a$): odhadem
-  $F(a,b)\ge C_*(a)+m-O(\log a)$, což by stačilo na exponenciální poklesy a vyvrácení (L1) pro $a\ge2$ pro explicitní instance.
+- (Dřívější bod o dolní mezi $F$ pro prvočíselné $a$ odpadl, protože Lemma 2 ho řeší obecně.)
 - Hledat identitu poklesů přímo pro rodinu z T0007 (lichá $N$, takže dělitel musí být lichý, např. $R_m=(3^m-1)/2$).
+
+## Oponentura F (2026-12-24)
+
+Oponent v novém kontextu (stejný model) si nejdřív sám dokázal Lemma 2, Větu 1 i důsledek pro (L1) (fáze 1, zápisy
+v `red-team/`) a pak četl tento text. Výsledek: **všechna tři tvrzení platí.** Nezávisle spočítal přesné $F$ dynamickým
+programem přes poslední konstruktor cesty: reprodukuje $F(1,b)=s(b)$ pro $b\le6561$ a Lemma 2 platí na všech 24 060
+dvojicích $a\le60$, $b\le400$. Opravy: dolní celá část v odhadu nástupu, docstring `dips_a.py`, popis dat a zastaralá
+odrážka. Štítek: `FORMALLY VERIFIED` se týká Lemmatu 2 a nerovnosti Věty 1 (Lean `F_lower`, `dipA`). Vyvrácení (L1) jako
+celku (kvantifikace přes konstanty) je `PROVEN`, ale formalizované není.
+

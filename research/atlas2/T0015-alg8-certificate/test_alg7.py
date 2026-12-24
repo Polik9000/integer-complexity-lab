@@ -142,7 +142,7 @@ def test_random_trees_random_n():
 
 
 def test_S34_sample_pairs():
-    pairs = load('S34.txt')
+    pairs = load('covering_S34.txt')   # committed canonical S_34 (T0020 item 3)
     rng = random.Random(34)
     sample = rng.sample(pairs, 150)
     for n in [1787, 3643, 10929, 48249, 5, 7, 1]:

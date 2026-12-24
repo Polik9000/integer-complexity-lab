@@ -17,4 +17,8 @@
 
 ## Results
 
-(pending)
+**Run 1 (2026-12-24):** stopped after 34 s with `MemoryError` at k = 36. Cause: `ulimit -v 8000000` limits *virtual*
+memory, which includes the 4 GB file-backed mmap of the table. Deviation from the plan: run 2 uses `ulimit -v 12000000`
+(4 GB mmap + 8 GB, keeping the plan's 8 GB for the process's own memory).
+
+**Run 2:** (pending)

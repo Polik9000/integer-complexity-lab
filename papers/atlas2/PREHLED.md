@@ -1,6 +1,6 @@
 # Atlas II – přehled pro vedoucího projektu
 
-*Interní, tj. neodesílat (časopisy, arXiv, autorům); tajné to není, je to ve veřejném repozitáři. Stav k 24. 12. 2026 (větev `research/loop`, RESULTS.md řádky R-0300 až R-0353). Podrobné
+*Interní, tj. neodesílat (časopisy, arXiv, autorům); tajné to není, je to ve veřejném repozitáři. Stav k 24. 12. 2026 (větev `research/loop`, RESULTS.md řádky R-0300 až R-0358). Podrobné
 anglické shrnutí s přesnými zněními je v `main.md`.*
 
 **O co jde.** Složitost $\|n\|$ je nejmenší počet jedniček, kterými lze zapsat číslo $n$ pomocí sčítání a násobení.
@@ -55,6 +55,10 @@ uvádím.
 - **Dlouhé úseky (T0030, R-0352).** Pro každé $L$ existuje $L$ po sobě jdoucích nestabilních čísel, a také $L$ po sobě
   jdoucích stabilních čísel. Obě množiny tedy v libovolně dlouhém okně úplně převládnou, a žádná z nich nemá omezené
   mezery. V tabulce je nejdelší úsek nestabilních čísel dlouhý 22 (od 169 866 667). Ověřeno i v Leanu (kvalitativně).
+
+- **Ciferný součet a defekt (T0031, R-0356, R-0357).** Číslo s defektem $\delta$ má trojkový ciferný součet nejvýš zhruba
+  $2^{\delta}$ (až na mnohočlen v $\delta$). Dřív to byla jen hypotéza H-0010. Odtud plyne, že $\|2^a\|$ je o aspoň zhruba
+  $\log_2\log a$ větší než dolní mez $3a\log_32$, a to explicitně.
 
 ## 2. Co je ověřené počítačem (konečná tvrzení)
 

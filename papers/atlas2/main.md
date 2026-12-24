@@ -3,7 +3,7 @@
 *Internal working document of the Integer Complexity Lab. "Internal" means: not to be submitted, posted or sent
 anywhere outside the project. It is not secret: it lives on a branch of a public repository.*
 *Compiled 2026-12-24 from the repository state of branch `research/loop` at commit `f161581` plus consistency fixes `e47cc99` (RESULTS.md, eleventh
-update, rows R-0300–R-0353), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
+update, rows R-0300–R-0358), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
 `lean/IntegerComplexity/Atlas2/`, and the project manuscript on drop patterns at commit `3276432`.*
 
 ---
@@ -85,7 +85,7 @@ As a corollary the set of values of $(K,\Delta)$ is $\{(0,0)\}\cup\mathbb Z_{>0}
 and both can be large on the same input. The manuscript states that this answers the unboundedness part of Altman's
 Question 2 (Integers 18 (2018) A45, §2.4); the density part of that question remains open.
 
-*Status.* Theorem E has no row in RESULTS.md R-0300–R-0353, so no label is assigned to it here. The manuscript states
+*Status.* Theorem E has no row in RESULTS.md R-0300–R-0358, so no label is assigned to it here. The manuscript states
 that it is formalized in Lean (development "F3", PR #29, revision `3d8bf16`, audited in "F5"), and it states that
 independent human review is pending. Atlas II uses the following tools of the manuscript as inputs; the Atlas II results
 that use them are only as reliable as these lemmas:
@@ -513,6 +513,20 @@ $2^\alpha\prod(3^{2^i}+1)\prod(3^e+1)\mu$ with an *upper* bound for $\|n\|$, hen
 
 ---
 
+
+**Update (R-0356–R-0358, T0031).** H-0010 is now proven up to a factor polynomial in $\delta$:
+$s(n)\le2^{\delta(n)+1}(\delta(n)+2)^2(14.5+2.53\log_2(\delta(n)+2))$ for all $n$. The proof uses Altman's building-up covering (2015,
+Thm 4.10): it has degree $\le k-1$ for leaders of defect $<k\alpha$ and explicit bounded constants, so coefficients are
+$\le3^{O(k^2)}$. The base 2 is sharp ($3^{2^r}-1$). Consequences:
+- Theorem A holds with threshold $2^{\Lambda+O(\log\Lambda)}$, so the onset base is exactly 2 (R-0358);
+- $K(n)\le n^{0.3503+o(1)}$;
+- effective growth $\|2^a3^b\|-3\log_3(2^a3^b)\ge(1-o(1))\log_2\log a$ via Stewart's theorem (R-0357; effectivity from a secondary
+  source);
+- $\delta((3^m-1)/2)=\Theta(\log m)$.
+
+The obstruction described above (R-0348) concerns only the exact constant 3. — `PROVEN` relative to `LITERATURE`; checked by an
+independent-context AI referee (same model).
+
 ## 5. Least witnesses
 
 ### 5.1 Theoretical bounds (R-0309–R-0311)
@@ -896,7 +910,7 @@ without proof; the note recommends closing this track. Nothing was submitted to 
 
 ---
 
-## Appendix A. Index of RESULTS rows R-0300–R-0353
+## Appendix A. Index of RESULTS rows R-0300–R-0358
 
 Short form of the status; the full text is quoted in the section given.
 
@@ -956,6 +970,11 @@ Short form of the status; the full text is quoted in the section given.
 | R-0351 | 2.2 | `PROVEN` + `FORMALLY VERIFIED` |
 | R-0352 | 2.3 | `PROVEN` + `FORMALLY VERIFIED` (qualitative) |
 | R-0353 | 2.3 | `COMPUTATIONALLY VERIFIED` |
+| R-0354 | 8 | `PROVEN` (conditional part (a)) |
+| R-0355 | 2.3 | `PROVEN` + `FORMALLY VERIFIED` |
+| R-0356 | 4.5 | `PROVEN` relative to `LITERATURE` |
+| R-0357 | 4.5 | `PROVEN` relative to `LITERATURE` (Stewart via a secondary source) |
+| R-0358 | 4.5 | `PROVEN` relative to `LITERATURE` |
 
 Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `CONJECTURE`; H-0009
 `CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`.

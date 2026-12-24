@@ -3,7 +3,7 @@
 *Internal working document of the Integer Complexity Lab. "Internal" means: not to be submitted, posted or sent
 anywhere outside the project. It is not secret: it lives on a branch of a public repository.*
 *Compiled 2026-12-24 from the repository state of branch `research/loop` at commit `f161581` plus consistency fixes `e47cc99` (RESULTS.md, eleventh
-update, rows R-0300–R-0358), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
+update, rows R-0300–R-0360), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
 `lean/IntegerComplexity/Atlas2/`, and the project manuscript on drop patterns at commit `3276432`.*
 
 ---
@@ -85,7 +85,7 @@ As a corollary the set of values of $(K,\Delta)$ is $\{(0,0)\}\cup\mathbb Z_{>0}
 and both can be large on the same input. The manuscript states that this answers the unboundedness part of Altman's
 Question 2 (Integers 18 (2018) A45, §2.4); the density part of that question remains open.
 
-*Status.* Theorem E has no row in RESULTS.md R-0300–R-0358, so no label is assigned to it here. The manuscript states
+*Status.* Theorem E has no row in RESULTS.md R-0300–R-0360, so no label is assigned to it here. The manuscript states
 that it is formalized in Lean (development "F3", PR #29, revision `3d8bf16`, audited in "F5"), and it states that
 independent human review is pending. Atlas II uses the following tools of the manuscript as inputs; the Atlas II results
 that use them are only as reliable as these lemmas:
@@ -910,7 +910,12 @@ without proof; the note recommends closing this track. Nothing was submitted to 
 
 ---
 
-## Appendix A. Index of RESULTS rows R-0300–R-0358
+**Machine-checked target (R-0359).** `L1StarAt G P` in `lean/IntegerComplexity/Atlas2/Reduction.lean` states the one-point
+margin (L1*) of T0025 at k = P(ℓ, r). Lean proves that it implies #U(X) ≥ X^c for the linear point and
+#U(X) ≥ exp(c(log X)^(1/d)) for a polynomial point. A proof of (L1*), even with a polynomial point, would therefore give a
+machine-checked change of order (T0032, T0034).
+
+## Appendix A. Index of RESULTS rows R-0300–R-0360
 
 Short form of the status; the full text is quoted in the section given.
 
@@ -975,6 +980,8 @@ Short form of the status; the full text is quoted in the section given.
 | R-0356 | 4.5 | `PROVEN` relative to `LITERATURE` |
 | R-0357 | 4.5 | `PROVEN` relative to `LITERATURE` (Stewart via a secondary source) |
 | R-0358 | 4.5 | `PROVEN` relative to `LITERATURE` |
+| R-0359 | 8 | `FORMALLY VERIFIED` (conditional on (L1*)) |
+| R-0360 | 4.5 | `COMPUTATIONALLY VERIFIED` + `FORMALLY VERIFIED` |
 
 Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `CONJECTURE`; H-0009
 `CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`.

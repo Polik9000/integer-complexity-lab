@@ -18,6 +18,7 @@ lake env lean scripts/CheckAxioms.lean      # axiom report for headline theorems
 | `IntegerComplexity/Atlas2/Family.lean` | Explicit stability and γ-margin of 3^ℓ + c (`seed_explicit`), Lemma 1 of T0007 (`single_prices_explicit`), the T0007 family (`family_unstable`) |
 | `IntegerComplexity/Atlas2/Target.lean` | **Statement only**: `Unstable`, `ManyUnstable` (for every r, at least (len3 X)^(r+1)/c distinct unstable n ≤ X) |
 | `IntegerComplexity/Atlas2/Count.lean` | Proof `many_unstable : ManyUnstable` (block lists of exponents, uniqueness of base-3 sums, counting) |
+| `IntegerComplexity/Atlas2/Dips.lean` | T0014, Věta 3: `dip`, `dip_corollary` — the onset of the affine formula for (1, 3^(2^p) − 1 − 3^j) is at least 2^(2·2^p − 3), i.e. exponential in the defect |
 
 Roadmap (RQ-5): formalize ‖n‖ ≥ 3 log₃ n in the integer form n³ ≤ 3^‖n‖ (this needs E(k) = max value
 with k ones), then decide whether to move to Mathlib.

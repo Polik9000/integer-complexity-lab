@@ -73,6 +73,8 @@ v exponentu.
 $3^m-1=2\prod_{i<p}(3^{2^i}+1)$ dává $C(3^m-1)\le3m+p-1$. Z $R_{2n}=R_n(3^{mn}+1)$ indukcí dostaneme
 $C(R)\le3m(2^q-1)+q+1$. Tedy $C(3^k+b)\le(3m+p-1)+(3j+C(R)+1)\le3k+p+q+1$. Konečně $F(1,b)=s(b)$, což je Lemma C(ii)
 a v Leanu `F_one`. ∎
+*Lean* (`lean/IntegerComplexity/Atlas2/Dips.lean`, 152 řádků): `dip` je přesně tato nerovnost s `F 1 b`, `dip_corollary`
+dává pro každé $p\ge1$ pokles při $k\ge2^{2\cdot2^p-3}$ (`FORMALLY VERIFIED`, axiomy `propext`, `Classical.choice`, `Quot.sound`).
 *Tabulka* (`dips.py`): pro všech 32 případů s $3^k+b\le4\cdot10^9$, $p\le4$, platí $C\le$ mez $<3k+s(b)$. Pro $b=79$
 ($\Lambda_0=7$) jsou poklesy pod vzorec při $k=4,8,16$ a podle identity i při $k=32$. Pro $b=6559$ ($\Lambda_0=15$)
 podle identity i při $k=8192$.

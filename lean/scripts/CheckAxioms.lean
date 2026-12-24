@@ -30,3 +30,6 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.family_unstable
 -- Atlas II, loop T0010: #U(X) ≥ c (log X)^(r+1) for every r (target statement in Atlas2/Target.lean)
 #print axioms IntegerComplexity.Atlas.many_unstable
+-- Atlas II, loop T0014 Věta 3 (onset of the affine formula is exponential in the defect)
+#print axioms IntegerComplexity.Atlas.dip
+#print axioms IntegerComplexity.Atlas.dip_corollary

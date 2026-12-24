@@ -521,3 +521,9 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - Batch certificates (one build of S_2..S_40, both Algorithm-7 implementations): 23 exact pattern minima from T0004, least
   n with Δ = 3 narrowed to {98999, 103319, 166571} and with Δ = 4 to [590399, 4721323] (R-0335). The remaining cases need
   S_41..S_44 (EXP-0013).
+
+## 2026-12-24: EXP-0013 — coverings S_41..S_43 (Claude Code)
+
+- Run 1 hit the virtual-memory limit (the 4 GB mmap counts); run 2 with 12 GB virtual: S_43 = 129,294 pairs in 1100 s, six
+  certificates in 1594 s (about 2.1 CPU-h). All ACCEPT: the least n with Δ = 3 is 166571; four more exact pattern minima
+  (27 of 31 in T0004). R-0336.

@@ -21,4 +21,19 @@
 memory, which includes the 4 GB file-backed mmap of the table. Deviation from the plan: run 2 uses `ulimit -v 12000000`
 (4 GB mmap + 8 GB, keeping the plan's 8 GB for the process's own memory).
 
-**Run 2:** (pending)
+**Run 2 (2026-12-24):** completed, rc = 0, 2694 s wall. Build of S_2..S_43 in one process 1100 s (|S_41| = 67 281,
+|S_42| = 92 901, |S_43| = 129 294; canonical SHA-256 of S_34 and S_40 match T0015; S_43 `569376ad…04ab8`), then the six
+checks on 4 workers in 1594 s wall. Total about 2.1 CPU-h, within the cap. **All 6 ACCEPT**, 0 disagreements between the two
+Algorithm-7 implementations:
+
+| n | claim | level | result |
+|---|---|---|---|
+| 98 999 | C_* ≥ 37 | 43 | ACCEPT; with the table C_*(98999) = 37, K = 1, drop 2, so Δ(98999) = 2 |
+| 103 319 | C_* ≥ 37 | 42 | ACCEPT; C_* ∈ {37, 38}, Δ(103319) ∈ {1, 2} |
+| 54 208 439 | C_* ≥ 54 | 41 | ACCEPT; pattern (2,0,2), K = 3 |
+| 36 727 331 | C_* ≥ 53 | 42 | ACCEPT; pattern (0,0,1,2), K = 4 |
+| 2 671 367 | C_* ≥ 46 | 43 | ACCEPT; pattern (0,0,1,1), K = 4 |
+| 1 902 899 | C_* ≥ 45 | 43 | ACCEPT; pattern (0,1,0,1), K = 4 |
+
+Conclusions (with T0018): **the least n with Δ(n) = 3 is 166571**; w((2,0,2)) = 54208439, w((0,0,1,2)) = 36727331,
+w((0,0,1,1)) = 2671367, w((0,1,0,1)) = 1902899. Same labels and conditions as R-0335. Logs: `batch43.log`, `batch43.jsonl`.

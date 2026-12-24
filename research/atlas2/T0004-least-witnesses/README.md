@@ -116,4 +116,5 @@ Certifikáty z T0015 v hromadném režimu udělaly z 23 dolních mezí v tabulce
 11, 13, 21, 001, 002, 003, 011, 012, 021, 101, 102, 201, 0001, 0002, 0003, 1001, 1002, 2001, 4). Mimo dosah $S_{40}$ zůstávají
 12, 22, 31, 111, 202, 0011, 0012, 0101. Nejmenší $n$ s $\Delta=3$ je v {98 999, 103 319, 166 571} a s $\Delta=4$
 v $[590\,399,\ 4\,721\,323]$. Viz `research/atlas2/T0018-certified-minima/` (R-0335).
+EXP-0013 doplnil vzory 202, 0012, 0011, 0101 (celkem 27 z 31) a ukázal, že **nejmenší $n$ s $\Delta(n)=3$ je 166 571** (R-0336).
 

@@ -70,3 +70,11 @@ python3 least_delta.py ...                                             # viz hla
 Velké výstupy se necommitují: `logs/delta3.jsonl` (13 MB, SHA-256 `b3725745…91e6c`), `logs/delta4.jsonl` (38 MB,
 `6f03b861…2530`) a pomocné pole $\Delta_{obs}$ do $10^7$ (`92452d6e…7ff9`). Souhrny `*.summary.json` a logy commitnuté jsou.
 Zbylé případy by rozhodly úrovně $S_{41}$ až $S_{44}$ (plán EXP-0013).
+
+## Doplněk: EXP-0013 (pokrytí $S_{41..43}$)
+
+Všech šest certifikátů prošlo (`experiments/EXP-0013-coverings-41-43/`): $C_*(98999)=37$, tedy $\Delta(98999)=2$;
+$C_*(103319)\ge37$, tedy $\Delta(103319)\le2$. **Nejmenší $n$ s $\Delta(n)=3$ je tedy 166 571.** Dále přesně
+$w((2,0,2))=54208439$, $w((0,0,1,2))=36727331$, $w((0,0,1,1))=2671367$ a $w((0,1,0,1))=1902899$, takže certifikovaných vzorů je
+27 z 31. Mimo dosah zůstávají 22 (45), 111 (46), 12 (48), 31 (54) a nejmenší $\Delta=4$ (590 399 potřebuje $K=44$).
+

@@ -723,3 +723,14 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   propext, Classical.choice, Quot.sound. The paper proof splits a path into prefix, shifts and first divisor; the Lean
   proof instead carries the accumulated prefix T (b = T + 3^w·y) through the induction on `Path`.
 - Done while red team V (T0041) was running. Nothing sent anywhere.
+
+## 2026-12-24: Atlas II loop T0043-self (own task) — Lean: Lemma 2 and the path theorem of T0041 (Claude Code)
+
+- Own task (queue empty apart from T0041, whose red team was still running). `lean/IntegerComplexity/Atlas2/Bridge.lean`,
+  note `research/atlas2/T0043-lean-bridges/`.
+- `FORMALLY VERIFIED` (R-0368): Lemma 1 (b) (`sum_bridge`), Lemma 2 (`prod_inherit`, `prod_block`, `prod_bridge`), Věta 4 in
+  structural form without thresholds (`path_or_bridge`: a `Path` certificate or a bridge node Z' ≤ Z with δ(Z') ≤ δ(Z)),
+  `F_of_no_bridge`, and Důsledek 5 in uniform form relative to a digit-sum bound s(n) ≤ S for δ(n) ≤ D
+  (`F_of_digit_bound`, threshold W ≥ S² + S + D + α + len3 H + 5). With Věta W this is 2^(2D+2ψ(D)), weaker than the paper's
+  2^(D+2ψ(D)) because the uniform hypothesis ignores additivity of defects in tight products.
+- `lake build` 39 jobs, no sorryAx. Nothing sent anywhere.

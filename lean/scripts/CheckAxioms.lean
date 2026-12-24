@@ -64,3 +64,12 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.muGe_two
 #print axioms IntegerComplexity.Atlas.muGe_prime
 #print axioms IntegerComplexity.Atlas.gap_prime
+-- Atlas II, loop T0043-self: bridges over a zero block (T0041 Lemma 1 (b), Lemma 2, Věta 4 structural form)
+#print axioms IntegerComplexity.Atlas.sum_bridge
+#print axioms IntegerComplexity.Atlas.prod_inherit
+#print axioms IntegerComplexity.Atlas.prod_block
+#print axioms IntegerComplexity.Atlas.prod_bridge
+#print axioms IntegerComplexity.Atlas.path_or_bridge
+#print axioms IntegerComplexity.Atlas.F_of_no_bridge
+#print axioms IntegerComplexity.Atlas.tight_sum_small
+#print axioms IntegerComplexity.Atlas.F_of_digit_bound

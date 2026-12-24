@@ -680,3 +680,19 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   N^3.27) pointed to R-0350/R-0358; Appendix A to R-0362.
 - `papers/atlas2/PREHLED.md` (Czech overview): same content in short form, new Section 1a (Lean table), fixed the stale claim
   that (L2_G) is still needed (R-0346 says it is not). Nothing sent anywhere.
+
+## 2026-12-24 — T0039 (loop): members without small divisors, (A) and counting (Outcome C)
+
+- Task `…/loop/tasks/T0039.md`. Output `research/atlas2/T0039-rough-members/` (README in Czech, scripts `mu_data.py`,
+  `mu_exact.py`, `stab_data.py` with outputs, `red-team/`). Lean `lean/IntegerComplexity/Atlas2/SubCount.lean`.
+- New bound F(a,b) ≥ C_*(a) + min(s(b), 1 + μ(a) + γ(a)) with the arithmetic μ(a) (R-0363): in a divisor path the prefix T
+  satisfies d | 3T − 1, so its cost is at least μ(a), and the remaining offset costs at least C_*(a/d) + 1 (Lemma 1a). (A) is
+  excluded when Δ(a) ≤ min(r−1, μ(a)+γ(a)−2).
+- Step 1 as proposed fails: roughness does not bound the prefix (s(T) = 1 when d | 3^m − 1), and Theorem W does not bound Δ of a
+  divisor. Exact obstruction: with only Δ ≤ r − 1 one needs μ ≥ r + 1, for which roughness is necessary, not sufficient.
+- Step 2: equidistribution of block-family members mod fixed Q (Fourier, cos(π/Q)^n error) and the fixed-y sieve; local
+  obstruction p | n + 14 confirmed (G = 4, n = 11).
+- Step 3: Lean `l1star_count_sub` (R-0364) and the conditional count exp(c (log X)^(1/3)).
+- Red team T (independent-context AI check, same model): theorems correct (brute force for a < 1200); seven corrections applied
+  (roughness ≤ ℓ+1 is forced by μ ≥ 2; argument for "step 1 fails"; 3(c) obstruction stronger; μ cap wording; sampling without
+  replacement; instability gap is twofold; wording of not-(B)). Verdict Outcome C. Nothing sent anywhere.

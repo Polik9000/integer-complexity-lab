@@ -1,9 +1,9 @@
-G=2 n=7 l=35 r=8 samples=400: coprime to prod(3^m-1) 157/400; rough y=100: 161, y=1e4: 67, y=1e5: 43; coprime and 100-rough: 152
-G=2 n=11 l=51 r=12 samples=400: coprime to prod(3^m-1) 155/400; rough y=100: 161, y=1e4: 76, y=1e5: 63; coprime and 100-rough: 147
-G=2 n=17 l=75 r=18 samples=400: coprime to prod(3^m-1) 145/400; rough y=100: 150, y=1e4: 83, y=1e5: 68; coprime and 100-rough: 141
-G=2 n=25 l=107 r=26 samples=400: coprime to prod(3^m-1) 121/400; rough y=100: 143, y=1e4: 76, y=1e5: 60; coprime and 100-rough: 121
-G=3 n=9 l=64 r=10 samples=400: coprime to prod(3^m-1) 146/400; rough y=100: 153, y=1e4: 75, y=1e5: 51; coprime and 100-rough: 141
-G=3 n=13 l=88 r=14 samples=400: coprime to prod(3^m-1) 126/400; rough y=100: 135, y=1e4: 75, y=1e5: 60; coprime and 100-rough: 126
-G=4 n=11 l=101 r=12 samples=400: coprime to prod(3^m-1) 0/400; rough y=100: 0, y=1e4: 0, y=1e5: 0; coprime and 100-rough: 0
-G=4 n=13 l=117 r=14 samples=400: coprime to prod(3^m-1) 120/400; rough y=100: 139, y=1e4: 80, y=1e5: 63; coprime and 100-rough: 120
-G=5 n=15 l=166 r=16 samples=400: coprime to prod(3^m-1) 139/400; rough y=100: 167, y=1e4: 87, y=1e5: 76; coprime and 100-rough: 139
+G=2 n=7 l=35 r=8 distinct members=128: coprime to prod(3^m-1) 51/128; rough y=100: 52, y=1e4: 22, y=1e5: 15; coprime and 100-rough: 49
+G=2 n=11 l=51 r=12 distinct members=400: coprime to prod(3^m-1) 159/400; rough y=100: 163, y=1e4: 88, y=1e5: 69; coprime and 100-rough: 156
+G=2 n=17 l=75 r=18 distinct members=400: coprime to prod(3^m-1) 121/400; rough y=100: 132, y=1e4: 65, y=1e5: 52; coprime and 100-rough: 118
+G=2 n=25 l=107 r=26 distinct members=400: coprime to prod(3^m-1) 115/400; rough y=100: 133, y=1e4: 60, y=1e5: 51; coprime and 100-rough: 115
+G=3 n=9 l=64 r=10 distinct members=400: coprime to prod(3^m-1) 140/400; rough y=100: 148, y=1e4: 75, y=1e5: 58; coprime and 100-rough: 135
+G=3 n=13 l=88 r=14 distinct members=400: coprime to prod(3^m-1) 130/400; rough y=100: 147, y=1e4: 68, y=1e5: 54; coprime and 100-rough: 130
+G=4 n=11 l=101 r=12 distinct members=400: coprime to prod(3^m-1) 0/400; rough y=100: 0, y=1e4: 0, y=1e5: 0; coprime and 100-rough: 0
+G=4 n=13 l=117 r=14 distinct members=400: coprime to prod(3^m-1) 133/400; rough y=100: 149, y=1e4: 88, y=1e5: 65; coprime and 100-rough: 133
+G=5 n=15 l=166 r=16 distinct members=400: coprime to prod(3^m-1) 131/400; rough y=100: 163, y=1e4: 93, y=1e5: 68; coprime and 100-rough: 131

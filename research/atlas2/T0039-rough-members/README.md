@@ -6,20 +6,35 @@ při **(A)** $F(a,b)\le C(a)+2$ nebo **(B)** dlouhém mostu. T0037 (R-0362) vylo
 
 ## Verdikt
 
-**Outcome C (přesná překážka) s dílčími výsledky.** Krok 1 zadání v navržené podobě (dělitelé $d\ge y$ a Věta W) nefunguje. Místo
-toho:
+**Outcome C (přesná překážka) s dílčími výsledky.** Krok 1 zadání v navržené podobě (dělitelé $d\ge y$ a Věta W) nefunguje; proč, viz
+následující oddíl „Proč krok 1 nejde“. Místo toho:
 1. **Věta 1:** $F(a,b)\ge C_*(a)+\min\bigl(s(b),\,1+\mu(a)+\gamma(a)\bigr)$, kde $\mu(a)$ je čistě aritmetická veličina (bez složitosti):
    nejmenší ciferný součet $t<b$, pro které má $3t-1$ s $a$ společného dělitele.
 2. **Důsledek 2:** (A) je vyloučeno, kdykoli $\Delta(a)\le\mu(a)+\gamma(a)-2$ (pro $r\ge19$). Například pro každý *stabilní* člen s $\mu(a)\ge2$,
-   tedy s $\gcd\bigl(a,\prod_{m\le\ell}(3^m-1)\bigr)=1$. Podmínka „bez malých prvočinitelů“ ani není potřeba, ani nestačí.
+   tedy s $\gcd\bigl(a,\prod_{m\le\ell}(3^m-1)\bigr)=1$. Drsnost sama nestačí. Potřeba je jen v slabé podobě: $\mu(a)\ge2$ vynucuje
+   nepřítomnost prvočinitelů $\le\ell+1$ (oprava po oponentuře).
 3. **Tvrzení 3 (překážka):** s jedinou dokázanou mezí $\Delta(a)\le r-1$ by bylo potřeba $\mu(a)\ge r+1$. To vynucuje, aby všechny
-   prvočinitele $p\le b$ čísla $a$ splňovaly $p>3^{(r-1)/2}$. Pro konstantní mezery je to „skoro prvočíslo“ s $O(G)$ činiteli, a takové
-   členy počítat neumíme. Druhá cesta potřebuje omezenou nestabilitu $\Delta(a)=O(1)$. To je dolní mez stejného typu jako (L1\*).
+   prvočinitele $p\le b$ čísla $a$ splňovaly $p>3^{(r-1)/2}$. Pro konstantní mezery je to „skoro prvočíslo“ s $O(G)$ činiteli. Takové
+   členy počítat neumíme, a ani dokonalé síto by nedalo dolní mez, protože drsnost je pro $\mu(a)\ge r+1$ jen nutná. Druhá cesta potřebuje omezenou nestabilitu $\Delta(a)=O(1)$. To je dolní mez stejného typu jako (L1\*).
 4. **Tvrzení 4 (krok 2, síto pro pevné $y$):** v blokové rodině z T0034 jsou členy rovnoměrně rozložené modulo každé pevné $Q$
    nesoudělné s $3(3^G-1)$. Podíl členů bez prvočinitelů $<y$ proto jde k $\prod(1-1/p)$, nebo je nulový při lokální překážce.
 5. **Věta 5 (krok 3, podmíněná) a Lean:** (L1\*) na libovolné vybrané podrodině dává tolik nestabilních čísel, kolik je vybraných
    členů. To je `l1star_count_sub`, `FORMALLY VERIFIED`. Vyloučení (B) a podmínka z Důsledku 2 na podrodině s polynomiálním podílem
    by dalo $\#U(X)\ge\exp(c(\log X)^{1/3})$.
+
+## Proč krok 1 nejde (rozbor; opírá se o `PROVEN` výsledky T0037 a R-0356)
+
+Krok 1 zadání: pro člen bez prvočinitelů $<y$ vyloučit (A) pomocí T0037, Tvrzení 2(c) s $d\ge y$ a Věty W. Tvrzení 2(c) říká, že
+dělitelská cesta s násobitelem $3^vd$ ($e=a/d$) stojí aspoň $C(a)+3$, pokud
+$P+\min(s(b''),\gamma(e))\ge3+\Delta(d)+\Delta(e)$. K tomu jsou dvě cesty a obě selhávají:
+- **Přes $\Delta$ činitelů.** Věta W dává jen $\delta_{st}(n)\ge\log_2s(n)-O(\log\log s(n))$, tedy
+  $\Delta(d)=\delta(d)-\delta_{st}(d)\le\delta(d)-\log_2s(d)+O(\log\log s(d))$, kde $s(d)\le$ počet číslic $\lesssim\ell$. O $\delta(d)$
+  obecného dělitele nic nevíme (může být řádu $\log d$), takže to $\Delta(d)+\Delta(e)$ neomezí ani řádem $r$, který nerovnost potřebuje.
+  Velikost $d\ge y$ do odhadu vůbec nevstupuje.
+- **Přes předponu $P$.** Velké $d$ neomezuje zdola cenu předpony: z $d\mid3T-1$ plyne $P\ge s(T)$, ale je-li $d\mid3^m-1$
+  pro $m\le\ell$, stačí $T=3^{m-1}$ a $s(T)=1$, ať je $d$ jakkoli velké.
+
+Za správnou veličinu se proto ukazuje $\mu(a)$ (Věta 1), ne velikost nejmenšího prvočinitele.
 
 ## Věta 1 (`PROVEN` za týchž podmínek jako Lemma 4 z T0030, tj. kalkul cest rukopisu)
 
@@ -67,8 +82,11 @@ Zvláštní případy:
 *Důkaz.* $s(t)=1$ znamená $t=3^{m-1}$. Ze $3^{m-1}<b$ a $3^{\ell-1}<b<3^\ell$ plyne $m\le\ell$, a $3t-1=3^m-1$. ∎ Faktor $m=1$ dává $2$, takže
 $\mu(a)\ge2$ vyžaduje liché $a$, tj. sudé $r$.
 
+Opačně $\mu(a)\ge2$ vynucuje, že $a$ nemá prvočinitel $p\le\ell+1$: takové $p$ má řád $\mathrm{ord}_p(3)\le p-1\le\ell$, takže
+$p\mid3^m-1$ pro nějaké $m\le\ell$ (oprava po oponentuře; proto jsou v datech pro $\ell\ge99$ členy s $\mu\ge2$ vždy 100-drsné).
 „Bez prvočinitelů $<y$“ podmínku $\mu(a)\ge2$ nezaručí. Velký prvočinitel s malým řádem 3 (dělitel $3^m-1$, $m\le\ell$) stačí na
-$\mu(a)=1$. Opačně $\mu(a)\ge2$ nevylučuje malé prvočinitele s velkým řádem 3. Pro Důsledek 2 je správná podmínka nesoudělnost
+$\mu(a)=1$. A $\mu(a)\ge2$ nevylučuje prvočinitele $p>\ell+1$ s řádem 3 větším
+než $\ell$, i když jsou vůči $b$ malé. Pro Důsledek 2 je správná podmínka nesoudělnost
 s $\prod_{m\le\ell}(3^m-1)$, ne drsnost.
 
 ## Tvrzení 3 (přesná překážka; `PROVEN` části (a), (b), zbytek je rozbor)
@@ -79,14 +97,20 @@ s $\prod_{m\le\ell}(3^m-1)$, ne drsnost.
 
 (b) Pokud o $\gamma(a)$ nic nevíme, potřebuje použití Důsledku 2 jen s dokázanou mezí $\Delta(a)\le r-1$ hodnotu $\mu(a)\ge r+1$. Podle (a)
 musí každý prvočinitel $p\le b$ čísla $a$ splňovat $2\lceil\log_3p\rceil\ge r+1$, tedy $\log_3p>(r-1)/2$ a $p>3^{(r-1)/2}$. Pro členy s mezerami $\ge G$ a
-konstantním poměrem $r\approx\ell/G$ tak $a$ má nejvýš $2G+O(1)$ prvočinitelů, všechny větší než $a^{1/(2G)-o(1)}$.
+poměrem $r\approx\ell/(2G)$ (bloková rodina) tak $a$ má nejvýš $4G+O(1)$ prvočinitelů $\le b$, všechny větší než $a^{1/(4G)-o(1)}$.
 
-(c) *Rozbor.* Spočítat takové „skoro prvočíselné“ členy by vyžadovalo síto s úrovní distribuce $a^{\theta}$ pro řídkou množinu
+(c) *Rozbor.* Podmínka z (b) je pro $\mu(a)\ge r+1$ jen **nutná**, ne postačující. Dokonalé síto by tedy dalo jen *horní* mez počtu
+členů s $\mu(a)\ge r+1$. Heuristika oponenta (sedlový bod, ne tvrzení): čísel $t<3^\ell$ se $s(t)\le r$ je zhruba $3^{2{,}22r}$, $3^{2{,}57r}$,
+$3^{2{,}82r}$ pro $G=2,3,4$. Prvočinitel $p\mid a$ s $\mu$ velkým tedy musí být zhruba aspoň $a^{0{,}555}$, $a^{0{,}43}$, $a^{0{,}35}$. Pro
+$G=2$ to znamená, že $a$ je v podstatě prvočíslo, a to nedává nic nad T0037, Tvrzení 2(a). `OBSERVATION` (oponent, úplný výčet
+$n=5$, 32 členů): pro $G=2$ i $G=3$ jsou členy s $\mu(a)\ge r+1$ tři prvočísla a dvě čísla se dvěma prvočiniteli (nejmenší činitel
+$\ge a^{0{,}35}$), zatímco mez z (b) splňuje 20, resp. 17 členů.
+Spočítat i jen „skoro prvočíselné“ členy by vyžadovalo síto s úrovní distribuce $a^{\theta}$ pro řídkou množinu
 s ciferným součtem $r+3$. Takové výsledky jsou známé jen pro husté množiny s omezenými číslicemi ve velkých bázích; pro naši rodinu
 o nich v přečtených zdrojích nevíme. Druhá cesta je omezit nestabilitu $\Delta(a)\le D$ pro konstantní $D$. Pak stačí $\mu(a)\ge D+2$,
 tedy nesoudělnost $a$ s čísly $\sum_{i\le D+1}3^{g_i}-1$. Ale $\Delta(a)\le D$ je dolní mez $C(3^ja)\ge C(a)+3j-D$ pro všechna $j$, tedy
-úloha stejného typu jako (L1\*). Úzké hrdlo (A) je tedy **stabilita řídkých $a$ versus aritmetika $\mu(a)$**. Krok s dělitelskými cestami
-se úplně převádí na aritmetiku.
+úloha stejného typu jako (L1\*). Úzké hrdlo (A) je tedy **stabilita řídkých $a$ versus aritmetika $\mu(a)$**. Když se vynechá
+$\gamma(a)$, převádí se krok s dělitelskými cestami úplně na aritmetiku $\mu(a)$.
 
 ## Tvrzení 4 (krok 2: drsné členy blokové rodiny; `PROVEN`)
 
@@ -118,7 +142,8 @@ z (a) nic nedává, protože $n\approx\ell/(2G)$ bloků je málo.
 - `goodBlk_all`: bez výběru je to $2^n$.
 
 **Podmíněná věta** (`PROVEN` relativně k T0036, Důsledek 3 a výše). Nechť $P(\ell,r)=\lceil3\ell+4\sigma_{\max}(r)+3+(r+2)/3\rceil$
-($\sigma_{\max}$ z T0036, $O(r^2\log r)$). Nechť `good` vybírá členy s $\Delta(a)\le\min(r-1,\mu(a)+\gamma(a)-2)$ a bez mostu (B) v bodě $k=P$. (Pro $r\ge19$ platí $\Delta(a)\le r-1$ za podmínky
+($\sigma_{\max}$ z T0036, $O(r^2\log r)$). Nechť `good` vybírá členy s $\Delta(a)\le\min(r-1,\mu(a)+\gamma(a)-2)$ a pro něž v bodě $k=P$ neplatí alternativa (B) z T0036, Důsledku 3 (žádný most s
+alespoň $(k-3\ell-2-\delta(a)/3)/(2\sigma)-3$ exponenty). (Pro $r\ge19$ platí $\Delta(a)\le r-1$ za podmínky
 pokrytí vždy.)
 Pak (L1\*) platí v $k=P$ pro každý vybraný člen (Důsledek 3 z T0036 a Důsledek 2). Protože $P+\ell+1\le A(\ell+r)^3$, dává
 `l1star_count_sub` následující: je-li vybraný aspoň podíl $1/q(n)$ blokové rodiny ($q$ polynomiální), pak
@@ -126,23 +151,47 @@ $\#U(X)\ge\exp(c(\log X)^{1/3})$. Ani jeden předpoklad (podíl vybraných člen
 
 ## Data (`COMPUTATIONALLY VERIFIED` jako uvedené konečné počty; `OBSERVATION` jako trend)
 
-- `mu_data.py` → `mu_data.txt` (bloková rodina, 400 vzorků na řádek, seed 39). Podíl členů s $\mu(a)\ge2$ (nesoudělných
-  s $\prod_{m\le\ell}(3^m-1)$) je pro liché $n$ zhruba 30–39 % a pomalu klesá: $G=2$, $n=7,11,17,25$ dává 157, 155, 145, 121 ze 400. Téměř
-  všechny takové členy jsou i 100-drsné. Pro sudé $n$ je $a$ sudé a $\mu=1$.
-- `mu_exact.py` → `mu_exact.txt` (všechny členy, $\ell=10,\dots,15$). $\mu(a)$ omezené shora 4 a certifikovaný pokles
+- `mu_data.py` → `mu_data.txt` (bloková rodina; všech $2^n$ členů, je-li jich nejvýš 400, jinak 400 různých členů vybraných
+  bez opakování, seed 39; první verze vybírala s opakováním, opraveno po oponentuře). Podíl členů s $\mu(a)\ge2$ (nesoudělných
+  s $\prod_{m\le\ell}(3^m-1)$) je pro liché $n$ zhruba 29–40 % a pomalu klesá: $G=2$, $n=7,11,17,25$ dává 51/128, 159/400, 121/400,
+  115/400. Výjimka je $G=4$, $n=11$ s 0 %, lokální překážka $5\mid n+14$ (Tvrzení 4(b)). Pro $\ell\ge99$ jsou členy s $\mu\ge2$ nutně
+  100-drsné (Lemma 2b); data to potvrzují. Pro sudé $n$ je $a$ sudé a $\mu=1$.
+- `mu_exact.py` → `mu_exact.txt` (všechny členy, $\ell=10,\dots,15$). $\min(\mu(a),4)$ (přesně pro $\mu\le3$) a certifikovaný pokles
   $D(a)=C(a)-\min_jL_j(a)\le\Delta(a)$ z tabulky R-0303.
   - Mezi členy s $\mu\ge2$ je podmínka Důsledku 2 (bez $\gamma$) *prokazatelně porušena* jen zřídka: $\ell=14$ ve 25 z 552, $\ell=15$ ve 27
     z 1047 případů.
   - U ostatních porušena není, ale ani ověřena, protože stabilitu tabulka nedokazuje.
-- `stab_data.py` → `stab_data.txt`. Certifikovaně nestabilních členů je asi 5–10 % (pokles 1 nebo 2). Mezi $\mu\ge2$ jich je o něco víc
-  (10 %).
+- `stab_data.py` → `stab_data.txt`. Certifikovaně nestabilních členů je asi 5–10 % (pokles 1 nebo 2). Mezi členy s $\mu\ge2$ jich je
+  zhruba dvakrát víc než mezi ostatními: $\ell=14$ 12,1 % proti 4,8 %, $\ell=17$ 10,1 % proti 5,2 %. To jde proti zvláštnímu případu (a)
+  Důsledku 2: podmínka $\mu\ge2$ a stabilita se v datech spíš vylučují (`OBSERVATION`).
 
 ## Co ověřeno a co ne
 
 - Věta 1, Lemma 1a, Lemma 2b a Tvrzení 3(a), 4 jsou elementární a dokázané v tomto README. Věta 1 stojí na kalkulu cest rukopisu jako
   Lemma 4.
 - Lean: `lake build` (37 jobů) prošel, `l1star_count_sub` má standardní axiomy. Znění `L1StarOn` nečetl člověk.
-- Data: jediná implementace; jsou to horní odhady $\mu$ (do 4) a dolní odhady $\Delta$.
+- Data: jediná implementace; $\min(\mu,4)$ je přesné do 3 a na hodnotě 4 jen dolní mez; $D(a)$ je dolní mez $\Delta(a)$. Oponent
+  zkontroloval logiku skriptů a počty 25/552 a 27/1047.
 - Krok „bez (B)“ a podíl vybraných členů jsou otevřené.
 
-Oponentura: viz `red-team/` (pokud proběhla).
+## Oponentura (independent-context AI check, same model)
+
+Oponent T (`red-team/phase1.md` psaný před čtením README, `phase2.md`, skripty `fcheck.py`, `t4.py`, `mutest2.py`).
+- Nezávisle ověřil Větu 1 a Lemma 1a: hrubá síla s vlastní tabulkou do $3^{11}$, 399 hodnot $a<1200$ bez porušení, 19 s rovností
+  přes větev $\mu$ (např. $a=20$); Lemma 1a 68 971 stavů.
+- Ověřil Důsledek 2, Lemma 2b, Tvrzení 3(a),(b) a Tvrzení 4. Ve 4(a) platí dokonce $|\vartheta|\le(Q-1)/Q$; numericky ověřeno pro
+  $G\le5$, $n\le12$, $Q<40$.
+- Lean souhlasí se zněním.
+
+## Oprava po oponentuře
+
+1. Věta „drsnost není potřeba“ byla nepravdivá pro $y\le\ell+1$: $\mu(a)\ge2$ vynucuje nepřítomnost prvočinitelů $\le\ell+1$.
+   Opraveno ve verdiktu a u Lemmatu 2b.
+2. Tvrzení „krok 1 nejde“ nemělo argument; doplněn oddíl „Proč krok 1 nejde“.
+3. Tvrzení 3(c) podceňovalo překážku: drsnost je pro $\mu\ge r+1$ jen nutná. Doplněna heuristika a pozorování oponenta. Ve 3(b)
+   opraveno $r\approx\ell/G$ na $r\approx\ell/(2G)$ (bloková rodina), tedy $4G$ činitelů.
+4. „Horní odhady $\mu$“ opraveno na $\min(\mu,4)$, přesné do 3.
+5. `mu_data.py` vybíral s opakováním; nyní bez opakování, data přepočtena, uvedena výjimka $G=4$, $n=11$.
+6. Rozdíl v podílu nestabilních členů mezi $\mu\ge2$ a ostatními je zhruba dvojnásobný, ne „o něco víc“; doplněn dopad na
+   Důsledek 2(a).
+7. Upřesněno „bez (B)“ ve Větě 5 a „úplně převádí“ v Tvrzení 3(c).

@@ -25,6 +25,26 @@ sobě jdoucích čísel. Přirozená hustota $U$ zůstává otevřená. Věty 1�
 délce se najdou okna celá z $U$ i okna celá z $S$. Tvrzení o dlouhých úsecích $U$ nebo $S$ jsme v přečtených zdrojích
 (Altman A45, Altman–Arias de Reyna 2025, rukopis PR #30) nenašli.
 
+## Lean (`FORMALLY VERIFIED`, kvalitativní tvar Vět 1–2)
+
+`lean/IntegerComplexity/Atlas2/Runs.lean`:
+```lean
+def Stable (n : Nat) : Prop := 0 < n ∧ star n = C n
+def UnstableRuns : Prop := ∀ L X₀ : Nat, ∃ N, X₀ ≤ N ∧ ∀ i, i < L → Unstable (N+i)
+def StableRuns : Prop := ∀ L X₀ : Nat, ∃ N, X₀ ≤ N ∧ ∀ i, i < L → Stable (N+i)
+theorem unstable_runs : UnstableRuns
+theorem stable_runs : StableRuns
+theorem Path.gap_lower (h : Path a y z) (ha : 0 < a) : Gap a H → y < a → star a + min (s y) (H+1) ≤ z
+```
+`Unstable n := 0 < n ∧ star n < C n` (Target.lean). `lake build` projde, bez `sorry` a `native_decide`. `#print axioms` dává
+u všech tří propext, Classical.choice, Quot.sound.
+
+Lean dokazuje věty z hotových vět knihovny: `affine_explicit` (Věta A s prahem $(3^{D+4})^{13}$), `trajectory_explicit`
+(Důsledek B), `seed_explicit` (Lemma C(ii) s `Gap`), `F_one`. Kvantitativní odhady ani Důsledek 3 v Leanu nejsou. Konstrukce
+v Leanu je jednodušší než v textu a hodnotu $C(3i+1)$ odhaduje hrubě, přes $C(n)\le n$:
+- $b=3^{\ell-1}+3^E\,U_R$ s opakovanou jedničkou $U_R=(3^R-1)/2$, $E=L$ a $R=3L+4$;
+- $a=3b-1=3^\ell+c$ s $c=3^{E+1}U_R-1$.
+
 ## Lemma 4 (obecný tvar Lemmatu 2 z T0028; `PROVEN`)
 
 Nechť $a\ge2$, $3\nmid a$ a $1\le x<a$. Pak $F(a,x)\ge C_*(a)+\min(s(x),\gamma(a))$. Navíc $F(a,x)\le C_*(a)+s(x)$.

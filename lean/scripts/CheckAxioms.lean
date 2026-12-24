@@ -41,3 +41,7 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.dipG
 -- Atlas II, loop T0029: superpolylogarithmically many unstable numbers
 #print axioms IntegerComplexity.Atlas.super_unstable
+-- Atlas II, loop T0030: long runs of unstable and of stable numbers
+#print axioms IntegerComplexity.Atlas.Path.gap_lower
+#print axioms IntegerComplexity.Atlas.unstable_runs
+#print axioms IntegerComplexity.Atlas.stable_runs

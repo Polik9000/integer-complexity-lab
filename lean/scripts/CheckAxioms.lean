@@ -33,3 +33,6 @@ import IntegerComplexity
 -- Atlas II, loop T0014 Věta 3 (onset of the affine formula is exponential in the defect)
 #print axioms IntegerComplexity.Atlas.dip
 #print axioms IntegerComplexity.Atlas.dip_corollary
+-- Atlas II, loop T0016 (F lower bound; dips for every a > 0)
+#print axioms IntegerComplexity.Atlas.F_lower
+#print axioms IntegerComplexity.Atlas.dipA

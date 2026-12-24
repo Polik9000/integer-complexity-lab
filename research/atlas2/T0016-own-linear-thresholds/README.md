@@ -25,6 +25,9 @@ tedy exponenciální v $\Lambda_0=\delta_{st}(a)+s(b)\approx2m$. Přitom $\log_3
 proto existují $b$ a $k\ge c_1(\Lambda_0+1)+c_0(\log_3(a+b)+1)$, kde vzorec neplatí: **předpoklad (L1) z T0011 je v univerzálním
 znění `REFUTED` i pro $a\ge2$**, a to pro každé pevné $a$. Otevřená zůstává jen verze pro rodinu z T0007, kde je
 $b=(a+1)/3$ pevně svázané s $a$, a Věta 7 z T0011 nic víc nepotřebuje.
+*Lean* (`lean/IntegerComplexity/Atlas2/DipsA.lean`, 163 řádků): `F_lower` je Lemma 2 (s libovolnou mezí $S\ge s(U)$ pro
+dělitele $U$), `dipA` je nerovnost z Věty 1 pro každé $a>0$ (`FORMALLY VERIFIED`, axiomy `propext`, `Classical.choice`,
+`Quot.sound`). Podmínka $j\ge1$ v Leanu chybí, protože je potřeba jen pro $3\nmid b$ v (L1).
 *Tabulka* (`dips_a.py`): 18 případů s $a<60$, $p\le3$, které se vejdou do $4\cdot10^9$, splňuje horní mez. Pro $a=2,4$,
 $m=8$ jsou poklesy přesně v předpovězených $k=9$ a $17$ a hodnota $C(N)-3k$ zůstává do $k=19$ pod dolní mezí pro $F$
 (pro $(2,6554)$ je $F\ge9$, tabulka dává nejvýš 8).

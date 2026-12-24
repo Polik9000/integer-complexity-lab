@@ -12,3 +12,4 @@ import IntegerComplexity.Atlas2.Family
 import IntegerComplexity.Atlas2.Target
 import IntegerComplexity.Atlas2.Count
 import IntegerComplexity.Atlas2.Dips
+import IntegerComplexity.Atlas2.DipsA

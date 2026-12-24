@@ -648,3 +648,9 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - R-0359: Lean `Reduction.lean`: `L1StarAt G P` (the one-point margin (L1*) of T0025) implies #U(X) ≥ X^c for the linear
   point (`l1star_power`) and #U(X) ≥ exp(c (log X)^(1/d)) for a polynomial point (`l1star_count`); `triple_cost` is
   T0025 Lemma 1. Build passes, standard axioms. Fixes the exact target statement for H-0013.
+
+## 2026-12-24: Atlas II loop T0035 (reviewer task) — preparing the weight bound (Claude Code)
+
+- R-0360: W1 with verbatim sources; full-table scan finds exactly the 36 leaders with δ < 1 predicted by AZ2012 Thm 1.6; Lean
+  `s_terms_bound` (combinatorial last step of R-0356). Stewart's original is not accessible here; the effective input is
+  Bugeaud–Kaneko Cor. 1.5 (read in the source). Red team Q had already run when the subagent limit reset early.

@@ -696,3 +696,21 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - Red team T (independent-context AI check, same model): theorems correct (brute force for a < 1200); seven corrections applied
   (roughness ≤ ℓ+1 is forced by μ ≥ 2; argument for "step 1 fails"; 3(c) obstruction stronger; μ cap wording; sampling without
   replacement; instability gap is twofold; wording of not-(B)). Verdict Outcome C. Nothing sent anywhere.
+
+## 2026-12-24: Atlas II loop T0040 (reviewer task) — H-0008 refuted (Claude Code)
+
+- Task `…/loop/tasks/T0040.md`. Output `research/atlas2/T0040-K-general/` (README in Czech, scripts and outputs, `red-team/`),
+  certificates `certificates/atlas2/ATLAS2-T0040-*.json`, new hypothesis H-0014.
+- Step 1 was already answered: K ≤ 2^(δ_st + O(log)) is R-0358.
+- New shifted construction (R-0365): for a ≡ −1 (mod 3^h) with Δ(a) + 2 < min(s((a+1)/3^h), γ(a)), N = a·3^k + (a+1)/3^h
+  has K(N) ≥ h and δ_st(N) < δ(a) + 2. Found by looking at the tight sums of the extremal terminal factors in the table
+  (all of the form 1 + y with y ending in a run of 2s).
+- The prime a = 482·3^14 − 1 (64 ones, s(482) = 10) gives K ≥ 14 with δ_st < 7.13: **H-0008 is REFUTED** (both forms).
+  It is the only certifiable violation with a ≤ 4·10⁹.
+- Family a_m = (2·3^m − 4)·3^(3m−1) − 1 with δ(a_m) < 3.142 + E(m−1) (R-0366): proved primes for m = 5, 7, 18, 155, 295
+  (elementary N+1 test with F = 3^(3m−1)), none other for m ≤ 1400; up to K ≥ 884 with δ_st < 16.11. Infinitely many primes
+  (H-0014, CONJECTURE) would make K exponential in δ_st along a sequence.
+- Red team U (independent-context AI check, same model): no mathematical error; fixes applied (a constant 1.141 → 1.142,
+  m ≥ 3 in Věta 3(b), δ_st → ∞ in the conditional corollary, conditional wording, Lean names for the dependencies, missing
+  outputs and H-0014 file). Suggested next step: Lean formalization of the refutation. papers/atlas2 updated (6.2, 8.2,
+  open items) and PREHLED. Nothing sent anywhere.

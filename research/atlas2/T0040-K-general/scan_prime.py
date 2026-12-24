@@ -18,7 +18,7 @@ def is_prime(n):
         if n % p == 0: return n == p
     d, r = n - 1, 0
     while d % 2 == 0: d //= 2; r += 1
-    for b in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):   # deterministic for n < 3.3e24
+    for b in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):   # n <= 4e9 here; the 12 bases are deterministic far beyond (bound recalled, UNVERIFIED); the one H-0008 violation is also proved prime by trial division and lucas_prove.py
         x = pow(b, d, n)
         if x in (1, n - 1): continue
         for _ in range(r - 1):

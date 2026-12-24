@@ -1,0 +1,16 @@
+# H-0014: infinitely many primes in the family a_m, hence no polynomial bound for K in δ_st
+
+- **Status:** CONJECTURE (registered 2026-12-24, loop task T0040).
+- **Related:** H-0008 (refuted by T0040), R-0358 (K ≤ 2^(δ_st + O(log δ_st))), T0040 Věta 1 and Věta 3.
+- **Statement.** (a) For a_m = 1 + 4(3^m+1)(1 + ((3^m−3)/2)(3^(2m−1)+1)) = (2·3^m − 4)·3^(3m−1) − 1, there are infinitely many m
+  with a_m prime. (b) Consequence (T0040 Důsledek 4, PROVEN relative to R-0308 and T0030 Lemma 4): K(n) > 3·2^((δ_st(n) − 5.15)/2)
+  for infinitely many n, so no bound K ≤ poly(δ_st) holds and the exponential form of R-0358 is right up to the constant in the
+  exponent.
+- **Evidence.** For m ≤ 1400, a_m is prime exactly for m = 5, 7, 18, 155, 295 (every other m fails the base-2 Fermat test; the
+  five primes are proved by the elementary N+1 test, Lemma P of T0040). Heuristic: a_m is odd and prime to 3, so it is "prime
+  with probability" about 3/ln a_m ≈ 0.68/m (other local factors ignored), a divergent series as for Mersenne numbers; the
+  expected counts 4.7 for m ≤ 600 and 0.6 for 601 ≤ m ≤ 1400 match the observed 5 and 0.
+- **What would refute it.** A proof that a_m is composite for all m ≥ m₀ (for example an algebraic factorization or a covering
+  set of congruences). No finite computation refutes (a); (b) would also follow from other families, so refuting (a) does not
+  refute "no polynomial bound".
+- **History:** 2026-12-24 created (Claude Code, loop worker).

@@ -824,7 +824,7 @@ against it:* the least $n$ with $d_1\ge6$ above $3^{28}$ once a larger table exi
 
 ### 6.2 H-0008: is $K$ linear in the defect? (R-0320, R-0321)
 
-**H-0008** (`CONJECTURE`, registered before its test). (a) For every **unstable** $n\ne1$: $K(n)\le2\delta_{st}(n)-2$.
+**H-0008** (registered before its test as `CONJECTURE`; **`REFUTED`** by T0040, R-0365, see Section 8.2). (a) For every **unstable** $n\ne1$: $K(n)\le2\delta_{st}(n)-2$.
 (b) Every terminal factor $w$ of a leader ($w\ge2$, $w\ne3$, no tight product) with $3\mid w$ satisfies
 $\nu_3(w)\le2\delta(w)-2$. Consequence of (a): $K(n)=O(\log n)$ and $K_{\max}(N)=O(\log N)$, against the proven
 $N^{3.27}$ (now $N^{0.3503+o(1)}$, R-0358). (As first registered, (a) read "for every $n\ne1$"; that version is `REFUTED` by every stable $n$ with
@@ -953,8 +953,8 @@ without proof; the note recommends closing this track. Nothing was submitted to 
    what is known and what remains is in Section 8.1.
 3. **The constant in $\exp(c(\ln\ln X)^2)$.** For the separation method $c\in[0.1547,1.524]$ (R-0350, R-0319); R-0350
    recovered the factor 2 lost in $s(c_r)+s(b)\approx2r$. The machine-checked constant is $\approx0.0076$ (R-0351).
-4. **H-0008** ($K(n)\le2\delta_{st}(n)-2$ for unstable $n\ne1$). Proven for $\delta_{st}<4.61$ (R-0344). In general it would give
-   $K_{\max}(N)=O(\log N)$ instead of $N^{0.3503+o(1)}$ (R-0358). See Section 8.2.
+4. **K versus $\delta_{st}$.** H-0008 ($K\le2\delta_{st}-2$) holds for $\delta_{st}<4.61$ (R-0344) but is false in general (R-0365,
+   R-0366). Open: is $K$ polynomial in $\delta_{st}$ (no, if H-0014 holds), and is $K_{\max}(N)$ polylogarithmic? See Section 8.2.
 5. **H-0010 with the exact constant** ($s(n)\le2^{\delta(n)+3}$). Proven up to a factor polynomial in $\delta$ (R-0356), which
    already gives the base 2 of the onset (R-0358). Open: the constant; a proof must avoid multiplicative treatment of small
    factors (R-0348).
@@ -1021,7 +1021,14 @@ at one point $k=P(\ell,r)$ for every member $a=3^\ell+\sum_{i<r}3^{\ell_i}+11$, 
 - **Alternatives**: restrict to prime $a$ (needs counts of primes with prescribed sparse ternary digits, beyond current methods),
   or replace "prime" by "no small divisors" and exclude divisor paths with large $d$ by the weight bound.
 
-### 8.2 H-0008 in general
+### 8.2 H-0008 in general: refuted (T0040)
+
+*Update 24 Dec (T0040, R-0365, R-0366).* H-0008 is `REFUTED` relative to the affine recurrence and T0030 Lemma 4. If
+$a\equiv-1\pmod{3^h}$, $A=(a+1)/3^h$ and $\Delta(a)+2<\min(s(A),\gamma(a))$, then $N=a3^k+A$ ($k$ large) has $K(N)\ge h$ and
+$\delta_{st}(N)<\delta(a)+2$, because $3^hN=a(3^{k+h}+1)+1$. The prime $a=482\cdot3^{14}-1$ with $\|a\|\le64$ gives $K\ge14$,
+$\delta_{st}<7.13$. The family $a_m=(2\cdot3^m-4)3^{3m-1}-1$ with $\delta(a_m)=O(\log m)$ has proved primes for $m=5,7,18,155,295$,
+giving up to $K\ge884$ with $\delta_{st}<16.11$. With infinitely many primes in it (H-0014), $K$ would be exponential in
+$\delta_{st}$ along a sequence, matching R-0358 up to the constant in the exponent. The text below is the pre-T0040 analysis.
 
 H-0008 ($K(n)\le2\delta_{st}(n)-2$) is proven for $\delta_{st}<4.61$ (R-0344); in general only $K(n)\le2^{\delta_{st}+O(\log\delta_{st})}$ is
 known (R-0358), and the base 2 there is what the weight bound gives. A polynomial bound $K\le\mathrm{poly}(\delta_{st})$ would already
@@ -1100,8 +1107,8 @@ Short form of the status; the full text is quoted in the section given.
 | R-0361 | 8.1 | `PROVEN` relative to `LITERATURE` |
 | R-0362 | 8.1 | `PROVEN` (conditional on the covering as R-0341; unconditional for $r\ge2501$ rel. to `LITERATURE`); data `COMPUTATIONALLY VERIFIED` |
 
-Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `CONJECTURE`; H-0009
-`CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$, and up to a polynomial factor for all $n$, R-0356); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`.
+Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `REFUTED` (T0040); H-0009
+`CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$, and up to a polynomial factor for all $n$, R-0356); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`; H-0014 `CONJECTURE`.
 
 ## Appendix B. Sources read (from BIBLIOGRAPHY.md) — basis of the "not found" statements
 

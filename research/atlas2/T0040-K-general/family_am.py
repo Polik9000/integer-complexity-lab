@@ -1,7 +1,7 @@
 """T0040 family a_m = 1 + 4(3^m+1)(1 + B_m(3^(2m-1)+1)), B_m = (3^m-3)/2.
 a_m = -1 mod 3^(3m-1), A_m = (a_m+1)/3^(3m-1) = 2*3^m - 4, s(A_m) = 2m.
 Prints an upper bound U for C(a_m) from an explicit expression (checked: value and number of ones), delta bound, and
-whether a_m is a (probable) prime (Miller-Rabin, 40 random bases; deterministic for a_m < 3.3e24).
+whether a_m is a (probable) prime (Miller-Rabin prefilter only; the primality proofs are lucas_prove.py).
 For prime a_m with s(A_m) >= floor(delta) + 3, T0040 Věta 1 gives K(N) >= 3m-1 and delta_st(N) < delta + 2.
 Usage: python3 family_am.py mmax [--expr m]
 """
@@ -46,7 +46,7 @@ def is_pp(n, rounds=40):
         if n % p == 0: return n == p
     d, r = n - 1, 0
     while d % 2 == 0: d //= 2; r += 1
-    bases = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37) if n < 3.3e24 else [random.randrange(2, n - 1) for _ in range(rounds)]
+    bases = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37) if n < 3.18e23 else [random.randrange(2, n - 1) for _ in range(rounds)]
     for b in bases:
         x = pow(b, d, n)
         if x in (1, n - 1): continue

@@ -129,9 +129,10 @@ Platí jen pro čísla, která program skutečně prošel. O všech číslech ni
   růst se zpomaluje. Data nerozliší, jestli se blíží nějaké hranici, nebo roste dál.
 - **H-0006, H-0007** (`OBSERVATION`, pracovní hypotézy podle dat do $4\cdot10^9$): nejmenší svědci rostou „jen“
   jednoexponenciálně; největší celkové zlevnění do $N$ roste jako $\log N$.
-- **H-0008** (`CONJECTURE`): délka zlevňování je nejvýš lineární v defektu ($K\le2\delta_{st}-2$). Pro čísla se stabilním defektem pod 4,61
-  je už dokázaná (R-0344). Obecně víme jen $K\le2^{\delta_{st}+O(\log\delta_{st})}$ (R-0358). Pokud H-0008 platí, je
-  $K$ nanejvýš logaritmické, ne mocninné.
+- **H-0008** (`REFUTED`, T0040): délka zlevňování *není* lineární v defektu. Pro čísla se stabilním defektem pod 4,61
+  platí (R-0344), obecně ne: existuje $N$ s $K\ge14$ a $\delta_{st}<7{,}13$ a v rodině $a_m$ až $K\ge884$ při $\delta_{st}<16{,}11$
+  (R-0365, R-0366). Horní mez zůstává $K\le2^{\delta_{st}+O(\log\delta_{st})}$ (R-0358). Pokud má rodina $a_m$ nekonečně mnoho
+  prvočísel (H-0014), je i tato exponenciála v podstatě ostrá.
 - **H-0009** (`CONJECTURE`): čísla těsně pod $a\cdot3^k$ nejsou levná. To by dalo „součtovou“ polovinu separace
   s lineárním prahem.
 - **H-0010** (`CONJECTURE`): ciferný součet ve trojkové soustavě je nejvýš $2^{\delta(n)+3}$. Až na mnohočlen v $\delta$ je to už
@@ -148,8 +149,8 @@ Platí jen pro čísla, která program skutečně prošel. O všech číslech ni
 2. **Mocninný počet $X^c$.** Stačí dokázat (L1\*) (hypotéza H-0013), závěr je pak ověřený v Leanu. Podle T0036 a T0037 zbývá vyloučit
    (A) pro složená $a$ (přesně popsaná nerovnost o hustých dělitelích $a/d$) a (B) dlouhé přenosové mosty, kde chybí lemma
    o „sčítání defektů“ přes oddělené bloky číslic.
-3. **Hypotéza H-0008** (délka zlevňování lineární v defektu). Zmenšila by horní mez pro $K$ z $N^{0{,}3503}$ na $\log N$. Překážka
-   je podobná jako u (B): neumíme ukázat, že se přenosové řetězce nevyplatí.
+3. **$K$ proti $\delta_{st}$.** H-0008 neplatí (T0040). Otevřené zůstává, zda je $K$ aspoň polynomiální v $\delta_{st}$ (podle H-0014 ne)
+   a zda je $K_{\max}(N)$ polylogaritmické v $N$.
 4. **Hypotéza H-0010 s přesnou konstantou.** Základ exponenciály ve Větě A už je vyřešený (R-0358); zbývá jen konstanta.
 5. **Lidská kontrola.** Důkazy R-0308, R-0317 a R-0356 (Věta W), znění vět v Leanu (oddíl 1a) a pravidla prořezávání u certifikátů zatím četla jen
    AI. Pro další krok (třeba sepsání článku) je potřeba recenzent – člověk. Také stojí za to zjistit, co obsahuje

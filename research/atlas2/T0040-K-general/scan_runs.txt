@@ -1,0 +1,10 @@
+h= 9 min delta(a)=3.215 at A=8747 (s(A)=15), a=172167200; 2*delta+2=8.43; observed drop 0 (j<=2); gammaC=0
+h=10 min delta(a)=3.284 at A=73 (s(A)=5), a=4310576; 2*delta+2=8.57; observed drop 0 (j<=6); gammaC=0
+h=11 min delta(a)=3.865 at A=59 (s(A)=5), a=10451672; 2*delta+2=9.73; observed drop 0 (j<=5); gammaC=0
+h=12 min delta(a)=3.967 at A=6641 (s(A)=9), a=3529299680; 2*delta+2=9.93; observed drop 0 (j<=0); gammaC=skip
+h=13 min delta(a)=4.217 at A=971 (s(A)=11), a=1548087632; 2*delta+2=10.43; observed drop 0 (j<=0); gammaC=skip
+h=14 min delta(a)=4.023 at A=241 (s(A)=9), a=1152695528; 2*delta+2=10.05; observed drop 0 (j<=1); gammaC=skip
+h=15 min delta(a)=4.322 at A=8 (s(A)=4), a=114791255; 2*delta+2=10.64; observed drop 0 (j<=3); gammaC=0
+h=16 min delta(a)=4.429 at A=16 (s(A)=4), a=688747535; 2*delta+2=10.86; observed drop 0 (j<=1); gammaC=skip
+h=17 min delta(a)=4.686 at A=7 (s(A)=3), a=903981140; 2*delta+2=11.37; observed drop 0 (j<=1); gammaC=skip
+h=18 min delta(a)=5.322 at A=8 (s(A)=4), a=3099363911; 2*delta+2=12.64; observed drop 0 (j<=0); gammaC=skip

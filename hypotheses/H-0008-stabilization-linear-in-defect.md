@@ -1,6 +1,7 @@
 # H-0008: the stabilization length is at most linear in the stable defect
 
-- **Status:** CONJECTURE (registered 2026-12-23T22:31Z, before the held-out test below).
+- **Status:** REFUTED (2026-12-24, loop task T0040, R-0365), relative to the affine recurrence (Theorem A, R-0308) and T0030
+  Lemma 4. Registered as CONJECTURE 2026-12-23T22:31Z, before the held-out test below. The record is kept.
 - **Related:** loop tasks T0006, T0013; R-0314 (proven K(n) ≤ n^{3.27+o(1)}).
 - **Statement.** (a) For every **unstable** n ≠ 1: K(n) ≤ 2·δ_st(n) − 2. (b) Stronger, local form: every terminal factor w of a
   leader (w ≥ 2, w ≠ 3, no tight product) satisfies ν₃(w) ≤ 2·δ(w) − 2.
@@ -23,4 +24,10 @@
   restated above. (b) is unchanged.
 - **Partial proof (2026-12-24, T0024, R-0344).** H-0008 holds for every n with δ_st(n) < 43δ(2) ≈ 4.61 (conditional on the
   covering S_43); in this range K(n) ≤ 7. The statement for larger δ_st stays `CONJECTURE`.
-
+- **Refutation (2026-12-24, T0040, R-0365).** For prime a = 482·3^14 − 1 = 2305391057 with ‖a‖ ≤ 64 (certificate
+  `certificates/atlas2/ATLAS2-T0040-482x3P14m1.json`) and s(482) = 10, the numbers N = a·3^k + 482 with k large have
+  K(N) ≥ 14 and δ_st(N) < 7.13, while (a) demands K(N) ≤ 2δ_st(N) − 2 < 12.26; (b) falls with (a) (R-0320). Mechanism:
+  3^14·N = a(3^(k+14)+1) + 1, and for j < 14 every path from (a, 3^j·482) costs at least C_*(a) + 10 (Lemma 4, a prime).
+  The family a_m of T0040 gives up to K ≥ 884 with δ_st < 16.11 (R-0366). The counterexamples are far beyond the tested range
+  (R-0321), so the held-out tests are not contradicted. R-0344 (the statement for δ_st < 4.61) stays valid. Whether K is
+  bounded by any polynomial in δ_st is open; H-0014 would say no.

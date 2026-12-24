@@ -1,0 +1,22 @@
+candidates 20
+m=17 j=2 k=4 a=2 c=9 sigma>=1 R*=-5 dst<=0.107 ok=True
+m=26 j=2 k=4 a=3 c=9 sigma>=1 R*=-5 dst<=0.000 ok=True
+m=52 j=1 k=4 a=2 c=6 sigma>=1 R*=-4 dst<=0.107 ok=True
+m=80 j=1 k=4 a=3 c=3 sigma>=1 R*=-3 dst<=0.000 ok=True
+m=80 j=2 k=4 a=9 c=9 sigma>=1 R*=-5 dst<=0.000 ok=True
+m=80 j=2 k=5 a=3 c=9 sigma>=1 R*=-5 dst<=0.000 ok=True
+m=80 j=3 k=6 a=3 c=27 sigma>=1 R*=-6 dst<=0.000 ok=True
+m=152 j=2 k=4 a=17 c=9 sigma>=0 R*=-5 dst<=1.263 ok=True
+m=160 j=0 k=4 a=2 c=2 sigma>=1 R*=-2 dst<=0.107 ok=True
+m=160 j=1 k=4 a=6 c=6 sigma>=1 R*=-4 dst<=0.107 ok=True
+m=160 j=1 k=5 a=2 c=6 sigma>=1 R*=-4 dst<=0.107 ok=True
+m=160 j=2 k=6 a=2 c=18 sigma>=1 R*=-6 dst<=0.107 ok=True
+m=224 j=2 k=4 a=25 c=9 sigma>=0 R*=-5 dst<=1.210 ok=True
+m=320 j=0 k=4 a=4 c=4 sigma>=1 R*=-3 dst<=0.214 ok=True
+m=320 j=1 k=5 a=4 c=12 sigma>=1 R*=-5 dst<=0.214 ok=True
+m=512 j=1 k=4 a=19 c=3 sigma>=0 R*=-3 dst<=0.960 ok=True
+m=512 j=2 k=4 a=57 c=9 sigma>=0 R*=-5 dst<=0.960 ok=True
+m=512 j=2 k=5 a=19 c=9 sigma>=0 R*=-5 dst<=0.960 ok=True
+m=512 j=3 k=6 a=19 c=27 sigma>=0 R*=-6 dst<=0.960 ok=True
+m=1024 j=1 k=4 a=38 c=6 sigma>=0 R*=-4 dst<=1.067 ok=True
+all satisfy sigma > R*(c): True

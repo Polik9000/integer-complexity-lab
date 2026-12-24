@@ -460,3 +460,12 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   decided 1787, 3643, 10929 (all drops (3,1), (5,1), (4,1)), giving w((0,0,1)) = 1787, w((0,0,0,1)) = 10929,
   w((0,0,0,0,1)) = 3643 (R-0327, CONJECTURE under B-6 with table lower bounds). 14513, 3019, 38249 (δ_st ≥ 3.8) did not
   finish; run time grows steeply with δ_st. EXP-0012: a single 2-hour run on 3019 (decides w((0,1))).
+
+## 2026-12-24: Atlas II loop T0014 — linear separation (Claude Code)
+
+- Proved H-0009 for all a with δ_st(a) < 1 + 12δ(2) − ε_k (≈ 2.25), from Altman–Zelinsky Thm 5.1 (read verbatim from
+  arXiv:1207.4841) plus a finite check of 20 candidates (R-0328). For c ≤ 3 a violation is a tight sum a3^k = (a3^k − c) + c.
+- Found and proved the opposite for the whole programme: 3^k + (3^m − 1 − 3^j) = (3^m − 1)(3^j R + 1) gives
+  ‖3^k + b‖ < 3k + F(1, b) up to k ≈ 2^{s(b)−2} (R-0329). The onset of the affine recurrence is necessarily exponential in
+  the defect; hypothesis (L1) of T0011 is refuted; Theorem A's exponential is sharp up to the constant in the exponent.
+- The literal product part of separation also fails in the data (R-0330).

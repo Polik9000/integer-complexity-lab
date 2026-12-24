@@ -186,3 +186,12 @@ vede k H-0009, a to je nová metoda.
 se necommituje, regenerace 10 s), `subtract.c` (H-0009), `Rstar-250.txt`, `tightfrac-4e9.txt`, `tightfrac-u3-4e9.txt`.
 Příkazy: `gcc -O3 -march=native -o subtract subtract.c -lm`, pak `./subtract cost.bin 0 0 250` (hodnoty $R^*$),
 `./subtract cost.bin 1 1000 250` (trénink) a `./subtract cost.bin 1001 100000 250` (test). Každý běh trvá do 1 s.
+
+## Dodatek z T0014 (2026-12-24)
+
+Předpoklad (L1) Věty 7 v obecném (uniformním) znění **neplatí** (T0014, Věta 3, R-0329). Pro $b=3^m-1-3^j$, $m=2^p$, je
+$C(3^k+b)<3k+F(1,b)$ ještě při $k\approx2^{s(b)-2}$. Nástup afinního vzorce je tedy nutně exponenciální v defektu a
+exponenciála v šířce separace není jen artefakt metody vah. Poklesy jdou přes součiny, takže to nevyvrací H-0009
+(součtovou část). Věta 7 zůstává pravdivá jako implikace, ale její předpoklad by mohl platit nanejvýš pro speciální rodinu
+z T0007.
+

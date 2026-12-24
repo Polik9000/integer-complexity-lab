@@ -499,3 +499,10 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - Certificates accepted: C_*(n) for 1787, 3643, 10929 (agreeing with Altman's program), and new 3019, 14513, 38249, 249779;
   tampered copies rejected. Consequences: w((0,1)) = 3019, w((0^5,1)) = 38249, w((0^6,1)) = 249779; least n with K = k for
   k = 2..7. R-0327 upgraded, R-0332 new (both conditional on cited literature and on the pruning lemmas, to be reviewed).
+
+## 2026-12-24: Atlas II loop T0016 — (L1) fails for every fixed a ≥ 2 (Claude Code)
+
+- Lower bound F(a,b) ≥ C_*(a) + s(b)/σ(a) (σ(a) = max digit sum of a divisor) by induction over paths; with the identity
+  (3^m − 1)(a3^jR + 1) = a3^k + b it gives dips up to k ≈ 2^{2m/σ(a)} for every fixed a ≥ 2 (R-0333). So hypothesis (L1)
+  of T0011 is refuted in its universal form; only the T0007-family version (b = (a+1)/3) remains open. Data for the T0007
+  family (ℓ ≤ 12, r ≤ 3) show slow convergence with dips (observation).

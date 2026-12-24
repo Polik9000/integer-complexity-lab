@@ -1,20 +1,33 @@
-# T0016 · Konstrukce s vlastními lineárními prahy (rozpracováno)
+# T0016 · Konstrukce s vlastními lineárními prahy
 
 Zadání `…/loop/tasks/T0016.md`. Stav k 2026-12-24, průběžný zápis.
 
-## Bod 0: platí (L1) pro a ≥ 2?
+## Bod 0: platí (L1) pro a ≥ 2? Ne, v univerzálním znění neplatí
 
-**Zobecnění identity z T0014 (PROVEN, elementární).** Pro $m=2^p$, $j\ge0$, $a\ge2$ s $a3^j<3^m$ a
-$b=3^m-1-a3^j$ platí $(3^m-1)(a3^jR+1)=a3^k+b$ s $R=\sum_{i<2^q}3^{mi}$ a $k=j+m2^q$. Proto
-$C(a3^k+b)\le C(3^m-1)+C(a3^j)+C(R)+1\le3k+C(a3^j)-3j+p+q+1$, tedy pro $j\ge K(a)$:
-$C(a3^k+b)\le3k+C_*(a)+p+q+1$. Přitom $s(b)=2m-s(a)$.
-**Pokles pod vzorec** nastane, jakmile $F(a,b)>C_*(a)+p+q+1$. Pro $F$ máme zatím jen tuto dolní mez: jsou-li všechny
-prvočinitele $a$ větší než $b$ (např. $a$ prvočíslo $>b$), nemůže v žádné cestě nastat násobitel $u>1$, takže
-$F(a,b)=C_*(a)+F(1,b)=C_*(a)+s(b)$ (náčrt: offsety v cestě jen klesají; cesta pro $(a,b)$ odpovídá cestě pro $(1,b)$
-s posunem ceny $C_*(a)$). Podmínky $b<a$ a $a3^j<3^m$ ale vynutí $a\approx3^{m-j}$ těsně pod mocninou 3.
-Nekonečně mnoho takových prvočísel s malým defektem dnes dokázat neumím. **(L1) pro $a\ge2$ tedy zůstává otevřené.** Pro
-jednotlivé explicitní instance (ověřitelné prvočíslo $a$, známé $K(a)$) by konstrukce vyvrátila (L1) pro konstanty až do
-velikosti $\approx2^{2m-s(a)}/m$, ne pro všechny konstanty.
+**Lemma 2 (PROVEN; dolní mez pro $F$).** Pro každé $a\ge1$ a $b\ge0$ je
+$$F(a,b)\ \ge\ C_*(a)+\frac{s(b)}{\sigma(a)},\qquad \sigma(a):=\max_{U\mid a}s(U)\ \ (\ge1).$$
+*Důkaz.* Indukcí po cestě (konstruktory `stop`, `plus`, `times` z F3/`Atlas/Affine.lean`): pro každou cestu `Path c y z` je
+$y=\sum_ix_i3^{e_i}U_i$ s $U_i\mid c$ a $z\ge C_*(c)+\sum_iC(x_i)$. Krok `plus` přidá člen $x$ s $U=1$ a cenu $C(x)$. Krok
+`times` s $c=uc'$ vynásobí všechny $U_i$ číslem $u$ a ke ceně přidá $L(u,r)\ge C_*(u)$, přičemž
+$C_*(u)+C_*(c')\ge C_*(uc')$. Krok `stop` má $y=0$. Pak $s(y)\le\sum s(x_i)s(U_i)\le\sigma(c)\sum C(x_i)$ (subaditivita a
+submultiplikativita $s$, a $s(n)\le C(n)$ z Lemmatu 2.1 rukopisu). Pro optimální cestu je $z=F(a,b)$. ∎
+Pro $a=1$ dává $F(1,b)\ge s(b)$, což je přesně (`F_one`). Pro prvočíselné $a$ je $\sigma(a)=s(a)$.
+
+**Věta 1 (PROVEN; (L1) neplatí pro žádné pevné $a\ge2$).** Nechť $a\ge2$, $3\nmid a$, $j\ge\max(1,K(a))$, $p\ge1$,
+$m=2^p$ s $a3^j<3^m$, $b=3^m-1-a3^j$ (takže $3\nmid b$ a $s(b)=2m-s(a)$), a nechť $q\ge0$ splňuje
+$\sigma(a)(p+q+2)\le2m-s(a)$. Pro $k=j+m2^q$ platí
+$$C(a3^k+b)\ \le\ 3k+C_*(a)+p+q+1\ <\ 3k+F(a,b).$$
+*Důkaz.* Identita $(3^m-1)(a3^jR+1)=a3^k+b$ s $R=\sum_{i<2^q}3^{mi}$; $C(3^m-1)\le3m+p-1$, $C(R)\le3m(2^q-1)+q+1$ (T0014),
+$C(a3^j)=C_*(a)+3j$ pro $j\ge K(a)$. Odtud horní mez. Dolní mez $F(a,b)\ge C_*(a)+(2m-s(a))/\sigma(a)>C_*(a)+p+q+1$ je
+Lemma 2. ∎
+**Důsledek.** Pro pevné $a$ je nástup vzorce $C(a3^k+b)=3k+F(a,b)$ pro tato $b$ větší než $m2^{(2m-s(a))/\sigma(a)-p-2}$,
+tedy exponenciální v $\Lambda_0=\delta_{st}(a)+s(b)\approx2m$. Přitom $\log_3(a+b)<m$. Pro libovolné konstanty $c_0,c_1$
+proto existují $b$ a $k\ge c_1(\Lambda_0+1)+c_0(\log_3(a+b)+1)$, kde vzorec neplatí: **předpoklad (L1) z T0011 je v univerzálním
+znění `REFUTED` i pro $a\ge2$**, a to pro každé pevné $a$. Otevřená zůstává jen verze pro rodinu z T0007, kde je
+$b=(a+1)/3$ pevně svázané s $a$, a Věta 7 z T0011 nic víc nepotřebuje.
+*Tabulka* (`dips_a.py`): 18 případů s $a<60$, $p\le3$, které se vejdou do $4\cdot10^9$, splňuje horní mez. Pro $a=2,4$,
+$m=8$ jsou poklesy přesně v předpovězených $k=9$ a $17$ a hodnota $C(N)-3k$ zůstává do $k=19$ pod dolní mezí pro $F$
+(pro $(2,6554)$ je $F\ge9$, tabulka dává nejvýš 8).
 
 ## Bod 3: data pro rodinu z T0007 (OBSERVATION)
 

@@ -195,3 +195,9 @@ exponenciála v šířce separace není jen artefakt metody vah. Poklesy jdou p�
 (součtovou část). Věta 7 zůstává pravdivá jako implikace a její předpoklad (L1) pro $a\ge2$ není vyvrácen. Obecná lineární separace pro všechna
 $a\ge1$ ale neplatí.
 
+## Dodatek z T0016 (2026-12-24)
+
+(L1) v univerzálním znění neplatí ani pro $a\ge2$: pro každé pevné $a$ dává T0016 Věta 1 (R-0333) poklesy až do
+$k\approx2^{2m/\sigma(a)}$ s $b=3^m-1-a3^j$. Věta 7 ale potřebuje (L1) jen pro rodinu z T0007 s $b=(a+1)/3$, a tato verze
+zůstává otevřená.
+

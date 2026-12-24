@@ -642,3 +642,9 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   The weaker e·log₂ N₃ bound already followed from the manuscript's Lemma 2.1; T0026 and T0027 missed this simple route.
 - R-0358: Theorem A with threshold 2^(Λ+O(log Λ)) unconditionally (onset base exactly 2); K(n) ≤ n^(0.3503+o(1)).
 - Red team Q: correct; wording, dependency labels, explicit threshold and UNVERIFIED marks for Stewart's effectivity fixed.
+
+## 2026-12-24: Atlas II loop T0034 (reviewer task) — Lean conditional reductions (Claude Code)
+
+- R-0359: Lean `Reduction.lean`: `L1StarAt G P` (the one-point margin (L1*) of T0025) implies #U(X) ≥ X^c for the linear
+  point (`l1star_power`) and #U(X) ≥ exp(c (log X)^(1/d)) for a polynomial point (`l1star_count`); `triple_cost` is
+  T0025 Lemma 1. Build passes, standard axioms. Fixes the exact target statement for H-0013.

@@ -48,3 +48,7 @@ import IntegerComplexity
 -- Atlas II, loop T0033: runs inside every arithmetic progression
 #print axioms IntegerComplexity.Atlas.unstable_runs_progression
 #print axioms IntegerComplexity.Atlas.stable_runs_progression
+-- Atlas II, loop T0034: conditional reductions (L1*) => #U(X) >= X^c, polynomial threshold => exp(c (log X)^(1/d))
+#print axioms IntegerComplexity.Atlas.triple_cost
+#print axioms IntegerComplexity.Atlas.l1star_count
+#print axioms IntegerComplexity.Atlas.l1star_power

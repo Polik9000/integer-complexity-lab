@@ -23,6 +23,7 @@ lake env lean scripts/CheckAxioms.lean      # axiom report for headline theorems
 | `IntegerComplexity/Atlas2/DipsPrime.lean` | T0021: `F_prime` (F(a,b) = C_*(a) + s(b) when a has no proper divisors and b < a), `dipG` (dips of the affine formula from any factorization D·R + 1 = 3^M, e.g. odd divisors of 3^M − 1) |
 | `IntegerComplexity/Atlas2/SuperCount.lean` | T0029: `super_unstable` (for all large X, (len3 X)^(len3(len3 X)/60 − 5) ≤ #(distinct unstable n ≤ X)², i.e. #U(X) ≥ exp(c (ln ln X)²) with an explicit small c > 0) |
 | `IntegerComplexity/Atlas2/Runs.lean` | T0030: `Path.gap_lower` (score certificates pay min(s y, H+1) for a coefficient with gap H), `unstable_runs` (`UnstableRuns`: for every L, arbitrarily far out L consecutive unstable numbers), `stable_runs` (`StableRuns`: the same for stable numbers); T0033: `unstable_runs_progression`, `stable_runs_progression` (the same inside every progression ρ + qℕ) |
+| `IntegerComplexity/Atlas2/Reduction.lean` | T0034: `L1StarAt G P` (the one-point margin (L1*) of T0025 at k = P ℓ r), `triple_cost` (T0025 Lemma 1: C(3N) ≤ 3k + C(a) + 5), `l1star_count` (polynomial point ⇒ 2^n distinct unstable numbers ≤ X whenever A((5G+2)(n+1))^d < len3 X), `l1star_power` (linear point ⇒ X ≤ B·|l|^A, i.e. #U(X) ≥ X^c) |
 
 Roadmap (RQ-5): formalize ‖n‖ ≥ 3 log₃ n in the integer form n³ ≤ 3^‖n‖ (this needs E(k) = max value
 with k ones), then decide whether to move to Mathlib.

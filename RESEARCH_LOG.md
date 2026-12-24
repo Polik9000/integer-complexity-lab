@@ -592,3 +592,9 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - Outcome C (R-0348): a general proof of H-0010 would imply ‖2^k‖ ≥ 3k log₃2 + log₂ s(2^k) − 3, an improvement of Selfridge's
   bound for powers of two not found in the sources read; the separated-regime lemma shows that only constant nodes contribute
   and that "+β" bounds are not closed under products; 2^15 is the extremal constant (2.3918). No counterexample.
+
+## 2026-12-24: Atlas II loop T0027 (self) — defects of S-units (Claude Code)
+
+- R-0349: for every finite set of primes P, the {P ∪ 3}-units of defect < D are 3^j times finitely many numbers (Altman's
+  covering + Evertse–Schlickewei–Schmidt); hence ‖2^a 3^b‖ − 3log₃(2^a 3^b) → ∞ as a → ∞ (ineffective). Not found in the
+  sources read. Red team M: correct; citation of Thm 4.10 and coefficient wording fixed.

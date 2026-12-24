@@ -57,3 +57,16 @@ C_*(217697) = 39 and K(217697) = 8, so 217697 would be the least n with K(n) = 8
 no drop at step 8 in the table. Run 4 checks the same claim with the T0015 implementation: `batch_cert.py
 items_run4.txt --kmax 42 --policy min --workers 1` (level 42). No prediction on the outcome; a REJECT would be a
 disagreement between the implementations and would be investigated. Cost about 25 CPU-min.
+
+## Results of runs 3 and 4 (2026-12-24)
+
+**Run 3** (`negctl43.log`): all four false claims **REJECT**, as predicted. Algorithm 7 found value 36 in every case, with 0
+disagreements between the two implementations: 110516 at level 40 (187 s), 106261 at 41 (314 s), 102173 at 42 (507 s),
+100001 at 43 (847 s). Build 1572 s (in parallel with run 4 and T0020), wall 2420 s. The canonical hashes of S_40..S_43
+equal those of run 2, so the build is deterministic. rc = 1 because the batch contained no ACCEPT; that is intended.
+
+**Run 4** (`run4.log`): C_*(217697) ≥ 39 **ACCEPT** at level 42 (0 solutions over 92 901 pairs, 348 s; build 697 s).
+With the table L = (40, 40, 40, 40, 40, 40, 40, 40, 39), this gives C_*(217697) = 39 and K(217697) = 8, drop pattern
+(0,0,0,0,0,0,0,1). Since every n < 217697 has 3^8·n < 4·10^9 and no drop at step 8 in the table, **217697 is the least n
+with K(n) = 8** (R-0337). The T0020 implementation gives the same result.
+

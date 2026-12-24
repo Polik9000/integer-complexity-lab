@@ -3,7 +3,7 @@
 *Internal working document of the Integer Complexity Lab. "Internal" means: not to be submitted, posted or sent
 anywhere outside the project. It is not secret: it lives on a branch of a public repository.*
 *Compiled 2026-12-24 from the repository state of branch `research/loop` at commit `f161581` plus consistency fixes `e47cc99` (RESULTS.md, eleventh
-update, rows R-0300–R-0336), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
+update, rows R-0300–R-0337), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
 `lean/IntegerComplexity/Atlas2/`, and the project manuscript on drop patterns at commit `3276432`.*
 
 ---
@@ -85,7 +85,7 @@ As a corollary the set of values of $(K,\Delta)$ is $\{(0,0)\}\cup\mathbb Z_{>0}
 and both can be large on the same input. The manuscript states that this answers the unboundedness part of Altman's
 Question 2 (Integers 18 (2018) A45, §2.4); the density part of that question remains open.
 
-*Status.* Theorem E has no row in RESULTS.md R-0300–R-0336, so no label is assigned to it here. The manuscript states
+*Status.* Theorem E has no row in RESULTS.md R-0300–R-0337, so no label is assigned to it here. The manuscript states
 that it is formalized in Lean (development "F3", PR #29, revision `3d8bf16`, audited in "F5"), and it states that
 independent human review is pending. Atlas II uses the following tools of the manuscript as inputs; the Atlas II results
 that use them are only as reliable as these lemmas:
@@ -522,8 +522,9 @@ $L_j(n)=v$. Three methods were used.
    - **negative controls:** in T0015, four tampered certificates (value raised by one; one pair removed from the covering;
      a pair's cost lowered; altered statement) are rejected, all for $n=1787$ at level 34; in T0018, 40 false claims
      $v=v_{obs}+1$ at levels 23–30 are rejected; at levels 40–43 four further false claims were run afterwards (EXP-0013
-     run 3, prompted by red team H; result below). Before that run there were no negative controls at levels 40–43,
-     which R-0332 (249779), R-0335 (seven patterns) and R-0336 use.
+     run 3, prompted by red team H): all four rejected, value 36 found. Before that run there were no negative controls
+     at levels 40–43, which R-0332 (249779), R-0335 (seven patterns) and R-0336 use. The second implementation (T0020)
+     also rejected false claims at levels 41–43.
    - **batch mode (T0018, EXP-0013):** R-0335 and R-0336 used `batch_cert.py`, which builds $S_2,\dots,S_{k_{\max}}$ in
      process and compares canonical SHA-256 only for $S_{34}$ and $S_{40}$ with T0015; the hashes of $S_{41..43}$ are
      recorded in EXP-0013 but have no independent reference.
@@ -545,8 +546,10 @@ R-0336):
 - (A2) soundness of the pruning rules R1–R5, D1, D2 of `build.py` (proof sketches in the code; checked rule by rule
   against the papers and the code by an independent-context AI referee with the same model, verdict "sound"; no human);
 - the table R-0303;
-- **one implementation** of the covering construction (Algorithm 7 has two). For 1787, 3643, 10929 there is in addition
-  agreement with Altman's independent program.
+- the covering construction exists in **two independent implementations** (T0020: written in a fresh context, same
+  model, from the papers without reading the first). Their $S_{34}$ cover exactly the same leaders, and every certificate
+  and batch item gives the same verdict. For 1787, 3643, 10929 there is in addition agreement with Altman's independent
+  program. Both constructions are validated only below $4\cdot10^9$.
 
 ### 5.4 Results
 
@@ -563,22 +566,25 @@ R-0336):
 - **R-0332.** Certified stable complexities: $C_*(3019)=26$ ($K=2$), $C_*(14513)=30$ ($K=4$), $C_*(38249)=33$ ($K=6$),
   $C_*(249779)=39$ ($K=7$), and again $C_*(1787)=24$, $C_*(3643)=26$, $C_*(10929)=29$. Hence $w((0,1))=3019$,
   $w((0,0,0,0,0,1))=38249$, $w((0,0,0,0,0,0,1))=249779$, and the least $n$ with $K(n)=k$ for $k=2..7$ are 3019, 1787,
-  10929, 3643, 38249, 249779. $C_*(217697)\in\{38,39\}$. — `COMPUTATIONALLY VERIFIED` (B-6: certificate $C_*(n)\ge v$
+  10929, 3643, 38249, 249779. $C_*(217697)\in\{38,39\}$ (settled by R-0337). — `COMPUTATIONALLY VERIFIED` (B-6: certificate $C_*(n)\ge v$
   accepted by our pinned checker, which rebuilds a covering of $B_{K\delta(2)}$ by Altman 2015 Thm 4.10 and runs A45
   Algorithm 7 in two forms; tampered copies rejected), conditional on AZ2012 Thm 4.4, Altman 2015 Thm 4.10, TCS 2016
   Thm 4.8/Prop 2.14, A45 Lemma 6.1 (`LITERATURE`) and on the pruning lemmas R1–R5, D1, D2 of `build.py` (checked rule by
-  rule against the papers and the code by an independent-context AI referee, same model: sound); one implementation for
-  3019, 14513, 38249, 249779.
+  rule against the papers and the code by an independent-context AI referee, same model: sound); two independent
+  implementations agree (T0020).
 - **R-0335.** Exact least witnesses $w(d)$ for 23 drop patterns with $K\le4$, $\Delta\le4$ (full table below); the least
   $n$ with $\Delta(n)=3$ lies in $\{98999,103319,166571\}$ (was $[1439,166571]$) and the least $n$ with $\Delta(n)=4$ lies
   in $[590399,4721323]$ (was $\ge11807$). — `COMPUTATIONALLY VERIFIED` (B-6 certificates, batch mode; same conditions as
-  R-0332). *(The $\Delta=3$ part is sharpened by R-0336. As for R-0336, negative controls at levels ≥ 40 came only
-  with EXP-0013 run 3.)*
+  R-0332; two implementations). *(The $\Delta=3$ part is sharpened by R-0336. As for R-0336, negative controls at levels
+  ≥ 40 came only with EXP-0013 run 3.)*
 - **R-0336.** The least $n$ with $\Delta(n)=\|n\|-\|n\|_{st}=3$ is 166571 (T0018 certificates for all smaller $n$ plus
   $C_*(98999)=37$ and $C_*(103319)\ge37$ at levels 43, 42). Also $w((2,0,2))=54208439$, $w((0,0,1,2))=36727331$,
   $w((0,0,1,1))=2671367$, $w((0,1,0,1))=1902899$ (27 of the 31 patterns of T0004 now exact). —
   `COMPUTATIONALLY VERIFIED` (B-6 certificates; same conditions as R-0332; tampered copies and negative controls were run
   at covering levels ≤ 40 in T0015/T0018, not separately at levels 41–43).
+- **R-0337.** $C_*(217697)=39$, so $K(217697)=8$ with drop pattern $(0,0,0,0,0,0,0,1)$, and 217697 is the least $n$
+  with $K(n)=8$. — `COMPUTATIONALLY VERIFIED` (B-6 certificate at level 42, accepted by both implementations; same
+  literature conditions as R-0332).
 
 All of these are finite statements about specific numbers.
 
@@ -593,7 +599,7 @@ All of these are finite statements about specific numbers.
 | 5 | 3 643 | 26 | R-0327, R-0332 |
 | 6 | 38 249 | 33 | R-0332 |
 | 7 | 249 779 | 39 | R-0332 |
-| 8 | undecided; any $n$ with $K(n)=8$ has $d_8>0$, and 217 697 is the least $n$ with a first drop at step 8 (R-0312); $K(217697)\ge8$ (R-0304), $C_*(217697)\in\{38,39\}$ (R-0332) | | |
+| 8 | 217 697 | 39 | R-0337 (every smaller $n$ has no drop at step 8 in the table, R-0312) |
 
 **Table 5.2. Least $n$ with $\Delta(n)=d$.**
 
@@ -808,7 +814,7 @@ without proof; the note recommends closing this track. Nothing was submitted to 
    $\Delta$; $\log\log N$ vs $N^{3.27}$ for $K$.
 8. **Least witnesses.** Single-exponential growth $\log_3w(d)=O(K+\Delta)$ (H-0006)? Finite items: patterns 12, 22, 31,
    111 (coverings of level 45–54), the least $n$ with $\Delta=4$ (590399 needs level 44, a full decision at least
-   level 48), whether $K(217697)=8$, and the least $n$
+   level 48), and the least $n$
    with $d_1\ge6$ (none $\le4\cdot10^9/3$, R-0312).
 9. **Review and literature.** Human review of R-0308, R-0310, R-0317 (hand proofs) and of the Lean targets
    (`ManyUnstable`, `dip`, `dipA`, and the F3 definitions they rely on); human check of the pruning lemmas behind R-0332;
@@ -816,7 +822,7 @@ without proof; the note recommends closing this track. Nothing was submitted to 
 
 ---
 
-## Appendix A. Index of RESULTS rows R-0300–R-0336
+## Appendix A. Index of RESULTS rows R-0300–R-0337
 
 Short form of the status; the full text is quoted in the section given.
 
@@ -858,7 +864,8 @@ Short form of the status; the full text is quoted in the section given.
 | R-0333 | 3.4 | `PROVEN`; `F_lower`, `dipA` `FORMALLY VERIFIED`; refutation of (L1) not formalized |
 | R-0334 | 4.5 | first part `PROVEN`; test `COMPUTATIONALLY VERIFIED` (finite); H-0010 `CONJECTURE` |
 | R-0335 | 5.4 | `COMPUTATIONALLY VERIFIED` (B-6; same conditions as R-0332) |
-| R-0336 | 5.4 | `COMPUTATIONALLY VERIFIED` (B-6; same conditions as R-0332; negative controls at 41–43 only afterwards) |
+| R-0336 | 5.4 | `COMPUTATIONALLY VERIFIED` (B-6; same conditions as R-0332; negative controls at 40–43 in EXP-0013 run 3; two implementations) |
+| R-0337 | 5.4 | `COMPUTATIONALLY VERIFIED` (B-6, level 42, both implementations) |
 
 Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `CONJECTURE`; H-0009
 `CONJECTURE`; H-0010 `CONJECTURE`.

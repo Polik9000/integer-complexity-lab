@@ -86,3 +86,10 @@ je 1 081 079 (realizace vzoru 12), které potřebuje $K=48$. Úroveň 44 by tedy
 K úplnému rozhodnutí je potřeba aspoň $S_{48}$. Odhad podle růstu $\times1{,}4$ párů a $\times1{,}7$ času na úroveň je přes 3 h
 jen na sestavení, což se do jednoho běhu s limitem 2 h nevejde bez ukládání úrovní.
 
+## Doplněk: negativní kontroly 40–43 a druhá implementace (2026-12-24)
+
+EXP-0013 run 3: nepravdivá tvrzení na úrovních 40, 41, 42 a 43 byla všechna odmítnuta. Druhá, nezávislá implementace
+(`../T0020-second-implementation/`) přijala všech 23 položek dávky i čtyři položky z úrovní 41–43 a potvrdila 98 999
+a 103 319. Navíc $C_*(217697)=39$, tedy nejmenší $n$ s $K=8$ je 217 697. To potvrdila i tato implementace (EXP-0013 run 4,
+R-0337).
+

@@ -1,0 +1,55 @@
+Relies on: (A1) level k of build.Builder (build.py sha256 f3c8264a1f5dcc60, ldp.py sha256 f9f7ee775b0bb91b) is a covering of B_{k delta(2)} (Altman arXiv:1310.2894 Thm 4.10 + pruning rules of build.py; validated on the table below 4e9, not formally proven); (A2) the exact table cost.bin; (A3) Lemma 6.1 of arXiv:1606.03635, re-proved in alg7.py; trivial items use only ||m|| >= 3 log3 m.
+items: 1; levels used: [42]; policy min; kmax 42
+k= 2  |S_k|=     2  {'cand': 10, 'after_single': 2, 'kept': 2}  0.0s
+k= 3  |S_k|=     3  {'cand': 13, 'after_single': 3, 'kept': 3}  0.0s
+k= 4  |S_k|=     4  {'cand': 18, 'after_single': 4, 'kept': 4}  0.0s
+k= 5  |S_k|=     5  {'cand': 28, 'after_single': 5, 'kept': 5}  0.0s
+k= 6  |S_k|=     7  {'cand': 38, 'after_single': 7, 'kept': 7}  0.0s
+k= 7  |S_k|=    10  {'cand': 59, 'after_single': 10, 'kept': 10}  0.0s
+k= 8  |S_k|=    13  {'cand': 87, 'after_single': 13, 'kept': 13}  0.0s
+k= 9  |S_k|=    17  {'cand': 131, 'after_single': 17, 'kept': 17}  0.0s
+k=10  |S_k|=    22  {'cand': 188, 'after_single': 25, 'kept': 22}  0.0s
+k=11  |S_k|=    24  {'cand': 275, 'after_single': 31, 'kept': 24}  0.0s
+k=12  |S_k|=    28  {'cand': 371, 'after_single': 41, 'kept': 28}  0.0s
+k=13  |S_k|=    35  {'cand': 509, 'after_single': 56, 'kept': 35}  0.0s
+k=14  |S_k|=    42  {'cand': 685, 'after_single': 73, 'kept': 42}  0.0s
+k=15  |S_k|=    51  {'cand': 926, 'after_single': 96, 'kept': 51}  0.0s
+k=16  |S_k|=    59  {'cand': 1225, 'after_single': 126, 'kept': 59}  0.0s
+k=17  |S_k|=    79  {'cand': 1613, 'after_single': 166, 'kept': 79}  0.0s
+k=18  |S_k|=   104  {'cand': 2124, 'after_single': 216, 'kept': 104}  0.0s
+k=19  |S_k|=   134  {'cand': 2819, 'after_single': 283, 'kept': 134}  0.0s
+k=20  |S_k|=   168  {'cand': 3701, 'after_single': 365, 'kept': 168}  0.0s
+k=21  |S_k|=   214  {'cand': 4871, 'after_single': 470, 'kept': 214}  0.0s
+k=22  |S_k|=   279  {'cand': 6384, 'after_single': 607, 'kept': 279}  0.1s
+k=23  |S_k|=   364  {'cand': 8428, 'after_single': 789, 'kept': 364}  0.1s
+k=24  |S_k|=   477  {'cand': 11113, 'after_single': 1031, 'kept': 477}  0.1s
+k=25  |S_k|=   637  {'cand': 14731, 'after_single': 1375, 'kept': 637}  0.2s
+k=26  |S_k|=   863  {'cand': 19576, 'after_single': 1868, 'kept': 863}  0.2s
+k=27  |S_k|=  1181  {'cand': 26176, 'after_single': 2564, 'kept': 1181}  0.4s
+k=28  |S_k|=  1583  {'cand': 35091, 'after_single': 3501, 'kept': 1583}  0.5s
+k=29  |S_k|=  2105  {'cand': 47157, 'after_single': 4735, 'kept': 2105}  0.8s
+k=30  |S_k|=  2749  {'cand': 63383, 'after_single': 6401, 'kept': 2749}  1.2s
+k=31  |S_k|=  3569  {'cand': 85201, 'after_single': 8604, 'kept': 3569}  1.9s
+k=32  |S_k|=  4689  {'cand': 114338, 'after_single': 11622, 'kept': 4689}  3.0s
+k=33  |S_k|=  6191  {'cand': 153671, 'after_single': 15672, 'kept': 6191}  4.6s
+k=34  |S_k|=  8280  {'cand': 206574, 'after_single': 21338, 'kept': 8280}  7.2s
+k=35  |S_k|= 11022  {'cand': 278253, 'after_single': 29166, 'kept': 11022}  11.0s
+k=36  |S_k|= 14766  {'cand': 374532, 'after_single': 39880, 'kept': 14766}  13.5s
+k=37  |S_k|= 19722  {'cand': 504447, 'after_single': 54827, 'kept': 19722}  18.8s
+k=38  |S_k|= 26634  {'cand': 679102, 'after_single': 75357, 'kept': 26634}  31.4s
+k=39  |S_k|= 35984  {'cand': 915729, 'after_single': 104225, 'kept': 35984}  48.9s
+k=40  |S_k|= 48966  {'cand': 1235846, 'after_single': 144805, 'kept': 48966}  110.2s
+k=41  |S_k|= 67281  {'cand': 1671410, 'after_single': 202461, 'kept': 67281}  160.4s
+k=42  |S_k|= 92901  {'cand': 2266212, 'after_single': 285122, 'kept': 92901}  280.1s
+built S_2..S_42 in one Builder run: 695.7s; |S_42| = 92901
+  canonical sha256(S_34) = ea030a66cdfc1b921d1a39f57849178d6f15dd7605198b95a93449bfda8ed2cd  matches T0015
+  canonical sha256(S_40) = bc26e1f5839d07ad695e1738604a4ce9b94aa3eeba99b71b78b81e5e7db12e16  matches T0015
+  S_42: canonical text parses back to the same 92901 pairs
+  level 42: 92901 pairs, canonical sha256 12441f7c460fbdec8e7b111c7935b73905fb2d5056b9997065fce3a7b184a1a6
+==============================================================================
+STATEMENT: For n = 217697: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 39, where ||m|| is the integer complexity of m (OEIS A005245).
+n=217697 v=39 C(n)=40 v_obs=39 K=42 -> ACCEPT [alg7 min +inf over 92901 pairs, 0 with solutions, 0 disagreements, 347.8s]
+RESULT: C_*(217697) = 39; K(n) = 8; drops d_1..d_K = 00000001; L = [40, 40, 40, 40, 40, 40, 40, 40, 39]
+==============================================================================
+SUMMARY: 1 ACCEPT, 0 REJECT, 0 INFEASIBLE; build 697.3s, checks 347.8s wall (1 workers)
+rc=0 wall=1045s

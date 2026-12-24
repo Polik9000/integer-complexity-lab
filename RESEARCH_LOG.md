@@ -535,3 +535,12 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - Independent-context red team H (same model) found 11 overclaims and 12 imprecisions in the draft, all fixed. Two concerned
   RESULTS.md: R-0322 ("no threshold free of Λ" overstated; reworded) and R-0329 (FV label limited to the Lean inequalities).
   Negative controls at covering levels 40–43, missing so far for R-0332/R-0335/R-0336, are run as EXP-0013 run 3.
+
+## 2026-12-24: Atlas II loop T0020 — second implementation; EXP-0013 runs 3–4 (Claude Code)
+
+- An independent second implementation of the coverings and Algorithm 7 (fresh context, same model, written from the papers
+  without reading the first; T0020) agrees everywhere: identical leader coverage of S_34 below 4·10⁹, all 8 T0015
+  certificates and all T0018 batch items, false claims rejected. Labels of R-0327, R-0332, R-0335, R-0336 now say "two
+  independent implementations".
+- EXP-0013 run 3: negative controls at covering levels 40–43 all rejected, as predicted (gap found by red team H closed).
+- EXP-0013 run 4 and T0020: C_*(217697) = 39, so the least n with K(n) = 8 is 217697 (R-0337).

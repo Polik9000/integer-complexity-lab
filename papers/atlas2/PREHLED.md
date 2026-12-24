@@ -1,6 +1,6 @@
 # Atlas II – přehled pro vedoucího projektu
 
-*Interní, tj. neodesílat (časopisy, arXiv, autorům); tajné to není, je to ve veřejném repozitáři. Stav k 24. 12. 2026 (větev `research/loop`, RESULTS.md řádky R-0300 až R-0336). Podrobné
+*Interní, tj. neodesílat (časopisy, arXiv, autorům); tajné to není, je to ve veřejném repozitáři. Stav k 24. 12. 2026 (větev `research/loop`, RESULTS.md řádky R-0300 až R-0337). Podrobné
 anglické shrnutí s přesnými zněními je v `main.md`.*
 
 **O co jde.** Složitost $\|n\|$ je nejmenší počet jedniček, kterými lze zapsat číslo $n$ pomocí sčítání a násobení.
@@ -56,16 +56,17 @@ Platí jen pro čísla, která program skutečně prošel. O všech číslech ni
 - **Podíl čísel s viditelným zlevněním v blocích roste:** z 3,8 % na 6,2 % (čísla nedělitelná 3, jedno ztrojnásobení;
   R-0305). Jsou to jen dolní meze. Skutečný podíl nestabilních čísel nevidíme, protože o většině velkých čísel tabulka
   nerozhodne.
-- **Nejmenší čísla s danou délkou zlevňování $K=2,\dots,7$:** 3 019, 1 787, 10 929, 3 643, 38 249, 249 779 (R-0327,
-  R-0332).
+- **Nejmenší čísla s danou délkou zlevňování $K=2,\dots,8$:** 3 019, 1 787, 10 929, 3 643, 38 249, 249 779, 217 697
+  (R-0327, R-0332, R-0337).
 - **Nejmenší číslo s celkovým zlevněním 3 je 166 571** (R-0336). Pro zlevnění 2 je to 683 (R-0313). Pro zlevnění 4 víme
   jen, že leží mezi 590 399 a 4 721 323 (R-0335).
 - **Přesná nejmenší čísla pro 27 z 31 sledovaných průběhů** (R-0335, R-0336).
 - **Podmínky těchto výsledků.** Opírají se o vlastní certifikáty a vlastní kontrolní program (pravidlo B-6: kontrolor
   s pevným zněním tvrzení, podvržené kopie odmítnuty; ty se ale zkoušely na úrovni 34 a nepravdivá tvrzení na úrovních
-  23–30, na úrovních 40–43 až dodatečně v EXP-0013). Platí za předpokladu několika vět z literatury, které jsme
-  nepřepočítali, a správnosti pravidel prořezávání. Ta pravidla prověřil jen AI oponent (tentýž model). Konstrukce pokrytí existuje
-  jen v jedné implementaci.
+  23–30, na úrovních 40–43 dodatečně v EXP-0013, kde byla všechna odmítnuta). Platí za předpokladu několika vět z literatury, které jsme
+  nepřepočítali, a správnosti pravidel prořezávání. Ta pravidla prověřil jen AI oponent (tentýž model). Konstrukce pokrytí
+  i kontrola existují ve dvou nezávislých implementacích (T0020, tentýž model v novém kontextu) a dávají všude stejné
+  výsledky.
 - **Testy hypotéz bez porušení:** H-0008 na 65 milionech čísel (R-0321), H-0009 na 20 447 dvojicích (R-0325), H-0010 na
   2,3 milionu čísel (R-0334). Hypotézy tím **nejsou** dokázané.
 

@@ -8,8 +8,9 @@ $3\ell+O(r^2\log r)$ selhat jen při **(A)** $F(a,b)\le C(a)+2$, nebo **(B)** dl
 
 **Outcome C (přesná překážka) s dílčími výsledky.**
 1. **Věta 1:** polovina podmínky (A), cesty bez dělitelů, platí pro každé $r\ge39$, bez ohledu na mezery.
-2. **Tvrzení 2:** (A) pak závisí jen na dělitelských cestách. Prostá dostačující podmínka „$\gamma(a)\ge3$“ (cesta T0028) u členů
-   s konstantními mezerami často *neplatí*, viz data. Pro prvočíselné $a$ a $r\ge39$ (A) platí, ale prvočíselné členy spočítat neumíme.
+2. **Tvrzení 2:** (A) pak závisí jen na dělitelských cestách. Pro prvočíselné $a$ a $r\ge39$ (A) platí, ale prvočíselné členy
+   spočítat neumíme. Obecně se zbytek (A) redukuje na relativní nerovnost, která zahrnuje nestabilitu a rezervu hustých
+   činitelů $a/d$. Data při $\ell\le19$ ukazují, že prostá podmínka $\gamma(a)\ge3$ tam většinou neplatí (efekt malých rozměrů).
 3. **Lemma 3** (přenos v těsném součtu): nulový úsek délky $W$ se při rozkladu přes těsný součet buď zdědí, nebo stojí defekt
    $\ge\log_2W-(2+o(1))\log_2\log_2W$ (Věta W).
 4. **§4 Překážka pro (B):** Lemma 3 dává jen absolutní mez $W\le2^{\delta(N)+O(\log\delta)}$, tedy exponenciální práh. Lineární práh by
@@ -39,12 +40,22 @@ $d\mid a$, $1<d<a$. Taková cesta stojí $C(t)+L(d,v)+F(a/d,\,b'')$, kde $t$ je 
 - *(a) Prvočíselné $a$* (`PROVEN` za týchž podmínek): dělitelské cesty neexistují (F_prime, R-0338), takže (A) platí pro každý
   prvočíselný člen s $r\ge39$. Kolik členů je prvočíselných, ale dokázat neumíme (prvočísla s předepsanými řídkými číslicemi jsou
   mimo současné metody).
-- *(b) Dostačující podmínka $\gamma(a)\ge3$ (cesta T0028) u konstantních mezer často selhává* (`COMPUTATIONALLY VERIFIED` jako
-  horní odhady; `divpaths.py`, tabulka R-0303). Mezi 6 000 náhodnými členy s $\ell\le19$ má mnoho rozklad $a=de$ s
-  $C_*(d)+C_*(e)\le C(a)+2$ (meze $C_*$ shora přes $L_j$). Pro liché $r$ je $a$ sudé a rozklad s $d=2$ se objevuje téměř vždy. Například
-  $a=2\,391\,482$ ($\ell=13$, $r=11$): $C(a)=44$, rozklad $2\cdot1\,195\,741$. Navíc je u hustších členů $C(a)$ menší než Hornerova cena
-  (u všech vzorků s $r\ge7$). Kontrola $\gamma$ sama nestačí. Důkaz (A) musí zahrnout cenu zbytkového offsetu $F(a/d,b'')$, která je pro
-  malé $d$ velká: $b''\approx(a/d)/3$ má husté číslice.
+- *(b) Co ukazují data* (`COMPUTATIONALLY VERIFIED` jako horní odhady; `divpaths.py`, `divpaths.txt`, tabulka R-0303,
+  6 000 náhodných členů s $\ell\le19$, $C_*$ odhadnuto shora přes $L_j$).
+  - Velmi často existuje rozklad $a=de$ s $C_*(d)+C_*(e)\le C(a)+2$. Pro liché $r$ (včetně $r=1$) je $a$ sudé a rozklad s $d=2$ se objevuje
+    téměř vždy. Příklad: $a=2\,391\,482$ ($\ell=13$, $r=11$), $C(a)=44$, rozklad $2\cdot1\,195\,741$.
+  - Pro $r=1$ to při $\ell\le19$ nijak neodporuje Lemmatu C(ii) (T0003), které dává $\gamma(3^\ell+11)\ge3$ až od obrovského $\ell$. Podíl
+    $a/2$ má husté číslice a jeho defekt roste jen jako $\log_2$ počtu číslic (Věta W), takže při malém $\ell$ je levný. Data tedy
+    ukazují efekt malých rozměrů, ne protipříklad.
+  - U hustších členů je navíc $C(a)$ menší než Hornerova cena (u všech vzorků s $r\ge7$).
+- *(c) Přesná podoba zbytku (A).* Protože $C(a)\le C(d)+C(e)$, stojí dělitelská cesta aspoň
+  $C(a)-\Delta(d)-\Delta(e)+C(t)+(\text{cena zbytkového offsetu})$, a podle Lemmatu 4 je cena offsetu $\ge\min(s(b''),\gamma(e))$. (A) tedy
+  plyne z relativní nerovnosti
+  $$C(t)+\min(s(b''),\gamma(e))\ \ge\ 3+\Delta(d)+\Delta(e)$$
+  pro každou dělitelskou cestu. Pro malé $d$ je $b''\approx e/3$ husté a $s(b'')\approx\ell$ velké. Nerovnost ale závisí na $\gamma(e)$ a na
+  nestabilitě $\Delta$ činitelů, tedy rekurzivně na struktuře hustých čísel $e=a/d$. Absolutní cesta by vyžadovala
+  $\delta_{st}(a/d)\gtrsim r$ pro hustá $a/d$. Věta W dává jen $\log_2s(a/d)\approx\log_2\ell$, a explicitní čísla s dokázaným defektem
+  řádu $(\log n)^\varepsilon$ neznáme (T0032, Tvrzení 2).
 
 ## Lemma 3 (přenos v těsném součtu; `PROVEN`)
 
@@ -82,7 +93,8 @@ neodporují. Dipy R-0329 a R-0339, jediné známé mosty, (BA) splňují s rezer
 ale silné tvrzení typu „afinní zákon s lineárním prahem jednostranně“, a obecná verze (L1) je pro pevné $a$ vyvrácená (R-0333). (BA) se
 od ní liší tím, že srovnává s $\delta(B)$, nikoli se $s(B)$. Zda platí, je otevřené.
 
-**Shrnutí překážky.** (A) se redukuje na dělitelské cesty řídkých čísel, které $\gamma$ nezachytí. (B) se redukuje na aditivitu
+**Shrnutí překážky.** (A) se redukuje na dělitelské cesty řídkých čísel, tedy na relativní nerovnost z Tvrzení 2(c) o hustých
+činitelích $a/d$. (B) se redukuje na aditivitu
 defektu přes oddělené bloky (BA). Obojí jsou tvrzení o dolních mezích *relativních* vůči struktuře $a$. Žádná z dnešních metod (Věta A,
 váhy, pokrytí, posunový přenos) je nedává stejnoměrně v $r$.
 

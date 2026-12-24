@@ -31,10 +31,14 @@ z T0017 a T0022: indukce musí sledovat, jak se konstanty slučují, nejen jejic
 
 **Tvrzení 3 (PROVEN, triviální).** H-0010 pro $n=2^k$ je ekvivalentní s
 $$\|2^k\|\ \ge\ 3k\log_32+\log_2s(2^k)-3 .$$
-Obecný důkaz H-0010 by tedy dal dolní mez pro $\|2^k\|$ lepší než Selfridgova $3\log_3n$ o $\log_2s(2^k)-3$. Protože
-$s(2^k)$ není omezené (číslo s omezeným počtem nenulových trojkových cifer je mocninou dvojky jen konečněkrát, jde o S-jednotkovou
-rovnici; `UNVERIFIED`, z paměti, nekontrolováno ve zdroji), plynulo by z H-0010 $\|2^k\|-3k\log_32\to\infty$. V přečtených
-zdrojích jsme takový výsledek nenašli. Hypotéza $\|2^k\|=2k$ je otevřená. H-0010 tedy v sobě nese netriviální tvrzení
+Obecný důkaz H-0010 by tedy dal dolní mez pro $\|2^k\|$ lepší než Selfridgova $3\log_3n$ o $\log_2s(2^k)-3$. Podle
+Stewartova výsledku má $2^k$ v trojkové soustavě aspoň $\Omega(\log k/\log\log k)$ nenulových cifer (`LITERATURE`, citováno
+v Altman–Zelinsky 2012, s. 5, přečteno v `az.txt`; Stewartův článek sám jsme nečetli). Z H-0010 by tedy plynulo
+$\|2^k\|-3k\log_32\ge\log_2\Omega(\log k/\log\log k)-3\to\infty$. Stav literatury podle přečtených zdrojů: $\|2^k\|=2k$ je ověřeno pro
+$k\le48$ (A45 Thm 1.6). Obecně je to podle Altmana „quite far from being proven“ (A45, s. 4). AZ2012 (s. 5) zdůrazňuje, že
+by to znamenalo silnou aritmetickou nezávislost mocnin 2 a 3. Že $\|2^k\|-3k\log_32\to\infty$, jsme v přečtených zdrojích
+nenašli. Plyne by to nejspíš z Altmanova pokrytí a věty o podprostoru pro S-jednotkové rovnice (náčrt, `UNVERIFIED`), ale
+kvantitativní tvar, který vyžaduje H-0010, je výrazně silnější. H-0010 tedy v sobě nese netriviální tvrzení
 o dolních mezích složitosti mocnin dvojky, což ukazuje, proč je obecný důkaz těžký. Data mu neodporují (do $k\le31$ je
 $\|2^k\|=2k$).
 

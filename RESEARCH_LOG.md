@@ -557,3 +557,12 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - Partial obstruction for gapped members (R-0340), only for B < 3^y; all 104 found identities have B ≥ 3^y.
 - Independent-context red team I (same model): all claims hold; fixed a rounding slip (84.11), the R-0339 label, the R-0340
   wording and missing records. Dip scan EXP-0014 (H-0011 T1) reported separately.
+
+## 2026-12-24: Atlas II loop T0022 — weight bound (Claude Code)
+
+- R-0341: s(n) ≤ 2^{δ(n)+2.39267} for every n with δ(n) < 43δ(2), via the coverings S_43 (both implementations) and a
+  region-splitting bound; essentially sharp (table maximum 2.391885 at 2^15(3^10+1)). H-0010 thus holds on an infinite set.
+- R-0342: H-0010 ⇒ Theorem A with threshold 2^{Λ+O(log Λ)} (base 2 exact with R-0329); unconditional explicit threshold of
+  order 2^{Λ+O(1)} for Λ < 3.61.
+- Independent-context red team J (same model): all claims hold; suggested the refinement from 2.69 to 2.393 and fixed the
+  label of the infinite statement, the dependency on the T0020 pruning rules, and min(κ, κ_H). EXP-0015 recorded.

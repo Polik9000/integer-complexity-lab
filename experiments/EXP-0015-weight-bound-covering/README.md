@@ -9,6 +9,10 @@
 - **Outputs.** The maxima and the top pairs (small text files); coverings are not committed (S_43 of T0015: canonical SHA-256
   `569376ad…04ab8`, EXP-0013; T0020 S43.txt `26e7896b…37a50`).
 
-## Results
+## Results (2026-12-24)
 
-(pending)
+- T0015 S_43: built by `dump_cover.py 43` in about 15 min (129 294 pairs, same sizes as EXP-0013), bound computation 9 s.
+- T0020 S_43: conversion and bound computation 64 s.
+- Refined bound (E ≤ 10, `cover_weight2.py … 2.393`): **2.39267 for both S_43 and both S_34**; with E = 1 only: 2.68977 /
+  2.6898 (S_43) and 2.5905 (S_34). Outputs `research/atlas2/T0022-weight-bound/cw*.txt`.
+- Total about 0.5 CPU-h, below the plan's estimate.

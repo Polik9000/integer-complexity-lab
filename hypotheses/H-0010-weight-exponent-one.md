@@ -17,4 +17,8 @@
 - **What it would not show.** A finite test proves nothing for all n.
 - **Test result (2026-12-24).** T1 passed: 2,279,679 cases, max log₂ s(n) − δ_upper(n) = 2.392 (α = 11, I = {0}, E = {1, 11}).
   Status stays `CONJECTURE`.
+- **Partial proof (2026-12-24, T0022, R-0341).** H-0010 holds for all n with δ(n) < 43δ(2) ≈ 4.61 (conditional on the covering
+  S_43): there s(n) ≤ 2^{δ(n)+2.39267}, and the supremum of log₂ s − δ in that range is in [2.391885, 2.39267]. Stronger
+  form suggested by these data (formulated after seeing them, not pre-registered): sup_n (log₂ s(n) − δ(n)) < 2.393 for all n.
+  Status of H-0010 stays `CONJECTURE` (the asymptotic statement for δ → ∞ is open).
 

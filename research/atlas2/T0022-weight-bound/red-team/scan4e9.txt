@@ -1,0 +1,63 @@
+band k= 1 delta<0.1072: band max 0.892789 at n=13122 (C=26) | cumulative max over delta<k*e: 0.892789 at 13122
+band k= 2 delta<0.2144: band max 0.892789 at n=2 (C=2) | cumulative max over delta<k*e: 0.892789 at 13122
+band k= 3 delta<0.3216: band max 1.678368 at n=157464 (C=33) | cumulative max over delta<k*e: 1.678368 at 157464
+band k= 4 delta<0.4288: band max 1.678368 at n=8 (C=6) | cumulative max over delta<k*e: 1.678368 at 157464
+band k= 5 delta<0.5361: band max 1.571157 at n=16 (C=8) | cumulative max over delta<k*e: 1.678368 at 157464
+band k= 6 delta<0.6433: band max 1.463946 at n=288 (C=16) | cumulative max over delta<k*e: 1.678368 at 157464
+band k= 7 delta<0.7505: band max 1.834487 at n=3456 (C=23) | cumulative max over delta<k*e: 1.834487 at 3456
+band k= 8 delta<0.8577: band max 1.834487 at n=31104 (C=29) | cumulative max over delta<k*e: 1.834487 at 3456
+band k= 9 delta<0.9649: band max 2.035103 at n=124416 (C=33) | cumulative max over delta<k*e: 2.035103 at 124416
+band k=10 delta<1.0721: band max 2.035103 at n=373248 (C=36) | cumulative max over delta<k*e: 2.035103 at 124416
+band k=11 delta<1.1793: band max 2.142610 at n=165888 (C=34) | cumulative max over delta<k*e: 2.142610 at 165888
+band k=12 delta<1.2865: band max 2.035399 at n=2176782336 (C=60) | cumulative max over delta<k*e: 2.142610 at 165888
+band k=13 delta<1.3937: band max 2.035399 at n=4096 (C=24) | cumulative max over delta<k*e: 2.142610 at 165888
+band k=14 delta<1.5010: band max 1.820978 at n=11943936 (C=46) | cumulative max over delta<k*e: 2.142610 at 165888
+band k=15 delta<1.6082: band max 2.391839 at n=98304 (C=33) | cumulative max over delta<k*e: 2.391839 at 98304
+band k=16 delta<1.7154: band max 2.391839 at n=294912 (C=36) | cumulative max over delta<k*e: 2.391839 at 98304
+band k=17 delta<1.8226: band max 1.984772 at n=1179648 (C=40) | cumulative max over delta<k*e: 2.391839 at 98304
+band k=18 delta<1.9298: band max 1.941768 at n=43008 (C=31) | cumulative max over delta<k*e: 2.391839 at 98304
+band k=19 delta<2.0370: band max 2.038847 at n=3363840 (C=43) | cumulative max over delta<k*e: 2.391839 at 98304
+band k=20 delta<2.1442: band max 1.962996 at n=3439853568 (C=62) | cumulative max over delta<k*e: 2.391839 at 98304
+band k=21 delta<2.2514: band max 2.143858 at n=40329216 (C=50) | cumulative max over delta<k*e: 2.391839 at 98304
+band k=22 delta<2.3586: band max 2.036648 at n=26886144 (C=49) | cumulative max over delta<k*e: 2.391839 at 98304
+band k=23 delta<2.4658: band max 1.776498 at n=17917952 (C=48) | cumulative max over delta<k*e: 2.391839 at 98304
+band k=24 delta<2.5731: band max 1.821290 at n=35835904 (C=50) | cumulative max over delta<k*e: 2.391839 at 98304
+band k=25 delta<2.6803: band max 2.391885 at n=1934950400 (C=61) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=26 delta<2.7875: band max 2.092052 at n=1289977856 (C=60) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=27 delta<2.8947: band max 1.984807 at n=2579922944 (C=62) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=28 delta<3.0019: band max 2.000000 at n=43046720 (C=51) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=29 delta<3.1091: band max 1.977431 at n=384231680 (C=57) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=30 delta<3.2163: band max 1.875810 at n=256679360 (C=56) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=31 delta<3.3235: band max 1.760118 at n=1535300000 (C=61) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=32 delta<3.4307: band max 1.661296 at n=3080048000 (C=63) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=33 delta<3.5380: band max 1.547975 at n=1420541760 (C=61) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=34 delta<3.6452: band max 1.482130 at n=1936922624 (C=62) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=35 delta<3.7524: band max 1.333553 at n=1894055680 (C=62) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=36 delta<3.8596: band max 1.226343 at n=3788111360 (C=64) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=37 delta<3.9668: band max 1.134594 at n=2539747784 (C=63) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=38 delta<4.0740: band max 1.321928 at n=3486784400 (C=64) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=39 delta<4.1812: band max 1.140694 at n=2324503250 (C=63) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=40 delta<4.2884: band max 0.995032 at n=1549681955 (C=62) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=41 delta<4.3956: band max 0.926295 at n=3099363910 (C=64) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=42 delta<4.5029: band max 0.741082 at n=2066242580 (C=63) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=43 delta<4.6101: band max 0.570047 at n=2841083575 (C=64) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=44 delta<4.7173: band max 0.523185 at n=2711943395 (C=64) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=45 delta<4.8245: band max 0.376446 at n=1807962280 (C=63) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=46 delta<4.9317: band max 0.310642 at n=1764915560 (C=63) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=47 delta<5.0389: band max 0.285402 at n=3486784399 (C=65) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=48 delta<5.1461: band max 0.140717 at n=2324522932 (C=64) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=49 delta<5.2533: band max 0.011012 at n=2280925088 (C=64) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=50 delta<5.3605: band max -0.036230 at n=3099363911 (C=65) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=51 delta<5.4677: band max -0.202752 at n=3041966096 (C=65) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=52 delta<5.5750: band max -0.307791 at n=2927177024 (C=65) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=53 delta<5.6822: band max -0.357152 at n=1937102444 (C=64) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=54 delta<5.7894: band max -0.438341 at n=2711943422 (C=65) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=55 delta<5.8966: band max -0.584026 at n=1807962281 (C=64) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=56 delta<6.0038: band max -0.714598 at n=3486784397 (C=66) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=57 delta<6.1110: band max -0.785995 at n=3443737676 (C=66) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=58 delta<6.2182: band max -0.864908 at n=2319739964 (C=65) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=59 delta<6.3254: band max -1.015367 at n=2195382770 (C=65) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=60 delta<6.4326: band max -1.125007 at n=3084837857 (C=66) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=61 delta<6.5399: band max -1.228397 at n=2970223745 (C=66) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=62 delta<6.6471: band max -1.349782 at n=2841083585 (C=66) | cumulative max over delta<k*e: 2.391885 at 1934950400
+band k=63 delta<6.7543: band max -1.476815 at n=2711943419 (C=66) | cumulative max over delta<k*e: 2.391885 at 1934950400

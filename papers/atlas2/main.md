@@ -179,8 +179,8 @@ not a contradiction: the proven thresholds $A_r$ are astronomically large and th
 $\delta(2)/\ln2\approx0.1547$. Instability needs only $C(N)\ge3k+C(a)+3$ (since $3N=a(3^{k+1}+1)+1$), and this follows from
 Theorem A applied by contradiction with $\Lambda=\delta(a)+2\approx r+4$ instead of $\Lambda_0\approx2r+4$, together with
 $\gamma(a)\ge3$ instead of $\gamma(a)>r+2$. — `PROVEN` under the same conditions as R-0317; checked by an independent-context
-AI referee (same model). The barrier R-0319 is stated for witnesses certified by Corollary B and does not apply directly; a
-method-specific cap of the same size ($\approx1.524$) is only sketched.
+AI referee (same model). The barrier R-0319 is stated for witnesses certified by Corollary B and does not apply directly, but the
+same cap ($\approx1.524$) holds for the one-sided method itself (T0028, Tvrzení 6, from T0008 Theorem 1).
 
 ### 2.2 The Lean formalization (R-0331)
 

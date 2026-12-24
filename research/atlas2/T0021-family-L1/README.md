@@ -39,16 +39,20 @@ $a=999E+11$ (47 číslic), $b=(a+1)/3$, $D=(9^{49}-1)/8$, $R=8$, $B=37$, $M=98$,
 
 Podle `dipG` je $C(N_k)<3k+F(a,b)=3k+C_*(a)+74$ pro všechna $k=1+98\cdot2^q$, $0\le q\le45$, tedy až do
 $k\approx3{,}4\cdot10^{15}$. Už při $k=99$ je pokles aspoň 46 (výraz s 620 jedničkami proti $\ge666$).
-Pro tuto dvojici je $\Lambda_0\le83{,}1$ a $\log_3(a+b)+1\le99{,}6$. **(L1) omezené na rodinu z T0007 tedy neplatí pro žádné
-konstanty s $84{,}1\,c_1+99{,}6\,c_0\le3{,}4\cdot10^{15}$.** Pro libovolně velké konstanty by bylo potřeba nekonečně mnoho
+Pro tuto dvojici je $\Lambda_0\le304-3\log_3a+74\le83{,}11$ a $\log_3(a+b)+1\le99{,}56$. **(L1) omezené na rodinu z T0007 tedy
+neplatí pro žádné konstanty s $84{,}11\,c_1+99{,}56\,c_0\le3{,}4\cdot10^{15}$.** (Zaokrouhlení opraveno po oponentuře I; dříve
+84,1. Bez rezervy $+1$ z `dipR_cost` vychází přesná podmínka až do $q\le46$, tedy $k\approx6{,}9\cdot10^{15}$; v RESULTS
+ponecháváme hodnotu podloženou Leanem, $q\le45$.) Certifikáty horních mezí pro $k=99$ a $k=393$:
+`certificates/atlas2/ATLAS2-T0021-N99.json` (620 jedniček proti $\ge666$) a `ATLAS2-T0021-N393.json` (1503 proti $\ge1548$). Pro libovolně velké konstanty by bylo potřeba nekonečně mnoho
 prvočíselných $a_m=999E_m+11$. Miller–Rabin jich do $m<70$ dává jen dvě ($m=2$ a $m=24$). To, že prvočíselných $a_m$ je
 nekonečně mnoho, je otevřené.
 
-**Co to neříká.** Věta 7 z T0011 používá jen členy s velkou mezerou $\ell\ge c_1(2r+5)+c_0(\ell_{r-1}+2)$, a to kvůli
-(L2$_G$). Náš člen má $\ell_{r-1}=97$, $\ell=98$, takže mezi ně nepatří. Verze (L1), kterou Věta 7 skutečně potřebuje
+**Co to neříká.** Věta 7 z T0011 předpokládá $c_0\ge2$, $c_1\ge1$ a používá jen členy s $\ell=\lceil c_1(2r+5)+c_0(\ell_{r-1}+2)\rceil$
+(kvůli (L2$_G$)), pro náš člen tedy aspoň $1\cdot149+2\cdot99=347>98$. Náš člen ($\ell_{r-1}=97$, $\ell=98$) mezi ně nepatří.
+Věta 7 navíc potřebuje (L1) jen pro jedno $k$ u každého člena. Verze (L1), kterou Věta 7 skutečně potřebuje
 (jen členy s mezerou), zůstává otevřená.
 
-## 3. Proč identita u členů s mezerou nefunguje
+## 3. Částečná překážka pro členy s mezerou (jen případ $B<3^y$)
 
 **Tvrzení 3 (PROVEN, elementární; ciferný argument).** Nechť $t\ge3$, $1\le B<3^y$ a $g:=\ell_{r-1}$ ($g:=2$ pro $r=1$).
 Pokud $a3^j+b=B\cdot D_t(y)$, pak $j<\ell$ a $\ell\le3g+2j+3$.
@@ -68,16 +72,19 @@ $v+(t-1)y\in\{\ell-1,\ell+j\}$, a v obou případech $y\le(\ell+j)/2$.
 
 Pro člena s $\ell\ge3g+4$ to vylučuje identitu s $B<3^y$ pro všechna $j\le(\ell-3g-4)/2$ a pro všechna $j\ge\ell$, ne však
 pro $j$ mezi nimi. Případ
-$B\ge3^y$ (přenosy) důkaz nepokrývá. Prohledávání (`hitmargin.py`: $B<3^8$, $t\in\{3,5,7,9,27,81\}$, $y<40$) našlo 104 členů
-rodiny s identitou. Žádný člen s mezerou $\ell\ge2\ell_{r-1}+2$ nemá kladnou rezervu, všechny členy s kladnou rezervou jsou
-husté a periodické (`OBSERVATION`).
+$B\ge3^y$ (přenosy) důkaz nepokrývá, a právě ten nastává ve všech nalezených případech. Prohledávání (`hitmargin.py`: $B<3^8$,
+$t\in\{3,5,7,9,27,81\}$, $y<40$) našlo 104 členů rodiny s identitou $a3^j+b=B\cdot D_t(y)$ a **všichni mají $B\ge3^y$**, takže
+se na ně Tvrzení 3 nevztahuje (instance z §2 má $y=2$, $B=37$). Kontrola `check_prop3.py` nenašla žádné řešení s $B<3^y$, je tedy
+prázdná. Žádný z 104 členů s mezerou $\ell\ge2\ell_{r-1}+2$ nemá kladnou rezervu; všechny členy s kladnou rezervou jsou husté
+a periodické (`OBSERVATION`). Oponent I uvádí silnější mez $\ell\le2g+j$ (nepřezkoumáno). Otevřený zůstává případ
+$B\ge3^y$ pro členy s mezerou.
 
 ## 4. Data: poklesy za hranicí tabulky (EXP-0014, H-0011 T1)
 
 Mechanismus poklesů v tabulce je řetězec malých dělitelů a odečtení 1 (`tree.py`). Například pro $r=2$, $\ell=6$, $k=13$:
 $N-1=3\cdot4\cdot X$ a dál opakovaně $\cdot3$, $\cdot2$, $+1$. Prohledávání `ubsearch.py` hledá právě takové rozklady až
 k tabulce, s prořezáváním podle Selfridgovy meze. Na známých poklesech najde přesnou cenu v 93–95 % případů, i když tabulku
-zkrátíme na $4\cdot10^3$ až $4\cdot10^7$. Výsledek testu T1: viz níže.
+zkrátíme na $4\cdot10^3$ až $4\cdot10^7$. Výsledek testu T1 je v `experiments/EXP-0014-family-onset-scan/README.md`.
 
 ## Verdikt
 

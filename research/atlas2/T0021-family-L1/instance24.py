@@ -60,5 +60,18 @@ for q in range(3):                                                              
     assert ev.value == a*3**k + b
     bound = 3*k + v0 + s3(b)
     print(f'q={q}: k={k}, expression with {ev.ones} ones evaluates to a*3^k+b; 3k + F lower bound = {bound}; dip margin {bound - ev.ones}')
+    if '--write-certs' in sys.argv and q in (0, 2):
+        import json
+        cid = f'ATLAS2-T0021-N{k}'
+        cert = {'id': cid, 'n': str(a*3**k + b), 'n_form': f'a*3^{k} + b, a = 999*(81^24-1)/80 + 11, b = (a+1)/3',
+                'claim': f'||a*3^{k} + b|| <= {ev.ones}', 'ones': ev.ones,
+                'evidence_status': 'COMPUTATIONALLY VERIFIED (upper bound only)',
+                'provenance': {'source': 'loop task T0021, research/atlas2/T0021-family-L1/instance24.py',
+                               'repository': 'Polik9000/integer-complexity-lab, branch research/loop', 'date': '2026-12-24'},
+                'method': 'factorization a*3^k + b = D*(3a*R*prod_{i<q}(3^(98*2^i)+1) + 37), D = (9^49-1)/8, R = 8 (Lean dipG_factor)',
+                'notes': f'With F(a,b) = C_*(a) + s(b) >= 295 + 74 (a prime, R-0338) this is a dip of at least {bound - ev.ones} below 3k + F(a,b) (R-0339, refutes H-0011 at k = {k} >= 342 when q = 2).',
+                'expression': full}
+        out = os.path.join(ROOT, 'certificates', 'atlas2', cid + '.json')
+        json.dump(cert, open(out, 'w'), indent=2); print('wrote', out)
 lam0 = (cost['a'] - 3*math.log(a, 3)) + s3(b)
 print(f'(L1) threshold for this (a,b): c1*(Lambda0+1) + c0*(log3(a+b)+1) <= c1*{lam0 + 1:.2f} + c0*{math.log(a + b, 3) + 1:.2f}')

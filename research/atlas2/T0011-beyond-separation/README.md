@@ -201,3 +201,8 @@ $a\ge1$ ale neplatí.
 $k\approx2^{2m/\sigma(a)}$ s $b=3^m-1-a3^j$. Věta 7 ale potřebuje (L1) jen pro rodinu z T0007 s $b=(a+1)/3$, a tato verze
 zůstává otevřená.
 
+*Doplněk z T0021 (2026-12-24):* (L1) omezené na rodinu z T0007 ($b=(a+1)/3$) **neplatí** pro žádné konstanty s
+$84{,}11\,c_1+99{,}56\,c_0\le3{,}4\cdot10^{15}$: člen se 47místným prvočíselným $a$ ($\ell=98$, $r=72$) má poklesy až do $k\approx3{,}4\cdot10^{15}$
+(R-0339). Tento člen ale nemá mezeru mezi $\ell$ a $\ell_{r-1}$, a proto mezi členy Věty 7 nepatří. Verze (L1) jen pro členy
+s mezerou, kterou Věta 7 potřebuje, zůstává otevřená.
+

@@ -544,3 +544,16 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   independent implementations".
 - EXP-0013 run 3: negative controls at covering levels 40–43 all rejected, as predicted (gap found by red team H closed).
 - EXP-0013 run 4 and T0020: C_*(217697) = 39, so the least n with K(n) = 8 is 217697 (R-0337).
+
+## 2026-12-24: Atlas II loop T0021 — (L1) for the T0007 family (Claude Code)
+
+- For fixed r the family's onset is already linear in ℓ by Theorem A; (L1) for the family is about the dependence on r.
+- New Lean file `Atlas2/DipsPrime.lean`: F(a,b) = C_*(a) + s(b) when a has no proper divisors and b < a (`F_prime`), and dips
+  from any factorization D·R + 1 = 3^M, including odd D (`dipG`) (R-0338, FORMALLY VERIFIED).
+- A 47-digit prime member of the family (ℓ = 98, r = 72) has dips up to k ≈ 3.4·10¹⁵, so (L1) restricted to the family fails
+  for all constants with 84.11 c₁ + 99.56 c₀ ≤ 3.4·10¹⁵ (R-0339, COMPUTATIONALLY VERIFIED hypotheses of the Lean theorem;
+  certificates ATLAS2-T0021-N99/N393). H-0011 (pre-registered linear onset) refuted by this member. The member has no gap
+  between ℓ and ℓ_(r−1), so Věta 7 of T0011 (gapped members) is not affected; its version of (L1) stays open.
+- Partial obstruction for gapped members (R-0340), only for B < 3^y; all 104 found identities have B ≥ 3^y.
+- Independent-context red team I (same model): all claims hold; fixed a rounding slip (84.11), the R-0339 label, the R-0340
+  wording and missing records. Dip scan EXP-0014 (H-0011 T1) reported separately.

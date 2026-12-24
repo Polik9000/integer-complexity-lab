@@ -3,7 +3,7 @@
 *Internal working document of the Integer Complexity Lab. "Internal" means: not to be submitted, posted or sent
 anywhere outside the project. It is not secret: it lives on a branch of a public repository.*
 *Compiled 2026-12-24 from the repository state of branch `research/loop` at commit `f161581` plus consistency fixes `e47cc99` (RESULTS.md, eleventh
-update, rows R-0300–R-0340), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
+update, rows R-0300–R-0342), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
 `lean/IntegerComplexity/Atlas2/`, and the project manuscript on drop patterns at commit `3276432`.*
 
 ---
@@ -85,7 +85,7 @@ As a corollary the set of values of $(K,\Delta)$ is $\{(0,0)\}\cup\mathbb Z_{>0}
 and both can be large on the same input. The manuscript states that this answers the unboundedness part of Altman's
 Question 2 (Integers 18 (2018) A45, §2.4); the density part of that question remains open.
 
-*Status.* Theorem E has no row in RESULTS.md R-0300–R-0340, so no label is assigned to it here. The manuscript states
+*Status.* Theorem E has no row in RESULTS.md R-0300–R-0342, so no label is assigned to it here. The manuscript states
 that it is formalized in Lean (development "F3", PR #29, revision `3d8bf16`, audited in "F5"), and it states that
 independent human review is pending. Atlas II uses the following tools of the manuscript as inputs; the Atlas II results
 that use them are only as reliable as these lemmas:
@@ -447,13 +447,24 @@ $s(n)\le2^{\delta(n)/e}$.
   manuscript's exponent is optimal for its inductive method; with a constant, $s(n)\le2^{\delta(n)+3}$ (H-0010) held in a
   pre-registered falsification test on 2,279,679 structured numbers beyond the table (max $\log_2s-\delta_{upper}=2.392$)
   and in the table to $4\cdot10^9$ (max 2.392). — first part `PROVEN` (elementary); test `COMPUTATIONALLY VERIFIED`
-  (finite); H-0010 `CONJECTURE`; H-0011 `REFUTED`.
+  (finite); H-0010 `CONJECTURE`.
 
 **H-0010** (`CONJECTURE`): $s(n)\le2^{\delta(n)+3}$ for all $n\ge1$. A bound with a constant cannot be proved by the
 manuscript's induction, because products would square the constant. The family $3^{2^r}-1$ gives
 $\log_2s-\delta\to2$ from below; the table maximum 2.392 is at $n=1934950400$ ($s=32$). The test used numbers
 $2^\alpha\prod(3^{2^i}+1)\prod(3^e+1)\mu$ with an *upper* bound for $\|n\|$, hence a lower bound for $\log_2s-\delta$.
 *Would refute it:* any $n$ with $s(n)>2^{\delta(n)+3}$.
+
+- **R-0341.** For every $n$ with $\delta(n)<43\delta(2)\approx4.61$: $s(n)\le2^{\delta(n)+2.39267}$; the supremum of $\log_2s-\delta$
+  over this range lies in $[2.391885,2.39267]$ (lower end $n=2^{15}(3^{10}+1)=1934950400$). Every such $n$ is $3^j$ times a
+  leader efficiently represented by a pair of the covering $S_{43}$; digit sums are bounded per region of large and small
+  variables, the defect by monotonicity. — `PROVEN` conditional on the covering $S_{43}$ being correct (as R-0332) and TCS
+  Prop. 2.14; the finite maximum computed by two implementations over coverings from both implementations. So H-0010 holds
+  on an infinite set; the asymptotic statement is open.
+- **R-0342.** If H-0010 holds, Theorem A holds with threshold $\min(\kappa,\kappa_H)$, $\kappa_H=2^{\Lambda+O(\log\Lambda)}$, so with
+  R-0329 the base of the exponential is exactly 2; unconditionally, for $\Lambda<3.61$ the threshold is of order $2^{\Lambda+O(1)}$
+  (about $3.5\cdot10^3$ instead of $1.7\cdot10^{14}$ at $\Lambda=3.6$). — `PROVEN` conditional on H-0010, resp. under the
+  conditions of R-0341.
 
 ---
 
@@ -831,7 +842,7 @@ without proof; the note recommends closing this track. Nothing was submitted to 
 
 ---
 
-## Appendix A. Index of RESULTS rows R-0300–R-0340
+## Appendix A. Index of RESULTS rows R-0300–R-0342
 
 Short form of the status; the full text is quoted in the section given.
 
@@ -878,6 +889,8 @@ Short form of the status; the full text is quoted in the section given.
 | R-0338 | 3.5 | `PROVEN` + `FORMALLY VERIFIED` |
 | R-0339 | 3.5 | `COMPUTATIONALLY VERIFIED` (hypotheses of the FV theorem `dipG`) |
 | R-0340 | 3.5 | first part `PROVEN`; search `OBSERVATION` |
+| R-0341 | 4.5 | `PROVEN` conditional on the covering $S_{43}$ (finite step by two implementations) |
+| R-0342 | 4.5 | `PROVEN` conditional on H-0010; small-$\Lambda$ part conditional as R-0341 |
 
 Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `CONJECTURE`; H-0009
 `CONJECTURE`; H-0010 `CONJECTURE`; H-0011 `REFUTED`.

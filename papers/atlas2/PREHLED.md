@@ -1,6 +1,6 @@
 # Atlas II – přehled pro vedoucího projektu
 
-*Interní, tj. neodesílat (časopisy, arXiv, autorům); tajné to není, je to ve veřejném repozitáři. Stav k 24. 12. 2026 (větev `research/loop`, RESULTS.md řádky R-0300 až R-0340). Podrobné
+*Interní, tj. neodesílat (časopisy, arXiv, autorům); tajné to není, je to ve veřejném repozitáři. Stav k 24. 12. 2026 (větev `research/loop`, RESULTS.md řádky R-0300 až R-0342). Podrobné
 anglické shrnutí s přesnými zněními je v `main.md`.*
 
 **O co jde.** Složitost $\|n\|$ je nejmenší počet jedniček, kterými lze zapsat číslo $n$ pomocí sčítání a násobení.
@@ -82,7 +82,8 @@ Platí jen pro čísla, která program skutečně prošel. O všech číslech ni
   $K$ nanejvýš logaritmické, ne mocninné.
 - **H-0009** (`CONJECTURE`): čísla těsně pod $a\cdot3^k$ nejsou levná. To by dalo „součtovou“ polovinu separace
   s lineárním prahem.
-- **H-0010** (`CONJECTURE`): ciferný součet ve trojkové soustavě je nejvýš $2^{\delta(n)+3}$. Podle neověřeného náčrtu
+- **H-0010** (`CONJECTURE`): ciferný součet ve trojkové soustavě je nejvýš $2^{\delta(n)+3}$. Pro všechna čísla s defektem
+  pod 4,61 (nekonečně mnoho čísel) je to už dokázané, a to dokonce s konstantou 2,393 (R-0341, za podmínky správnosti pokrytí). Podle neověřeného náčrtu
   v T0017 by pak správný základ exponenciály ve Větě A byl 2.
 - **R-0330** (`OBSERVATION`): „součinová“ polovina separace v doslovném znění v datech ($k\le20$) selhává u 1 118 z 9 600
   dvojic; o velkých $k$ to nic neříká.

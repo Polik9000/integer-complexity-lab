@@ -60,6 +60,20 @@ $k\ge\max_{1\le b'\le q(L+1)}\kappa_B(1,b')$ je každé $3^k+b'$ stabilní (T003
 
 Plyne přímo z Vět 1 a 2 jako Důsledek 3 v T0030, jen v měřítku posloupnosti $P$.
 
+## Data (`COMPUTATIONALLY VERIFIED`, tabulka R-0303, `runsq.c`, 40 s)
+
+Nejdelší úsek po sobě jdoucích certifikovaně nestabilních členů posloupnosti $\rho+q\mathbb N$ mezi $n\le4\cdot10^9/3$ (výstup
+`runsq.txt`):
+
+| $q$ | délky pro $\rho=0,1,\dots,q-1$ |
+|---|---|
+| 2 | 22, 16 |
+| 3 | 9, 14, 16 |
+| 4 | 17, 8, 11, 11 |
+| 5 | 11, 8, 10, 8, 11 |
+
+Úsek 22 pro sudá čísla začíná na 339 733 334, tedy na dvojnásobku začátku úseku 22 z T0030 (R-0353). Data dávají jen dolní meze.
+
 ## Co ověřeno a co ne
 
 Důkaz je krátké rozšíření T0030 (Věta 1 tam je případ $q=1$, $\rho$ libovolné, $t=1$). Oponentura zatím neproběhla, protože

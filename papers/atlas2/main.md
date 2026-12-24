@@ -3,7 +3,7 @@
 *Internal working document of the Integer Complexity Lab. "Internal" means: not to be submitted, posted or sent
 anywhere outside the project. It is not secret: it lives on a branch of a public repository.*
 *Compiled 2026-12-24 from the repository state of branch `research/loop` at commit `f161581` plus consistency fixes `e47cc99` (RESULTS.md, eleventh
-update, rows R-0300–R-0347), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
+update, rows R-0300–R-0349), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
 `lean/IntegerComplexity/Atlas2/`, and the project manuscript on drop patterns at commit `3276432`.*
 
 ---
@@ -85,7 +85,7 @@ As a corollary the set of values of $(K,\Delta)$ is $\{(0,0)\}\cup\mathbb Z_{>0}
 and both can be large on the same input. The manuscript states that this answers the unboundedness part of Altman's
 Question 2 (Integers 18 (2018) A45, §2.4); the density part of that question remains open.
 
-*Status.* Theorem E has no row in RESULTS.md R-0300–R-0347, so no label is assigned to it here. The manuscript states
+*Status.* Theorem E has no row in RESULTS.md R-0300–R-0349, so no label is assigned to it here. The manuscript states
 that it is formalized in Lean (development "F3", PR #29, revision `3d8bf16`, audited in "F5"), and it states that
 independent human review is pending. Atlas II uses the following tools of the manuscript as inputs; the Atlas II results
 that use them are only as reliable as these lemmas:
@@ -475,6 +475,12 @@ $2^\alpha\prod(3^{2^i}+1)\prod(3^e+1)\mu$ with an *upper* bound for $\|n\|$, hen
 - **R-0343.** H-0010 holds for all $n<3^{97}$ and, with Konyagin–Oganesyan Thm 2, for all $n$ outside a set of density zero;
   a counterexample needs $n\ge3^{97}$ and $4.61\le\delta(n)<\log_2s(n)-3$. — `PROVEN` under the conditions of R-0341;
   density part relative to `LITERATURE`.
+- **R-0348.** A general proof of H-0010 would give $\|2^k\|\ge3k\log_32+\log_2s(2^k)-3$; in the separated regime only constant
+  nodes contribute and "+β" bounds are not closed under products; the extremal constant is $2^{15}$. — (a), (b) `PROVEN`;
+  (c) `COMPUTATIONALLY VERIFIED`.
+- **R-0349.** For every finite set of primes $P$, the $P\cup\{3\}$-units of defect $<D$ are $3^j$ times finitely many numbers;
+  hence $\|2^a3^b\|-3\log_3(2^a3^b)\to\infty$ as $a\to\infty$ (ineffective). — `PROVEN` (Altman 2015 Thm 4.10;
+  Evertse–Schlickewei–Schmidt 2002, statement read in the abstract).
 
 ---
 
@@ -861,7 +867,7 @@ without proof; the note recommends closing this track. Nothing was submitted to 
 
 ---
 
-## Appendix A. Index of RESULTS rows R-0300–R-0347
+## Appendix A. Index of RESULTS rows R-0300–R-0349
 
 Short form of the status; the full text is quoted in the section given.
 
@@ -915,6 +921,8 @@ Short form of the status; the full text is quoted in the section given.
 | R-0345 | 5.4 | `COMPUTATIONALLY VERIFIED` (B-6, level 44) |
 | R-0346 | 3.5 | `PROVEN` (conditional theorem) |
 | R-0347 | 3.5 | refutation `COMPUTATIONALLY VERIFIED`; H-0012 `REFUTED`; H-0013 `CONJECTURE` |
+| R-0348 | 4.5 | (a), (b) `PROVEN`; (c) `COMPUTATIONALLY VERIFIED` |
+| R-0349 | 4.5 | `PROVEN` (relying on two peer-reviewed theorems) |
 
 Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `CONJECTURE`; H-0009
 `CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`.

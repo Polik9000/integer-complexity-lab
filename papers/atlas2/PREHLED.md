@@ -1,6 +1,6 @@
 # Atlas II – přehled pro vedoucího projektu
 
-*Interní, tj. neodesílat (časopisy, arXiv, autorům); tajné to není, je to ve veřejném repozitáři. Stav k 24. 12. 2026 (větev `research/loop`, RESULTS.md řádky R-0300 až R-0347). Podrobné
+*Interní, tj. neodesílat (časopisy, arXiv, autorům); tajné to není, je to ve veřejném repozitáři. Stav k 24. 12. 2026 (větev `research/loop`, RESULTS.md řádky R-0300 až R-0349). Podrobné
 anglické shrnutí s přesnými zněními je v `main.md`.*
 
 **O co jde.** Složitost $\|n\|$ je nejmenší počet jedniček, kterými lze zapsat číslo $n$ pomocí sčítání a násobení.
@@ -46,6 +46,8 @@ uvádím.
   protipříklad se 47místným prvočíslem; ověřeno počítačem nad větou z Leanu). Otevřená zůstává jen verze pro členy rodiny
   s velkou mezerou mezi exponenty, kterou Věta 7 skutečně používá. Ta se navíc dá zúžit na jedinou jednostrannou mez
   v jednom bodě (R-0346); data a předregistrovaný test ji podporují (H-0013); potřebný je i druhý předpoklad (L2_G), také otevřený.
+- **Mocniny dvojky (R-0349).** Rozdíl mezi cenou $2^a$ a teoretickým minimem $3\log_3 2^a$ roste nade všechny meze (důkaz přes
+  Altmanovo pokrytí a větu o S-jednotkách; neefektivní). Domněnka $\|2^a\|=2a$ zůstává otevřená.
 - **Menší výsledky:** obrovské, ale explicitní horní meze pro nejmenší čísla s daným průběhem (R-0309, R-0310);
   ekvivalence dvou forem hypotézy H-0008 (R-0320); hypotéza H-0009 platí pro nekonečnou třídu čísel, za předpokladu jedné
   věty z literatury (R-0328).

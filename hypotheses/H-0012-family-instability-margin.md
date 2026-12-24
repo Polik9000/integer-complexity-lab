@@ -7,7 +7,9 @@
   (T0025 Věta 2), without (L2_G).
 - **Evidence before registration.** Exact table: 27 119 pairs (member, k) with r ≤ 5; all violations have k ≤ ℓ + 5
   (`research/atlas2/T0025-gapped-members/lstar.py`).
-- **Test T1 (pre-registered).** Members with r ≤ 6, ℓ ≤ 16 (C(a) exact from the table), ℓ + 6 ≤ k ≤ 40: search for an
+- **Test T1 (pre-registered).** Members with ℓ ≤ 16 (C(a) exact from the table): all with r ≤ 2 and a random sample of 300
+  per r = 3, …, 6 (seed 12, `scan_h0012.py`; the full set of about 6 500 members would cost about 7 CPU-h, above the cap),
+  ℓ + 6 ≤ k ≤ 40: search for an
   expression with at most 3k + C(a) + 2 ones by `research/atlas2/T0021-family-L1/ubsearch.py`. **Refutation:** one such
   expression, checked by `certificates/verify.py`. A pass is weak evidence (heuristic search; it re-finds 93–95 % of
   known dips, T0021).

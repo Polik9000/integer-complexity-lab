@@ -1017,7 +1017,12 @@ at one point $k=P(\ell,r)$ for every member $a=3^\ell+\sum_{i<r}3^{\ell_i}+11$, 
   $\Delta$ and $\gamma$ of the dense cofactor $a/d$ that are tied to the structure of $a$; absolute bounds are too weak, since
   Věta W gives only $\delta\gtrsim\log_2s(a/d)\approx\log_2\ell$ and no explicit numbers of defect $(\log n)^\varepsilon$ are known.
 - **(B)**: a form of additivity of the defect over separated digit blocks that survives the repunit counterexample, or a family
-  whose upper part cannot share structure with a carry block. The case of tight *products* has not been analysed.
+  whose upper part cannot share structure with a carry block. *Update 24 Dec (T0041, R-0369–R-0371; Lean R-0368).* Tight
+  products are now analysed: a factor $u$ either divides the head (the block is inherited) or the cofactor carries a periodic
+  block with $s(u)s(y)\ge2W-2\lceil\log_3u\rceil$. An optimal expression follows the affine grammar `Path` along the block
+  down to the bottom or meets a single conversion node, which reduces (B) to relative additivity (RA)/(RP) at that node
+  (RQ-17). Under (RA)/(RP) the threshold is linear and $\#U(X)\ge X^c$ would follow, conditionally. (RA)/(RP) hold for bounded
+  $\delta_{st}$ and fail for the dense heads $a_m$; pre-registered tests at small $W$ did not confirm the pre-registered form.
 - **Alternatives**: restrict to prime $a$ (needs counts of primes with prescribed sparse ternary digits, beyond current methods),
   or replace "prime" by "no small divisors" and exclude divisor paths with large $d$ by the weight bound.
 

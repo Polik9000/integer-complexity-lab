@@ -734,3 +734,22 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   s(x)s(y) ≤ S₂ for δ(x)+δ(y) ≤ D give the threshold W ≥ S₂ + S + D + α + len3 H + 5; with Věta W this is the paper's
   2^(D+2ψ(D)) shape; the uniform corollary `F_of_digit_bound` with S₂ = S² gives only 2^(2D+2ψ(D))).
 - `lake build` 39 jobs, no sorryAx. Nothing sent anywhere.
+
+## 2026-12-24: Atlas II loop T0041 (reviewer task) — long bridges (B): the precise obstruction (Claude Code)
+
+- Task `…/loop/tasks/T0041.md` (high). Note `research/atlas2/T0041-bridges/` (Czech), pre-registration `PREREG.md`
+  (T41 committed 4652965 and T41b 52ca29a before the runs). Outcome C.
+- Proved (R-0369): Lemma 1 (sums, generalizing T0037 Lemma 3), Lemma 2 (products: inherit iff u ∣ H, else periodic block with
+  s(u)s(y) ≥ 2W − 2⌈log₃u⌉), Lemma 3 (defects), Věta 4 (path theorem: inheriting steps are exactly `Path` steps, else one
+  conversion node (S) or (P)), Důsledek 5 (threshold shape of R-0358, not better). Lean structural form in T0043-self (R-0368).
+- Conditional (R-0370): relative additivity (RA)/(RP) with θ(W) = 5log₂(log₂W+2) in the heads gives (L1*) at a linear
+  threshold (Věta 6), and with a polynomial share of good block members #U(X) ≥ X^c (Důsledek 7). (RA)/(RP) hold for bounded
+  δ_st and fail for dense heads (a_m). Open question RQ-17. No new hypothesis file: the evidence for (RA)/(RP) is too weak.
+- Data (R-0371): T41 P1 passes, P2 fails; T41b Q1 passes, Q2/Q2′/Q3 fail (all at W ≤ 4). Pre-registered rule "violation
+  refutes" was logically wrong (δ_st^obs is an upper bound); Q3 is recorded as "not confirmed". The tests measured the
+  pre-registered form; θ, the regime restriction and the factorization class were added after the tests.
+- Red team V (independent-context AI check, same model; notes in `red-team/`): mathematics correct, re-derived and checked
+  exhaustively; 5 moderate and 8 minor issues, all about evidence handling and Důsledek 7 details. All fixed (sections
+  „Oponentura“ and „Oprava po oponentuře“): the "overestimated δ_st^obs" excuse withdrawn, pre-registered meaning of Q2 and
+  the departure from the decision rule stated, all post-hoc changes listed, (RP) regime doubled, `good` with l ≥ 4.
+- Compute under 3 CPU-min total. Nothing sent anywhere.

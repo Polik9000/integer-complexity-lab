@@ -8,7 +8,7 @@ a commitnuté před spuštěním).
 
 Číslo $N=a\cdot3^k+b$ má v trojkovém zápisu nahoře číslice $a$, dole číslice $b$ a mezi nimi dlouhý úsek nul. Nejlevnější
 zápis takového čísla z jedniček se obvykle chová „poctivě“: postaví zvlášť $a$, vynásobí ho trojkami a přidá $b$. Kdyby se
-dalo dokázat, že se to tak chová *vždy* už od délky nulového úseku zhruba $2\ell$ ($\ell$ je délka $a$), plynulo by z dřívějších
+dalo dokázat, že se to tak chová *vždy* už od délky nulového úseku lineární v $\ell$ ($\ell$ je délka $a$), plynulo by z dřívějších
 úkolů, že nestabilních čísel do $X$ je aspoň $X^c$. To je mocninný počet; zatím umíme jen $\exp(c(\ln\ln X)^2)$.
 
 Překážkou jsou „mosty“ (alternativa (B) z T0036): zápis, který nulový úsek nepostaví násobením trojkami, ale přes něj
@@ -25,22 +25,28 @@ mosty vyloučit, nebo přesně říct, co k tomu chybí.
 2. **Věta 4 (cestová věta; `PROVEN`):** v optimálním výrazu pro $N$ vede od kořene cesta, po které se úsek dědí. Buď dojde
    až dolů, a pak $C(N)\ge3k+F(a,b)$ (důkaz přímo sestaví certifikát `Path` z Leanu), nebo skončí v jediném *konverzním uzlu*
    tvaru (S) „hlava $\cdot3^K-c$“ nebo (P) „součin, který nedědí“. Defekty bočních větví se na cestě sčítají.
-3. **Důsledek 5 (`PROVEN` relativně k Větě W, R-0356):** z Věty 4 plyne exponenciální práh $k\ge3\ell+4+2^{\delta(N)+O(\log\delta(N))}$.
-   Je stejného tvaru jako známý práh R-0358. Nový je jen důkaz (cesty ve výrazu místo pokrytí), ne práh.
+3. **Důsledek 5 (`PROVEN` relativně k Větě W, R-0356):** z Věty 4 plyne exponenciální práh
+   $k\ge3\ell+4+2^{\delta(N)+O(\log(\delta(N)+2))}$ pro dolní mez $C(N)\ge3k+F(a,b)$. Práh má stejný tvar jako R-0358, který dává
+   i rovnost. Oproti R-0358 se liší jen důkaz (cesty ve výrazu místo pokrytí), ne práh.
 4. **Věta 6 a Důsledek 7 (podmíněné; `PROVEN` za předpokladů):** platí-li v konverzním uzlu *relativní aditivita* (RA) a (RP)
    (defekt uzlu $\ge\delta_{st}(\text{hlava})+\log_2W-O(\log\log W)$), pak (L1\*) platí od *lineárního* prahu
    $k\ge5\ell+O(\delta(a))+2^{\Delta(a)+O(\log(\Delta(a)+2))}$. Pro prvočíselné $a$ stačí aditivita v jediné hlavě $H=a$. S omezenou nestabilitou
    na polynomiálním podílu blokové rodiny to přes `l1star_count_sub` (stupeň $d=1$) dává $\#U(X)\ge X^c$.
-5. **Přesná překážka:** chybí jen (RA) a (RP).
+5. **Přesná překážka:** pro (L1\*) v jednotlivém bodě chybí jen (RA) a (RP). Pro $X^c$ je navíc potřeba polynomiální podíl
+   členů rodiny s omezeným $\Delta(a)\le\mu(a)+\gamma(a)-2$; i to je otevřené.
    - Pro hlavy s omezeným $\delta_{st}$ (RA) plyne z Věty W.
    - Pro husté hlavy (RA) neplatí: rodina $a_m$ z T0040 ji vyvrací pro každé $\kappa$.
    - Otázka je tedy přesně tato: platí aditivita „defekt řídké hlavy + $\log_2$ délky bloku“ pro hlavy s velkým $\delta_{st}$?
 6. **Data:**
-   - Předregistrované testy aditivitu nepotvrdily. T41: (P1) platí, (P2) neplatí těsně. T41b: (Q1) platí, (Q2), (Q2′) a (Q3)
-     neplatí.
-   - Porušení leží v oblasti pod prahem (malé $W$, dlouhé hlavy, nadhodnocené $\delta_{st}^{obs}$). V oblasti, kterou Věta 6
-     potřebuje, jsme porušení nenašli, ale data sahají jen do $\delta_{st}\le3$ (průzkum, nepředregistrováno).
-   - Procházka optimálních výrazů (`paths.py`): u 1 974 z 2 094 čísel se úsek dědí až dolů. Všech 120 konverzí má hlavu $H=1$.
+   - Předregistrované testy aditivitu nepotvrdily. T41: (P1) platí, (P2) neplatí. T41b: (Q1) platí, (Q2), (Q2′) a (Q3)
+     neplatí. Podle předregistrace jsou porušení (Q2)/(Q2′) známkou sdílení, tedy svědčí proti aditivitě.
+   - Porušení mají malé $W\in\{1,2,3,4\}$ a dlouhé hlavy. Vysvětlení nadhodnoceným $\delta_{st}^{obs}$ kontrola oponenta
+     nepodporuje (viz Oponentura).
+   - Data sahají jen do $W\le20$, kdežto Věta 6 potřebuje $W\ge2^{21}$. V režimu s vedlejší podmínkou ($W\ge\mathrm{len}_3H+\alpha+2$)
+     minima pro řídké hlavy s $\delta_{st}^{obs}$ neklesají ($-0{,}91$, $-0{,}70$), ale data končí u $\delta_{st}^{obs}<3$. Pro
+     husté hlavy $H<3^7$ minima se $\delta_{st}^{obs}$ klesají, což je vzor sdílení (průzkum, nepředregistrováno, `OBSERVATION`).
+   - Procházka optimálních výrazů (`paths.py`): u 1 974 z 2 094 čísel se úsek dědí až dolů. Všech 120 konverzí má hlavu $H=1$
+     (rodina hlav s číslicemi 1 a mezerami $\ge2$; mimo ni se konverze s vícecifernou hlavou vyskytují).
 
 Mosty jsme bezpodmínečně nevyloučili. Bod 3 úkolu proto zapisujeme jako podmíněnou větu.
 
@@ -162,8 +168,9 @@ $$k\ \ge\ 3\ell+4+2^{\delta(N)+2\psi(\delta(N))}\quad\Longrightarrow\quad C(N)\g
 - (P): $\delta(x)+\delta(y)=\delta(Z_m)\le D$, $s(x)=s(u)$, a Věta W pro oba činitele dává
   $\log_2(s(u)s(y))\le D+2\psi(D)<\log_2(W-\alpha-\lambda-2)$, spor. ∎
 
-$2^{2\psi(D)}=4(D+2)^4(14{,}5+2{,}53\log_2(D+2))^2$, takže práh je $3\ell+2^{\delta+O(\log\delta)}$. To je tvar R-0358 (Věta A s prahem
-$2^{\Lambda+O(\log\Lambda)}+O(\log(a+b))$). **Práh se nezlepšuje.** Nové je odvození: elementární cesta ve výrazu a Věta W.
+$2^{2\psi(D)}=4(D+2)^4(14{,}5+2{,}53\log_2(D+2))^2$, takže práh je $3\ell+2^{\delta+O(\log(\delta+2))}$. To je tvar R-0358 (Věta A s prahem
+$2^{\Lambda+O(\log\Lambda)}+O(\log(a+b))$). R-0358 ale dává rovnost $C(N)=3k+F(a,b)$, Důsledek 5 jen dolní mez.
+**Práh se nezlepšuje.** Liší se odvození: elementární cesta ve výrazu a Věta W.
 Žádné pokrytí ani reprezentace $f(3^{n_1},\dots)$ se nepoužívají, kromě pokrytí, na kterém stojí Věta W. Důkaz navíc
 pokrývá součiny, které T0037 §4 nerozebral.
 
@@ -172,7 +179,7 @@ pokrývá součiny, které T0037 §4 nerozebral.
 Nechť $\theta(W)=5\log_2(\log_2W+2)$ a $\kappa\ge0$. Pro hlavu $H\ge1$:
 - **(RA$_\kappa$)(H):** pro všechna $K\ge1$ a $1\le c<3^K$ s $W_c:=K-\mathrm{len}_3(c)\ge\mathrm{len}_3(H)+\mathrm{len}_3(c)+2$ platí
   $$\delta(H3^K-c)\ \ge\ \delta_{st}(H)+\log_2W_c-\theta(W_c)-\kappa .$$
-- **(RP$_\kappa$)(H):** pro všechna $\alpha\ge1$, $1\le L<3^\alpha$, $\beta$ s $W=\beta-\alpha\ge\alpha+\mathrm{len}_3(H)+2$ a každý rozklad
+- **(RP$_\kappa$)(H):** pro všechna $\alpha\ge1$, $1\le L<3^\alpha$, $\beta$ s $W=\beta-\alpha\ge2(\alpha+\mathrm{len}_3(H)+2)$ a každý rozklad
   $H3^\beta+L=x\cdot y$, $2\le x\le y$, jehož trojkově volná část $u$ čísla $x$ nedělí $H$, platí
   $\delta(x)+\delta(y)\ge\delta_{st}(H)+\log_2W-\theta(W)-\kappa$.
 
@@ -180,7 +187,7 @@ Co o nich víme:
 - **Omezené $\delta_{st}(H)\le c_1$:** (RA$_{c_1+4}$)(H) plyne z Věty W.
   - Je $s(H3^K-c)\ge2W_c$, takže při $\delta<\log_2W_c$ dostaneme $\delta\ge\log_2W_c-2t-\log_2(14{,}5+2{,}53\,t)$ s
     $t=\log_2(\log_2W_c+2)\ge1$. Navíc $\log_2(14{,}5+2{,}53t)\le t+3{,}1$.
-  - Pro (RP) s $W\ge2(\alpha+\mathrm{len}_3H+2)$ dává Lemma 2 $s(u)s(y)\ge W/2$ a Věta W pro oba činitele vede k (RP$_{c_1+11}$)(H)
+  - Pro (RP) (definice žádá $W\ge2(\alpha+\mathrm{len}_3H+2)$) dává Lemma 2 $s(u)s(y)\ge W/2$ a Věta W pro oba činitele vede k (RP$_{c_1+11}$)(H)
     (užito $2\log_2(14{,}5+2{,}53t)\le t+7{,}2$).
   - Proto je člen $\theta$ v definici: bez něj by už $H=1$ znamenalo nové zostření Věty W. Obsah (RA)/(RP) je jen v hlavách
     s velkým $\delta_{st}$.
@@ -198,7 +205,7 @@ Nechť $N=a3^k+b$, $3^\ell\le a<3^{\ell+1}$, $1\le b<3^\ell$, a nechť:
 - (ii) $F(a,b)\ge C_*(a)+\Delta(a)+3$ (například podle Lemmatu 4 z T0030 nebo Věty 1 z T0039: $\Delta(a)+2<\min(s(b),\gamma(a))$, resp.
   $<\min(s(b),1+\mu(a)+\gamma(a))$);
 - (iii) $k\ge5\ell+7+\lceil2(\delta(a)+2)/3\rceil+T$, kde $t_0=\Delta(a)+2$ a
-  $T=\max\big(W^*(t_0+\kappa),\,2^{t_0+2\psi(t_0)+1}\big)$, $W^*(t)=\min\{W_0:\log_2W-\theta(W)>t\text{ pro všechna }W\ge W_0\}=2^{t+O(\log t)}$.
+  $T=\max\big(W^*(t_0+\kappa),\,2^{t_0+2\psi(t_0)+1}\big)$, $W^*(t)=\min\{W_0:\log_2W-\theta(W)>t\text{ pro všechna }W\ge W_0\}=2^{t+O(\log(t+2))}$.
 
 Pak $C(N)\ge3k+C(a)+3$, tj. (L1\*) platí v bodě $k$.
 
@@ -209,7 +216,7 @@ Pak $C(N)\ge3k+C(a)+3$, tj. (L1\*) platí v bodě $k$.
 - *Konverze s $H_m>1$:* $H_m\mid a$.
   - V (S) je $W_c\ge W-D/3-2\ge\lambda+\mathrm{len}_3(c)+2$ a $W_c\ge W^*(t_0+\kappa)$. Podle (RA) je
     $\delta(y)>\delta_{st}(H_m)+t_0$.
-  - V (P) je $W\ge\alpha_m+\mathrm{len}_3H_m+2$ a podle (RP) $\delta(Z_m)>\delta_{st}(H_m)+t_0$.
+  - V (P) je $W\ge4\ell+7\ge2(\alpha_m+\mathrm{len}_3H_m+2)$ a podle (RP) $\delta(Z_m)>\delta_{st}(H_m)+t_0$.
   - V obou případech podle Věty 4 a Lemmatu 3
     $\delta(N)\ge\delta(Z_m)+\sum\delta(x_i)>\delta_{st}(H_m)+\sum\delta(x_i)+t_0\ge\delta_{st}(a)+\Delta(a)+2=\delta(a)+2$, spor.
 - *Konverze s $H_m=1$:* bez hypotézy.
@@ -219,15 +226,20 @@ Pak $C(N)\ge3k+C(a)+3$, tj. (L1\*) platí v bodě $k$.
 
 **Pro prvočíselné $a$ stačí (RA)(a) a (RP)(a), tedy aditivita v jediné hlavě.**
 
-## Důsledek 7 (počet; podmíněný; `PROVEN` za předpokladů, Lean část `FORMALLY VERIFIED`)
+## Důsledek 7 (počet; podmíněný; `PROVEN` za předpokladů a relativně k Větě 1 z T0039 (kalkul cest rukopisu), Lean část `FORMALLY VERIFIED`)
 
-Bloková rodina `l1star_count_sub` (T0025/T0032/T0039): $a$ = `fama es l` s $r$ nenulovými číslicemi, $b=(a+1)/3$, $s(b)=r+2$,
-$\delta(a)\le r+2$.
-- Nechť `good` vybírá členy s $\Delta(a)\le\min(c_0,r-1,\mu(a)+\gamma(a)-2)$, pro něž platí (i).
+Bloková rodina `l1star_count_sub` (T0025/T0032/T0039): $a$ = `fama es l` s $s(a)=r+3$ ($r$ = `famr es`), $b=(a+1)/3$,
+$s(b)=r+2$ (`fam_info`). Hornerovo schéma s vedoucí číslicí 1 dává $C(a)\le3\ell+s(a)-1=3\ell+r+2$, tedy $\delta(a)\le r+2$.
+- Nechť `good` vybírá členy s $l\ge4$ (podmínky `fam_info`, takže $\mathrm{len}_3a=l+1$) a
+  $\Delta(a)\le\min(c_0,r-1,\mu(a)+\gamma(a)-2)$ (v celých číslech), pro něž platí (i).
+- $T(c_0)$ je $T$ z Věty 6 s $t_0=c_0+2$; $T$ roste s $t_0$, takže $T(c_0)$ platí pro každé $\Delta(a)\le c_0$.
 - Pak `L1StarOn G P good` platí s $P(\ell,r)=5\ell+7+\lceil2(r+4)/3\rceil+T(c_0)$ (Věta 6, (ii) z Věty 1 T0039).
 - Platí $P+\ell+1\le A(\ell+r)$ s $A=14+T(c_0)$, tedy stupeň $d=1$.
 - `l1star_count_sub` proto dává: obsahuje-li `good` aspoň $2^n/q(n)$ členů bloku ($q$ polynomiální), je $\#U(X)\ge X^{c}$ pro
   každé $c<\log_32/(A(5G+2))$ a velká $X$.
+- Velikost: už $W^*(2)\approx2^{26}$, takže $A\ge7\cdot10^7$ a $c\lesssim10^{-9}$.
+- Bez podmínky $l\ge4$ by `good` mohl obsahovat degenerovaný člen `es = []`, $l=0$: $a=12$, $b=4$ a
+  $12\cdot3^P+4=4(3^{P+1}+1)$ stojí nejvýš $3P+8<3P+C(12)+3$, takže tam (L1\*) neplatí.
 
 Oproti Větě 5 z T0039 (podmínka „bez (B)“ a závěr $\exp(c(\log X)^{1/3})$) je předpoklad (B) nahrazený přesně formulovanou
 aditivitou v hlavách. Práh je lineární, takže závěr je mocninný. Neumíme dokázat ani (RA)/(RP) pro řídké hlavy, ani
@@ -240,15 +252,15 @@ $\log_2$. Absolutní cena nestačí, protože defekt $N$ může být až $\delta
 nevyšel levně, musí uzel platit *navíc* k defektu hlavy, což je (RA)/(RP). Věta W dává dolní mez jen přes $s(n)$, a ten je
 pro řídkou hlavu malý. Na relativní mez proto nedosáhne. Rodina $a_m$ ukazuje, že relativní mez bez řídkosti hlavy
 neplatí. Potřebná je tedy nerovnost, která rozliší řídkou hlavu s velkým $\delta_{st}$ (cena za izolované číslice, tedy
-sčítání) od bloku (cena za periodickou strukturu, tedy násobení). Žádná ze známých metod (Věta A, váhy, pokrytí, posunový
-přenos, cesty) takové rozlišení nedává.
+sčítání) od bloku (cena za periodickou strukturu, tedy násobení). Žádná z metod, které jsme v projektu zkoušeli (Věta A,
+váhy, pokrytí, posunový přenos, cesty), takové rozlišení nedává.
 
 ## Data a testy
 
 **T41 (předregistrovaný; `t41.py` → `t41.txt`, 2 s):** hlavy $s(A)\le3$, 33 818 trojic.
 - (P1) min $D=-1{,}70\ge-2{,}5$: **platí**.
 - (P2) minima v pásmech $W\in\{1,2\},\{3,4\},\{5..8\},\{9..16\}$ jsou $-1{,}00,-1{,}58,-1{,}59,-1{,}70$: pokles 0,70 > 0,5, **neplatí**
-  (těsně; mezi prvními dvěma pásmy pokles 0,58, dál už jen 0,12).
+  (mezi prvními dvěma pásmy pokles 0,58, dál 0,12).
 - Kontrola husté hlavy (nepředregistrovaná): min $D=-3{,}58$.
 - Slabina zjištěná až po spuštění: $s(A)\le3$ dává $\delta_{st}(A)\le2$, takže test měří hlavně konstantu Věty W pro bloky dvojek.
 
@@ -258,30 +270,52 @@ $\delta_{st}^{obs}$ až 6,99.
 - (Q2) minima po pásmech $\delta_{st}^{obs}$ jsou $-0{,}91,-1{,}00,-1{,}58,-1{,}58,-2{,}00$: poslední je pod $m_0-1=-1{,}91$, **neplatí**.
 - (Q2′) totéž pro $3\le W\le8$: $-0{,}81,\dots,-2{,}00<-1{,}81$, **neplatí**.
 - (Q3) RP: 20 000 vzorků, 44 247 nedědících rozkladů, min $E=-3{,}585<-3$, **neplatí** ($H=16122655$, $\beta=4$, $L=1$, $u=2$, $W=3$).
-- Všechna porušení mají malé $W$ (2–4) a dlouhé hlavy, pro které $\delta_{st}^{obs}$ vychází z $j\le5$ a je nejspíš
-  nadhodnocené. Leží pod prahem, kde jsou porušení (L1\*) běžná. Předregistrované předpovědi s $\kappa=3$ tedy data
-  **nepotvrzují**.
-- Testy T41/T41b měřily silnější tvar s konstantou $\kappa$, bez členu $\theta(W)$ (ten se ukázal nutný až při psaní Věty 6,
-  viz výše). Při malých $W$ je $\theta(W)$ velké ($\theta(3)\approx9{,}2$), takže (RA)/(RP) v definitivním tvaru data
-  nevyvracejí. O nich ale z těchto testů nevíme nic: tvar, který jsme předem zapsali, data nepotvrdila.
+- Porušení: 12 trojic RA pod $m_0-1$ s $W\in\{1,2,4\}$ (dvě mají $W=1$) a 42 rozkladů RP s $E<-3$, všechny s $W=3$. Hlavy jsou
+  dlouhé ($\mathrm{len}_3H\ge15$) a $\delta_{st}^{obs}$ u nich vychází z $j\le6$.
+- Že by šlo o nadhodnocené $\delta_{st}^{obs}$, je **netestovaná hypotéza a kontrola oponenta ji nepodporuje**. U všech 610
+  řídkých hlav s rozsahem $j\ge6$ je už minimum přes $j\le1$ rovno minimu přes celý rozsah. U porušujících hlav je $L_j$
+  konstantní: 16122655 má 51 pro $j=0..5$, 4981996 má 47 sedmkrát.
+- **Odchylka od předregistrovaného pravidla.** PREREG říká „porušení (P1)/(Q1)/(Q3) vyvrací“. To je logicky chybně: $\delta_{st}^{obs}$
+  je horní odhad $\delta_{st}$, takže $D_{obs}\le D$. Projití testu je průkazné, porušení ne. Proto (Q3) zapisujeme jen jako
+  „nepotvrzují“, ne jako vyvrácení.
+- **Předregistrovaný význam (Q2)/(Q2′):** porušení je „známka sdílení, proti aditivitě“. Data tedy podle vlastní registrace
+  svědčí proti aditivitě v tvaru, který jsme zapsali.
+- Předregistrované předpovědi s $\kappa=3$ tedy data **nepotvrzují**.
+- **Změny (RA)/(RP) po testech** (testy měřily tvar z PREREG):
+  1. člen $\theta(W)$. Zavedli jsme ho, aby hypotéza pro $H=1$ nepřesahovala Větu W (viz oddíl (RA)/(RP)). Důkaz Věty 6 by
+     bez něj byl snazší, takže pro Větu 6 nutný není;
+  2. omezení režimu: $W_c\ge\mathrm{len}_3H+\mathrm{len}_3c+2$ v (RA) a $W\ge2(\alpha+\mathrm{len}_3H+2)$, $\alpha\ge1$ v (RP);
+  3. třída rozkladů v (RP): $x=3^ru$ s $2\le x\le y$.
+
+  Už samotné omezení režimu odstraní všechna registrovaná porušení (všechna mají $W\le4$ a $\mathrm{len}_3H\ge15$). O
+  (RA)/(RP) v definitivním tvaru tedy testy nevypovídají.
 
 **Průzkum (nepředregistrovaný):**
-- `t41c.py` → `t41c.txt`: totéž jen v oblasti, kterou Věta 6 potřebuje ($W\ge\mathrm{len}_3H+\alpha+2$). RA: min $D=-0{,}91$, RP:
-  min $E=-0{,}70$, bez trendu. Data ale sahají jen do $\delta_{st}^{obs}<3$ (8 trojic RA a 69 rozkladů RP v pásmu $[2,3)$), takže
-  o hlavách s velkým $\delta_{st}$ nevypovídají.
+- `t41c.py` → `t41c.txt`: totéž jen s vedlejší podmínkou Věty 6 ($W\ge\mathrm{len}_3H+\alpha+2$), řídké hlavy. RA: min $D=-0{,}91$,
+  RP: min $E=-0{,}70$, bez trendu (`OBSERVATION`). Data ale sahají jen do $\delta_{st}^{obs}<3$ (8 trojic RA a 69 rozkladů RP v
+  pásmu $[2,3)$) a $W\le20$. Věta 6 potřebuje $W\ge T\ge2^{21}$ a pro složené $a$ i husté dělitele, takže tato data
+  oblast Věty 6 nepokrývají.
+- Oponent (`red-team/regime.py`, $\kappa=0$, bez $\theta$) ve stejném režimu pro všechny hlavy $H<3^7$: husté hlavy mají minima
+  RA $-1{,}17,-1{,}70,-2{,}32,-2{,}70,-2{,}59$ a RP $-1{,}00,-1{,}32,-2{,}81,-2{,}70,-2{,}59$ po pásmech $\delta_{st}^{obs}$ $[0,1),\dots,[4,\infty)$.
+  To je vzor sdílení (např. $59\cdot3^8+1=28\cdot13825$, $W=7$, $\delta_{st}^{obs}(59)$ z $j\le16$). Se zdvojenou podmínkou
+  $W\ge2(\alpha+\mathrm{len}_3H+2)$ trend mizí, ale data končí u $\delta_{st}^{obs}<3$ (`OBSERVATION`).
 - `paths.py` → `paths.txt`: pro 2 094 čísel $N=H3^\beta+L$ (hlavy jako v T41b s $\mathrm{len}_3H\le8$, $\alpha\le4$,
   $\beta\ge2\alpha+\mathrm{len}_3H+3$) prochází optimální výraz a dává přednost dědícím krokům.
   - 1 974 čísel dojde ke dnu, takže pro ně je $C(N)\ge3\beta+F(H,L)$ certifikováno (Věta 4).
   - 120 čísel narazí na nutnou konverzi a všechny mají $H=1$, tj. $N=3^\beta+L$. Konverze jsou jen součinové a nejmenší
     rezerva (RP) s $\kappa=0$ je $+0{,}09$.
-  - U hlav s aspoň dvěma číslicemi jsme v tomto rozsahu konverzi nenašli.
+  - U hlav s aspoň dvěma číslicemi z této rodiny (číslice 1, mezery $\ge2$) jsme v tomto rozsahu konverzi nenašli. Mimo ni se
+    vyskytují, např. $11\cdot3^{12}+41$, $2\cdot3^7+11$, $59\cdot3^8+2$ (oponent).
 - Výběr jedné cesty je hladový: jiná optimální cesta by mohla konvertovat dřív, na certifikát to nemá vliv.
 
 Všechny výpočty: tabulka $C(n)$, $n\le4\cdot10^9$ (EXP-0011, SHA-256 v `…/exp0011/cost.sha256`), dohromady pod 1 CPU-min.
+Štítky: konečné počty a minima výše jsou `COMPUTATIONALLY VERIFIED` (jedna implementace na tabulce EXP-0011; oponent je
+reprodukoval přesně); trendy jsou `OBSERVATION`.
 
 ## Jak reprodukovat
 
-Z adresáře `research/atlas2/T0041-bridges/`, s cestou `<cost.bin>` k tabulce EXP-0011:
+Skripty a výstupy jsou v commitu 02b740a (větev `research/loop`); PREREG v 4652965 a 52ca29a. Stroj: 4 vlákna Intel Xeon
+2,1 GHz, 15 GB RAM, Python 3.13, numpy. Z adresáře `research/atlas2/T0041-bridges/`, s cestou `<cost.bin>` k tabulce EXP-0011:
 - `python3 t41.py <cost.bin>` (předregistrovaný T41),
 - `python3 t41b.py <cost.bin>` (předregistrovaný T41b),
 - `python3 t41c.py <cost.bin>` a `python3 paths.py <cost.bin>` (průzkum).
@@ -291,15 +325,57 @@ Z adresáře `research/atlas2/T0041-bridges/`, s cestou `<cost.bin>` k tabulce E
 - Lemma 1–3 a Věta 4 jsou elementární a jejich důkazy jsou celé zde. Lemma 2 jsme kontrolovali i náhodným testem.
 - Důsledek 5 stojí navíc na Větě W (R-0356, `PROVEN` relativně k `LITERATURE`). Věta 6 stojí navíc na (ii) a Důsledek 7 na
   Větě 1 z T0039 (kalkul cest rukopisu) a na `l1star_count_sub` (`FORMALLY VERIFIED`).
-- (RA)/(RP) pro řídké hlavy s velkým $\delta_{st}$ jsou otevřené. Předregistrované testy je nepotvrdily (porušení pod prahem,
-  zřejmě nadhodnocený odhad $\delta_{st}$) a v potřebné oblasti máme jen malá data.
-- Nic z toho není v Leanu. Věta 4 je dobrý kandidát: používá jen definici $C$, gramatiku `Path` a elementární aritmetiku číslic.
-- Oponentura: viz níže.
+- (RA)/(RP) pro řídké hlavy s velkým $\delta_{st}$ jsou otevřené. Předregistrované testy je nepotvrdily: porušení mají malé
+  $W$ a kontrola oponenta nenašla známky nadhodnocení odhadu $\delta_{st}$. Oblast Věty 6 ($W\ge2^{21}$) data nepokrývají.
+- Lean: Lemma 1 (b), Lemma 2 a Věta 4 ve strukturním tvaru jsou po oponentuře `FORMALLY VERIFIED` v T0043-self (R-0368,
+  `lean/IntegerComplexity/Atlas2/Bridge.lean`), Důsledek 5 relativně k Větě W jako předpokladu.
+- Oponentura: oddíl „Oponentura“ níže.
+
+## Oponentura
+
+Oponent V: kontrola nezávislým kontextem AI (týž model). Poznámky jsou ve složce `red-team/`: `phase1.md` byl napsán před
+čtením této zprávy, `phase2.md` po něm. Skripty a výstupy jsou tamtéž, výpočet pod 2 CPU-min.
+
+- **Matematika drží.** Lemma 1–3, Věta 4, Důsledek 5 a Věta 6 jsou správně. Oponent kroky odvodil znovu a ověřil výpočtem.
+  - Lemma 1: vyčerpávající kontrola, 8 923 800 případů, 0 selhání.
+  - Lemma 2: vlastní kód, 678 519 případů, 0 selhání. Platí i ostřejší $s(u)s(y)\ge s(Z)+2(W-\mathrm{len}_3u+2)$.
+  - Věta 4: 4 000 náhodných $N$, všechny těsné rozklady, 17 269 uzlů, 0 selhání. Certifikát `Path` sedí s `Affine.lean`.
+  - Reprodukce `t41`, `t41b`, `t41c` a `paths` dala přesně commitnuté výstupy. PREREG předchází výstupům a od té doby se nezměnil.
+- **Výhrady** (střední 1–5, drobné 6–13):
+  1. vysvětlení selhání „nadhodnoceným $\delta_{st}^{obs}$“ data nepodporují (`overest.py`);
+  2. předregistrované rozhodovací pravidlo je logicky chybné a jeho neuplatnění nebylo řečeno;
+  3. chyběl předregistrovaný význam porušení (Q2): sdílení;
+  4. změny (RA)/(RP) po testech byly podané neúplně; důvod pro $\theta$ byl uveden špatně;
+  5. „v oblasti Věty 6 porušení nejsou“ je zavádějící: data mají $W\le20$; husté hlavy vykazují sdílení (`regime.py`);
+  6. (RP$_{c_1+11}$) z Věty W plyne jen pro $W\ge2(\alpha+\mathrm{len}_3H+2)$, definice měla slabší podmínku;
+  7. Důsledek 7: degenerovaný člen `es = []`, $l=0$ ($a=12$) porušuje (L1\*), `good` ho vylučoval jen náhodou;
+  8. počet číslic $a$ chybně, chybělo zdůvodnění $\delta(a)\le r+2$;
+  9. $T(c_0)$ nedefinované, chyběla velikost konstant a štítek závislosti na T0039;
+  10. „chybí jen (RA) a (RP)“ přehání (chybí i polynomiální podíl `good`);
+  11. Důsledek 5 dává jen dolní mez, R-0358 rovnost; $O(\log\delta)\to O(\log(\delta+2))$;
+  12. drobná čísla ($W\in\{1,2,4\}$, $j\le6$) a slovo „těsně“;
+  13. formulace o novosti, chybějící štítky dat, commit a stroj v reprodukci, odkaz „viz níže“, „zhruba $2\ell$“, tvrzení o
+      konverzích jen pro jednu rodinu hlav.
+
+## Oprava po oponentuře
+
+Všechny výhrady jsem zapracoval:
+- 1: „nadhodnocené“ je teď jen netestovaná hypotéza a kontrola oponenta je uvedena (Data, Verdikt 6).
+- 2, 3, 4: v Datech přibyly odstavce „Odchylka od předregistrovaného pravidla“, „Předregistrovaný význam (Q2)/(Q2′)“ a
+  „Změny (RA)/(RP) po testech“ (tři změny, opravený důvod pro $\theta$).
+- 5: tvrzení o oblasti Věty 6 je omezené na řídké hlavy, režim vedlejší podmínky a $W\le20$. Trend hustých hlav je uveden.
+- 6: definice (RP) teď žádá $W\ge2(\alpha+\mathrm{len}_3H+2)$. Věta 6 to splňuje ($W\ge4\ell+7$); text důkazu je upravený.
+- 7, 8, 9: Důsledek 7 má $l\ge4$ v `good`, $s(a)=r+3$, Hornerovo zdůvodnění, definici $T(c_0)$, velikost
+  $A\ge7\cdot10^7$, $c\lesssim10^{-9}$ a v nadpisu závislost na T0039.
+- 10, 11: Verdikt 3 a 5 a Důsledek 5 opravené.
+- 12, 13: čísla, štítky dat, commit a stroj, formulace o novosti, „lineární v $\ell$“ a rozsah tvrzení o konverzích
+  opravené. Nadpis „Proč by úspěch byl kvalitativně nový“ je povinný oddíl smyčky, takže zůstává.
+
+Matematický obsah (Lemma 1–3, Věta 4, Důsledek 5, Věta 6) se nemění. Verdikt zůstává Outcome C.
 
 ## Návrh dalšího kroku
 
-1. **Lean: Lemma 2 a Věta 4** (cestová věta jako certifikát `Path`). Elementární, bez Věty W. Zafixuje znění, na kterém
-   stojí celá redukce (B).
+1. ~~**Lean: Lemma 2 a Věta 4**~~ hotovo v T0043-self (R-0368).
 2. **(RA) pro prvočíselné řídké hlavy s velkým $\delta_{st}$:** hledat buď důkaz pro speciální rodiny (například superrostoucí
    mezery, kde je $\delta_{st}(a)$ známé z posunového přenosu), nebo protipříklad ve stylu T0040. Pozor na sdílení přes dělitele
    (hlavy $a/d$).

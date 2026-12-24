@@ -15,3 +15,6 @@
   **Prediction:** no case with s(n) − 2^{δ_upper(n)+3} > 0, i.e. log₂ s(n) − δ_upper(n) ≤ 3. One violation refutes H-0010
   (because δ ≤ δ_upper).
 - **What it would not show.** A finite test proves nothing for all n.
+- **Test result (2026-12-24).** T1 passed: 2,279,679 cases, max log₂ s(n) − δ_upper(n) = 2.392 (α = 11, I = {0}, E = {1, 11}).
+  Status stays `CONJECTURE`.
+

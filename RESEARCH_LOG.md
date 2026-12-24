@@ -506,3 +506,10 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   (3^m − 1)(a3^jR + 1) = a3^k + b it gives dips up to k ≈ 2^{2m/σ(a)} for every fixed a ≥ 2 (R-0333). So hypothesis (L1)
   of T0011 is refuted in its universal form; only the T0007-family version (b = (a+1)/3) remains open. Data for the T0007
   family (ℓ ≤ 12, r ≤ 3) show slow convergence with dips (observation).
+
+## 2026-12-24: Atlas II loop T0017 — sharp constant (Claude Code)
+
+- The exponent 1/e in s(n) ≤ 2^{δ(n)/e} is forced by n = 2 for any constant-free bound, so the manuscript's induction cannot
+  give a better separation width (R-0334). Registered H-0010 (s(n) ≤ 2^{δ(n)+3}); its pre-registered falsification test on
+  2.28 million structured numbers passed (max 2.392). If true, the onset would be 2^{Λ+O(log Λ)}, matching R-0329.
+  No progress on a polynomial bound for ν₃ of terminal factors.

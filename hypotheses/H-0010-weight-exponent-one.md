@@ -1,0 +1,17 @@
+# H-0010 — The ternary digit sum is at most 2^{δ(n)+3}
+
+- **Status:** `CONJECTURE` (registered 2026-12-24, Atlas II loop task T0017, before the test below).
+- **Statement.** For every n ≥ 1: s(n) ≤ 2^{δ(n)+3}, i.e. log₂ s(n) − δ(n) ≤ 3 (s = ternary digit sum, δ(n) = ‖n‖ − 3log₃n).
+- **Why it matters.** The manuscript's bound s(n) ≤ 2^{δ(n)/e} (exponent 1/e ≈ 9.33) gives the separation width
+  2M(Λ) = 2·2^{Λ/e} and hence the exponential in Theorem A. H-0010 would give width 2^{Λ+O(1)}, matching the lower bound
+  2^{Λ−2} of T0014 (R-0329) up to a constant factor: the onset of the affine formula would be 2^{Λ+O(log Λ)}.
+  Note: in the pure form s(n) ≤ 2^{κδ(n)} (no constant) κ = 1/e is forced by n = 2 (s = 2, δ = e), so H-0010 cannot be
+  proved by the manuscript's induction (products would square the constant 2³).
+- **Evidence (seen before registration).** Exact table to 4·10⁹ (3 ∤ n): max of log₂ s(n) − δ(n) per dyadic block is
+  2.04–2.39, overall 2.392 at n = 1934950400 (s = 32). The family 3^{2^r} − 1 gives log₂ s − δ → 2 from below.
+- **Pre-registered test (T1).** Structured numbers beyond the table with explicit upper bounds for ‖n‖ (hence LOWER bounds
+  for log₂ s − δ): n = 2^α · Π_{i∈I}(3^{2^i}+1) · Π_{e∈E}(3^e+1) · μ with α ≤ 12, I ⊆ {0..7}, E a set of ≤ 4 exponents
+  ≤ 60, μ ∈ {1, 5, 7, 13, 19}, ‖n‖ bounded by the sum of the factor costs (2α + Σ(3·2^i+1) + Σ(3e+1) + ‖μ‖).
+  **Prediction:** no case with s(n) − 2^{δ_upper(n)+3} > 0, i.e. log₂ s(n) − δ_upper(n) ≤ 3. One violation refutes H-0010
+  (because δ ≤ δ_upper).
+- **What it would not show.** A finite test proves nothing for all n.

@@ -1041,8 +1041,8 @@ $Uc_0+1=3^{qn}$), the seed head $a=3^\ell+3^{qn}+c_0$ (gap $n+1$ from the seed l
 $3^{qn}b=Ua+1$. Every path from $(a,3^jb)$, $j<qn$, costs at least $C_*(a)+n+2$ (peeling a whole multiple of $a$ costs
 $s(T)+s(y)\ge n+2$ by a carry argument), while the wrap costs $C_*(a)+n+1$. Hence $N=3^ka+b$ has $K(N)\ge qn$ and
 $\delta_{st}(N)\le2q+n+2$, so $K\ge(\delta_{st}-2)^2/8$ infinitely often. Lean (`Atlas2/Quadratic.lean`) proves this and the
-negation of H-0008 (a) with no axioms beyond the standard three. A carry count shows this one-wrap scheme cannot do better
-than quadratic. The text below is the pre-T0040 analysis.
+negation of H-0008 (a) with no axioms beyond the standard three. A carry count shows that, if the minimal column is a single wrap with $3\nmid T$ and the head is a seed, this scheme
+cannot do better than quadratic (the general version is a conjecture, R-0374). The text below is the pre-T0040 analysis.
 
 H-0008 ($K(n)\le2\delta_{st}(n)-2$) is proven for $\delta_{st}<4.61$ (R-0344); in general only $K(n)\le2^{\delta_{st}+O(\log\delta_{st})}$ is
 known (R-0358), and the base 2 there is what the weight bound gives. A polynomial bound $K\le\mathrm{poly}(\delta_{st})$ would already

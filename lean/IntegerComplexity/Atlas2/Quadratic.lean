@@ -10,7 +10,7 @@ import IntegerComplexity.Atlas2.Target
 * `qOnes n = (3^n-1)/2` (all digits `1`) and `qTail n q = 2*(1 + 3^n + … + 3^((q-1)n))`, with
   `qOnes n * qTail n q + 1 = 3^(q*n)`.
 * `quad_family`: for all `n, q ≥ 1` and every `X` there is `N ≥ X` with `q*n ≤ K N` and
-  `3^(star N) ≤ 3^(2q+n+2) * N^3` (i.e. `δ_st(N) ≤ 2q+n+2`). With `n = 2q` this gives `K > (δ_st-2)^2/8`.
+  `3^(star N) ≤ 3^(2q+n+2) * N^3` (i.e. `δ_st(N) ≤ 2q+n+2`). With `n = 2q` this gives `K ≥ (δ_st-2)^2/8`.
   The witnesses are `a = 3^ℓ + 3^h + qTail n q` (a seed with a large gap), `h = q*n`,
   `b = 3^(ℓ-h)*qOnes n + qOnes n + 1`, so `3^h*b = qOnes n * a + 1`, and `N = 3^k*a + b`.
 * `not_linear`: no bound `K ≤ c·δ_st` holds (integer form); `not_H0008`: H-0008 (a) is false (integer form). -/

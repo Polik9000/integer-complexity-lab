@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Sanity check of the combinatorial lemma (A) of T0044 for small parameters.
+# Sanity check of the combinatorial step (B) of T0044 for small parameters.
 # a = 3^l + 3^h + c0, U = (3^n-1)/2, c0 = 2*sum_{i<q} 3^{i n}, h = q n, b = (U a + 1)/3^h.
 # Claim: for 0 <= j < h, x = 3^j b: s(x) >= n+2 and every x = T + 3^v*a*y (y>=1) has s(T)+s(y) >= n+2.
 def s(x):

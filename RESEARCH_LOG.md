@@ -782,3 +782,16 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - H-0008 now has two independent formal refutations (T0044 without primes, T0045 via the T0040 prime). Module compiles in
   about 4 s. Nothing sent anywhere.
 
+## 2026-12-24: Atlas II loop T0044 — red team and fixes (Claude Code)
+
+- Red team (independent-context AI check, same model; phase-1 notes written before reading the note, in
+  `research/atlas2/T0044-quadratic-K/red-team/`): Věta 1 correct, Lean formalization complete and faithful, statements of
+  `quad_family`, `not_linear`, `H0008` checked; second independent brute force of the arithmetic step (n ≤ 8, q ≤ 5,
+  54 270 peelings, 0 violations). No serious issues, 2 moderate, 10 minor.
+- Fixed: M1 — the reach of Tvrzení 3 was overstated in summaries (including my entry above: "is at most quadratic"); correct
+  wording: lemma `PROVEN`, consequence `PROVEN` only under assumptions (i) a single wrap with 3 ∤ T attains the minimal column,
+  (ii) seed-type head; the general version is `CONJECTURE` (README, RQ-15, paper). M2 — the μ-barrier argument had a gap
+  (Věta W bounds δ, not Δ); corrected threshold μ ≥ Δ + 2 − γ, with trivial γ ≥ −δ_st this is μ ≥ δ(a) + 2 → ∞. Minor:
+  δ_st(N) → ∞ labelled `PROVEN` (not formalized), Věta W in the form ω(log₂ s), R-0358 status, K_max(D) defined, reproduce
+  block, Lean docstring "≥", consistency with R-0344, idealized heuristic constant, tightness observation.
+

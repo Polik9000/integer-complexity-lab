@@ -103,3 +103,10 @@ $w((0,0,1))=1787$, $w((0,0,0,1))=10929$ a $w((0,0,0,0,1))=3643$, a to jsou záro
 Štítek: `CONJECTURE` podle B-6 (jeden program třetí strany), dolní meze `COMPUTATIONALLY VERIFIED`. Čísla 3 019,
 14 513 a 38 249 za 15 minut nedoběhla.
 
+## Doplněk z T0015 (2026-12-24)
+
+Vlastní certifikáty stabilní složitosti (`research/atlas2/T0015-alg8-certificate/`) uzavírají interval pro vzor $(0,1)$:
+$C_*(3019)=26$, $K(3019)=2$, tedy **$w((0,1))=3019$** a nejmenší $n$ s $K=2$ je 3 019. Dále $w((0,0,0,0,0,1))=38249$ a
+$w((0,0,0,0,0,0,1))=249779$, což jsou zároveň nejmenší $n$ s $K=6$ a $K=7$. Štítek `COMPUTATIONALLY VERIFIED` podle B-6
+je podmíněný literaturou a pravidly prořezávání (R-0332).
+

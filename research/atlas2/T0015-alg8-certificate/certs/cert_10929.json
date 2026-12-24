@@ -1,0 +1,7 @@
+{
+ "n": 10929,
+ "v": 29,
+ "K_covering": 34,
+ "covering_sha256": "ea030a66cdfc1b921d1a39f57849178d6f15dd7605198b95a93449bfda8ed2cd",
+ "claim": "C_*(n) >= v"
+}

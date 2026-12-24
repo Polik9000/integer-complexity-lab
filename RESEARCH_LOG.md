@@ -489,3 +489,13 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   T0014 text overstated this. Corrected in the T0014 README, RESULTS (R-0326, R-0328, R-0329), H-0009, T0011 and
   RESEARCH_QUESTIONS. The sharpness of Theorem A (for a = 1) stands: f(Λ) ≥ 2^{Λ−1} − O(Λ). Věta 3 is also
   FORMALLY VERIFIED (Lean `dip`).
+
+## 2026-12-24: Atlas II loop T0015 — checkable certificates of stable complexity (Claude Code)
+
+- Wrote (via subagents, from the papers only, not from Altman's unlicensed code) an independent construction of good
+  coverings S_k of B_{kδ(2)} (Altman 2015 Thm 4.10 with sound pruning; S_34 = 8,280 pairs in ~12 s), Algorithm 7 of A45 in
+  two forms, and a certificate checker that always rebuilds the covering. Validated against AZ2012 Thm 5.1, all leaders
+  below 4·10⁹, and Altman's own output.
+- Certificates accepted: C_*(n) for 1787, 3643, 10929 (agreeing with Altman's program), and new 3019, 14513, 38249, 249779;
+  tampered copies rejected. Consequences: w((0,1)) = 3019, w((0^5,1)) = 38249, w((0^6,1)) = 249779; least n with K = k for
+  k = 2..7. R-0327 upgraded, R-0332 new (both conditional on cited literature and on the pruning lemmas, to be reviewed).

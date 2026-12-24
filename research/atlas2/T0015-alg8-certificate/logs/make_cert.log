@@ -1,0 +1,14 @@
+  rebuilt S_34 with build.py: 8280 pairs in 12.9s
+n=1787 v=24 K=34 alg7-min=24 hits=1 -> cert_1787.json
+n=3643 v=26 K=34 alg7-min=26 hits=1 -> cert_3643.json
+n=10929 v=29 K=34 alg7-min=29 hits=1 -> cert_10929.json
+n=3019 v=26 K=34 alg7-min=None hits=0 -> cert_3019.json
+n=14513 v=30 K=34 alg7-min=None hits=0 -> cert_14513.json
+n=38249 v=33 K=34 alg7-min=None hits=0 -> cert_38249.json
+  rebuilt S_40 with build.py: 48966 pairs in 205.0s
+n=249779 v=39 K=40 alg7-min=None hits=0 -> cert_249779.json
+n=217697 v=39: INFEASIBLE with K <= 40 (needs K >= 42)
+
+real	3m38.820s
+user	3m34.530s
+sys	0m0.859s

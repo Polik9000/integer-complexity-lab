@@ -56,6 +56,11 @@ z T0007 ($k\ge5\ell_r$) jsou navzájem různá. Počet je aspoň $\binom{\lfloor
 $\ln\#U(X)\ge(r-1)\ln\frac{L}{50r}=\bigl(\theta\frac{e}{\ln2}-o(1)\bigr)(\ln L)^2$. Protože $\ln L=\ln\ln X-O(1)$ a $\theta<1$ je
 libovolné, plyne tvrzení. ∎
 
+**Poznámka 5 (podmíněně H-0010; náčrt, nepřezkoumáno řádek po řádku).** Za H-0010 jsou prahy Věty A a Lemmatu C řádu
+$2^{\Lambda+O(\log\Lambda)}$ (R-0342 pro Větu A; pro Lemma C stejná záměna $M\to2^{D+H+6}$, $V\to V_H$, nepřezkoumáno). Stejné počítání
+s $r=\lfloor\theta\log_2L\rfloor$ pak dává $\#U(X)\ge\exp((1/\ln2-\varepsilon)(\ln\ln X)^2)$, $1/\ln2\approx1{,}443$, tedy blízko stropu
+této metody (asi 1,524, náčrt níže).
+
 ## Srovnání a meze
 
 - R-0317: $\delta(2)/(2\ln2)\approx0{,}0773$. Nově: $\delta(2)/\ln2\approx0{,}1547$.

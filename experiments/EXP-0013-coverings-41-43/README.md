@@ -1,0 +1,20 @@
+# EXP-0013 — Coverings S_41..S_43 and the remaining certificates of T0018
+
+- **Question.** Decide (i) whether Δ(98999) ≤ 2 and Δ(103319) ≤ 2, which would make 166571 the least n with Δ(n) = 3, and
+  (ii) the exact minima of the patterns 202, 0012, 0011, 0101 (realizations 54208439, 36727331, 2671367, 1902899).
+- **Method.** `research/atlas2/T0018-certified-minima/batch_cert.py --kmax 43 --policy min` on `items.txt` (format n:v):
+  one build of S_2..S_43 by the T0015 construction, then Algorithm 7 in both implementations per item. Items:
+  98999:37 and 103319:37 (C_* ≥ C − 2, i.e. Δ ≤ 2), and the four pattern realizations with v = v_obs.
+  Needed levels (exact test): 43, 42, 41, 42, 43, 43.
+- **Prediction (registered before the run).** None on the outcome. Either ACCEPT (the claim is certified) or REJECT
+  (Algorithm 7 finds a smaller value, which then gives C_*(n) < v and changes the minimum). Both outcomes are recorded.
+- **Cost class.** Single build process plus up to 4 workers; estimated 45–70 CPU-min (S_40 took 4 min, roughly ×2.2 per
+  level), within the reviewer's cap of 4 CPU-h and 8 GB (`ulimit -v 8000000`). One background job, at most 2 h wall
+  (session limit). Tobiáš approved runs over 30 min (STATE.md, Rozpočet).
+- **Environment.** 4 vCPU Intel Xeon 2.3 GHz, 15 GB RAM, Linux, Python 3.
+- **Outputs.** `batch43.log` and `batch43.jsonl` (small). The covering S_43 itself is not committed; its SHA-256 is recorded.
+- **Not covered.** 590399 (needs K = 44, decides the least Δ = 4) and patterns 22, 111, 12, 31 (K ≥ 45).
+
+## Results
+
+(pending)

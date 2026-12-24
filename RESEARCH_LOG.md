@@ -770,3 +770,15 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   heads that are products of seeds (degree r+1, possibly 2^(0.53 δ_st)).
 - Brute-force check of the arithmetic step (n ≤ 5, q ≤ 4; 1356 peelings, 0 violations; control without the 3^(qn) digit
   fails in all 12 sets), under 0.1 s. Nothing sent anywhere.
+
+## 2026-12-24: Atlas II loop T0045 (reviewer task) — Lean: T0040 Věta 1 and the prime 482·3^14 − 1 (Claude Code)
+
+- Task `…/loop/tasks/T0045.md` (normal). `lean/IntegerComplexity/Atlas2/ShiftPrime.lean`, note
+  `research/atlas2/T0045-lean-h0008/` (Czech). Outcome A.
+- `FORMALLY VERIFIED` (R-0375): `shift_family` (T0040 Věta 1 in integer form), `a482_prime` (kernel trial division with a
+  balanced recursion of depth 16, `decide +kernel`; tampered inputs 48017·47659 and 2305391059 rejected), `a482_C` (C(a) ≤ 64
+  from the T0040 certificate), `a482_star` (C_*(a) ≥ 59), `a482_family` (K ≥ 14, δ_st < 7.13), `not_H0008'`. Trial division
+  instead of a Pratt certificate: no Mathlib, and a ≈ 2.3·10⁹ needs only 2^16 divisions.
+- H-0008 now has two independent formal refutations (T0044 without primes, T0045 via the T0040 prime). Module compiles in
+  about 4 s. Nothing sent anywhere.
+

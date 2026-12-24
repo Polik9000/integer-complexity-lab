@@ -84,3 +84,14 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.quad_family
 #print axioms IntegerComplexity.Atlas.not_linear
 #print axioms IntegerComplexity.Atlas.not_H0008
+#print axioms IntegerComplexity.Atlas.K_of_columns'
+#print axioms IntegerComplexity.Atlas.shift_family
+#print axioms IntegerComplexity.Atlas.chk_spec
+#print axioms IntegerComplexity.Atlas.prime_of_chk
+#print axioms IntegerComplexity.Atlas.a482_chk
+#print axioms IntegerComplexity.Atlas.a482_prime
+#print axioms IntegerComplexity.Atlas.a482_C
+#print axioms IntegerComplexity.Atlas.a482_star
+#print axioms IntegerComplexity.Atlas.a482_family
+#print axioms IntegerComplexity.Atlas.not_H0008_of
+#print axioms IntegerComplexity.Atlas.not_H0008'

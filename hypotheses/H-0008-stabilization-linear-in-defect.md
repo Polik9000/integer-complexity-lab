@@ -36,3 +36,6 @@
   seed lemma, wrap 3^(qn)·b = ((3^n−1)/2)·a + 1). Lean `not_H0008` proves the negation of the integer form
   ∀ n ≠ 1 unstable: 3^(K(n)+2)·n^6 ≤ 3^(2C_*(n)) (q = n = 7: K ≥ 49, δ_st ≤ 23), relying only on the formal affine recursion
   (`trajectory`) and the formal seed lemma. With n = 2q also K ≥ (δ_st − 2)²/8, so no linear bound K ≤ c·δ_st holds.
+- **The T0040 counterexample machine-checked (2026-12-24, T0045, R-0375).** Lean `not_H0008'` refutes the same integer form
+  via a = 482·3^14 − 1: T0040 Věta 1 in general (`shift_family`), primality by kernel trial division, C(a) ≤ 64 from the
+  certificate, K(N) ≥ 14 and δ_st(N) < 7.13 (`a482_family`).

@@ -662,3 +662,11 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   So (L1*) violations above a polynomial threshold need either F(a,b) ≤ C(a)+2 or a long bridge. The bottleneck moves to
   the stability and gap of sparse a with constant gaps. Red team R: fixes to the e* = ∞ clause, a borrowed threshold, the
   1.3 constant, the bridge count and the link to the count (exp(c√(log X / log log X)) if all obstacles were removed).
+
+## 2026-12-24: Atlas II loop T0037 (reviewer task) — conditions (A) and (B) of T0036 (Claude Code)
+
+- Outcome C for (A), informal obstruction for (B). R-0362: for r ≥ 19 the weight bound gives Δ(a) ≤ r − 1, so only divisor
+  paths can cause (A); for prime a it is excluded; in general it reduces to a relative inequality about the dense cofactors
+  a/d. Carry lemma for tight sums. Data at ℓ ≤ 19: cheap-looking factorizations are common (small-size effect). The natural
+  block-additivity candidate for (B) is false. Red team S fixed an arithmetic slip (r ≥ 39 → r ≥ 19 after the fix), the
+  prefix cost, the data counting, a wrong citation and the (BA) claim.

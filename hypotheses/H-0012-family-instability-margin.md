@@ -1,0 +1,13 @@
+# H-0012 — One-point margin (L1*) for the T0007 family
+
+- **Status:** `CONJECTURE` (registered 2026-12-24 before test T1; T0025).
+- **Statement.** For a = 3^ℓ + Σ_{i<r} 3^{ℓ_i} + 11 (3 ≤ ℓ_1 < … < ℓ_{r−1} < ℓ) and b = (a+1)/3: C(a3^k + b) ≥ 3k + C(a) + 3
+  for every k ≥ ℓ + 6.
+- **Why it matters.** With any linear threshold in place of ℓ + 6 it implies (L1*) of T0025 and hence #U(X) ≥ X^c
+  (T0025 Věta 2), without (L2_G).
+- **Evidence before registration.** Exact table: 27 119 pairs (member, k) with r ≤ 5; all violations have k ≤ ℓ + 5
+  (`research/atlas2/T0025-gapped-members/lstar.py`).
+- **Test T1 (pre-registered).** Members with r ≤ 6, ℓ ≤ 16 (C(a) exact from the table), ℓ + 6 ≤ k ≤ 40: search for an
+  expression with at most 3k + C(a) + 2 ones by `research/atlas2/T0021-family-L1/ubsearch.py`. **Refutation:** one such
+  expression, checked by `certificates/verify.py`. A pass is weak evidence (heuristic search; it re-finds 93–95 % of
+  known dips, T0021).

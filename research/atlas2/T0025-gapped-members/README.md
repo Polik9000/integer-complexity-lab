@@ -1,0 +1,46 @@
+# T0025 · Mocninná dolní mez $\#U(X)\ge X^c$: redukce na jednostrannou mez v jednom bodě
+
+Zadání `…/loop/tasks/T0025.md`. Navazuje na T0011 (Věta 7, R-0326) a T0021 (R-0338 až R-0340).
+
+## 1. Co Věta 7 doopravdy potřebuje
+
+Věta 7 (T0011) předpokládá (L1), tedy celý afinní zákon s lineárním prahem, a (L2$_G$), tedy stabilitu $a$, hodnotu $C(a)$
+a rezervu $\gamma(a)>r+2$. Obojí slouží jen k tomu, aby přes Lemma 1 z T0007 bylo $N=a3^k+b$ nestabilní při jediném
+zvoleném $k$. Nestabilitu lze ale dostat přímo:
+
+**Lemma 1 (PROVEN, elementární).** Pro každé $a\ge1$ s $b=(a+1)/3$ celým a každé $k\ge0$ je
+$C(3(a3^k+b))\le3k+C(a)+5$. Proto platí-li $C(a3^k+b)\ge3k+C(a)+3$, je $N=a3^k+b$ nestabilní.
+*Důkaz.* $3N=a\,3^{k+1}+a+1=a(3^{k+1}+1)+1$ stojí nejvýš $C(a)+3(k+1)+1+1$. Pak $L_1(N)=C(3N)-3\le3k+C(a)+2<C(N)$. ∎
+
+**Předpoklad (L1\*)$_{c_0,c_1,G}$.** Pro každé $r\ge1$ a $3\le\ell_1<\dots<\ell_r=\ell$ s mezerami $\ell_{i+1}-\ell_i\ge G$,
+$a=3^\ell+\sum_{i<r}3^{\ell_i}+11$, $b=(a+1)/3$ a $k\ge c_1(r+1)+c_0(\ell+1)$ platí $C(a3^k+b)\ge3k+C(a)+3$.
+
+**Věta 2 (PROVEN za předpokladu (L1\*) s $c_0\ge1$).** Pro každé $0<\theta\le1/2$ platí
+$$\#U(X)\ \ge\ X^{\,H(\theta)/(((1+c_0)G+c_1\theta)\ln3)-o(1)},\qquad H(\theta)=-\theta\ln\theta-(1-\theta)\ln(1-\theta).$$
+*Důkaz.* Nechť $L=\lfloor\log_3X\rfloor-1$ a $m=\lfloor(L-c_*)/((1+c_0)G+c_1\theta)\rfloor$ pro vhodnou konstantu $c_*$.
+Zvolme $r=\lfloor\theta m\rfloor$ různých $t_i\in[0,m)$, $\ell_i=3+Gt_i$ (největší je $\ell$) a
+$k=\lceil c_1(r+1)+c_0(\ell+1)\rceil$. Podle (L1\*) a Lemmatu 1 je $N=a3^k+b\in U$.
+- *Velikost:* $N<3^{\ell+k+1}$ a $\ell+k+1\le(1+c_0)(Gm+3)+c_1(\theta m+1)+3\le L$ pro vhodné $c_*$, tedy $N\le X$.
+- *Různost:* z $c_0\ge1$ plyne $k>\ell$, tedy $b<3^\ell\le3^k$ a $b=N\bmod3^k$. Číslo $b=3^{\ell-1}+\sum_{i<r}3^{\ell_i-1}+3+1$ má
+  jedničky přesně na pozicích $0,1$ a $\ell_i-1$ (všechny různé, protože $\ell_i\ge3$), a tak $N$ určuje množinu $\{\ell_i\}$.
+- *Počet:* $\binom{m}{r}\ge e^{mH(\theta)-O(1)}/(m+1)$ a $m=\ln X/(((1+c_0)G+c_1\theta)\ln3)+O(1)$. ∎
+
+**Srovnání s Větou 7.** (L1\*) plyne z (L1) a (L2$_G$): Lemma 1 z T0007 dává $C(N)-3k=C(a)+s(b)$ a $s(b)=r+2\ge3$.
+(L1\*) je ale podstatně slabší:
+- nepotřebuje stabilitu $a$, hodnotu $C(a)$ ani rezervu $\gamma$, takže (L2$_G$) odpadá celé;
+- je to jednostranná mez v jednom bodě místo rovnosti $L_j(N)-3k=F(a,3^jb)$ pro všechna $j$;
+- žádá jen přebytek 3 nad $C(a)$, ne $s(b)=r+2$.
+
+Protipříklad k (L1) z T0021 (R-0339) se (L1\*) netýká. Tam máme jen $C(N)-3k\le322+q$, zatímco (L1\*) žádá
+$\ge C(a)+3\le307$.
+
+## 2. Data k (L1\*) (`lstar.py`, tabulka do $4\cdot10^9$, `OBSERVATION`)
+
+Členy rodiny s $r\le5$, všechna $k$ v dosahu tabulky (27 119 dvojic): (L1\*) selhává jen pro $k\le\ell+5$. Největší
+$k-\ell$ mezi porušeními je pro $r=1,\dots,5$ postupně 2, 5, 1, 4, 2. Pozorovatelný rozsah $k-\ell$ je postupně 13, 11, 9, 7, 5,
+takže data jsou pro větší $r$ silně cenzurovaná.
+
+## 3. Test mimo tabulku
+
+Hypotéza [H-0012](../../../hypotheses/H-0012-family-instability-margin.md), předregistrovaná před testem. Výsledek je
+v EXP-0017.

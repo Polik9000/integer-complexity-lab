@@ -12,8 +12,7 @@ důkazu a na oponentuře T0041. Zbývá tak jen otázka, jak drahé mosty jsou. 
 ## Verdikt
 
 **Outcome A.** Lemma 1 (b), Lemma 2 a Věta 4 ve strukturním tvaru jsou `FORMALLY VERIFIED`. Důsledek 5 je formálně
-ověřen relativně k obecné mezi na ciferný součet, která vstupuje jako předpoklad. Konstanta je slabší než v papírové verzi
-(viz níže).
+ověřen relativně k mezím na ciferný součet, které vstupují jako předpoklady. S Větou W dávají práh tvaru papírové verze.
 
 ## Tvrzení se štítky (vše `FORMALLY VERIFIED`, axiomy nejvýš propext, Classical.choice, Quot.sound; R-0368)
 
@@ -31,8 +30,15 @@ Značení: `DefectLe N D` znamená $3^{C(N)}\le3^D N^3$, tj. $\delta(N)\le D$ (`
     - `ProdBridge W Z'`: těsný součin $Z'=3^ru\cdot y$, $3\nmid u$, $1<3^ru\le y$, $2W\le s(u)\,s(y)+2\,\mathrm{len}_3(u)$.
 - `F_of_no_bridge`: nemá-li žádné $Z'\le N$ s defektem $\le D$ most, platí $C(N)\ge3(\alpha+W)+F(H,L)$.
 - `tight_sum_small`: v těsném součtu s defektem $\le D$ je $3\,\mathrm{len}_3(x)\le D+4$ (menší sčítanec).
-- `F_of_digit_bound` (Důsledek 5, uniformní tvar): má-li každé $n$ s $\delta(n)\le D$ ciferný součet $s(n)\le S$, pak
-  $$W\ \ge\ S^2+S+D+\alpha+\mathrm{len}_3(H)+5\quad\Longrightarrow\quad C(N)\ge3(\alpha+W)+F(H,L).$$
+- `F_of_digit_bounds` (Důsledek 5): předpokládejme dvě meze.
+  - $s(n)\le S$ pro každé $n$ s $\delta(n)\le D$.
+  - $s(x)s(y)\le S_2$ pro každou dvojici se společným defektem $\delta(x)+\delta(y)\le D$, ve tvaru
+    $3^{C(x)+C(y)}\le3^D(xy)^3$.
+
+  Pak
+  $$W\ \ge\ S_2+S+D+\alpha+\mathrm{len}_3(H)+5\quad\Longrightarrow\quad C(N)\ge3(\alpha+W)+F(H,L).$$
+- `F_of_digit_bound`: uniformní tvar s $S_2=S^2$, tedy jediná mez $s(n)\le S$ (`defect_left`: společný defekt omezuje
+  každý zvlášť).
 
 ## Vztah k papírové verzi
 
@@ -46,9 +52,10 @@ Značení: `DefectLe N D` znamená $3^{C(N)}\le3^D N^3$, tj. $\delta(N)\le D$ (`
   i `F_of_digit_bound` přes `sq_len3`.
 - Defekt: Lean nese jen $\delta(Z')\le\delta(N)$. Papírovou rovnost $\delta(N)\ge\delta(Z_m)+\sum\delta(x_i)$ ani nerovnost
   pro $\delta_{st}(H)$ neformalizuje.
-- **Konstanta v Důsledku 5.** S Větou W (R-0356, jen papír) je $S=2^{D+\psi(D)}$, takže Lean dává práh
-  $W\ge2^{2D+2\psi(D)}+O(D+\alpha+\lambda)$. Papír má $2^{D+2\psi(D)}$, protože v těsném součinu se defekty sčítají
-  ($\delta(x)+\delta(y)\le D$). Uniformní předpoklad $s(n)\le S$ to nevyužije. Obě verze dávají práh $2^{O(D)}$.
+- **Konstanta v Důsledku 5.** Věta W (R-0356, jen papír) dává $S=2^{D+\psi(D)}$. Pro dvojici se společným defektem dává
+  $\log_2(s(x)s(y))\le\delta(x)+\delta(y)+2\psi(D)\le D+2\psi(D)$, tedy $S_2=2^{D+2\psi(D)}$ ($\psi$ je rostoucí). Lean tak dává
+  práh $W\ge2^{D+2\psi(D)}+2^{D+\psi(D)}+D+\alpha+\lambda+5$. To je tvar papírového
+  $\alpha+\lambda+3+2^{D+2\psi(D)}$ s menším členem navíc. Uniformní `F_of_digit_bound` dává jen $2^{2D+2\psi(D)}$.
 
 ## Jak reprodukovat
 
@@ -62,11 +69,10 @@ cd lean && lake build && lake env lean scripts/CheckAxioms.lean
 ## Co ověřeno a co ne
 
 - Ověřil kernel Leanu. Znění jsem porovnal s T0041 (Lemma 1, Lemma 2, Věta 4, Důsledek 5).
-- Věta W (R-0356) formalizovaná není, proto je v `F_of_digit_bound` předpokladem `hS`.
+- Věta W (R-0356) formalizovaná není, proto jsou meze $S$ a $S_2$ v `F_of_digit_bounds` předpoklady.
 - Podmíněná Věta 6 a (RA)/(RP) z T0041 formalizované nejsou.
 
 ## Návrh dalšího kroku
 
-1. Zostřit `F_of_digit_bound` na papírovou konstantu: předpoklad psát s aditivním defektem (např. $s(x)s(y)\le S_2$ pro
-   těsné součiny s defektem $\le D$).
-2. Formalizovat Větu W (R-0356): pokrytí ciferného součtu. To je větší projekt.
+1. Formalizovat Větu W (R-0356), tj. pokrytí ciferného součtu. Pak by Důsledek 5 byl formální celý. Je to větší projekt.
+2. Formalizovat podmíněnou Větu 6 z T0041 (napojení na `l1star_count_sub`).

@@ -72,4 +72,5 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.path_or_bridge
 #print axioms IntegerComplexity.Atlas.F_of_no_bridge
 #print axioms IntegerComplexity.Atlas.tight_sum_small
+#print axioms IntegerComplexity.Atlas.F_of_digit_bounds
 #print axioms IntegerComplexity.Atlas.F_of_digit_bound

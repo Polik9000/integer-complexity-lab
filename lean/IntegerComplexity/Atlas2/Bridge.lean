@@ -12,8 +12,9 @@ A number with a zero block is `Z = H * 3^(α+W) + L` with `L < 3^α`: its digits
 * `path_or_bridge` (Věta 4, structural form without thresholds): either `C Z ≥ 3(α+W) + z` for some `Path H L z`, or some
   `Z' ≤ Z` with defect at most that of `Z` (`DefectLe`) is a `SumBridge` or a `ProdBridge` (nodes (S) and (P)).
 * `F_of_no_bridge`: without bridges, `C N ≥ 3(α+W) + F(H,L)`.
-* `F_of_digit_bound` (Důsledek 5, uniform form): if all `n` with defect `≤ D` have `s n ≤ S`, then
-  `W ≥ S² + S + D + α + len3 H + 5` gives `C N ≥ 3(α+W) + F(H,L)`. The digit-sum bound (Věta W, R-0356) is a hypothesis. -/
+* `F_of_digit_bounds` (Důsledek 5): if all `n` with defect `≤ D` have `s n ≤ S` and all pairs with joint defect `≤ D` have
+  `s x * s y ≤ S₂`, then `W ≥ S₂ + S + D + α + len3 H + 5` gives `C N ≥ 3(α+W) + F(H,L)`. `F_of_digit_bound`: uniform form
+  with `S₂ = S²`. The digit-sum bounds (Věta W, R-0356) are hypotheses. -/
 namespace IntegerComplexity.Atlas
 
 /-- Lemma 1 (b) of T0041: a sum that does not inherit the block carries a block of 2s in the other summand. -/
@@ -298,12 +299,14 @@ theorem sq_len3 {u N : Nat} (hu : 0 < u) (h : u*u ≤ N) : 2*len3 u ≤ len3 N +
     omega
   omega
 
-/-- T0041 Důsledek 5 in uniform form, relative to a digit-sum bound: if every `n` with defect at most `D` has `s n ≤ S`
-(Věta W, R-0356, gives `S = 2^(D+ψ(D))`), then a block of length `W ≥ S² + S + D + α + len3 H + 5` is never bridged
-and `C N ≥ 3(α+W) + F(H,L)`. -/
-theorem F_of_digit_bound {H L α W D S : Nat} (hH : 0 < H) (hL : L < 3^α)
+/-- T0041 Důsledek 5, relative to digit-sum bounds: `S` bounds `s n` for every `n` with defect at most `D`, and `S₂` bounds
+`s x * s y` for every pair whose joint defect `δ(x)+δ(y)` is at most `D` (Věta W, R-0356, applied to both factors gives
+`S = 2^(D+ψ(D))` and `S₂ = 2^(D+2ψ(D))`). Then a block of length `W ≥ S₂ + S + D + α + len3 H + 5` is never bridged and
+`C N ≥ 3(α+W) + F(H,L)`. -/
+theorem F_of_digit_bounds {H L α W D S S₂ : Nat} (hH : 0 < H) (hL : L < 3^α)
     (hN : DefectLe (3^(α+W)*H + L) D) (hS : ∀ n, 0 < n → DefectLe n D → s n ≤ S)
-    (hW : S*S + S + D + α + len3 H + 5 ≤ W) :
+    (hS₂ : ∀ x y, 0 < x → 0 < y → 3^(C x + C y) ≤ 3^D * (x*y)^3 → s x * s y ≤ S₂)
+    (hW : S₂ + S + D + α + len3 H + 5 ≤ W) :
     3*(α+W) + F H L ≤ C (3^(α+W)*H + L) := by
   apply F_of_no_bridge hH hL hN
   intro Z' hle hD
@@ -318,13 +321,11 @@ theorem F_of_digit_bound {H L α W D S : Nat} (hH : 0 < H) (hL : L < 3^α)
       omega
   · rintro ⟨r, u, y, hu, h3, hd, hxy, rfl, hc, hb⟩
     have hy : 0 < y := by omega
-    have hDy := hS y hy (hD.prod (by omega) hc)
-    have hDx : s u ≤ S := by
-      have e1 : DefectLe (y*(3^r*u)) D := by rw [Nat.mul_comm]; exact hD
-      have e2 : C (y*(3^r*u)) = C y + C (3^r*u) := by rw [Nat.mul_comm, hc, Nat.add_comm]
-      have := hS (3^r*u) (by omega) (e1.prod hy e2)
+    have hss : s u * s y ≤ S₂ := by
+      have h1 : 3^(C (3^r*u) + C y) ≤ 3^D * (3^r*u*y)^3 := by
+        unfold DefectLe at hD; rw [hc] at hD; exact hD
+      have := hS₂ (3^r*u) y (by omega) hy h1
       rwa [sp] at this
-    have hss : s u * s y ≤ S*S := Nat.mul_le_mul hDx hDy
     have hu3 : u ≤ 3^r*u := Nat.le_mul_of_pos_left u (pp r)
     have huu : u*u ≤ 3^(α+W)*H + L := by
       have : u*u ≤ 3^r*u*y := Nat.mul_le_mul hu3 (by omega)
@@ -339,5 +340,24 @@ theorem F_of_digit_bound {H L α W D S : Nat} (hH : 0 < H) (hL : L < 3^α)
       omega
     have hlN := len3_le_of_lt hN3
     omega
+
+/-- A joint defect bound `δ(x)+δ(y) ≤ D` bounds each defect. -/
+theorem defect_left {x y D : Nat} (hy : 0 < y) (h : 3^(C x + C y) ≤ 3^D * (x*y)^3) : DefectLe x D := by
+  unfold DefectLe
+  apply Nat.le_of_mul_le_mul_right (a := 3^C x) (c := y^3) _ (Nat.pow_pos hy)
+  calc 3^C x * y^3 ≤ 3^C x * 3^C y := Nat.mul_le_mul_left _ (cube hy)
+    _ = 3^(C x + C y) := (Nat.pow_add 3 _ _).symm
+    _ ≤ 3^D * (x*y)^3 := h
+    _ = 3^D * x^3 * y^3 := by rw [Nat.mul_pow, Nat.mul_assoc]
+
+/-- Uniform form: a single bound `s n ≤ S` for defect `≤ D` gives the threshold `W ≥ S² + S + D + α + len3 H + 5`. -/
+theorem F_of_digit_bound {H L α W D S : Nat} (hH : 0 < H) (hL : L < 3^α)
+    (hN : DefectLe (3^(α+W)*H + L) D) (hS : ∀ n, 0 < n → DefectLe n D → s n ≤ S)
+    (hW : S*S + S + D + α + len3 H + 5 ≤ W) :
+    3*(α+W) + F H L ≤ C (3^(α+W)*H + L) := by
+  refine F_of_digit_bounds hH hL hN hS (S₂ := S*S) ?_ hW
+  intro x y hx hy h
+  have h' : 3^(C y + C x) ≤ 3^D * (y*x)^3 := by rw [Nat.add_comm, Nat.mul_comm y x]; exact h
+  exact Nat.mul_le_mul (hS x hx (defect_left hy h)) (hS y hy (defect_left hx h'))
 
 end IntegerComplexity.Atlas

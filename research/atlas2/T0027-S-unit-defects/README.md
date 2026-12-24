@@ -73,3 +73,6 @@ neověřeno). Větu 1 si v přečtených zdrojích také nevybavuje.
 Recenzent: štítek hlavního tvrzení má znít „`PROVEN` relativně k `LITERATURE` (ESS 2002, znění z abstraktu)“. Upraveno
 v RESULTS (R-0349). Doplnění z T0031: efektivní (a silnější) tvar pro $2^a3^b$ a $q^a3^b$ plyne z ciferného součtu a Stewartovy
 věty, viz `../T0031-effective-defect/README.md`. Tato jednoduchá cesta zde byla přehlédnuta.
+
+Doplnění (T0031, Důsledek 1′): efektivní tvar pro libovolnou konečnou $P$ plyne z Věty W a z Bugeaud–Kaneko Cor. 1.5:
+$\delta(3^jm)\ge(1-\varepsilon)\log_2\log\log m$ pro $P$-jednotky $m$ (R-0357).

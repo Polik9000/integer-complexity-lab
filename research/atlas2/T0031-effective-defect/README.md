@@ -17,13 +17,23 @@ $\delta(n)\ge\log_2s(n)-(2+o(1))\log_2\log_2s(n)$. Báze 2 je ostrá: pro $n=3^{
 $$\|2^a3^b\|-3\log_3(2^a3^b)\ \ge\ \log_2N_3(2^a)-(2+o(1))\log_2\log_2N_3(2^a).$$
 Podle Stewartovy věty (J. reine angew. Math. 319 (1980) 63–72; citováno v Altman–Zelinsky 2012, s. 5:
 $N_3(2^a)=\Omega(\log a/\log\log a)$; `LITERATURE` ze sekundárního zdroje, Stewartův text jsme nečetli) je pravá strana
-$\ge(1-o(1))\log_2\log a$. Že je Stewartova konstanta efektivní, víme jen z úvodu Mittal–Sharma (arXiv:2409.06232: „Stewart
-proved an effective version“); to je `UNVERIFIED`. Stejně tak rozšíření na $q^a3^b$ ($q\ne3$ prvočíslo), které potřebuje
-Stewartovu větu pro obecné báze (`UNVERIFIED`).
+$\ge(1-o(1))\log_2\log a$. Efektivitu i rozšíření na $q^a3^b$ ($q\ne3$ prvočíslo) teď dává Důsledek 1′ přes Bugeaud–Kaneko Cor. 1.5 (efektivní,
+přečteno ve zdroji). Původně jsme efektivitu znali jen z úvodu Mittal–Sharma (arXiv:2409.06232).
 
 To je explicitní rostoucí funkce $f(a)\to\infty$ s $\|2^a\|\ge3a\log_32+f(a)$, o kterou žádá zadání. Řádově je slabá
 ($\log\log a$), ale efektivní. V přečtených zdrojích (Altman A45, AZ2012, Altman 2015, Altman TCS 2016, Altman–Arias de Reyna
 2025, rukopis PR #30) jsme ji nenašli.
+
+**Důsledek 1′ (obecné S-jednotky, efektivně; `PROVEN` vůči `LITERATURE`).** Nechť $P$ je konečná množina prvočísel, $3\notin P$, a
+$m$ je $P$-jednotka (všechny prvočinitele v $P$). Pro každé $j\ge0$ a $\varepsilon>0$ platí pro $m\ge m_0(P,\varepsilon)$ s efektivně
+vyčíslitelným $m_0$
+$$\delta(3^jm)\ \ge\ (1-\varepsilon)\log_2\log\log m .$$
+*Důkaz.* Bugeaud–Kaneko (arXiv:1704.00432, Cor. 1.5; znění přečteno v HTML v1): každá celá $S$-jednotka $n\ge n_0$ nedělitelná
+bází $b$ má víc než $(1-\varepsilon)\log\log n/\log\log\log n$ nenulových číslic v bázi $b$, s efektivně vyčíslitelným $n_0$. Použijeme
+$b=3$, $S=P$ a $n=m$ (protože $3\nmid m$). Pak $s(3^jm)=s(m)\ge N_3(m)$ a Věta W platí pro $n=3^jm$. ∎
+Pro $P=\{2\}$ to dává efektivní $N_3(2^a)\gtrsim\log a/\log\log a$, takže efektivita v Důsledku 1 už nestojí na sekundární
+citaci Stewarta. Důsledek 1′ je efektivní verze R-0349 (T0027): čísla s $\delta<D$ a prvočiniteli v $P\cup\{3\}$ mají tvar $3^jm$
+s $\log\log m\le2^{(1+o(1))D}$, tedy množina $M_D$ z R-0349 je efektivně omezená.
 
 **Poctivá poznámka.** Slabší tvar Důsledku 1 plyne už z rukopisné meze $s(y)\le2^{\delta(y)/e}$ (Lemma 2.1 rukopisu PR #30):
 $\delta(2^a3^b)\ge e\log_2N_3(2^a)$. Kvalitativní tvar ($\to\infty$) plyne i přímo z pokrytí: pro každé pevné $r$ omezuje

@@ -25,6 +25,7 @@ lake env lean scripts/CheckAxioms.lean      # axiom report for headline theorems
 | `IntegerComplexity/Atlas2/Runs.lean` | T0030: `Path.gap_lower` (score certificates pay min(s y, H+1) for a coefficient with gap H), `unstable_runs` (`UnstableRuns`: for every L, arbitrarily far out L consecutive unstable numbers), `stable_runs` (`StableRuns`: the same for stable numbers); T0033: `unstable_runs_progression`, `stable_runs_progression` (the same inside every progression ρ + qℕ) |
 | `IntegerComplexity/Atlas2/Reduction.lean` | T0034: `L1StarAt G P` (the one-point margin (L1*) of T0025 at k = P ℓ r), `triple_cost` (T0025 Lemma 1: C(3N) ≤ 3k + C(a) + 5), `l1star_count` (polynomial point ⇒ 2^n distinct unstable numbers ≤ X whenever A((5G+2)(n+1))^d < len3 X), `l1star_power` (linear point ⇒ X ≤ B·|l|^A, i.e. #U(X) ≥ X^c) |
 | `IntegerComplexity/Atlas2/Weight.lean` | T0035: `s_sum_terms` (s(Σ cᵢ3^eᵢ) ≤ Σ s cᵢ), `s_terms_bound` (all cᵢ < 3^B ⇒ s ≤ #terms·2B): the combinatorial step of the weight bound R-0356 (the covering inputs are not formalized) |
+| `IntegerComplexity/Atlas2/SubCount.lean` | T0039: `L1StarOn` ((L1*) only on members passing a test `good`), `l1star_count_sub` (then as many distinct unstable numbers ≤ X as selected members of the block family, at a polynomial point), `goodBlk_all` (all selected: 2^n) |
 
 Roadmap (RQ-5): formalize ‖n‖ ≥ 3 log₃ n in the integer form n³ ≤ 3^‖n‖ (this needs E(k) = max value
 with k ones), then decide whether to move to Mathlib.

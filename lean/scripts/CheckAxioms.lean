@@ -54,3 +54,6 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.l1star_power
 -- Atlas II, loop T0035: combinatorial step of the weight bound
 #print axioms IntegerComplexity.Atlas.s_terms_bound
+-- Atlas II, loop T0039: counting reduction for a selected sub-family
+#print axioms IntegerComplexity.Atlas.l1star_count_sub
+#print axioms IntegerComplexity.Atlas.goodBlk_all

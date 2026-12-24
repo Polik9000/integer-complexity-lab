@@ -3,7 +3,7 @@
 *Internal working document of the Integer Complexity Lab. "Internal" means: not to be submitted, posted or sent
 anywhere outside the project. It is not secret: it lives on a branch of a public repository.*
 *Compiled 2026-12-24 from the repository state of branch `research/loop` at commit `f161581` plus consistency fixes `e47cc99` (RESULTS.md, eleventh
-update, rows R-0300–R-0349), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
+update, rows R-0300–R-0350), the task notes `research/atlas2/T0001`–`T0018`, hypotheses H-0005–H-0010, the Lean files in
 `lean/IntegerComplexity/Atlas2/`, and the project manuscript on drop patterns at commit `3276432`.*
 
 ---
@@ -85,7 +85,7 @@ As a corollary the set of values of $(K,\Delta)$ is $\{(0,0)\}\cup\mathbb Z_{>0}
 and both can be large on the same input. The manuscript states that this answers the unboundedness part of Altman's
 Question 2 (Integers 18 (2018) A45, §2.4); the density part of that question remains open.
 
-*Status.* Theorem E has no row in RESULTS.md R-0300–R-0349, so no label is assigned to it here. The manuscript states
+*Status.* Theorem E has no row in RESULTS.md R-0300–R-0350, so no label is assigned to it here. The manuscript states
 that it is formalized in Lean (development "F3", PR #29, revision `3d8bf16`, audited in "F5"), and it states that
 independent human review is pending. Atlas II uses the following tools of the manuscript as inputs; the Atlas II results
 that use them are only as reliable as these lemmas:
@@ -174,6 +174,13 @@ not checked by us in v6). We did not find a better one in the sources we read (A
 **Data (note only, no RESULTS row; `OBSERVATION` in the T0007 note).** In the table, small family members show the
 predicted single drop in the observed horizon for 81 of 135 ($r=1$), 41 of 661 ($r=2$), 34 of 2,227 ($r=3$) cases. This is
 not a contradiction: the proven thresholds $A_r$ are astronomically large and these members do not satisfy them.
+
+**Improvement (R-0350).** The constant doubles: $\#U(X)\ge\exp\bigl((\delta(2)/\ln2-\varepsilon)(\ln\ln X)^2\bigr)$,
+$\delta(2)/\ln2\approx0.1547$. Instability needs only $C(N)\ge3k+C(a)+3$ (since $3N=a(3^{k+1}+1)+1$), and this follows from
+Theorem A applied by contradiction with $\Lambda=\delta(a)+2\approx r+4$ instead of $\Lambda_0\approx2r+4$, together with
+$\gamma(a)\ge3$ instead of $\gamma(a)>r+2$. — `PROVEN` under the same conditions as R-0317; checked by an independent-context
+AI referee (same model). The barrier R-0319 is stated for witnesses certified by Corollary B and does not apply directly; a
+method-specific cap of the same size ($\approx1.524$) is only sketched.
 
 ### 2.2 The Lean formalization (R-0331)
 
@@ -867,7 +874,7 @@ without proof; the note recommends closing this track. Nothing was submitted to 
 
 ---
 
-## Appendix A. Index of RESULTS rows R-0300–R-0349
+## Appendix A. Index of RESULTS rows R-0300–R-0350
 
 Short form of the status; the full text is quoted in the section given.
 
@@ -923,6 +930,7 @@ Short form of the status; the full text is quoted in the section given.
 | R-0347 | 3.5 | refutation `COMPUTATIONALLY VERIFIED`; H-0012 `REFUTED`; H-0013 `CONJECTURE` |
 | R-0348 | 4.5 | (a), (b) `PROVEN`; (c) `COMPUTATIONALLY VERIFIED` |
 | R-0349 | 4.5 | `PROVEN` (relying on two peer-reviewed theorems) |
+| R-0350 | 2.1 | `PROVEN` (same conditions as R-0317) |
 
 Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `CONJECTURE`; H-0009
 `CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`.

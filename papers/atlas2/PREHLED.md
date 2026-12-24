@@ -1,6 +1,6 @@
 # Atlas II – přehled pro vedoucího projektu
 
-*Interní, tj. neodesílat (časopisy, arXiv, autorům); tajné to není, je to ve veřejném repozitáři. Stav k 24. 12. 2026 (větev `research/loop`, RESULTS.md řádky R-0300 až R-0349). Podrobné
+*Interní, tj. neodesílat (časopisy, arXiv, autorům); tajné to není, je to ve veřejném repozitáři. Stav k 24. 12. 2026 (větev `research/loop`, RESULTS.md řádky R-0300 až R-0350). Podrobné
 anglické shrnutí s přesnými zněními je v `main.md`.*
 
 **O co jde.** Složitost $\|n\|$ je nejmenší počet jedniček, kterými lze zapsat číslo $n$ pomocí sčítání a násobení.
@@ -20,7 +20,7 @@ jen zčásti.
 uvádím.
 
 - **Nestabilních čísel je hodně (R-0317).** Do hranice $X$ jich je (pro dost velká $X$) víc než jakákoli pevná mocnina $\log X$, přesněji
-  aspoň $\exp(0{,}077\,(\ln\ln X)^2)$. Dříve jsme znali jen řád $\log X$. Pořád je to ale nepatrný zlomek všech čísel.
+  aspoň $\exp(0{,}155\,(\ln\ln X)^2)$ (R-0350; dříve $0{,}077$, R-0317). Dříve jsme znali jen řád $\log X$. Pořád je to ale nepatrný zlomek všech čísel.
   O tom, jestli nestabilní čísla tvoří kladný podíl, to neříká nic. Důkaz stojí na Větě A (následující bod) a na lemmatech
   rukopisu.
   - **V Leanu (počítačová kontrola důkazu):** slabší, kvalitativní verze „pro každé $r$ je jich aspoň konst.·$(\log X)^{r+1}$“

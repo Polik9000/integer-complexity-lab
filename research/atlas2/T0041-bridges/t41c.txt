@@ -1,0 +1,5 @@
+(dst_obs uses j up to >= 13 in the RA set)
+dst in (0, 1): RA n=  1044 min D = -0.9069 (H=1,K=16,c=1,W=15) | RP n=  4703 min E = -0.4594 (H=1,beta=12,L=1,u=82,W=11)
+dst in (1, 2): RA n=   376 min D = -0.7004 (H=91,K=16,c=19,W=13) | RP n=  2410 min E = -0.7004 (H=811,beta=14,L=1,u=82,W=13)
+dst in (2, 3): RA n=     8 min D = 0.4150 (H=2278,K=13,c=2,W=12) | RP n=    69 min E = -0.5850 (H=2458,beta=13,L=2,u=10492,W=12)
+dst in (3, 99): RA n=     0 min D = - | RP n=     0 min E = -

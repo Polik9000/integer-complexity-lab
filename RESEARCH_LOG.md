@@ -654,3 +654,11 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - R-0360: W1 with verbatim sources; full-table scan finds exactly the 36 leaders with δ < 1 predicted by AZ2012 Thm 1.6; Lean
   `s_terms_bound` (combinatorial last step of R-0356). Stewart's original is not accessible here; the effective input is
   Bugeaud–Kaneko Cor. 1.5 (read in the source). Red team Q had already run when the subagent limit reset early.
+
+## 2026-12-24: Atlas II loop T0036 (self) — shift transfer (Claude Code)
+
+- R-0361: a representation carrying a3^k in one variable gives C(a3^k+b) ≥ 3k + F(a,b) at every k (shift + Theorem A at
+  large k); above k = 3ℓ + O(r² log r) efficiency leaves only one big variable unless the monomials bridge the zero block.
+  So (L1*) violations above a polynomial threshold need either F(a,b) ≤ C(a)+2 or a long bridge. The bottleneck moves to
+  the stability and gap of sparse a with constant gaps. Red team R: fixes to the e* = ∞ clause, a borrowed threshold, the
+  1.3 constant, the bridge count and the link to the count (exp(c√(log X / log log X)) if all obstacles were removed).

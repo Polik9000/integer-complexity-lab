@@ -19,7 +19,7 @@ jen zčásti.
 Štítek `PROVEN` znamená, že existuje písemný důkaz v repozitáři. Často je to důkaz „za předpokladu“ (podmíněný), a pak to
 uvádím.
 
-- **Nestabilních čísel je hodně (R-0317).** Do hranice $X$ jich je víc než jakákoli pevná mocnina $\log X$, přesněji
+- **Nestabilních čísel je hodně (R-0317).** Do hranice $X$ jich je (pro dost velká $X$) víc než jakákoli pevná mocnina $\log X$, přesněji
   aspoň $\exp(0{,}077\,(\ln\ln X)^2)$. Dříve jsme znali jen řád $\log X$. Pořád je to ale nepatrný zlomek všech čísel.
   O tom, jestli nestabilní čísla tvoří kladný podíl, to neříká nic. Důkaz stojí na Větě A (následující bod) a na lemmatech
   rukopisu.
@@ -27,20 +27,23 @@ uvádím.
     je strojově ověřená (R-0331, `FORMALLY VERIFIED`). Silnější část s $\exp(\dots)$ v Leanu není. Že znění v Leanu opravdu
     říká to, co chceme, musí ještě přečíst člověk.
 - **Kdy začne platit vzorec pro čísla tvaru $a\cdot3^k+b$ (Věta A, R-0308).** Rukopis říká jen „pro dost velká $k$“.
-  Máme explicitní práh. Je obrovský (exponenciální v tzv. defektu čísla), ale **víc to v obecnosti nejde**: ukázali jsme
+  Máme explicitní práh. Je obrovský (exponenciální v tzv. defektu čísla, zhruba $2^{9{,}3\Lambda}$). **Exponenciála je nutná**, jen základ
+  neznáme (dolní mez je zhruba $2^{\Lambda}$): ukázali jsme
   příklady, kdy vzorec selže ještě při exponenciálně velkém $k$, pro $a=1$ (R-0329) i pro každé pevné $a\ge2$ (R-0333).
-  Jádro těchto protipříkladů je ověřené v Leanu (`dip`, `dipA`).
+  Jádro těchto protipříkladů (nerovnosti pro ceny) je ověřené v Leanu (`dip`, `dipA`); závěry o prazích jsou ruční důkazy.
+  Podmínky: Věta A stojí na lemmatech rukopisu.
 - **Bariéry známých metod.** Metody založené na „separačním lemmatu“ (to je i metoda rukopisu) pokryjí jen množinu
-  nulové hustoty, takže kladný podíl nestabilních čísel jimi dokázat nelze (R-0306, R-0307). Celkem dokážou pokrýt
-  nejvýš zhruba $\exp(1{,}5\,(\ln\ln X)^2)$ čísel (R-0319). Náš
-  výsledek R-0317 je tedy pro tuto metodu řádově nejlepší možný. Dále: v nestabilních číslech není žádná nekonečná
-  aritmetická posloupnost (R-0323).
+  nulové hustoty, takže kladný podíl nestabilních čísel jimi dokázat nelze (R-0306 opírá o větu o pokrytí z literatury, R-0307 o Větu 2
+  Konyagina–Oganesyana, jejíž důkaz jsme nekontrolovali). Celkem dokážou pokrýt
+  nejvýš zhruba $\exp(1{,}5\,(\ln\ln X)^2)$ čísel (R-0319, opírá se o lemmata rukopisu). Tvar
+  $\exp(c(\ln\ln X)^2)$ z R-0317 je tedy pro tuto metodu nejlepší možný; konstanty se ale liší (0,077 proti 1,524). Dále: v nestabilních číslech není žádná nekonečná
+  aritmetická posloupnost (R-0323, opět s lemmaty rukopisu).
 - **Meze pro délku zlevňování $K$ a celkové zlevnění $\Delta$ (R-0314).** Horní meze jsou zlepšené dosazením nového
   výsledku z literatury (Konyagin–Oganesyan 2026; jeho důkaz jsme nekontrolovali). Dolní meze rostou jen jako
   $\log\log N$. Mezi dolní a horní mezí je velká mezera.
 - **Podmíněný výsledek (R-0326).** Kdyby určité prahy byly lineární místo exponenciálních, bylo by nestabilních čísel aspoň
-  $X^c$. Předpoklad v obecné podobě ale **neplatí** (R-0329, R-0333). Otevřená zůstává jen úzká verze pro jednu konkrétní
-  rodinu čísel.
+  $X^c$. Předpoklad v obecné podobě ale **neplatí** (R-0329, R-0333). Otevřená zůstává úzká verze pro jednu konkrétní
+  rodinu čísel; potřebný je i druhý předpoklad (L2_G), který je také otevřený.
 - **Menší výsledky:** obrovské, ale explicitní horní meze pro nejmenší čísla s daným průběhem (R-0309, R-0310);
   ekvivalence dvou forem hypotézy H-0008 (R-0320); hypotéza H-0009 platí pro nekonečnou třídu čísel, za předpokladu jedné
   věty z literatury (R-0328).
@@ -59,7 +62,8 @@ Platí jen pro čísla, která program skutečně prošel. O všech číslech ni
   jen, že leží mezi 590 399 a 4 721 323 (R-0335).
 - **Přesná nejmenší čísla pro 27 z 31 sledovaných průběhů** (R-0335, R-0336).
 - **Podmínky těchto výsledků.** Opírají se o vlastní certifikáty a vlastní kontrolní program (pravidlo B-6: kontrolor
-  s pevným zněním tvrzení, podvržené kopie odmítnuty). Platí za předpokladu několika vět z literatury, které jsme
+  s pevným zněním tvrzení, podvržené kopie odmítnuty; ty se ale zkoušely na úrovni 34 a nepravdivá tvrzení na úrovních
+  23–30, na úrovních 40–43 až dodatečně v EXP-0013). Platí za předpokladu několika vět z literatury, které jsme
   nepřepočítali, a správnosti pravidel prořezávání. Ta pravidla prověřil jen AI oponent (tentýž model). Konstrukce pokrytí existuje
   jen v jedné implementaci.
 - **Testy hypotéz bez porušení:** H-0008 na 65 milionech čísel (R-0321), H-0009 na 20 447 dvojicích (R-0325), H-0010 na
@@ -67,26 +71,29 @@ Platí jen pro čísla, která program skutečně prošel. O všech číslech ni
 
 ## 3. Co je jen hypotéza nebo pozorování
 
-- **H-0005** (`OBSERVATION`): podíl nestabilních čísel v blocích dál roste. Šest předem zapsaných předpovědí vyšlo, ale
+- **H-0005** (`OBSERVATION`): podíl čísel s viditelným zlevněním rostl v blocích $2^{12}$ až $2^{29}$ (jen dolní meze,
+  konečná data). Šest předem zapsaných předpovědí vyšlo, ale
   růst se zpomaluje. Data nerozliší, jestli se blíží nějaké hranici, nebo roste dál.
-- **H-0006, H-0007** (`OBSERVATION`): nejmenší svědci rostou „jen“ jednoexponenciálně; největší celkové zlevnění do $N$ roste
-  jako $\log N$.
+- **H-0006, H-0007** (`OBSERVATION`, pracovní hypotézy podle dat do $4\cdot10^9$): nejmenší svědci rostou „jen“
+  jednoexponenciálně; největší celkové zlevnění do $N$ roste jako $\log N$.
 - **H-0008** (`CONJECTURE`): délka zlevňování je nejvýš lineární v defektu ($K\le2\delta_{st}-2$). Pokud platí, je
   $K$ nanejvýš logaritmické, ne mocninné.
 - **H-0009** (`CONJECTURE`): čísla těsně pod $a\cdot3^k$ nejsou levná. To by dalo „součtovou“ polovinu separace
   s lineárním prahem.
-- **H-0010** (`CONJECTURE`): ciferný součet ve trojkové soustavě je nejvýš $2^{\delta(n)+3}$. Pak by správný základ
-  exponenciály ve Větě A byl 2.
-- **R-0330** (`OBSERVATION`): „součinová“ polovina separace v doslovném znění neplatí ani pro malá čísla.
+- **H-0010** (`CONJECTURE`): ciferný součet ve trojkové soustavě je nejvýš $2^{\delta(n)+3}$. Podle neověřeného náčrtu
+  v T0017 by pak správný základ exponenciály ve Větě A byl 2.
+- **R-0330** (`OBSERVATION`): „součinová“ polovina separace v doslovném znění v datech ($k\le20$) selhává u 1 118 z 9 600
+  dvojic; o velkých $k$ to nic neříká.
 
 ## 4. Nejdůležitější otevřené otázky
 
-1. **Hustota nestabilních čísel** (Altmanova otázka). Mají nestabilní čísla kladný podíl? Dnešní metody to podle našich
+1. **Hustota nestabilních čísel** (Altmanova otázka). Mají nestabilní čísla kladný podíl? Metody, které známe, to podle našich
    bariér rozhodnout nemohou. Potřebná by byla úplně nová metoda dolních mezí.
 2. **Mocninný počet $X^c$.** Platí lineární prahy aspoň pro konkrétní rodinu z T0007? Nebo existuje jiná konstrukce
    s prokazatelně lineárními prahy?
 3. **Hypotéza H-0008** (délka zlevňování lineární v defektu). Zmenšila by horní mez pro $K$ z $N^{3{,}27}$ na $\log N$.
-4. **Hypotéza H-0010** (ostrá konstanta). Uzavřela by otázku, jak rychle roste práh ve Větě A.
+4. **Hypotéza H-0010** (ostrá konstanta). Podle neověřeného náčrtu v T0017 by uzavřela otázku, jak
+   rychle roste práh ve Větě A.
 5. **Lidská kontrola.** Důkazy R-0308 a R-0317, znění vět v Leanu a pravidla prořezávání u certifikátů zatím četla jen
    AI. Pro další krok (třeba sepsání článku) je potřeba recenzent – člověk. Také stojí za to zjistit, co obsahuje
    ohlášená práce Altmana a Ariase de Reyny „The Complexity of $q3^k+r$“, která se může s Větou A překrývat.

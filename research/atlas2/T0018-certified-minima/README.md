@@ -15,7 +15,7 @@ T0015 ($S_{34}$ `ea030a66…`, $S_{40}$ `bc26e1f5…`) a pak pro každou dvojici
 Vypíše pevné znění tvrzení a verdikt. Položky s $3^{v-1}<n^3$ jsou triviální (ACCEPT z $\|m\|\ge3\log_3m$).
 `shared_brute.py` sdílí výčet `solve_brute` pro všechny cíle jedné úrovně. Podle Lemmatu 6.1 dává tytéž množiny jako
 výpočet po jednotlivých $n$, ověřeno na 6×120 cílech bez rozdílu.
-**Negativní kontrola:** 45 nepravdivých tvrzení ($v=v_{obs}+1$) odmítl Algoritmus 7 ve všech případech (`logs/negctl.log`).
+**Negativní kontrola:** 40 nepravdivých tvrzení (opraveno z 45 po oponentuře H; úrovně 23–30) ($v=v_{obs}+1$) odmítl Algoritmus 7 ve všech případech (`logs/negctl.log`).
 
 ## Přesná minima vzorů (`logs/t2_fixed.log`)
 

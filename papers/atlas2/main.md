@@ -26,7 +26,9 @@ appears.
 **Review status.** **No human has reviewed any result in this document**: not the proofs, not the Lean target statements,
 not the certificate checker. Independent checks were done by AI referees in fresh contexts with the same model (Claude):
 red-team subagents in tasks T0003, T0007, T0011 (referee "D"), T0012 (referees A, B, C), T0014 ("E"), T0016 ("F") and
-T0015/T0018 ("G"), and the reviewer of the research loop (Claude in a separate chat project). When RESULTS.md says
+T0015/T0018 ("G"), and the reviewer of the Atlas II research loop (a Claude instance in a claude.ai project, as set up in the loop's
+README in the project's private control repository; this is not the ChatGPT reviewer of CLAUDE.md §2, who has not seen
+these results). When RESULTS.md says
 "independent AI review", "loop reviewer" or "independent-context AI check (same model)", it means such a check. The
 independence is independence of context, not of model.
 
@@ -165,7 +167,8 @@ $\delta<e\log_2\log_3n$ number at least $\exp((e/\ln2-o(1))(\ln\ln X)^2)$, $e/\l
 RESULTS row; labelled `UNVERIFIED` in the T0007 note)*.
 
 **Before Atlas II**, the only rigorous lower bound we had found was $\#U(X)\gg\log X$ (one affine family, or
-$107(3^k+1)$ via Altman–Arias de Reyna v6, Cor. 5.4/5.5). We did not find a better one in the sources we read (Appendix B).
+$107(3^k+1)$ via Altman–Arias de Reyna v6, Cor. 5.4/5.5, cited after the manuscript §1.1;
+not checked by us in v6). We did not find a better one in the sources we read (Appendix B).
 
 **Data (note only, no RESULTS row; `OBSERVATION` in the T0007 note).** In the table, small family members show the
 predicted single drop in the observed horizon for 81 of 135 ($r=1$), 41 of 661 ($r=2$), 34 of 2,227 ($r=3$) cases. This is
@@ -228,8 +231,8 @@ powers), which does not matter for the statement.
 ### 3.1 Theorem A (R-0308)
 
 The manuscript proves $\|a3^k+b\|=3k+F(a,b)$ only "eventually", with a width condition in terms of $D=C(a)+C(b)$; read
-literally, each stage of the construction of Theorem E is then exponential in the size of the previous coefficient (a
-tower of height about $R+2$ for $R$ drops). T0003 shows that all thresholds can be controlled by a **bound on the defect**
+literally, each stage of the construction of Theorem E needs a coefficient polynomial in the previous one (T0003:
+$k_i\approx a^{17.7}$), so the witnesses grow like a tower of height about $R+2$ for $R$ drops. T0003 shows that all thresholds can be controlled by a **bound on the defect**
 and by logarithms of $a,b$.
 
 - **R-0308.** *(Explicit onset of the affine recurrence.)* With
@@ -253,11 +256,13 @@ The ingredients (T0003 §§0–2):
 The T0012 referee (A) found Corollary B loose: $3V(\Lambda_0)$ suffices instead of $4V(\Lambda_0)$ and the term $L(b)$
 is redundant; the stated constants remain valid.
 
-### 3.2 The logarithmic terms are necessary (R-0322)
+### 3.2 The $\log_3b$ term is necessary (R-0322)
 
 - **R-0322.** The threshold of the explicit affine onset (R-0308) needs a coefficient $\ge2$ on $\log_3b$: for
-  $b=2\cdot3^x+1$, $k=2x$ one has $C(3^k+b)\le6x+2<3k+F(1,b)$ with $\delta<2$ (here $3^k+b=(3^x+1)^2$). No threshold free
-  of $\Lambda$ works: $C(3^{14}+17)=46<3\cdot14+s(17)$. — `PROVEN` (first part, with Lemma C(ii)) +
+  $b=2\cdot3^x+1$, $k=2x$ one has $C(3^k+b)\le6x+2<3k+F(1,b)$ with $\delta<2$ (here $3^k+b=(3^x+1)^2$). The formula fails
+  at $k=14$ for $(a,b)=(1,17)$: $C(3^{14}+17)=46<3\cdot14+s(17)$, so a threshold depending only on $a,b$ must exceed 14
+  there (e.g. $2\log_3(ab)+8$ fails); Λ-free thresholds such as the manuscript's in terms of $C(a)+C(b)$ remain valid
+  (wording corrected in RESULTS.md after red team H). The $\log_3a$ term of $\kappa$ is supported only by data (`OBSERVATION`, T0003). — `PROVEN` (first part, with Lemma C(ii)) +
   `COMPUTATIONALLY VERIFIED` (second part).
 
 ### 3.3 Exponential onset is necessary for $a=1$ (R-0329)
@@ -268,9 +273,10 @@ is redundant; the stated constants remain valid.
   via $3^k+b=(3^m-1)(3^jR+1)$, $R=\sum_{i<2^q}3^{mi}$. Hence for $a=1$ the onset exceeds $2^{s(b)-2}$, no threshold
   $c_1(\Lambda_0+1)+c_0(\log_3(a+b)+1)$ works for all $a\ge1$ (the $a=1$ version of hypothesis (L1) of R-0326 is
   `REFUTED`; for $a\ge2$ see R-0333), and the exponential in Theorem A (R-0308) is necessary up to the constant in the
-  exponent ($f(\Lambda)\ge2^{\Lambda-1}-O(\Lambda)$). — `PROVEN` + `FORMALLY VERIFIED` (Lean `dip`, `dip_corollary` in
-  `lean/IntegerComplexity/Atlas2/Dips.lean`; axioms propext, Classical.choice, Quot.sound); table check of 32 cases
-  `COMPUTATIONALLY VERIFIED`.
+  exponent ($f(\Lambda)\ge2^{\Lambda-1}-O(\Lambda)$). — `PROVEN`; the cost inequality and its corollary `FORMALLY VERIFIED`
+  (Lean `dip`, `dip_corollary` in `lean/IntegerComplexity/Atlas2/Dips.lean`; axioms propext, Classical.choice, Quot.sound),
+  the threshold consequences (onset $>2^{s(b)-2}$, refutation of (L1) for $a=1$, $f(\Lambda)\ge2^{\Lambda-1}-O(\Lambda)$) by
+  hand, not formalized; table check of 32 cases `COMPUTATIONALLY VERIFIED`.
 
 The cost bounds behind it: $3^m-1=2\prod_{i<p}(3^{2^i}+1)$ gives $\|3^m-1\|\le3m+p-1$, and the doubling
 $R_{2n}=R_n(3^{mn}+1)$ gives $\|R\|\le3m(2^q-1)+q+1$. The Lean statements are:
@@ -475,12 +481,12 @@ censoring). They concern the **first** drop only, not the whole pattern.
 | $h$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | least $n$ with first drop at step $h$ | 1 | 3 019 | 1 787 | 10 929 | 3 643 | 38 249 | 249 779 | 217 697 |
-| $\log_3n$ | 0 | 7.29 | 6.81 | 8.46 | 7.46 | 9.61 | 11.31 | 11.18 |
+| $\log_3n$ | 0 | 7.29 | 6.82 | 8.46 | 7.46 | 9.60 | 11.31 | 11.19 |
 
 | $G$ | 1 | 2 | 3 | 4 | 5 |
 |---|---:|---:|---:|---:|---:|
 | least $n$ with $d_1(n)\ge G$ | 1 | 683 | 166 571 | 4 721 323 | 536 522 243 |
-| $\log_3n$ | 0 | 5.94 | 10.93 | 13.97 | 18.30 |
+| $\log_3n$ | 0 | 5.94 | 10.94 | 13.99 | 18.30 |
 
 - **R-0304.** $K(217697)\ge8$: $\|217697\|=40$, $\|3^7\cdot217697\|=61$, $\|3^8\cdot217697\|\le63$. Least $n$ with first
   drop at step 6, 7, 8: 38249, 249779, 217697. — `COMPUTATIONALLY VERIFIED` (R-0303 table; upper bound also by
@@ -513,7 +519,13 @@ $L_j(n)=v$. Three methods were used.
      SHA-256 (so a supplied covering file cannot be trusted silently), performs the exact integer test
      $3^{v-1}2^{3K}<n^33^{2K}$, i.e. $(v-1)-3\log_3n<K\delta(2)$, and runs Algorithm 7 over all pairs;
    - **negative controls:** in T0015, four tampered certificates (value raised by one; one pair removed from the covering;
-     a pair's cost lowered; altered statement) are rejected; in T0018, 45 false claims $v=v_{obs}+1$ are rejected.
+     a pair's cost lowered; altered statement) are rejected, all for $n=1787$ at level 34; in T0018, 40 false claims
+     $v=v_{obs}+1$ at levels 23–30 are rejected; at levels 40–43 four further false claims were run afterwards (EXP-0013
+     run 3, prompted by red team H; result below). Before that run there were no negative controls at levels 40–43,
+     which R-0332 (249779), R-0335 (seven patterns) and R-0336 use.
+   - **batch mode (T0018, EXP-0013):** R-0335 and R-0336 used `batch_cert.py`, which builds $S_2,\dots,S_{k_{\max}}$ in
+     process and compares canonical SHA-256 only for $S_{34}$ and $S_{40}$ with T0015; the hashes of $S_{41..43}$ are
+     recorded in EXP-0013 but have no independent reference.
    - **validations:** $S_{12}$ covers exactly the 136 leaders $<4\cdot10^9$ with $\delta<12\delta(2)$ (matching
      Altman–Zelinsky 2012 Thm 5.1); $S_k$ covers all leaders $<4\cdot10^9$ of defect $<k\delta(2)$ for $k\le34$ and
      $k=40$; $S_{34}$ agrees with Altman's own `lowdefect 34` output on these leaders; Algorithm 7 over $S_{34}$ reproduces
@@ -539,9 +551,9 @@ R-0336):
 
 - **R-0313.** Least witnesses of whole drop patterns: $w((2))=683$ and $w((3))=166571$ (also the least $n$ with
   $\Delta(n)=2$ is 683); $3019\le w((0,1))\le3641$ and $3019\le\min\{n:K(n)=2\}\le3641$; for the other patterns with
-  $K\le4$, $\Delta\le4$ only lower bounds (prefix minima, table in T0004). — `COMPUTATIONALLY VERIFIED` (complete table,
+  $K\le4$, $\Delta\le4$ only lower bounds (prefix minima, table in T0004). (Partly superseded: $w((0,1))=3019$ by R-0332;
+  further patterns exact in R-0335, R-0336.) — `COMPUTATIONALLY VERIFIED` (complete table,
   R-0303) + `LITERATURE` (stability by Altman A45 Thm 9(2), the $\Delta$ bound by Thm 9(3)).
-  *(The interval for $w((0,1))$ is closed by R-0332; the row is not marked as superseded in RESULTS.md.)*
 - **R-0327.** $w((0,0,1))=1787$, $w((0,0,0,1))=10929$, $w((0,0,0,0,1))=3643$, and these are the least $n$ with
   $K(n)=3,4,5$. Lower bounds from the $4\cdot10^9$ table; upper side from one run of Altman's Algorithm 8 (`stabinfo -s -a`:
   all drops (3,1), (4,1), (5,1)). — `COMPUTATIONALLY VERIFIED` (upgraded in T0015: B-6 certificates accepted by our own
@@ -559,11 +571,13 @@ R-0336):
 - **R-0335.** Exact least witnesses $w(d)$ for 23 drop patterns with $K\le4$, $\Delta\le4$ (full table below); the least
   $n$ with $\Delta(n)=3$ lies in $\{98999,103319,166571\}$ (was $[1439,166571]$) and the least $n$ with $\Delta(n)=4$ lies
   in $[590399,4721323]$ (was $\ge11807$). — `COMPUTATIONALLY VERIFIED` (B-6 certificates, batch mode; same conditions as
-  R-0332). *(The $\Delta=3$ part is sharpened by R-0336.)*
+  R-0332). *(The $\Delta=3$ part is sharpened by R-0336. As for R-0336, negative controls at levels ≥ 40 came only
+  with EXP-0013 run 3.)*
 - **R-0336.** The least $n$ with $\Delta(n)=\|n\|-\|n\|_{st}=3$ is 166571 (T0018 certificates for all smaller $n$ plus
   $C_*(98999)=37$ and $C_*(103319)\ge37$ at levels 43, 42). Also $w((2,0,2))=54208439$, $w((0,0,1,2))=36727331$,
   $w((0,0,1,1))=2671367$, $w((0,1,0,1))=1902899$ (27 of the 31 patterns of T0004 now exact). —
-  `COMPUTATIONALLY VERIFIED` (B-6 certificates; same conditions as R-0332).
+  `COMPUTATIONALLY VERIFIED` (B-6 certificates; same conditions as R-0332; tampered copies and negative controls were run
+  at covering levels ≤ 40 in T0015/T0018, not separately at levels 41–43).
 
 All of these are finite statements about specific numbers.
 
@@ -614,7 +628,8 @@ certificate; for undecided patterns the lower bound is the prefix minimum from t
 
 In addition $w((0,0,0,0,1))=3643$, $w((0,0,0,0,0,1))=38249$, $w((0,0,0,0,0,0,1))=249779$ (R-0327, R-0332). The prefix
 minima agree with the examples in Altman's A45 Table 1 (4721323, 1081079, 203999, 153071 are the least among his entries).
-Undecided: patterns 12, 22, 31, 111 (levels 45–54 would be needed), the least $n$ with $\Delta=4$ (level 44) and $K(217697)$.
+Undecided: patterns 12, 22, 31, 111 (levels 45–54 would be needed), the least $n$ with $\Delta=4$ (590399 needs level 44,
+a full decision at least level 48 because of 1081079) and $K(217697)$.
 
 *Remark on the "least such n" in R-0316 (Section 6.3):* that row reports observed (censored) values from the table; e.g.
 $(1,1)$ with $w=22643$ and $(2,0,1)$ with $w=1150763$ are now certified exactly (R-0335), but the claim that no smaller
@@ -633,7 +648,8 @@ Let $K_{\max}(N)=\max_{n\le N}K(n)$, $D_{\max}(N)=\max_{n\le N}\Delta(n)$, $\lam
   $K_{\max}(N)\le N^{3.268+o(1)}$ (previously $1.7549\log_3N$ and $N^{10.33}$). Lower bounds:
   $K_{\max}(N),D_{\max}(N)\ge\lfloor(e/2)(\lambda-\log_2\lambda-5.65)-5/2\rfloor$ and
   $\min(K,\Delta)\ge\lfloor(e/4)(\lambda-\log_2\lambda-5.65)-3/4\rfloor$ on one $n\le N$. — `PROVEN` relative to
-  `LITERATURE` (Konyagin–Oganesyan 2026, Thm 1, statement read in the source) and R-0309.
+  `LITERATURE` (Konyagin–Oganesyan 2026, Thm 1, statement read in the source; numerical value $C_{avg}\approx3.236$ as
+  read, its closed form was garbled in extraction and not re-checked) and R-0309.
 
 The upper bounds insert Konyagin–Oganesyan's Thm 1 ($\|n\|\le C_{avg}\ln n+C(\ln n)^{2/3}(\ln\ln n)^{4/3}$,
 $C_{avg}\approx3.23606$) into Lemma 2.2 and $V(D)\le\Phi(D)$; this is a substitution of a stronger literature bound, not a new
@@ -644,7 +660,8 @@ power of $N$ for $K$.
 - **R-0315** (barrier, Section 4.3): no separation-based construction gives $D_{\max}(N)\ge(e+\varepsilon)\lambda$.
   — `PROVEN` (from R-0307).
 - **R-0316.** $K_{\max}(N)\ge i$ from $N=3019,1787,10929,3643,38249,249779,217697$ for $i=2..8$; $D_{\max}(N)\ge i$ from
-  $N=683,166571,4721323,536522243$ for $i=2..5$; $\min(K,\Delta)\ge2$ at 22643, $\ge3$ at 1150763 (least such $n$). —
+  $N=683,166571,4721323,536522243$ for $i=2..5$; $\min(K,\Delta)\ge2$ at 22643, $\ge3$ at 1150763 (least such $n$ visible within the table horizon; certified least
+  $n$ with $K=k$ in R-0332). —
   `COMPUTATIONALLY VERIFIED` (table R-0303).
   *(These are thresholds from which the inequality is known to hold; for $\Delta\ge4$ the true least $n$ may be smaller
   than 4721323, since the least $n$ with $\Delta=4$ is only known to lie in $[590399,4721323]$ (R-0335). See also the remark
@@ -751,8 +768,8 @@ through products, so H-0009 cannot by itself give linear onset thresholds.
 
 For $b=17$ the formula $\|3^k+17\|=3k+5$ holds at $k=12,15,16,18,19,20$ and fails at $k=8,9,10,11,13,14,17$; the formula
 can hold although the literal separation fails. Together: the sum part has a plausible linear-width replacement (H-0009,
-proven for $\delta_{st}(a)<2.25$ conditionally on AZ2012), whereas the product part needs exponential width in general
-(R-0329, R-0333) and fails literally even for small parameters (R-0330). A cost-based product part is open.
+proven for $\delta_{st}(a)<2.25$ conditionally on AZ2012), whereas the product part, by the T0014 note (inference, no RESULTS row), needs
+exponential width in general (suggested by R-0329, R-0333) and fails literally even for small parameters (R-0330). A cost-based product part is open.
 
 ### 7.4 Side track: iterated complexity (R-0318)
 
@@ -782,13 +799,15 @@ without proof; the note recommends closing this track. Nothing was submitted to 
    factor 2 lost in $s(c_r)+s(b)\approx2r$ be recovered?
 4. **H-0008** ($K(n)\le2\delta_{st}(n)-2$ for unstable $n\ne1$). It would give $K_{\max}(N)=O(\log N)$ instead of
    $N^{3.27}$. Needed: a direct bound for $\nu_3$ of terminal factors that uses terminality.
-5. **H-0010** ($s(n)\le2^{\delta(n)+3}$). It would make the base of the onset exponential 2, matching R-0329. A proof
+5. **H-0010** ($s(n)\le2^{\delta(n)+3}$). By the unchecked sketch in T0017 (`CONJECTURE`) it would make the base of the onset
+   exponential 2, matching R-0329. A proof
    must avoid multiplicative treatment of small factors.
 6. **H-0009 in general**, and a cost-based replacement for the product part of separation (R-0325, R-0328, R-0330).
 7. **$D_{\max}$ and $K_{\max}$ in order.** $\log\log N$ (proven lower) vs $\log N$ (upper, and H-0007 data) for
    $\Delta$; $\log\log N$ vs $N^{3.27}$ for $K$.
 8. **Least witnesses.** Single-exponential growth $\log_3w(d)=O(K+\Delta)$ (H-0006)? Finite items: patterns 12, 22, 31,
-   111 (coverings of level 45–54), the least $n$ with $\Delta=4$ (level 44), whether $K(217697)=8$, and the least $n$
+   111 (coverings of level 45–54), the least $n$ with $\Delta=4$ (590399 needs level 44, a full decision at least
+   level 48), whether $K(217697)=8$, and the least $n$
    with $d_1\ge6$ (none $\le4\cdot10^9/3$, R-0312).
 9. **Review and literature.** Human review of R-0308, R-0310, R-0317 (hand proofs) and of the Lean targets
    (`ManyUnstable`, `dip`, `dipA`, and the F3 definitions they rely on); human check of the pruning lemmas behind R-0332;
@@ -838,7 +857,7 @@ Short form of the status; the full text is quoted in the section given.
 | R-0333 | 3.4 | `PROVEN`; `F_lower`, `dipA` `FORMALLY VERIFIED`; refutation of (L1) not formalized |
 | R-0334 | 4.5 | first part `PROVEN`; test `COMPUTATIONALLY VERIFIED` (finite); H-0010 `CONJECTURE` |
 | R-0335 | 5.4 | `COMPUTATIONALLY VERIFIED` (B-6; same conditions as R-0332) |
-| R-0336 | 5.4 | `COMPUTATIONALLY VERIFIED` (B-6; same conditions as R-0332) |
+| R-0336 | 5.4 | `COMPUTATIONALLY VERIFIED` (B-6; same conditions as R-0332; negative controls at 41–43 only afterwards) |
 
 Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `CONJECTURE`; H-0009
 `CONJECTURE`; H-0010 `CONJECTURE`.
@@ -863,9 +882,16 @@ Only sources that BIBLIOGRAPHY.md marks as read (✅) or partially read (◐), w
 - Two web searches on 2026-12-23 ("integer complexity" + "unstable numbers" + density; Altman stability "natural
   density"), recorded in T0001.
 
-Also used in T0015 according to its note (PDF hashes there), but **not** recorded as read in BIBLIOGRAPHY.md: Altman,
-*Integer complexity and well-ordering*, Michigan Math. J. 64 (2015), arXiv:1310.2894 (no entry), and Altman, TCS 652 (2016),
-arXiv:1603.06122 (entry marked ○, not read). The theorems taken from them (Thm 4.10; Thm 4.8, Prop. 2.14) are conditions of
-R-0332, R-0335, R-0336.
+- H. Altman, *Integer complexity and well-ordering*, Michigan Math. J. 64 (2015), arXiv:1310.2894: §2 and §4 incl.
+  Def. 4.1–4.8, Prop. 4.2–4.9, Thm 4.10 with its constructive proof (◐, T0015).
+- H. Altman, TCS 652 (2016), arXiv:1603.06122: §2–4 incl. Prop. 2.13–2.14, Prop. 3.23, Prop. 4.1, Cor. 4.7, Thm 4.8 (◐,
+  T0015; proofs read, not re-derived line by line).
+- H. Altman, A45 (above), additionally §6 with Lemma 6.1 and Algorithms 7–8 (T0015).
+- H. Altman, J. Zelinsky (above), additionally Def. 3.1–3.5, Def. 4.3 and Thm 4.4 (T0015; proof of Thm 4.4 read by
+  red team G, not re-derived).
+
+These bibliography entries were added or extended on 2026-12-24 after the first draft of this summary noted that they were
+missing; the theorems taken from them are conditions of R-0332, R-0335, R-0336. Altman–Arias de Reyna v6 Cor. 5.4/5.5
+(Section 2.1) were cited after the manuscript and not read by us.
 
 Not finding a result in these sources does not mean that it is not known.

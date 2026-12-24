@@ -527,3 +527,11 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - Run 1 hit the virtual-memory limit (the 4 GB mmap counts); run 2 with 12 GB virtual: S_43 = 129,294 pairs in 1100 s, six
   certificates in 1594 s (about 2.1 CPU-h). All ACCEPT: the least n with Δ = 3 is 166571; four more exact pattern minima
   (27 of 31 in T0004). R-0336.
+
+## 2026-12-24: Atlas II loop T0019 — summary draft and red team H (Claude Code)
+
+- Draft internal summary `papers/atlas2/main.md` (English) and Czech overview `PREHLED.md`; not for publication.
+  While drafting, seven inconsistencies between RESULTS.md and the notes were found and fixed (`e47cc99`).
+- Independent-context red team H (same model) found 11 overclaims and 12 imprecisions in the draft, all fixed. Two concerned
+  RESULTS.md: R-0322 ("no threshold free of Λ" overstated; reworded) and R-0329 (FV label limited to the Lean inequalities).
+  Negative controls at covering levels 40–43, missing so far for R-0332/R-0335/R-0336, are run as EXP-0013 run 3.

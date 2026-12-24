@@ -118,3 +118,10 @@ Opraveno podle něj:
 - práh ve Větě 2 je $\min(\kappa,\kappa_H)$, protože pro $\Lambda\lesssim0{,}85$ je $\kappa_H$ větší;
 - doplněné příkazy k reprodukci.
 
+
+## Doplnění po T0031 (24. 12.)
+
+Kruh z §3 se uzavírá, až na činitel polynomiální v $\delta$. Ve *stavebním* pokrytí Altmana 2015 (Thm 4.10) jsou konstanty omezené
+(prvky $B_\alpha$, $T_\alpha$ a pevná $b$) a stupeň je $\le k-1$. Odhad $s(\text{koef.})\le2\log_3(\text{koef.})+2$ pak dává
+$s(n)\le2^{\delta+1}(\delta+2)^2(14{,}5+2{,}53\log_2(\delta+2))$ pro všechna $n$ (R-0356). Věta 2 (báze 2 v prahu Věty A) tak platí
+nepodmíněně, s polynomiální ztrátou (R-0358).

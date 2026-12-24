@@ -56,3 +56,13 @@ dvojky do $2^{31}$ takové $K$ není a pro $k\ge25$ to vylučuje triviální mez
 **Outcome C** (přesná překážka): obecná H-0010 implikuje dolní mez $\|2^k\|\ge3k\log_32+\log_2s(2^k)-3$, kterou v přečtených
 zdrojích neznáme (Tvrzení 3). Indukce přes součiny selhává kvůli slučování konstant (Lemma 2). Extrémní konstanta je $2^{15}$
 (Tvrzení 1). Protipříklad jsme nenašli a podle analýzy by musel mít konstantu s neobvykle velkým ciferným součtem.
+
+## Oprava po T0031 (24. 12.)
+
+Závěr „Outcome C: obecná H-0010 implikuje dolní mez pro $\|2^k\|$, kterou neznáme“ byl příliš pesimistický:
+- Už rukopisná mez $s\le2^{\delta/e}$ (Lemma 2.1) se Stewartovou větou dává $\delta(2^k)\ge e\log_2N_3(2^k)\to\infty$. Kvalitativně to plyne
+  i z pokrytí (Altman 2015 Thm 4.10) bez věty o podprostoru.
+- T0031 (R-0356) dokazuje $s(n)\le2^{\delta+1}(\delta+2)^2(14{,}5+2{,}53\log_2(\delta+2))$, tedy H-0010 až na činitel polynomiální v $\delta$.
+  Překážka z Lemmatu 2 se týká jen důkazu konstanty $\beta$ indukcí přes uzly; T0031 ji obchází odhadem velikosti koeficientů.
+
+Otevřená zůstává jen H-0010 s přesnou konstantou 3.

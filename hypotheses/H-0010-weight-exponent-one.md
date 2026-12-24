@@ -26,3 +26,8 @@
 - **Obstruction (R-0348).** A general proof would give ‖2^k‖ ≥ 3k log₃2 + log₂ s(2^k) − 3; induction over products fails because
   constants from different branches merge. The extremal constant is 2^15 (2.3918).
 
+
+## Update 2026-12-24 (loop T0031)
+
+Proven up to a factor polynomial in δ: s(n) ≤ 2^(δ(n)+1)(δ(n)+2)²(14.5 + 2.53 log₂(δ(n)+2)) for all n (R-0356, `PROVEN` relative to
+`LITERATURE`). The exponent base 2 is sharp. Open: the constant 3 (i.e. removing the polynomial factor).

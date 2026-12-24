@@ -35,7 +35,10 @@ je $C_*(n)\ge v$.
   - **D1:** ze stejných polynomů zůstane nejlevnější.
   - **D2:** $f$ vzniklé z ponechaného $g$ dosazením mocnin 3 do listů s $C_f\ge C_g+3\sum m$ se zahodí.
   Klíčový fakt: je-li $(f,C)$ efektivní v $n$, je $\delta(N)=\delta_{f,C}(n)$, a $\delta_{f,C}$ roste v každé proměnné
-  (TCS Prop. 2.14). Všechna porovnání defektů jsou v celých číslech.
+  (TCS Prop. 2.14). Porovnání defektů jsou v celých číslech až na dvě (mez ceny solid čísel s rezervou $\ge0{,}0019$ pro
+  $k\le199$ a mez $T_\alpha$ chráněná assertem). Kód obsahuje navíc pravidlo R3 a v R2 filtr $\delta_C<k\alpha$; R4
+  kontroluje jen kořen dělitelný 3 (prořezává méně, korektně) a konstanty pravidla (5) prochází přes R2 (upřesněno po
+  oponentuře G).
 - `alg7.py`: Algoritmus 7 z A45 §6.1 ve dvou podobách. `solve_brute` je podle článku: mez $\nu_3(f(3^e))\le V$
   z Lemmatu 6.1, pak úplný výčet. `solve` je strukturální hledání s důkazem úplnosti v docstringu. `check_cert.py`
   vyžaduje, aby obě dala tutéž množinu řešení.
@@ -93,7 +96,9 @@ Dolní meze dává tabulka: nejmenší $n$ s poklesem v kroku $h=2,6,7$ je 3 019
   implementací.
 - Obojí je **podmíněno** (A1) větami z literatury: AZ2012 Thm 4.4, Altman 2015 Thm 4.10, TCS 2016 Thm 4.8 a Prop. 2.14,
   A45 Lemma 6.1 (`LITERATURE`, nepřepočítané), a (A2) korektností pravidel prořezávání R1–R5, D1, D2. Jejich důkazy jsou
-  zatím náčrty v `build.py` a nezávisle zkontrolované nejsou.
+  náčrty v `build.py`. **Oponentura G** (nový kontext, stejný model, `red-team/`) je prošla pravidlo po pravidle i proti kódu:
+  všechna jsou korektní, kód je implementuje tak, jak jsou popsaná, a varianty bez D2, T a R5 pokrývají tytéž vůdce
+  (do $k=16$ pod $10^8$ a pro $k=34$ v celé tabulce). Podmínka (A2) tím stojí na prověřeném argumentu.
 
 ## Reprodukce
 

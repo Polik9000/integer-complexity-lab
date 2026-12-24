@@ -7,58 +7,35 @@ Vlastní úkol `…/loop/tasks/T0033-self.md`. Rozšiřuje T0030 (R-0352). Znač
 
 Nechť $q\ge1$, $0\le\rho<q$ a $L\ge1$.
 
-**Věta 1 (`PROVEN` za předpokladů R-0317).** Existuje nekonečně mnoho $N\equiv\rho\pmod q$ takových, že $N,N+q,\dots,N+(L-1)q\in U$.
+**Věta 1 (`PROVEN` + `FORMALLY VERIFIED`).** Existuje nekonečně mnoho $N\equiv\rho\pmod q$ takových, že $N,N+q,\dots,N+(L-1)q\in U$.
 
-**Věta 2 (`PROVEN`, tytéž předpoklady).** Existuje nekonečně mnoho $N\equiv\rho\pmod q$ takových, že $N,N+q,\dots,N+(L-1)q\in S$.
+**Věta 2 (`PROVEN` + `FORMALLY VERIFIED`).** Existuje nekonečně mnoho $N\equiv\rho\pmod q$ takových, že $N,N+q,\dots,N+(L-1)q\in S$.
 
 **Důsledek 3.** V každé nekonečné aritmetické posloupnosti $P=\rho+q\mathbb N$ mají $U\cap P$ i $S\cap P$ relativní horní
 Banachovu hustotu 1 a dolní 0 a žádná z nich není v $P$ syndetická. Srovnání: $U$ neobsahuje žádnou celou nekonečnou
 posloupnost (R-0323), v každé ale obsahuje libovolně dlouhé úseky po sobě jdoucích členů. Totéž platí pro $S$, kde R-0323 dává
 jen nekonečně mnoho stabilních členů.
 
-## Důkaz Věty 1
+## Důkaz (triviální důsledek T0030)
 
-Pišme $q=3^mq'$ s $3\nmid q'$ a $o=\mathrm{ord}_{q'}(3)$ ($o=1$ pro $q'=1$).
+Úsek $qL$ po sobě jdoucích čísel $N,\dots,N+qL-1$ obsahuje pro každé $\rho$ přesně $L$ po sobě jdoucích členů posloupnosti
+$\rho+q\mathbb N$. T0030 dává libovolně dlouhé úseky v $U$ (Věta 1) i v $S$ (Věta 2), a to nekonečně mnoho, takže Věty 1 a 2
+plynou okamžitě. Důsledek 3 je jejich přeformulování. ∎
 
-1. *Parametry.*
-   - $t\in\{1,2\}$ s $t\equiv\rho\pmod2$.
-   - Je-li $q'$ liché, buď $Q'=q'$ a $\alpha\equiv(3\rho-t)2^{-1}\pmod{q'}$. Je-li $q'$ sudé, je $3\rho-t$ sudé (protože
-     $3\rho\equiv\rho\equiv t$), a buď $Q'=q'/2$ a $\alpha\equiv(3\rho-t)/2\pmod{Q'}$. V obou případech z $a\equiv\alpha\pmod{Q'}$ plyne
-     $2a\equiv3\rho-t\pmod{q'}$.
-   - $H_0:=2+\max_{0\le i<L}C(t+3qi)$ a $R:=H_0$.
-   - Podle Čínské věty o zbytcích zvolíme $c_0\in[1,3^{m+1}Q']$ s $c_0\equiv3\rho-t\pmod{3^{m+1}}$ a $c_0\equiv\alpha-R\pmod{Q'}$.
-     Pak $c_0\equiv-t\not\equiv0\pmod3$.
-2. *Exponenty.* $\ell_1<\dots<\ell_R$, všechny dělitelné $o'=\mathrm{ord}_{Q'}(3)$ (tedy $3^{\ell_j}\equiv1\pmod{Q'}$). Dále $\ell_1\ge m+1$
-   a $3^{\ell_1-1}>(c_0+t)/3+qL$, a $\ell_R$ dost velké pro Lemma C(ii) (krok 4).
-3. *Rodina.* $a:=\sum_j3^{\ell_j}+c_0$, $b:=(a+t)/3=\sum_j3^{\ell_j-1}+(c_0+t)/3$ (celé, protože $a\equiv c_0\equiv-t\pmod3$) a
-   $N_i:=a3^k+b+qi$. Číslo $k\ge m$ volíme s $k+1\equiv0\pmod o$ a dost velké (krok 6); takových $k$ je nekonečně mnoho.
-4. *Stabilita a rezerva.* Lemma C(ii) s $c=c_R=a-3^{\ell_R}=\sum_{j<R}3^{\ell_j}+c_0$ ($3\nmid c_R$) a $H=H_0-1$: pro velké $\ell_R$ je
-   $a$ stabilní, $C(a)=3\ell_R+s(c_R)$ a $\gamma(a)\ge H_0$.
-5. *Zbytková třída.*
-   - Modulo $3^m$: $a3^k\equiv0$ a $b\equiv(c_0+t)/3\equiv\rho$, protože $\ell_j-1\ge m$ a $c_0+t\equiv3\rho\pmod{3^{m+1}}$.
-   - Modulo $q'$: $a\equiv R+c_0\equiv\alpha\pmod{Q'}$ a $3^{k+1}\equiv1$, tedy $3N_0=a(3^{k+1}+1)+t\equiv2a+t\equiv3\rho$. Odtud
-     $N_0\equiv\rho\pmod{q'}$, protože 3 je invertibilní modulo $q'$.
+Původní koncept dokazoval Větu 1 přímou konstrukcí (posunutá konstanta rodiny, $t\in\{1,2\}$, Čínská věta o zbytcích). Ta je
+zbytečná, a proto byla odstraněna (commit 7a2187e ji obsahuje). Na triviální redukci jsme přišli až dodatečně.
 
-   Podle Čínské věty o zbytcích je $N_0\equiv\rho\pmod q$.
-6. *Nestabilita* (jako T0030 Věta 1).
-   - $3N_i=a(3^{k+1}+1)+(t+3qi)$, tedy $C(3N_i)-3\le U_i:=3k+C(a)+1+C(t+3qi)$.
-   - Je-li $C(N_i)\le U_i$, je $\delta(N_i)<\delta(a)+1+C(t+3qi)\le\Lambda:=\delta(a)+H_0-1$. Pro $k\ge\kappa(\Lambda,a,b+qL)$ dává Věta A
-     $C(N_i)=3k+F(a,b+qi)$.
-   - Protože $b+qi<a$, dává Lemma 4 $F(a,b+qi)\ge C(a)+\min(s(b+qi),\gamma(a))$.
-   - Přenos nevzniká ($(c_0+t)/3+qi<3^{\ell_1-1}$), takže $s(b+qi)=R+s((c_0+t)/3+qi)\ge H_0$.
-   - Tedy $C(N_i)\ge3k+C(a)+H_0\ge U_i+1$, spor. Proto $C(N_i)>C(3N_i)-3$ a $N_i\in U$.
+## Lean (`FORMALLY VERIFIED`)
 
-Různá $k$ dávají různé úseky. ∎
-
-## Důkaz Věty 2
-
-Pro $k\ge m$ závisí $3^k\bmod q$ jen na $k\bmod o$. Zvolme pevné $k_0$ a $\beta\in[1,q]$ s $\beta\equiv\rho-3^{k_0}\pmod q$. Pro $k\ge m$,
-$k\equiv k_0\pmod o$ je $N:=3^k+\beta\equiv\rho\pmod q$ a $N+qi=3^k+(\beta+qi)$ s $1\le\beta+qi\le q(L+1)$. Pro
-$k\ge\max_{1\le b'\le q(L+1)}\kappa_B(1,b')$ je každé $3^k+b'$ stabilní (T0030 Věta 2: Důsledek B a $F(1,\cdot)=s$). ∎
-
-## Důsledek 3
-
-Plyne přímo z Vět 1 a 2 jako Důsledek 3 v T0030, jen v měřítku posloupnosti $P$.
+`lean/IntegerComplexity/Atlas2/Runs.lean`:
+```lean
+theorem unstable_runs_progression (q ρ L X₀ : Nat) (hq : 0 < q) :
+    ∃ M, X₀ ≤ M ∧ M % q = ρ % q ∧ ∀ i, i < L → Unstable (M + q*i)
+theorem stable_runs_progression (q ρ L X₀ : Nat) (hq : 0 < q) :
+    ∃ M, X₀ ≤ M ∧ M % q = ρ % q ∧ ∀ i, i < L → Stable (M + q*i)
+```
+Obě věty plynou z `unstable_runs`, `stable_runs` a pomocné věty `run_progression`. `lake build` projde a `#print axioms` dává
+propext, Classical.choice, Quot.sound.
 
 ## Data (`COMPUTATIONALLY VERIFIED`, tabulka R-0303, `runsq.c`, 40 s)
 
@@ -76,5 +53,5 @@ Nejdelší úsek po sobě jdoucích certifikovaně nestabilních členů posloup
 
 ## Co ověřeno a co ne
 
-Důkaz je krátké rozšíření T0030 (Věta 1 tam je případ $q=1$, $\rho$ libovolné, $t=1$). Oponentura zatím neproběhla, protože
-subagenti narazili na týdenní limit. Proběhne po jeho obnovení (25. 12. 15:00 UTC) a do té doby jde o koncept. Lean verze není.
+Důkaz je jednořádková redukce na T0030 (R-0352), strojově ověřená v Leanu. Samostatná oponentura není potřeba: jde o čistě
+kombinatorický krok a Lean ho kontroluje celý. Data jsou ilustrace.

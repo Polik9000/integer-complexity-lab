@@ -247,4 +247,42 @@ theorem unstable_runs : UnstableRuns := by
   rw [← Nat.add_assoc] at haff
   omega
 
+/-! ### Runs inside every arithmetic progression (T0033) -/
+
+/-- A run of `q*L` consecutive integers contains `L` consecutive terms of every progression `ρ + qℕ`. -/
+theorem run_progression {P : Nat → Prop} (q ρ L N : Nat) (hq : 0 < q)
+    (h : ∀ i, i < q*L + q → P (N+i)) :
+    ∃ M, N ≤ M ∧ M % q = ρ % q ∧ ∀ i, i < L → P (M + q*i) := by
+  obtain ⟨d, hd⟩ : ∃ d, d = (ρ % q + q - N % q) % q := ⟨_, rfl⟩
+  have hdq : d < q := by rw [hd]; exact Nat.mod_lt _ hq
+  refine ⟨N + d, by omega, ?_, ?_⟩
+  · rw [hd, Nat.add_mod, Nat.mod_mod, ← Nat.add_mod]
+    have h1 := Nat.mod_lt ρ hq
+    have h2 := Nat.mod_lt N hq
+    have e : N % q + (ρ % q + q - N % q) = ρ % q + q := by omega
+    have e2 : N = N % q + q * (N / q) := (Nat.mod_add_div N q).symm
+    rw [show N + (ρ % q + q - N % q) = q * (N / q) + (ρ % q + q) by omega]
+    rw [Nat.mul_add_mod, Nat.add_mod_right, Nat.mod_mod]
+  · intro i hi
+    have := h (d + q*i) (by
+      have : q*i + q ≤ q*L := by
+        have := Nat.mul_le_mul_left q (show i+1 ≤ L by omega)
+        rw [Nat.mul_add, Nat.mul_one] at this; exact this
+      omega)
+    rwa [← Nat.add_assoc] at this
+
+/-- For every progression `ρ + qℕ` and every `L`: arbitrarily far out, `L` consecutive terms are unstable. -/
+theorem unstable_runs_progression (q ρ L X₀ : Nat) (hq : 0 < q) :
+    ∃ M, X₀ ≤ M ∧ M % q = ρ % q ∧ ∀ i, i < L → Unstable (M + q*i) := by
+  obtain ⟨N, hN, h⟩ := unstable_runs (q*L + q) X₀
+  obtain ⟨M, hM, hr, h2⟩ := run_progression q ρ L N hq h
+  exact ⟨M, by omega, hr, h2⟩
+
+/-- For every progression `ρ + qℕ` and every `L`: arbitrarily far out, `L` consecutive terms are stable. -/
+theorem stable_runs_progression (q ρ L X₀ : Nat) (hq : 0 < q) :
+    ∃ M, X₀ ≤ M ∧ M % q = ρ % q ∧ ∀ i, i < L → Stable (M + q*i) := by
+  obtain ⟨N, hN, h⟩ := stable_runs (q*L + q) X₀
+  obtain ⟨M, hM, hr, h2⟩ := run_progression q ρ L N hq h
+  exact ⟨M, by omega, hr, h2⟩
+
 end IntegerComplexity.Atlas

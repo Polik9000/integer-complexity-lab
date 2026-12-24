@@ -45,3 +45,6 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.Path.gap_lower
 #print axioms IntegerComplexity.Atlas.unstable_runs
 #print axioms IntegerComplexity.Atlas.stable_runs
+-- Atlas II, loop T0033: runs inside every arithmetic progression
+#print axioms IntegerComplexity.Atlas.unstable_runs_progression
+#print axioms IntegerComplexity.Atlas.stable_runs_progression

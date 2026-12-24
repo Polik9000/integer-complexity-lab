@@ -627,3 +627,9 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   (ln X)^(c/2)); (L1*) for r = 1. The remaining obstruction (bridging the zero block of N by carry chains, relative
   accounting needed) is described as analysis only. Red team P fixed the d = 1 case of the counting, the n = 1 case of the
   barrier, a wrong chain identity and unsupported sentences in the analysis.
+
+## 2026-12-24: Atlas II loop T0033 (self) — runs inside progressions (Claude Code)
+
+- R-0355: every progression ρ + qℕ contains arbitrarily long runs of consecutive terms in U and in S; a one-line corollary of
+  R-0352 (a run of qL consecutive integers contains L consecutive terms of each class), machine-checked in Lean. A first
+  draft proved it by a direct construction, which was unnecessary and has been replaced.

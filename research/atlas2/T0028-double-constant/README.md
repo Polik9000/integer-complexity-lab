@@ -36,7 +36,8 @@ Je-li $\ell_r\ge A_r+5\ell_{r-1}$ a $k\ge A_r'+5\ell_r$ ($\ell_0:=2$), pak $N=a3
 1. *Stabilita a rezerva.* Lemma C(ii) z T0003 s $c=c_r$ a $H=2$: $a$ je stabilní s $C(a)=3\ell_r+s(c_r)$, pokud
    $\ell_r\ge\kappa_B(1,c_r)$ ($\Lambda_0=s(c_r)=r+2$, tedy $\kappa_B(1,c_r)\le7\Phi(r+3)+5\ell_{r-1}+9$). Dále $\gamma(a)>2$, pokud
    $\ell_r>2(M(r+4)+\lfloor\log_3c_r\rfloor)+\log_3(1+c_r)$, což je nejvýš $2\Phi(r+4)+3\ell_{r-1}+5$ (Lemma 0 z T0003,
-   $\log_3(c_r+1)\le\ell_{r-1}+1$). Obojí kryje $A_r+5\ell_{r-1}$. Protože $\gamma$ je celé, je $\gamma(a)\ge3$.
+   $\log_3(c_r+1)\le\ell_{r-1}+1$). Obojí kryje $A_r+5\ell_{r-1}$, stejně jako vedlejší podmínku $\ell_r>L(c_r)$, protože $L(c_r)\le\ell_{r-1}+1$.
+   Protože $\gamma$ je celé, je $\gamma(a)\ge3$.
 2. Podle Lemmatu 2 je $F(a,b)\ge C(a)+\min(r+2,3)=C(a)+3$.
 3. $\delta(a)=3\ell_r+r+2-3\log_3a<r+2$, tedy $\Lambda:=\delta(a)+2<r+4$. Podle Lemmatu 0 z T0003 je
    $\kappa(\Lambda,a,b)\le2\Phi(r+4)+\Phi(r+5)+4\log_3(a+b+1)+3\le3\Phi(r+5)+4\ell_r+7\le k$ (užito $a+b+1<3^{\ell_r+1}$).
@@ -58,7 +59,21 @@ libovolné, plyne tvrzení. ∎
 ## Srovnání a meze
 
 - R-0317: $\delta(2)/(2\ln2)\approx0{,}0773$. Nově: $\delta(2)/\ln2\approx0{,}1547$.
-- Bariéra separační metody (R-0319): nejvýš $1{,}524$. Mezi 0,1547 a 1,524 zbývá faktor asi 10.
+- **Bariéra R-0319 (1,524) se na nová čísla přímo nevztahuje** (upřesněno po oponentuře N). Omezuje množinu $S_{sep}$ čísel
+  certifikovaných celým Důsledkem B ($k\ge\kappa_B$ s $\Lambda_0\approx2r+4$). Nová čísla mají $k\approx3\Phi(r+5)+5\ell_r$, což je pro
+  $\theta>1/2$ hluboko pod $2M(2r+4)$, takže v $S_{sep}$ nejsou. Mimo Důsledek C′ z T0002 jsou také, protože certifikát je
+  jednostranný.
+- *Strop pro tuto metodu (náčrt oponenta N, `CONJECTURE`, nepřezkoumáno řádek po řádku):* z $k\ge2M(\delta(a)+2)$ a $N\le X$ plyne
+  $\delta(a)<e(\log_2\log_3X-1)-2$. Číslo $N$ je určené dvojicí $(a,k)$ a Věta 1 z T0008, použitá na $a$, dává počet nejvýš
+  $\exp((\beta+o(1))(\ln\ln X)^2)$ se stejným $\beta\approx1{,}524$. Mezi 0,1547 a 1,524 by tak zbýval faktor asi 10. Stejnou
+  úvahou zůstává i tato metoda u nulové hustoty.
 - Náčrt oponenta v T0007/T0012 (`UNVERIFIED`) pro čísla s $\delta<e\log_2\log_3n$ dává stejnou konstantu $e/\ln2$. Zde jde
   o nestabilní čísla s důkazem.
 - Lean (R-0331) formalizuje jen slabší $(\log X)^{r+1}$; nová konstanta formalizovaná není.
+- Poznámky oponenta: předpoklad $3\nmid a$ v Lemmatu 1 a $3\nmid b$ v Lemmatu 2 jsou zbytečné. Věta 3 dokazuje jen $N\in U$, ne
+  jediný pokles $d_1=r$ z T0007, a počítání víc nepotřebuje.
+
+## Oponentura N (independent-context AI check, same model)
+
+`red-team/`: Lemma 1, Lemma 2, Věta 3 a Věta 4 jsou správné, číselně ověřené pro $r=1..39$. Opraveno: srovnání s bariérou
+R-0319 a doplněná vedlejší podmínka $\ell_r>L(c_r)$.

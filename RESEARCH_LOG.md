@@ -598,3 +598,9 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - R-0349: for every finite set of primes P, the {P ∪ 3}-units of defect < D are 3^j times finitely many numbers (Altman's
   covering + Evertse–Schlickewei–Schmidt); hence ‖2^a 3^b‖ − 3log₃(2^a 3^b) → ∞ as a → ∞ (ineffective). Not found in the
   sources read. Red team M: correct; citation of Thm 4.10 and coefficient wording fixed.
+
+## 2026-12-24: Atlas II loop T0028 (self) — doubled constant (Claude Code)
+
+- R-0350: #U(X) ≥ exp((δ(2)/ln 2 − ε)(ln ln X)²), twice the constant of R-0317: instability needs only the one-sided margin
+  C(N) ≥ 3k + C(a) + 3, obtained from Theorem A by contradiction with Λ = δ(a) + 2, and only γ(a) ≥ 3. Red team N: correct;
+  the comparison with the barrier R-0319 was re-scoped (that barrier is for numbers certified by Corollary B).

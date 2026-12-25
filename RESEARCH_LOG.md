@@ -1052,3 +1052,18 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - `lake build` passes (46 jobs); no `sorry`, no `native_decide`; `#print axioms`: `[propext, Classical.choice, Quot.sound]` for all five.
 - Not formalized: Věta 6′, the second inequality of T0052 Tvrzení 1 (rests on LITERATURE), T0053 Důsledek 2.
 - Done while the T0054 red team runs; T0054 records follow after its integration.
+
+## 2026-12-25: Atlas II loop T0054 ((Q_lin) for prime heads) — not decided, route via (Q) paused (Claude Code)
+
+- Task: decide (Q_lin), by an infinite family of primes with linearly growing violations or a proof (Q) at threshold c·δ(a).
+  Outcome B (`research/atlas2/T0054-Qlin/README.md`, R-0392).
+- Remark 1: the negation of (Q_lin) needs the unstable share of a level to fall below every 1/poly(ℓ) infinitely often, so a
+  construction cannot bury it; certified unstable primes a ≡ 2 (mod 3) are 16.2–20.3 % at ℓ = 8..15 (red team) and ≥ 18.47 % at 3^18.
+- Věta 2 / Tvrzení 3 (`PROVEN`): periodic Horner certificates add at most (Δ(a)+C(c)+1)/C(d) periods (minus), t·C(3^p−1) ≤ Δ(a)+2 (plus
+  class). Bounds the number of periods, not W; long periods give only sparse families. Pozorování 4: minus → plus shift, W⁺ = W⁻ + p.
+- Pre-registered reverse search ℓ = 8..15 (`PREREG.md`, 52 s): side-regime (Q⁻) violations at every level (176, all parser-checked by
+  `certify_sr.py`), relevant heads 13, 13, 20, 9, 3, 0, 0, 1, none on the plus side; P2–P4 untestable (no candidate in their windows).
+- Literature (fetch, abstracts and introductions): Altman–Arias de Reyna arXiv:2111.00671v6 Thm 1.18(1) gives a computable K per stable
+  head for a3^k + 1; nothing uniform in a found. Recorded in BIBLIOGRAPHY.md.
+- Red team (new context, `red-team/`): correct with fixes; 3 MAJOR (data relevance, prediction power, Věta 2 bounds periods not W),
+  all integrated. Third hit of the same obstacle: (Q) paused; next: T0049-self.

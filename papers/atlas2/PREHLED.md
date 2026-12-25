@@ -1,7 +1,7 @@
 # Atlas II – přehled pro vedoucího projektu
 
 *Interní dokument: nic odsud neodesílat (časopisy, arXiv, autoři). Tajný ale není, leží ve veřejném repozitáři. Stav
-k 25. 12. 2026 po úkolech T0053, T0049-self a T0055 (větev `research/loop`, řádky RESULTS.md R-0300 až R-0391).
+k 25. 12. 2026 po úkolech T0053, T0049-self, T0055 a T0054 (větev `research/loop`, řádky RESULTS.md R-0300 až R-0392).
 Podrobné anglické shrnutí s přesnými zněními je v `main.md`.*
 
 ## Shrnutí pro středoškoláka
@@ -25,7 +25,7 @@ chováním. Za dva dny smyčky (23.–25. 12.) jsme došli k tomuto:
 3. **Levná čísla mají ve trojkové soustavě málo číslic.** Kdo má malou nadváhu, má malý trojkový ciferný součet (Věta W).
 4. **Hlavní otevřený cíl: aspoň $X^c$ nestabilních čísel.** Umíme ho převést na jedinou nerovnost (Q), přesněji na to,
    jak rychle roste její práh. Data ji nevyvracejí, ale ani nerozhodnou. Důkaz chybí. Je to jedna konkrétní věc, kterou
-   by šlo zkoumat dál.
+   by šlo zkoumat dál. Po třetím neúspěšném útoku (T0054) je tato cesta odložená, dokud nebude nová metoda pro dolní meze.
 
 Nic z toho zatím nekontroloval žádný člověk. Kontroly dělala jen AI (tentýž model v novém kontextu) a počítač (Lean,
 přesné tabulky).
@@ -125,6 +125,14 @@ Cíl: dokázat, že nestabilních čísel do $X$ je aspoň $X^c$. Postupně jsme
    - Výhrada oponenta: díru jsme obešli, ne uzavřeli. (Q) zůstává a týká se teď *hustých* hlav, u kterých se dřív ukázalo sdílení.
    - Počítací část je v Leanu, pro blokovou rodinu (`dichotomy_count_sub`, R-0389) i pro libovolnou konečnou množinu hlav
      (`dichotomy_count`, R-0391). Krok od (Q) k (L1*) v Leanu není.
+6. **T0054 (25. 12.; R-0392):** (Q) s lineárním prahem pro prvočíselné hlavy jsme nerozhodli.
+   - Vyvrátit ji konstrukcí nejde: muselo by být skoro každé prvočíslo stabilní, a přitom 16–20 % prvočísel $a\equiv2\pmod3$
+     na úrovních 8–15 je certifikovaně nestabilních.
+   - Periodické certifikáty přidají jen omezeně mnoho period (Věta 2), dlouhé periody dávají jen řídké rodiny.
+   - Předregistrované hledání ($\ell\le15$) našlo porušení na každé úrovni, ale jen 0–20 relevantních hlav na úroveň;
+     předpovědi neměly sílu, data jsou omezená tabulkou.
+   - Altmanova a Ariasova teorie dává vypočitatelný práh pro jednotlivou hlavu, ne stejnoměrný (`LITERATURE`).
+   - Třetí útok na stejnou překážku: cesta přes (Q) je odložená.
 
 ### 1.8 Menší výsledky
 - Obrovské, ale explicitní horní meze pro nejmenší čísla s daným průběhem (R-0309, R-0310).
@@ -241,7 +249,9 @@ prvočíselné hlavy stačí $s(b)\ge3$ a (Q) pro polynomiální podíl hlav dan
 - (Q⁻) při malém $T$ selhává (101 porušení i ve vedlejším režimu);
 - data jsou v souladu s lineárním i s exponenciálním prahem a mezi nimi nerozhodnou;
 - doporučení: omezit v (Q⁻) délku ocasu $c$ na $O(\delta)$, víc Věta 6′ nepotřebuje;
-- *vyvrátil by ji* rozklad s levnými činiteli při délce úseku nad každou lineární funkcí $\delta(a)$.
+- *vyvrátil by ji* rozklad s levnými činiteli při délce úseku nad každou lineární funkcí $\delta(a)$;
+- T0054 (R-0392): pro (Q_lin) by to muselo platit u skoro všech prvočísel úrovně, takže konstrukcí ji vyvrátit nejde; data
+  ($\ell\le15$) jsou omezená pokrytím a práh $O(\delta)$ pro všechny hlavy vypadá nepravděpodobně, $O(\ell)$ ne; cesta odložena.
 
 ### 6.2 H-0013 (`CONJECTURE`)
 Pro $a=3^\ell+\sum_{i<r}3^{\ell_i}+11$ ($3\le\ell_1<\dots<\ell_{r-1}<\ell$) a $b=(a+1)/3$ platí

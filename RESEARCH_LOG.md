@@ -850,3 +850,19 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - **Outcome C.** Third hit of the same obstacle (T0037 §4, T0041, T0047) without a new method: route to H-0013's power count
   via relative additivity recommended abandoned; recorded in `research/failed-approaches.md`; RQ-17 updated.
 - `lake build` (43 jobs) and `pytest` (222) pass. Red team pending.
+
+## 2026-12-25: Atlas II loop T0047-self (red team) — correct with fixes; wording and sanity-check scope corrected (Claude Code)
+
+- Independent-context AI red team (same model), `research/atlas2/T0047-sparse-RA/red-team/` (phase 1 before reading the
+  note). Verdict **correct with fixes**, no MAJOR findings. It reconstructed Věta 1, Lemma 2⁻, Důsledek 2, Věta 6′ and
+  Tvrzení 3 on its own, all hold. Lean faithful (43 jobs, standard axioms, `Nonvacuous.lean`), T47 matches the
+  pre-registration and every output reproduces.
+- Fixes (table in the README, "Oprava po oponentuře"):
+  - The prime-head integer statement needs the regime of (Q): it fails often at small W (`prime_scan.py`). Fixed in the README, the paper and RQ-17.
+  - The F2 drop is "an estimation artefact is unlikely", not "not an artefact". This corrects the T0047 entry above, which stays as written.
+  - F1 and F3 sit on the same edge (integer part −3).
+  - "(RA) follows from (RP⁻)" needs its narrower regime and κ' = max(κ+1, 5).
+  - Besides (Q), the linear threshold still needs (ii) and the share of good family members.
+  - The Věta 1 sanity check was 234 distinct triples, not 950, and did not check (d), (e). The red team's exhaustive `vt1_dfs.py` (219 roots, all tight paths, (a)–(c), (e)) found 0 violations.
+  - Důsledek 2's θ step now has a justification. Three numerical slips in Věta 1 are fixed.
+- No conclusion changed. Outcome C and the recommendation to abandon the route stand.

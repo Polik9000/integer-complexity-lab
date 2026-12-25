@@ -1026,11 +1026,14 @@ at one point $k=P(\ell,r)$ for every member $a=3^\ell+\sum_{i<r}3^{\ell_i}+11$, 
   (RQ-17). Under (RA)/(RP) the threshold is linear and $\#U(X)\ge X^c$ would follow, conditionally. (RA)/(RP) hold for bounded
   $\delta_{st}$ and fail for the dense heads $a_m$; pre-registered tests at small $W$ did not confirm the pre-registered form.
   *Update 25 Dec (T0047, R-0378–R-0380).* A block of twos $H3^K-c$ is absorbing under tight sums, and products by divisors of
-  the head inherit it (Lean `TwoBlock.lean`), so the sum conversion of T0041 leads only to product bridges; over a block of
-  twos the cofactor's block is again periodic ($e+uY=3^W(H\bmod u)$). Hence (RA) follows from its product version, and the
-  linear threshold needs only (Q): every product bridge with head $H\mid a$ at block length $\ge T$ costs more than
-  $\delta_{st}(H)+\Delta(a)+2$. For prime $a$ this says that no factorization $xy$ of $a3^\beta+L$ (resp. $a3^K-c$) with
-  3-free parts outside $\{1,a\}$ has $C(x)+C(y)<3\beta+C(a)+3$ (resp. $<3K+C(a)+2$). The bridge is the number
+  the head inherit it (when the block is long compared with the defect; Lean `TwoBlock.lean` checks the algebraic steps), so the sum conversion of T0041 leads only to product bridges; over a block of
+  twos the cofactor's block is again periodic ($e+uY=3^W(H\bmod u)$). Hence, in a narrower regime and with a slightly larger
+  constant, (RA) follows from its product version, and the linear threshold needs only (Q) (besides the condition on $F(a,b)$
+  and the share of good family members): every product bridge with head $H\mid a$ at block length $\ge T$ ($T\ge2^{21}$) costs
+  more than $\delta_{st}(H)+\Delta(a)+2$. For prime $a$ and block lengths $\ge T$ (with the side conditions of (Q)) this says that
+  no factorization $xy$, $x\le y$, of $a3^\beta+L$ whose smaller factor has 3-free part outside $\{1,a\}$ has
+  $C(x)+C(y)<3\beta+C(a)+3$, and no factorization of $a3^K-c$ with both 3-free parts outside $\{1,a\}$ has $C(x)+C(y)<3K+C(a)+2$.
+  At small block lengths both statements fail often. The bridge is the number
   $(H3^K\pm E)/u$, whose digit sum is dominated by the periodic block of $h_0/u$; digit-sum bounds therefore cannot see the
   head, and we found no other method. This is the third time the same obstacle appears; we consider the route closed until a
   lower bound for numbers with a periodic block, relative to their head, is available.

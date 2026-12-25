@@ -3,8 +3,9 @@ For Y = H*3^K - c with W_c = K - len3(c) >= 2*delta(Y) + 6, follow random paths 
 C(Z) = C(x) + C(Z-x)) chosen as in the proof, and check: every tight sum x <= y has x <= 2*3^(delta(Z)/3); the node keeps the
 form H_i*3^K_i - c_i with H_{i+1} | H_i and c_i >= 1; W_i >= W_c - 0.72 D - 1; len3(c_i) <= len3(c) + 0.72 D + 1; the path ends
 in (F) H_m = 1 or (P-) a tight product whose two 3-free parts both do not divide H_m; delta(Y) >= delta(Z_m) + sum delta(x_i)
-over (x) steps + 0.93 * #(+) steps; and dst-additivity delta_st(H) <= delta_st(H_m) + sum delta(x_i) is checked with the
-table's dst_obs where both sides are available (dst_obs(H) is only an upper estimate, so this part is informative only).
+over (x) steps + 0.93 * #(+) steps. (Corrected after the red team: the code does NOT check the dst-additivity (d) or the
+bridge bound (e); draws are with replacement, 950 draws = 234 distinct triples. See red-team/vt1_dfs.py for an exhaustive
+check of (a)-(c) and (e).)
 Usage: python3 check_path.py <cost.bin> [samples]
 """
 import sys, math, random

@@ -1,0 +1,21 @@
+heads: 2582, max dst_obs = 7.999, primes: 224
+== RA: 90544 triples; min D = -3.0000 at H=16140827 K=5 c=1 W=4 C(Y)=66 dst_obs(H)=6.6787
+  dst in (-99, 1): n=     0 min D = - | regime W>=len3H+len3c+2: n=     0 min D = -
+  dst in (1, 2): n=  1098 min D = -0.5850 (H=740,K=8,c=4,W=6) | regime W>=len3H+len3c+2: n=   224 min D = -0.4594 (H=740,K=13,c=8,W=11)
+  dst in (2, 3): n=  8952 min D = -1.8074 (H=2225,K=10,c=25,W=7) | regime W>=len3H+len3c+2: n=    78 min D = -1.1699 (H=281,K=10,c=1,W=9)
+  dst in (3, 4): n= 26832 min D = -2.3219 (H=20504,K=7,c=8,W=5) | regime W>=len3H+len3c+2: n=    28 min D = -1.5850 (H=767,K=14,c=7,W=12)
+  dst in (4, 99): n= 53662 min D = -3.0000 (H=16140827,K=5,c=1,W=4) | regime W>=len3H+len3c+2: n=     0 min D = -
+(F1) min D >= -3: holds
+(F2) fails: [((2, 3), -1.8074), ((3, 4), -2.3219), ((4, 99), -3.0)] (m0 = -0.5850, bands [(1, 2), (2, 3), (3, 4), (4, 99)])
+(F2') holds (m0 = -0.4594, bands [(1, 2), (2, 3)])
+== RP: 20000 samples, 43990 non-inheriting factorizations; min E = -3.0000 at H=5315177 beta=6 L=7 u=4 W=4
+  dst in (-99, 1): n=     0 min E = -
+  dst in (1, 2): n=   192 min E = -0.5850 (H=254,beta=7,L=2,u=110,W=6)
+  dst in (2, 3): n=  4457 min E = -1.5850 (H=19694,beta=7,L=2,u=5,W=6)
+  dst in (3, 4): n= 13944 min E = -2.1699 (H=2279,beta=11,L=7,u=4,W=9)
+  dst in (4, 99): n= 25397 min E = -3.0000 (H=5315177,beta=6,L=7,u=4,W=4)
+(F3) min E >= -3: fails
+
+real	0m3.991s
+user	0m2.322s
+sys	0m0.163s

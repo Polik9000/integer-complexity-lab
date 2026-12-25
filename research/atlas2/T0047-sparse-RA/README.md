@@ -20,25 +20,28 @@ $Y=(H-1)3^K+(3^K-1)-(c-1)$, má $Y$ na pozicích $[\mathrm{len}_3c,K)$ samé dvo
 potřetí: v T0037 §4, v T0041 a teď. Doporučujeme cestu k mocninnému počtu (H-0013) přes relativní aditivitu opustit (oddíl
 „Překážka“). Kladné výsledky:
 
-1. **Věta 1 (cestová věta pro blok dvojek; `PROVEN`, kroky `FORMALLY VERIFIED`).** Blok dvojek se v optimálním výrazu součtem
-   nikdy neztratí. Cesta od kořene buď vydělí celou hlavu ($H_m=1$), nebo skončí *součinovým* mostem (P⁻). Dno ani součtový most
-   neexistují.
+1. **Věta 1 (cestová věta pro blok dvojek; `PROVEN`, kroky `FORMALLY VERIFIED`).** Je-li blok dlouhý vůči defektu
+   ($W_c\ge2D+6$), součet ho v optimálním výrazu nikdy neztratí. Cesta od kořene buď vydělí celou hlavu ($H_m=1$), nebo skončí *součinovým* mostem (P⁻). Dno ani součtový most
+   neexistují. Lean ověřuje jen algebraické kroky cesty; cesta sama a odhady (a)–(e) jsou papírový důkaz.
 2. **Lemma 2⁻ (`FORMALLY VERIFIED`, `Atlas2/TwoBlock.lean`).** Součinový most nad blokem dvojek je periodický, stejně jako nad
    blokem nul: $uY=(h_0-1)3^W+(3^W-e)$, a proto $s(u)s(y)\ge2W-2\lceil\log_3u\rceil$.
-3. **Důsledek 2 a Věta 6′ (`PROVEN`, podmíněné).** (RA)(H) plyne z (RP⁻) pro všechny dělitele hlavy. Ve Větě 6 z T0041 proto
+3. **Důsledek 2 a Věta 6′ (`PROVEN`, podmíněné).** (RA$_{\max(\kappa+1,5)}$)(H) plyne z (RP⁻$_\kappa$) pro všechny
+   dělitele hlavy, a to v užším režimu $W_c\ge5(\mathrm{len}_3H+\mathrm{len}_3c)+2\log_2W_c+10$. Ve Větě 6 z T0041 proto
    stačí předpoklad jen o součinových mostech.
 4. **Tvrzení 3 (nejslabší tvar; `PROVEN` jako implikace).** Věta 6 potřebuje jen (Q)$(a;t_0,T)$: každý součinový most s hlavou
    $H\mid a$, $H>1$, na úseku délky $\ge T$ stojí víc než $\delta_{st}(H)+t_0$, kde $t_0=\Delta(a)+2$. Rezerva je konstantní,
-   růst $\log_2W$ ani člen $\theta$ se nepotřebují. Pro prvočíselné $a$ to znamená:
+   růst $\log_2W$ ani člen $\theta$ se nepotřebují. Pro prvočíselné $a$ to v režimu (Q) (délka bloku $\ge T\ge2^{21}$ a
+   vedlejší podmínky z definice (Q)) znamená:
    - žádný rozklad $a3^\beta+L=xy$, $x\le y$, kde trojkově volná část $x$ není $1$ ani $a$, nestojí méně než $3\beta+C(a)+3$;
    - žádný rozklad $a3^K-c=xy$, kde to platí pro oba činitele, nestojí méně než $3K+C(a)+2$.
 5. **Předregistrovaný test T47 na nových hlavách z rodiny** (`PREREG.md`, commit 0375fc8 před skriptem). Na datech platí
    jen F1 a F2′, F2 a F3 neplatí:
-   - F1 platí, $\min D=-3{,}000$ přesně na hraně;
-   - F2 neplatí: minima klesají s $\delta_{st}$, tedy při malém $W$ dochází ke sdílení. Že by šlo o artefakt odhadu
-     $\delta_{st}$, jsme dodatečnou kontrolou vyloučili;
-   - F2′ platí (jen dvě obsazená pásma);
-   - F3 neplatí o $10^{-9}$.
+   - F1 a F3 leží obě přesně na hranici: celá část minima je $-3$, F1 projde o $7\cdot10^{-10}$, F3 selže o $5\cdot10^{-9}$.
+     O výsledku rozhoduje jen znaménko logaritmického členu;
+   - F2 neplatí: minima klesají s $\delta_{st}$, tedy při malém $W$ dochází ke sdílení. Dodatečná kontrola dělá artefakt
+     odhadu $\delta_{st}$ nepravděpodobným, nevylučuje ho;
+   - F2′ platí, ale jen ve dvou obsazených pásmech; pásmo $[3,4)$ by selhalo, je ale vyřazené předregistrovaným pravidlem
+     „aspoň 50 trojic“.
 
    Oblast Věty 6 ($W\ge2^{21}$) data nepokrývají.
 6. **Omezené $r$ (rozbor, bez zisku).** Cesta přes Větu W dává lineární práh jen s aditivní konstantou $2^{r+O(\log r)}$
@@ -75,9 +78,9 @@ Navíc pro všechna $i$:
 
 *Důkaz.* Indukcí ukážeme, že dokud cesta trvá, je $\delta(Z_j)\le D$ a $W_j\ge D/3+5$.
 - *Velikost uzlu.* Z $W_i\ge1$ plyne $c_i<3^{\mathrm{len}_3c_i}=3^{K_i-W_i}\le3^{K_i}/3$, takže
-  $Z_i\ge\tfrac23\cdot3^{K_i}\ge\tfrac23\cdot3^{W_i}>2$. Uzel tedy není list a má operaci.
+  $Z_i\ge\tfrac23\cdot3^{K_i}\ge\tfrac23\cdot3^{W_i}>2$ (z indukce je $W_i\ge5$). Uzel tedy není list a má operaci.
 - *Součet* $Z_i=x+y$, $x\le y$. Podle Lemmatu 3 z T0041 je $x\le2\cdot3^{\delta(Z_i)/3}\le2\cdot3^{D/3}$. Dál $y\ge Z_i/2\ge3^{W_i-1}$,
-  tedy $x/y\le6\cdot3^{D/3-W_i}\le6\cdot3^{-5}<0{,}025$. Proto $3\log_3(1+x/y)<0{,}067$ a podle Lemmatu 3 z T0041
+  tedy $x/y\le6\cdot3^{D/3-W_i}\le6/243$. Proto $3\log_3(1+x/y)<0{,}067$ a podle Lemmatu 3 z T0041
   $\delta(Z_i)-\delta(y)=C(x)-3\log_3(1+x/y)>C(x)-0{,}067\ge0{,}93\,C(x)$. Přitom $y=H_i3^{K_i}-(c_i+x)$ (`sum_neg`).
 - *Součin* $Z_i=xy$ (faktor 1 v optimálním výrazu není). Dělí-li trojkově volná část $u$ jednoho z činitelů (označme ho $x=3^ru$)
   hlavu $H_i$, jde o krok (×):
@@ -88,7 +91,7 @@ Navíc pro všechna $i$:
   Jinak jde o (P⁻).
 - *Konec.* Je-li $H_i=1$, cesta končí v (F). Jinak součet vždy dává krok (+) a součin dává krok (×) nebo (P⁻). Protože
   $Z_{i+1}<Z_i$, cesta je konečná.
-- *Délka bloku.* Položme $\rho_i=3^{K_i}/c_i$. Pak $\log_3\rho_i-1<W_i\le\log_3\rho_i$.
+- *Délka bloku.* Položme $\rho_i=3^{K_i}/c_i$. Pak $\log_3\rho_i-1\le W_i<\log_3\rho_i$.
   - V kroku (×) je $\rho_{i+1}=u\rho_i\ge\rho_i$.
   - V kroku (+) je $\rho_{i+1}=3^{K_i}/(c_i+x_i)\ge\rho_i/(1+x_i)$, protože $c_i\ge1$.
   - Platí $1+x\le3^{2C(x)/3}$: pro $x=1$ je to $2\le3^{2/3}$, pro $C(x)\ge2$ to plyne z $x\le3^{C(x)/3}$ a
@@ -141,12 +144,17 @@ $$\delta(H3^K-c)\ \ge\ \delta_{st}(H)+\log_2W_c-\theta(W_c)-\max(\kappa+1,\,5).$
 *Důkaz.*
 - Nechť $D=\delta(Y)<\delta_{st}(H)+\log_2W_c$ (jinak není co dokazovat). Protože $\delta_{st}(H)\le\delta(H)\le s(H)\le2\,\mathrm{len}_3H$
   (Hornerovo schéma dává $C(n)\le3(\mathrm{len}_3n-1)+s(n)$), je $W_c\ge2D+6$ a platí Věta 1.
-- Z $D<(W_c-6)/2$ plyne $W_m\ge W_c-0{,}72D-1\ge0{,}64W_c$, tedy $\log_2W_m\ge\log_2W_c-0{,}65$. Dále $\theta(W_m)\le\theta(W_c)$.
+- Z $D<(W_c-6)/2$ plyne $W_m\ge W_c-0{,}72D-1\ge0{,}64W_c$, tedy $\log_2W_m\ge\log_2W_c-0{,}65$. Pro $f(W)=\log_2W-\theta(W)$ odtud plyne $f(W_m)\ge f(W_c)-0{,}65$:
+  - je-li $W_m\le W_c$, stačí monotonie $\theta$;
+  - je-li $W_m>W_c$ (součinové kroky $W$ zvětšují), použijeme, že $f$ je rostoucí pro $W\ge37{,}1$, režim dává $W_c\ge30$ a
+    pokles $f$ na $[30;37{,}1]$ je nejvýš 0,007.
+
+  (Opraveno po oponentuře: původní text tvrdil $\theta(W_m)\le\theta(W_c)$ bez zdůvodnění.)
 - *(P⁻):* $H_m>1$ dělí $H$. Režim (RP⁻) v uzlu platí:
   - podle (a), (b) stačí $W_c\ge\mathrm{len}_3H+\mathrm{len}_3c+1{,}44D+4$;
   - to plyne z $D<2\,\mathrm{len}_3H+\log_2W_c$ a z předpokladu.
 
-  Z Věty 1 (c), (d): $\delta(Y)\ge\delta(Z_m)+\sum\delta(x_i)\ge\delta_{st}(H_m)+\log_2W_m-\theta(W_m)-\kappa+\sum\delta(x_i)
+  Z Věty 1 (c), (d): $\delta(Y)\ge\delta(Z_m)+\sum\delta(x_i)\ge\delta_{st}(H_m)+f(W_m)-\kappa+\sum\delta(x_i)
   \ge\delta_{st}(H)+\log_2W_c-\theta(W_c)-\kappa-0{,}65$.
 - *(F):* $s(Z_m)\ge2W_m$. Výpočet z T0041 („omezené $\delta_{st}$“, s $c_1=\delta_{st}(1)=0$) dává
   $\delta(Z_m)\ge\log_2W_m-\theta(W_m)-4$. Protože $\delta_{st}(1)=0$, plyne z (d) $\delta(Y)\ge\delta_{st}(H)+\log_2W_c-\theta(W_c)-4{,}65$. ∎
@@ -178,7 +186,7 @@ pak $C(N)\ge3k+C(a)+3$, tj. (L1\*) platí v bodě $k$.
 - *(S):* $y=H_m3^{\beta_m}-c$, $\delta(y)<\delta(Z_m)\le D$, $c\le2\cdot3^{D/3}$, $W_c\ge W-D/3-2$.
   - Z (iii) a $D<2\ell+4$ plyne $W_c\ge4\ell+5+D/3+T\ge2\delta(y)+6$, takže na $y$ platí Věta 1.
   - Pro konec cesty platí $W'\ge W-1{,}06D-3\ge T$ a $\mathrm{len}_3c'\le1{,}06D+3$, takže
-    $W'-\mathrm{len}_3H'-\mathrm{len}_3c'-2\ge0{,}1\ell+T-7{,}8\ge0$.
+    $W'-\mathrm{len}_3H'-\mathrm{len}_3c'-2\ge0{,}09\ell+T-7{,}8\ge0$.
   - Konec (P⁻) s hlavou $H'\mid H_m\mid a$, $H'>1$: (Q⁻) dává $\delta(Z')>\delta_{st}(H')+t_0$. Odtud podle Věty 4 z T0041 a
     Věty 1 (c), (d) vychází $\delta(N)>\delta_{st}(a)+t_0=\delta(a)+2$, spor.
   - Konec (F): $s(Z')\ge2W'\ge2T$. Kdyby $\delta(Z')\le t_0$, dala by Věta W $W'\le2^{t_0+\psi(t_0)-1}<T$. Tedy
@@ -196,7 +204,8 @@ pak $C(N)\ge3k+C(a)+3$, tj. (L1\*) platí v bodě $k$.
 
   Obojí v uvedených režimech délky úseku.
 
-Pro prvočíselné hlavy z rodiny je to **celý zbývající obsah** podmíněného lineárního prahu.
+Pro prvočíselné hlavy z rodiny je to, při splněném (ii), **celý zbývající obsah** podmíněného lineárního prahu pro (L1\*).
+Pro mocninný počet je navíc potřeba polynomiální podíl dobrých členů rodiny (T0041 Důsledek 7).
 
 ## Rozbor: co most je a proč ho neumíme ocenit (nic z tohoto oddílu není tvrzení)
 
@@ -222,11 +231,12 @@ posunutých kopií téhož periodického vzoru $1/u$. Číslo $y$ je tedy přesn
 
 ## Omezené $r$ (rozbor; opírá se jen o `PROVEN` Důsledek 5 z T0041)
 
-Pro hlavu z rodiny je $\delta(a)\le s(a)=r+3$ (Horner). Důsledek 5 z T0041 dává (L1\*) pro $k\ge3\ell+4+2^{\delta(N)+2\psi(\delta(N))}$,
+Pro hlavu z rodiny je $\delta(a)\le s(a)=r+3$ (Horner). Důsledek 5 z T0041 dává afinní mez (a s (ii) i (L1\*)) pro $k\ge3\ell+4+2^{\delta(N)+2\psi(\delta(N))}$,
 kde $\delta(N)<\delta(a)+2\le r+5$. Pro $r\le r_0$ je tedy práh $3\ell+2^{r_0+O(\log r_0)}$, lineární v $\ell$. Členů s
 $r\le r_0$ a délkou $\le\ell$ je ale jen polynomiálně mnoho v $\ell$. Volba $r_0\asymp\log\log X$ dává $\exp(c(\log\log X)^2)$
-nestabilních čísel do $X$. To je tvar R-0351 (`super_unstable`), tedy nic nového. Totéž plyne z Tvrzení 3: (Q) platí z Věty W
-automaticky s $T=2^{\delta(a)+O(\log\delta(a))}$. Krok 4 zadání (omezené $r$) proto **nedává nový výsledek**. Konstantní $\kappa$
+nestabilních čísel do $X$. To je tvar R-0351 (`super_unstable`), tedy nic nového. Pro prvočíselné $a$ totéž plyne z Tvrzení 3: (Q) platí z
+Věty W automaticky s $T=2^{\delta(a)+O(\log\delta(a))}$. Pro složené $a$ to neplatí, protože dělitel může mít $\delta_{st}$ mnohem
+větší než $\delta(a)$, například $3^{3m}+1=(3^m+1)(3^{2m}-3^m+1)$. Krok 4 zadání (omezené $r$) proto **nedává nový výsledek**. Konstantní $\kappa$
 v (RA)/(RP) pro omezené $r$ je triviální ($\kappa=O(r)$ z Věty W, T0041) a k mocninnému počtu nevede.
 
 ## Data
@@ -238,10 +248,10 @@ $\delta_{st}^{obs}=8{,}0$.
 
 | předpověď | výsledek | údaje |
 |---|---|---|
-| (F1) $\min D\ge-3$ | **platí** (na hraně) | 90 544 trojic, $\min D=-3{,}0000$ pro $H=16140827$, $K=5$, $c=1$, $W=4$ |
+| (F1) $\min D\ge-3$ | **platí** (na hraně: $-3+7\cdot10^{-10}$) | 90 544 trojic, minimum pro $H=16140827$, $K=5$, $c=1$, $W=4$ |
 | (F2) pásma neklesají o víc než 1 | **neplatí** | minima $-0{,}585$, $-1{,}807$, $-2{,}322$, $-3{,}000$ v pásmech $[1,2)$ až $[4,\infty)$ |
-| (F2′) totéž v režimu definice | **platí** | jen pásma $[1,2)$, $[2,3)$ ($n=224$, $78$): $-0{,}459$, $-1{,}170$ |
-| (F3) $\min E\ge-3$ | **neplatí** (o $\approx10^{-9}$) | 43 990 rozkladů, $\min E=-3-\varepsilon$ pro $H=5315177$, $\beta=6$, $L=7$, $u=4$, $W=4$ |
+| (F2′) totéž v režimu definice | **platí** | jen pásma $[1,2)$, $[2,3)$ ($n=224$, $78$): $-0{,}459$, $-1{,}170$; pásmo $[3,4)$ má jen 28 trojic (vyřazeno pravidlem $\ge50$) a minimum $-1{,}585<m_0-1$ |
+| (F3) $\min E\ge-3$ | **neplatí** (na hraně: $-3-4{,}9\cdot10^{-9}$) | 43 990 rozkladů, minimum pro $H=5315177$, $\beta=6$, $L=7$, $u=4$, $W=4$ |
 
 Podle předregistrace: F1 svědčí pro (RA) s $\kappa=3$ v rozsahu tabulky. F3 ho pro (RP) *nepotvrzuje*, je to hrana, ne
 vyvrácení, protože $E_{obs}\le E$. Porušení F2 je známka sdílení: při malém $W$ může být $\delta(H3^K-c)$ menší než
@@ -249,23 +259,27 @@ $\delta_{st}(H)$. Stejně dopadl test P2 v T0041 (pokles 0,70). Tady je pokles 2
 
 **Dodatečná kontrola (nepředregistrovaná, `t47_confound.py` → `t47_confound.txt`).** Ověřili jsme, zda pokles nezpůsobuje
 hrubý odhad $\delta_{st}^{obs}$ u velkých hlav (málo posunů $j$). Pro hlavy s $\ge9$ posuny se $\delta_{st}^{obs}$ v posledních
-třech posunech už nemění (posun 0,000). Minima pásem přesto klesají ($-0{,}585$, $-1{,}807$, $-2{,}322$, $-2{,}807$). Pokles tedy
-**není artefakt** odhadu. Je to skutečné sdílení při $W\le18$ (`OBSERVATION`).
+třech posunech už nemění (posun 0,000). Minima pásem přesto klesají ($-0{,}585$, $-1{,}807$, $-2{,}322$, $-2{,}807$). Artefakt odhadu je proto
+nepravděpodobný. Stabilita v posledních třech posunech ho ale nevylučuje, protože $\delta_{st}^{obs}$ je jen horní odhad. Pravděpodobně
+jde o skutečné sdílení při $W\le18$ (`OBSERVATION`). (Zeslabeno po oponentuře, původně „není artefakt“.)
 
 **Průzkum mostů (nepředregistrovaný, `explore.py` → `explore.txt`).** Pro nejhorší trojice T47 sleduje optimální cestu.
 Ve všech pěti případech končí v (P⁻) s malým $u$ (2, 4, 5, 8, …, 64). Jednou předtím třikrát podědí faktor 2
-($20504\to10252\to5126\to2563$). To odpovídá Větě 1 (`OBSERVATION`).
+($20504\to10252\to5126\to2563$). Je to tentýž typ konce jako ve Větě 1. Všech pět případů ale leží mimo její
+předpoklad $W_c\ge2\delta+6$, takže to Větu nepodporuje (`OBSERVATION`).
 
-**Kontrola Věty 1 (`check_path.py` → `check_path.txt`, 5 s, seed 4747).** Na 950 náhodných číslech $Y=H3^K-c$
-($H\le400$, $c\le40$, $W_c\ge2\delta(Y)+6$) a 2850 náhodných cestách po těsných krocích jsme kontrolovali tvar uzlů, (a), (b),
-(c), mez $x\le2\cdot3^{\delta/3}$ (pro $Z<10^5$ pro všechny těsné součty) a typ konce. Konce: (F) 1314×, (P⁻) 1536×.
-Nejdelší cesta měla 5 kroků. **Žádné porušení.** Je to `COMPUTATIONALLY VERIFIED` sanity check v malém rozsahu. Věta sama je
-`PROVEN`.
+**Kontrola Věty 1 (`check_path.py` → `check_path.txt`, 5 s, seed 4747).** Bylo 950 losování čísel $Y=H3^K-c$ s vracením
+($H\le400$, $c\le40$, $W_c\ge2\delta(Y)+6$). Oponent zjistil, že jde jen o 234 různých trojic $(H,K,c)$ a 147 různých čísel; 54 trojic má
+$H=1$ (triviální konec F). K tomu 2850 náhodných cest po těsných krocích, kontrolovaný tvar uzlů, (a), (b), (c), mez
+$x\le2\cdot3^{\delta/3}$ a typ konce. (d) a (e) skript nekontroluje, ačkoli to jeho docstring tvrdil (opraveno). Žádné porušení.
+**Úplná kontrola oponenta** (`red-team/vt1_dfs.py`): všechny kořeny s $2\le H\le1500$, $c\le81$, $W_c\ge2\delta+6$ (219 kořenů),
+všechny těsné cesty, kontrola tvaru, (a)–(c) a (e): 0 porušení. Zátěžový běh mimo předpoklad ($W_c\ge\delta+2$, 83 146 kořenů)
+také 0 porušení. Je to `COMPUTATIONALLY VERIFIED` sanity check v malém rozsahu. Věta sama je `PROVEN`.
 
 ## Překážka a doporučení
 
-**Přesná překážka.** Podmíněný lineární práh pro (L1\*), a s ním mocninný počet nestabilních čísel (H-0013), závisí jen na
-(Q)$(a;t_0,T)$: součinový most přes dlouhý blok (číslo „řídká hlava děleno $u$“) musí stát víc než $\delta_{st}$ hlavy plus
+**Přesná překážka.** Podmíněný lineární práh pro (L1\*), a s ním mocninný počet nestabilních čísel (H-0013), závisí (vedle
+předpokladu (ii) o $F(a,b)$ a polynomiálního podílu dobrých členů rodiny, který je v T0041 také otevřený) jen na (Q)$(a;t_0,T)$: součinový most přes dlouhý blok (číslo „řídká hlava děleno $u$“) musí stát víc než $\delta_{st}$ hlavy plus
 konstanta. Součtové mosty a dno jsou vyřízené (T0041 Věta 4, Věta 1 zde). Pro prvočíselné hlavy jde o celočíselné tvrzení
 Tvrzení 3 (c).
 
@@ -277,7 +291,7 @@ struktuře hlavy uvnitř periodického bloku. Znovu otevřít to má smysl jen s
 
 ## Jak reprodukovat
 
-Z kořene repozitáře, větev `research/loop`; tabulka EXP-0011 (`cost.bin`, 4 GB, regenerace podle `experiments/EXP-0011*`):
+Z kořene repozitáře, větev `research/loop`, skripty v commitu 4b6b5ac (oprava docstringu `check_path.py` později); tabulka EXP-0011 (`cost.bin`, 4 GB, regenerace podle `experiments/EXP-0011*`):
 
 ```bash
 (cd lean && lake build && lake env lean scripts/CheckAxioms.lean | tail -5)
@@ -296,7 +310,7 @@ Prostředí: 4vláknový Xeon 2,1 GHz, 15 GB RAM, Python 3.13 + numpy, Lean 4.35
   `Quot.sound` (některé jen podmnožina), bez `sorry` a `native_decide`. Build má 43 jobů.
 - `PROVEN` (papírový důkaz, neformalizováno): Věta 1 (cesta, odhady (a)–(e)), Důsledek 2, Věta 6′, Tvrzení 3. Vše je
   podmíněné předpokladem (Q) resp. (RP⁻), kromě Věty 1 a Lemmatu 2⁻, které jsou bezpodmínečné.
-- `COMPUTATIONALLY VERIFIED` (sanity check): Věta 1 na 2850 cestách v tabulce.
+- `COMPUTATIONALLY VERIFIED` (sanity check): Věta 1 na všech těsných cestách z 219 kořenů (oponent, `red-team/vt1_dfs.py`) a na náhodných cestách z 234 trojic (`check_path.py`).
 - `OBSERVATION`: sdílení při malém $W$ (F2 a dodatečná kontrola); mosty v datech mají malé $u$.
 - Předregistrovaný test T47: F1 a F2′ platí, F2 a F3 neplatí (F3 o $10^{-9}$).
 - Rozbor (ne tvrzení): racionální cesty, omezené $r$ (opírá se o `PROVEN` Důsledek 5), proč Věta W nestačí.
@@ -313,4 +327,30 @@ Prostředí: 4vláknový Xeon 2,1 GHz, 15 GB RAM, Python 3.13 + numpy, Lean 4.35
 
 ## Oponentura
 
-Viz `red-team/` (doplní se po oponentuře).
+Nezávislá kontrola v odděleném kontextu (AI, týž model), `red-team/phase1.md` psaný před čtením této poznámky a
+`red-team/phase2.md` po něm. **Verdikt: správně s opravami**, bez nálezů MAJOR.
+- Oponent sám zrekonstruoval Větu 1, Lemma 2⁻, Důsledek 2, Větu 6′ a Tvrzení 3 (a), (c); všechno platí. Konstanty mají
+  rezervu: 0,72 lze nahradit 0,646, pokles 0,93 je ve skutečnosti aspoň 0,977 a (e) platí s $-1$ místo $-2$.
+- Lean: build 43 jobů, axiomy standardní, nic zakázaného. Hypotézy jsou splnitelné (`red-team/Nonvacuous.lean`).
+- T47 odpovídá předregistraci a všechny výstupy se reprodukují přesně. Novost je formulovaná opatrně. Verdikt C a
+  doporučení opustit jsou poctivé.
+
+## Oprava po oponentuře
+
+| # | nález | oprava |
+|---|---|---|
+| 1 | Prvočíselná věta v článku a ve Verdiktu 4 bez režimu je nepravdivá (`red-team/prime_scan.py`: tisíce protipříkladů při malém $W$) | režim (Q) doplněn ve Verdiktu 4, v článku, v RQ-17 |
+| 2 | „není artefakt“ tvrdí příliš | zeslabeno na „nepravděpodobný artefakt“ (Verdikt 5, Data, R-0380); log opraven novým zápisem |
+| 3 | „závisí jen na (Q)“ přehlíží (ii) a podíl dobrých členů | doplněno v „Překážce“ a za Tvrzením 3 |
+| 4 | sanity check Věty 1 je menší, než se psalo; (d), (e) se nekontrolovaly | popis opraven, docstring opraven, citována úplná kontrola oponenta (219 kořenů, 0 porušení), R-0378 |
+| 5 | F1 a F3 jsou tatáž hrana, popsaná nesymetricky | přesné hodnoty v tabulce a ve Verdiktu, R-0380, RQ-17 (i F2′) |
+| 6 | Důsledek 2: $\theta(W_m)\le\theta(W_c)$ bez zdůvodnění | nahrazeno argumentem přes $f(W)=\log_2W-\theta(W)$; závěr beze změny |
+| 7 | tři drobnosti ve Větě 1 (nerovnost pro $W_i$, $x/y\le6/243$, $W_i\ge5$) | opraveno |
+| 8 | „(RA) plyne z (RP⁻)“ bez kvalifikace | doplněn režim a $\kappa'=\max(\kappa+1,5)$ (Verdikt 3, RQ-17, článek) |
+| 9 | F2′: vyřazené pásmo $[3,4)$ | uvedeno v tabulce a ve Verdiktu |
+| 10 | omezené $r$: Důsledek 5 dává afinní mez; „(Q) automaticky“ jen pro prvočíselné $a$ | opraveno |
+| 11 | průzkum mostů leží mimo předpoklad Věty 1 | uvedeno |
+| 12 | chybí commit v reprodukci | doplněn 4b6b5ac |
+| 13 | připsání Leanu v článku a ve Verdiktu 1 | upřesněno: Lean jen algebraické kroky, předpoklad $W_c\ge2D+6$ |
+| 14 | `failed-approaches.md` uvádí heuristiky jako fakta | přeformulováno jako rozbor |
+| 15 | drobnosti: 0,1ℓ → 0,09ℓ; R-0378 doplněno $2\le x\le y$; docstring Leanu | opraveno. PREREG (formulace rodiny) se jako předregistrace nemění: testovaná rodina je ta ze skriptu (`fama es l`) |

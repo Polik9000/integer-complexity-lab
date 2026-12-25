@@ -8,6 +8,9 @@ Power check P (same sizes as R2, below the threshold, where violations are expec
 EXP-0017/EXP-0018): r = 2, l in {20, 21}, l_1 in {l - 3, l - 2}, k in [l + l_1 - 4, l + l_1 - 1].
 For each (member, k): exact table if N <= 4e8, else ubsearch.py (T0021) with budget 3k + C(a) + 2.
 A found violation is rigorous (expression, converted by ub2expr.py and checked by the strict parser); absence is not.
+C(a): exact table if a <= 4e8; otherwise (l in {20, 21}; amendment of 2026-12-25, registered before R2/P were run) the
+ones count v of an explicit expression (r = 1: 3^2(3^(l-2)+1)+2, 3l+3 ones; r = 2: check_alg7.expression), certified
+exact by Algorithm 7 over S_34 (alg7.min_value >= v or no solution; certificate principle of T0015, conditional on INV_34).
 
 Usage:  ICL_COST_BIN=/path/cost.bin python3 scan_h0013_repair.py OUT.jsonl
 """
@@ -16,6 +19,30 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'T0025-gapped-members'))
 import ubsearch as u  # noqa: E402
 C = u.C; NT = u.NT
+import check_alg7  # noqa: E402  (also installs the Pollard-rho factorisation into alg7)
+from check_alg7 import alg7, parse_line, evaluate, pow3  # noqa: E402
+_PAIRS = []
+
+
+def head_cost(l, low):
+    """C(a) for a = 3^l + sum 3^low + 11: table if possible, else explicit v certified by Algorithm 7 over S_34."""
+    a = 3**l + sum(3**e for e in low) + 11
+    if a <= NT:
+        return C[a]
+    if not low:
+        e = '%s*(%s+1)+1+1' % (pow3(2), pow3(l - 2))
+    else:
+        assert len(low) == 1
+        e = check_alg7.expression(l, low[0])
+    ev = evaluate(e)
+    assert ev.value == a
+    if not _PAIRS:
+        cov = os.path.join(HERE, '..', 'T0015-alg8-certificate', 'covering_S34.txt')
+        _PAIRS.extend(parse_line(x.rstrip('\n')) for x in open(cov) if x.strip())
+    best, _, _ = alg7.min_value(_PAIRS, a)
+    if not (best is None or best >= ev.ones):
+        raise RuntimeError('C(a) not certified for l=%d low=%s: v=%d alg7=%s' % (l, low, ev.ones, best))
+    return ev.ones
 
 
 def jobs():
@@ -41,9 +68,9 @@ def jobs():
 def run(job):
     reg, l, low, ks = job
     a = 3**l + sum(3**e for e in low) + 11; b = (a + 1) // 3
-    t0 = time.time(); viol = {}
+    t0 = time.time(); viol = {}; Ca = head_cost(l, low)
     for k in ks:
-        N = a * 3**k + b; B = 3 * k + C[a] + 2
+        N = a * 3**k + b; B = 3 * k + Ca + 2
         if N <= NT:
             if C[N] <= B:
                 viol[k] = 'table %d' % C[N]
@@ -52,7 +79,7 @@ def run(job):
         s = u.search(N, B)
         if s:
             viol[k] = s
-    return dict(region=reg, l=l, low=list(low), a=a, Ca=C[a], ks=ks, viol=viol, secs=round(time.time() - t0, 2))
+    return dict(region=reg, l=l, low=list(low), a=a, Ca=Ca, ks=ks, viol=viol, secs=round(time.time() - t0, 2))
 
 
 if __name__ == '__main__':

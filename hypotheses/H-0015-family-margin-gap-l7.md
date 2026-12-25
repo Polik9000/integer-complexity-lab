@@ -24,4 +24,9 @@
   Method: exact table if N ≤ 4·10⁸, else `ubsearch.py` (T0021) with budget 3k + C(a) + 2. **Prediction:** no violation in
   R1 ∪ R2; at least one hit in P. A pass is weak evidence (heuristic search). A hit in R1 ∪ R2 refutes H-0015 once it is
   converted by `ub2expr.py` and accepted by `certificates/verify.py`.
-- **History:** 2026-12-25 formulated and T1 registered (T0056).
+- **Amendment to T1 (2026-12-25, before R2 and P were run).** The first start stopped with an error for ℓ ∈ {20, 21}:
+  there a > 4·10⁸, so C(a) is not in the table. R1 had run for 77 of its 80 members by then, with no violation. Change, which
+  affects only how C(a) is obtained: for a > 4·10⁸, C(a) := v, the ones count of an explicit expression (r = 1:
+  3²(3^(ℓ−2)+1)+2 with 3ℓ+3 ones; r = 2: the expressions of `check_alg7.py`). v is certified exact by Algorithm 7 over S₃₄
+  (T0015 certificate principle, conditional on INV₃₄). The whole of T1 (R1, R2, P) is then rerun unchanged.
+- **History:** 2026-12-25 formulated and T1 registered (T0056); amendment above.

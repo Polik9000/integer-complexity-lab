@@ -95,3 +95,18 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.a482_family
 #print axioms IntegerComplexity.Atlas.not_H0008_of
 #print axioms IntegerComplexity.Atlas.not_H0008'
+-- T0046-self: product-of-seed heads (Atlas2/Cubic.lean)
+#print axioms IntegerComplexity.Atlas.rep_s_mul
+#print axioms IntegerComplexity.Atlas.rep_mul
+#print axioms IntegerComplexity.Atlas.prod_head
+#print axioms IntegerComplexity.Atlas.two_aux
+#print axioms IntegerComplexity.Atlas.F_two_lower
+#print axioms IntegerComplexity.Atlas.peel_m
+#print axioms IntegerComplexity.Atlas.zstruct
+#print axioms IntegerComplexity.Atlas.zsum
+#print axioms IntegerComplexity.Atlas.blockA5
+#print axioms IntegerComplexity.Atlas.zfull
+#print axioms IntegerComplexity.Atlas.cubic_lower
+#print axioms IntegerComplexity.Atlas.cubic_family
+#print axioms IntegerComplexity.Atlas.cubic_t
+#print axioms IntegerComplexity.Atlas.not_quadratic

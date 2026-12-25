@@ -1071,10 +1071,10 @@ through the leader $m=3^Kn$: its terminal factors $3^{v_i}u_i$ (a maximal tight 
 own 3-free parts (Lean `min_split`), carry the whole defect, none is a power of 3, and $K\le\sum v_i$. Věta W bounds each $v_i$
 and convexity of $2^d$ leaves one expensive factor: $K\le P(D)(2^D+10.1D)+15.7D$. Conversely, if a terminal factor has
 $v\ge2.34d+8$, its large summand contains a node $Z=H3^{K'}-c$, $H\mid u$, $H>1$, with a long block of twos, $C(Z)\le C_*(H)+3K'-1$,
-and $Z$ is a tight product bridge (the (P⁻) end of T0047). So $K_{\max}(D)$ and the longest such "negatively sharing" block
-$W_{neg}(D)$ agree up to polynomial factors, and unconditionally such blocks exist with length $\gtrsim D^2/504$: relative
-additivity without a condition on the head length fails. The base of the exponential in $K_{\max}$ is a question about negative
-sharing over blocks of twos.
+and $Z$ is a tight product bridge (the (P⁻) end of T0047). So $K_{\max}(d)\le(d/e)\max(W_{neg}(d)+O(d),\,2.34d+8)$, where
+$W_{neg}(d)$ is the longest such "negatively sharing" block: an upper bound on $W_{neg}$ would improve the base of the
+exponential in $K_{\max}$ (whether long negative sharing forces large $K$ is open). Unconditionally (relative to AZ2012) such
+blocks exist with length $\gtrsim D^2/504$: relative additivity without a condition on the head length fails.
 
 H-0008 ($K(n)\le2\delta_{st}(n)-2$) is proven for $\delta_{st}<4.61$ (R-0344); in general only $K(n)\le2^{\delta_{st}+O(\log\delta_{st})}$ is
 known (R-0358), and the base 2 there is what the weight bound gives. A polynomial bound $K\le\mathrm{poly}(\delta_{st})$ would already

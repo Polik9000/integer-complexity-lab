@@ -881,3 +881,18 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - Not achieved: a polynomial upper bound, or a better base than 2. The obstacle is the same object as in T0047 (Q⁻), seen
   from the other side.
 - Lean: `Leader.lean` registered in the build (44 jobs, axioms ⊆ propext, Classical.choice, Quot.sound). Red team pending.
+
+## 2026-12-25: Atlas II loop T0048 (red team) — correct with fixes; the K_max–W_neg relation is one-directional (Claude Code)
+
+- Independent-context AI red team (same model), `research/atlas2/T0048-K-upper/red-team/`; phase 1 was written before
+  reading the note and found both main problems independently. Verdict **correct with fixes**.
+- Two MAJOR findings, both fixed:
+  1. The claimed polynomial equivalence of K_max and W_neg is proven only in one direction. The correct statement is
+     K_max(d) ≤ (d/e)·max(W_neg(d) + 1.06d + 2.64, 2.34d + 8). Whether long negative sharing forces large K is open.
+     This corrects the T0048 entry above, which stays as written, and R-0382, RQ-15, the paper paragraph and the PR line.
+  2. The proof of Důsledek 3 (b) had a false step. (b) now needs K_max(d) ≥ (d/e)(2.34d+8). The explicit cubic form of
+     Důsledek 4 holds for t ≥ 198; the asymptotic d²/504 is unchanged.
+- Smaller fixes: labels (Důsledek 4 is relative to AZ2012 only; Věta 2 relative to T0047 Věta 1), H-0014 claims hold only
+  along a sequence, and the constant 0.525 in the upper bound. New Lemma 1 (e): K(u_i) = v_i, so each terminal factor is
+  the leader of its 3-free part.
+- The red team's check of 243 222 table leaders found no genuine exception to Lemma 1 (`OBSERVATION`).

@@ -3,7 +3,9 @@
 - **Question / method.** As registered in `hypotheses/H-0015-family-margin-gap-l7.md` before the run (commit ad5be47; the
   amendment ba3f423 on how C(a) is obtained for a > 4·10⁸ was registered before R2 and P ran):
   `research/atlas2/T0056-H0013-r2/scan_h0013_repair.py OUT.jsonl`. Regions:
-  - R1: ℓ ∈ [7, 16], every member with ℓ_(r−1) ≤ 5, k ∈ [ℓ + ℓ_(r−1), ℓ + 5]. This window was never scanned before.
+  - R1: ℓ ∈ [7, 16], every member with ℓ_(r−1) ≤ 5, k ∈ [ℓ + ℓ_(r−1), ℓ + 5]. The heuristic scans EXP-0017 and EXP-0018 never
+    reached this window. But 6 of its 150 pairs (N ≤ 4·10⁸) were already seen in the table scan of T0056 before H-0015 was
+    formulated, and 23 (N ≤ 4·10⁹) lie in the range of T0025's `lstar.py`. So 144 pairs, respectively 127, are fresh.
   - R2: ℓ ∈ {20, 21}, every member with r ≤ 2, k ∈ [ℓ + ℓ_(r−1), ℓ + ℓ_(r−1) + 4].
   - Power check P: r = 2, ℓ ∈ {20, 21}, ℓ_1 ∈ {ℓ − 3, ℓ − 2}, k ∈ [ℓ + ℓ_1 − 4, ℓ + ℓ_1 − 1].
   For each pair the exact table is used if N ≤ 4·10⁸, otherwise `ubsearch.py` (T0021) with budget 3k + C(a) + 2. C(a) for

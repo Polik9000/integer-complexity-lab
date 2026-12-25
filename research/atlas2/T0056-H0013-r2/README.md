@@ -169,7 +169,8 @@ $\delta(m)\le\delta(a)-1<4<43\delta(2)\approx4{,}61$ a stejný postup by mohl j�
 ## H-0013 na svém prahu (nález oponentury F1) a H-0015
 
 H-0013 tvrdí $C(a3^k+b)\ge3k+C(a)+3$ pro **každé** $k\ge\ell+\ell_{r-1}$ ($\ell_0:=2$ pro $r=1$). V přesné tabulce
-($N\le4\cdot10^8$) je takových dvojic (člen, $k$) 66 (33/24/8/1 pro $r=1..4$) a pět z nich prahem neprojde
+($N\le4\cdot10^8$) je takových dvojic (člen, $k$) 66 (33/24/8/1 pro $r=1..4$; pro $r=1$ s $\ell\ge3$ jako v T0025, při
+$\ell=2$, tj. $a=20$, by přibylo 12 dalších výjimek) a pět z nich prahem neprojde
 (`h0013_refute.py`, výstup `h0013_refute.out`):
 
 | $r$ | $a$ | $(\ell,\ell_1)$ | $C(a)$ | $k$ (práh) | $N$ | $C(N)$ | $3k+C(a)+3$ |
@@ -184,8 +185,9 @@ Každý řádek má certifikát horní meze `certificates/atlas2/ATLAS2-T0056-H0
 tabulky). `certificates/verify.py` ho přijme a upravené kopie (jiný počet jedniček, jiné $n$) odmítne. $C(a)$ pochází
 z přesné tabulky a znovu z vlastního prostého DP nad $[1,767]$. Vyvrácení tedy potřebuje jen horní mez pro $C(N)$
 a přesnou hodnotu malého $C(a)$. Proč to EXP-0017 minul: skenoval až od $k=\ell+6$, takže pro $\ell_{r-1}\le5$ okno
-$[\ell+\ell_{r-1},\ell+5]$ vynechal. EXP-0018 měl jen $\ell\ge17$. Bod $(5,4,9)$ zaznamenala už oponentura T0025
-(`T0025-gapped-members/red-team/phase1.md`) jako vyvrácení konstant $(1,1,1)$, do H-0013 se nepropsal. V tabulce mají
+$[\ell+\ell_{r-1},\ell+5]$ vynechal. EXP-0018 měl jen $\ell\ge17$. Bod $(5,4,9)$ uvádí už README T0025 (§1) a její
+oponentura (`T0025-gapped-members/red-team/phase1.md`) jako vyvrácení konstant $(1,1,1)$. §2 tam (`lstar.py`, tabulka
+$4\cdot10^9$) dává pro $r=1$ největší porušující $k-\ell=2$, tedy přesně práh. Proti H-0013 to nikdo nezkontroloval. V tabulce mají
 všechny výjimky na prahu nebo za ním $\ell\le6$. Z dvojic s $\ell\ge7$ leží v tabulce na prahu nebo za ním jen 6.
 
 **H-0015** (`hypotheses/H-0015-family-margin-gap-l7.md`): H-0013 pro $\ell\ge7$. Formulována po vyvrácení, tedy data výše
@@ -195,7 +197,7 @@ se získá $C(a)$, a byl zaregistrován před během R2 a P. Pak proběhl celý 
 
 | oblast | obsah | dvojic | porušení |
 |---|---|---:|---:|
-| R1 | $\ell\in[7,16]$, všichni členové s $\ell_{r-1}\le5$, $k\in[\ell+\ell_{r-1},\ell+5]$ (dosud neskenované okno) | 150 | **0** |
+| R1 | $\ell\in[7,16]$, všichni členové s $\ell_{r-1}\le5$, $k\in[\ell+\ell_{r-1},\ell+5]$ (okno mimo EXP-0017/0018; 6 dvojic už viděl sken tabulky $4\cdot10^8$, 23 leží v rozsahu tabulky $4\cdot10^9$ z T0025) | 150 | **0** |
 | R2 | $\ell\in\{20,21\}$, všichni členové s $r\le2$, $k\in[\ell+\ell_{r-1},\ell+\ell_{r-1}+4]$ | 185 | **0** |
 | P (kontrola síly) | $r=2$, $\ell\in\{20,21\}$, $\ell_1\in\{\ell-3,\ell-2\}$, $k\in[\ell+\ell_1-4,\ell+\ell_1-1]$ | 16 | 4 |
 

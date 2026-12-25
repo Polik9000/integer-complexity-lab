@@ -4,9 +4,12 @@ H-0013 (hypotheses/H-0013-family-margin-gap.md): for a = 3^l + sum_{i<r} 3^{l_i}
 (l_0 := 2 when r = 1) and b = (a+1)/3:  C(a 3^k + b) >= 3k + C(a) + 3 for every k >= l + l_{r-1}.
 
 This script
-  1. scans every member and every k >= 0 with N = a 3^k + b inside the exact table (cost.bin, n <= 4e8, EXP-0011) and lists
-     all (member, k) with C(N) <= 3k + C(a) + 2, marking those with k >= l + l_{r-1};
-  2. re-derives C(a) for each violating member with a separate plain DP over [1, 2a] (independent of the table);
+  1. scans every member with r <= 7 (and l >= 3 when r = 1) and every k >= 0 with N = a 3^k + b inside the exact table
+     (cost.bin, n <= 4e8, EXP-0011) and lists all (member, k) with C(N) <= 3k + C(a) + 2, marking those with
+     k >= l + l_{r-1}.  Members with r >= 8 have l >= 10 and threshold >= l + 9, so their N at the threshold exceeds 4e8;
+     the totals and the histogram below threshold - 13 therefore cover r <= 7 only;
+  2. re-derives C(a) for each violating member at/above the threshold with a separate plain DP over [1, max a] (= [1, 767])
+     (independent of the table);
   3. for each violation at or above the threshold writes an upper-bound certificate (expression built from the table,
      checked with the strict parser algorithms/expression.py) to certificates/atlas2/ATLAS2-T0056-H0013-*.json.
 

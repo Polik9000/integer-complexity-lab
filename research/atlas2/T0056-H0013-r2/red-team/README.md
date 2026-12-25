@@ -65,6 +65,20 @@ pravidlo.
 Ověřovatel reimplementace ještě kontroloval, že shoda řešičů není artefaktem společného parseru: vlastní parser formátu
 pokrytí se na všech 8 280 řádcích shoduje s `ldp.t_poly` až na pořadí proměnných.
 
+## Hlášení a závěrečná kontrola
+
+Strukturovaná hlášení všech šesti agentů jsou v `reports/proof.md`, `reports/solver.md` a `reports/reimpl.md`. Jsou
+neupravená, jen lokální cesty jsou zkrácené. Pomocné skripty recenzentů (náhodné testy, větší krabice hrubé síly,
+instrumentace) zůstaly v dočasném adresáři a uložené nejsou. Hlavní kontroly jde zopakovat uloženými nástroji:
+`stab_r2.py --brute E` s větším `E`, `reimpl/verify.py` a `reimpl/synth.py`.
+
+Po zapracování proběhla **kontrola záznamu** na commitu c05ebbd (`reports/record-check.md`). Reprodukce z čisté kopie dala
+stejné výsledky a certifikáty bajt po bajtu. Auditor konzistence našel jednu věcnou chybu: v RQ-10 stálo, že pro $X^c$
+stačí práh subexponenciální v $r$. Potřeba je práh lineární v $\ell+r$ (R-0354(a), $d=1$). Dál našel několik
+nepřesností, mimo jiné: okno R1 testu T1 nebylo celé nové, protože 6 ze 150 dvojic už viděl sken tabulky a 23 leží
+v rozsahu tabulky $4\cdot10^9$ z T0025. U některých tvrzení chyběly podmínky. Štítek u Algoritmu 7 neodpovídal pravidlu
+B-6. Hash výstupu `check_alg7.py` závisel na čase běhu. Všechno je opravené v následujícím commitu.
+
 ## Co oponentura nepokrývá
 
 - Správnost pokrytí $S_{34}$ (INV$_{34}$): převzato z T0015/T0020 (oponentura G), zde nepřezkoumáno.

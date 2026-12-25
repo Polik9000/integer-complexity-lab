@@ -12,7 +12,8 @@
 - **Evidence so far (seen before formulation, not counted):** exact table (N ≤ 4·10⁸): every violation C(N) ≤ 3k + C(a) + 2
   with k ≥ ℓ + ℓ_(r−1) has ℓ ≤ 6 (5 cases; `research/atlas2/T0056-H0013-r2/h0013_refute.out`); EXP-0017 (k ≥ ℓ + 6,
   ℓ ≤ 16) and EXP-0018 (ℓ ∈ {17, 18, 19}) found no violation at or above ℓ + ℓ_(r−1). For r = 2 the threshold holds for
-  k ≥ 3ℓ + c₀ by T0056 Věta 1, so for r = 2 only the window [ℓ + ℓ₁, 3ℓ + c₀) is open.
+  k ≥ 3ℓ + c₀ by T0056 Věta 1 (R-0396; conditional on INV₃₄, the computer step of R-0395 and T0041 Důsledek 5), so for r = 2
+  only the window [ℓ + ℓ₁, 3ℓ + c₀) is open.
 - **What would refute it.** One member with ℓ ≥ 7 and one k ≥ ℓ + ℓ_(r−1) with an expression of at most 3k + C(a) + 2
   ones accepted by `certificates/verify.py` (with C(a) exact).
 - **Test T1 (pre-registered, 2026-12-25).** `research/atlas2/T0056-H0013-r2/scan_h0013_repair.py`, no sampling:
@@ -29,6 +30,10 @@
   affects only how C(a) is obtained: for a > 4·10⁸, C(a) := v, the ones count of an explicit expression (r = 1:
   3²(3^(ℓ−2)+1)+2 with 3ℓ+3 ones; r = 2: the expressions of `check_alg7.py`). v is certified exact by Algorithm 7 over S₃₄
   (T0015 certificate principle, conditional on INV₃₄). The whole of T1 (R1, R2, P) is then rerun unchanged.
+- **Note on R1 (record check, 2026-12-25).** "Never scanned" holds for the heuristic scans EXP-0017 and EXP-0018 only. 6 of the
+  150 R1 pairs have N ≤ 4·10⁸ and were already seen in the table scan `h0013_refute.py` before H-0015 was formulated, and 23
+  have N ≤ 4·10⁹, inside the range of T0025's `lstar.py` (2026-12-24). So 144 pairs are fresh with respect to the 4·10⁸
+  scan, and 127 with respect to both.
 - **Result of T1 (EXP-0020, 2026-12-25).** Passed: no violation in R1 (80 members, 150 pairs) or R2 (37 members, 185
   pairs). The power check P found 4 violations below the threshold (k = ℓ + ℓ_1 − 3 for ℓ_1 = ℓ − 2, k = ℓ + ℓ_1 − 1 for
   ℓ_1 = ℓ − 3), all re-checked by the strict parser. Status stays `CONJECTURE` (weak support: heuristic search).

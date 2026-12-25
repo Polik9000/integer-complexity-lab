@@ -1095,7 +1095,7 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   step; Lean section added. Solver notes: docstring, skipped pairs now brute-forced, no-point families reported. The
   reviewer's independent solver (cluster lemma) gives the same solution set and is kept in `red-team/reimpl/`.
 - H-0013 marked `REFUTED` with 5 certificates `ATLAS2-T0056-H0013-*` (R-0397; R-0347 and R-0354 annotated). Repaired as
-  H-0015 (ℓ ≥ 7). Its test T1 was registered before the run (ad5be47; amendment ba3f423 for C(a) > 4·10⁸ after the first
+  H-0015 (ℓ ≥ 7). Its test T1 was registered before the run (ad5be47; amendment ba3f423 for heads a > 4·10⁸ after the first
   start crashed) and passed (EXP-0020): no violation in the never-scanned window or at ℓ ∈ {20, 21}, and the power check
   found hits below the threshold.
 - Failed or abandoned: nothing new. Proving the threshold ℓ + ℓ₁ directly was not attempted, because it is false for small ℓ.

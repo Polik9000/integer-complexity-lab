@@ -32,8 +32,10 @@ Run in `research/atlas2/T0056-H0013-r2/`.
 Inputs: `covering_S34.txt` (committed, T0015). T0020's S₃₄: `python3 ../T0020-second-implementation/build.py 34`
 (23 s; `S34.txt` SHA-256 a95eee43fb563d84b8d5949dcff097d52562becab48928f8fb4a359862c0b168, equal to the T0020 record), then
 `python3 ../T0022-weight-bound/conv_t0020.py S34.txt > S34_t0020_alt.txt` (SHA-256
-49a566eca4a52e2df85137ded4cb241a4f00aae7e5ba71153a1dc538586955a8, 42 653 lines). Output of `check_alg7.py 50`:
-SHA-256 2bea4eccec7bc388c0e0d5f73159630d8ae357ea507a620b5ad176f8e377aa0e (not committed; regenerate with the command).
+49a566eca4a52e2df85137ded4cb241a4f00aae7e5ba71153a1dc538586955a8, 42 653 lines). Output of `check_alg7.py 50` without its
+last line (that line contains the wall time): 1 128 lines, SHA-256 d185ce3d9402ea67fc93a5b6c6e854622c237e29f22daecb675b329915c2acb1
+(not committed; regenerate with `python3 check_alg7.py 50 | head -n -1 | sha256sum`). The hash 2bea4ecc…aa0e recorded
+earlier covered the whole output, including the line with "57 s", and cannot be reproduced exactly (record check, 2026-12-25).
 
 ## Conclusions and statuses
 
@@ -42,7 +44,9 @@ SHA-256 2bea4eccec7bc388c0e0d5f73159630d8ae357ea507a620b5ad176f8e377aa0e (not co
   correctness of the solver, supported by two independent implementations with different algorithms, brute force and the
   red team. Věta S is `PROVEN` conditional on INV₃₄ and on that step (red-team finding F4, 2026-12-25).
 - C(a) = 3ℓ + 3 exactly on E and C(a) = 3ℓ + 4 otherwise: the same status.
-- Per-member confirmation for ℓ ≤ 50 by an independent solver (Algorithm 7): `COMPUTATIONALLY VERIFIED`.
+- Algorithm 7 over S₃₄ gives min ≥ v for all 1,128 members with ℓ ≤ 50. That is `COMPUTATIONALLY VERIFIED` as a computation
+  over the covering. The values C(a) = v and stability for ℓ ≤ 50 that follow from it are conditional on INV₃₄; there are no
+  B-6 lower-bound certificates.
 
 ## What this does not show
 

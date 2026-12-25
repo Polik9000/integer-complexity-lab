@@ -20,10 +20,13 @@
   - r = 1, threshold ℓ + 2: a = 38 (ℓ = 3), k = 5, C(N) = 28 < 29; a = 254 (ℓ = 5), k = 7, C(N) = 40 < 41;
   - r = 2: a = 335 (ℓ, ℓ_1) = (5, 4), k = 9, C(N) = 48 < 49; a = 767 (6, 3), k = 9, C(N) = 51 < 52, and k = 11,
     C(N) = 57 < 58.
-  Certificates `certificates/atlas2/ATLAS2-T0056-H0013-*.json` (accepted by `verify.py`) give the upper bounds. C(a) comes
+  Certificates `certificates/atlas2/ATLAS2-T0056-H0013-*.json` (accepted by `verify.py`) give the upper bounds.
+  Convention: the statement writes Σ_{i<r} with ℓ_0 := 2 for r = 1, i.e. r powers of 3 including 3^ℓ, and the count 66 takes
+  ℓ ≥ 3 for r = 1 (as in T0025 and Důsledek P of T0056). If ℓ = 2 were allowed (a = 20), there would be 12 more violations
+  (k = 4..15, C(N) = 3k + 11), so the refutation holds under either reading. C(a) comes
   from the exact table and again from a separate plain DP (`research/atlas2/T0056-H0013-r2/h0013_refute.py`). EXP-0017 missed
   these because it scanned only k ≥ ℓ + 6, and EXP-0018 had only ℓ ≥ 17. The point (5, 4, 9) had been noted in
   `research/atlas2/T0025-gapped-members/red-team/phase1.md` (as refuting the constants (1, 1, 1)) but was not carried over
-  here. The conclusion of T2 is unaffected (T2 had ℓ ≥ 17); R-0347's sentence "all violations found have k ≤ ℓ + ℓ_(r−1) − 1"
+  here. The at-threshold violations were also visible earlier: T0025 README §1 lists (5, 4, 9) for the constants (1, 1, 1), and §2 (`lstar.py`, 4·10⁹ table) gives a largest violating k − ℓ of 2 for r = 1, which is exactly the threshold ℓ + 2. Neither was checked against H-0013 when it was formulated. The conclusion of T2 is unaffected (T2 had ℓ ≥ 17); R-0347's sentence "all violations found have k ≤ ℓ + ℓ_(r−1) − 1"
   was true only for the scanned range.
 - **History:** 2026-12-24 formulated, T2 passed (`CONJECTURE`); 2026-12-25 `REFUTED` (T0056), repaired as H-0015.

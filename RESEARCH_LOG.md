@@ -896,3 +896,43 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   along a sequence, and the constant 0.525 in the upper bound. New Lemma 1 (e): K(u_i) = v_i, so each terminal factor is
   the leader of its 3-free part.
 - The red team's check of 243 222 table leaders found no genuine exception to Lemma 1 (`OBSERVATION`).
+
+## 2026-12-25: Atlas II loop T0050 ((Q) for long blocks) — exponential T is free and useless, linear T would give X^c, data cannot decide (Claude Code)
+
+- Task T0050 (high): does (Q) hold asymptotically for W ≥ T(δ)? Outcome B, `research/atlas2/T0050-Q-long/`.
+- Proven (R-0383):
+  - Tvrzení 1: for prime a, an exponential threshold holds. This is T0041 Důsledek 5 restated in (Q) language; the red
+    team gave a shorter and stronger proof for (Q⁻).
+  - Tvrzení 2: the growth of T decides the count, via Věta 6′ and `l1star_count_sub`. Linear gives X^c, polynomial gives
+    exp(c(log X)^(1/e)), exponential gives nothing. The task's item 3 (exp(c(log X)^(1/d)) from T = 2^O(δ)) is corrected.
+  - Lemma 3: C(x)+C(y) ≥ 3K + C_*(H) − C(c) for every factorization of H3^K − c.
+- Data (R-0384):
+  - The red-team heads of T0047 are censored by the table edge, so they measure nothing.
+  - On all prime heads < 2187, the (Q⁻) side regime has 101 violations, so the side regime is not enough.
+  - A pre-registered test (PREREG 5425aea; T1 520 heads exact, T2 24 heads beyond the table with certified expressions)
+    did not falsify T = 4δ + O(1).
+- Implementation deviation: the first T2 run ran out of memory (ub.py memo) and was restarted with a memory and node cap.
+  The parameters are unchanged.
+
+## 2026-12-25: Atlas II loop T0050 (red team) — correct with fixes; the data do not distinguish linear from exponential T (Claude Code)
+
+- Independent-context AI red team (same model), `research/atlas2/T0050-Q-long/red-team/`. Phase 1 independently found
+  Tvrzení 1, Tvrzení 2 and Lemma 3. All reruns reproduce exactly: side.txt, explore_small.txt, T1, and two T2 heads with
+  certificates. An independent implementation found the same 101 points. Verdict **correct with fixes**.
+- MAJOR fixes, all about interpretation:
+  1. The pre-registered test had almost no power. P2 and P3 had no testable point in T1, and in the two T2 heads that
+     were rerun no P2-window point was evaluated. "Passed" is replaced by "did not fail; shows nothing".
+  2. The data fit 2^δ + O(1) as tightly as 4δ + O(1), so they cannot distinguish linear from exponential growth. This
+     corrects the T0050 entry above ("did not falsify T = 4δ + O(1)" is true but uninformative) and the first versions of
+     README, PREHLED and main.md.
+  3. "0 violations of (Q⁺) in the side regime" covers only 21 heads a ≤ 79. Plus-side violations are longer, not
+     shorter.
+- MINOR fixes:
+  - Tvrzení 1 (b) is now c-independent;
+  - Verdikt 1 now says that exponential T gives nothing, not exp(c(log log X)²);
+  - the threshold of Tvrzení 2 (a) is uniform in (ℓ, r);
+  - added the caveat for long c in Lemma 3;
+  - 196 censored heads, not 220;
+  - new `excess.py` replaces an unscripted beyond-table remark;
+  - 74 side-regime violations up to shifts, plus 25 more in T1.
+- Recommendation recorded: restrict len₃c in (Q⁻) to O(δ), since Věta 6′ uses no more.

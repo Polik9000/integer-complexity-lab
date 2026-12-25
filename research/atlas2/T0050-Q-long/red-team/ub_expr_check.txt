@@ -1,0 +1,17 @@
+n=89934702245580 decimal_digits=14 UB=98 ones=98 value_ok=True -> OK
+n=182179401507566 decimal_digits=15 UB=101 ones=101 value_ok=True -> OK
+n=174942764758992 decimal_digits=15 UB=99 ones=99 value_ok=True -> OK
+n=118403624270236 decimal_digits=15 UB=99 ones=99 value_ok=True -> OK
+n=161173882764072 decimal_digits=15 UB=99 ones=99 value_ok=True -> OK
+n=138187152263026 decimal_digits=15 UB=100 ones=100 value_ok=True -> OK
+n=124167599066521 decimal_digits=15 UB=100 ones=100 value_ok=True -> OK
+n=724455433366 decimal_digits=12 UB=84 ones=84 value_ok=True -> OK
+n=22733475336351 decimal_digits=14 UB=93 ones=93 value_ok=True -> OK
+n=80859400342952 decimal_digits=14 UB=97 ones=97 value_ok=True -> OK
+n=27609133193312 decimal_digits=14 UB=93 ones=93 value_ok=True -> OK
+n=3242207012613 decimal_digits=13 UB=89 ones=89 value_ok=True -> OK
+n=3066902336647180 decimal_digits=16 UB=103 ones=103 value_ok=True -> OK
+n=12620997270152 decimal_digits=14 UB=89 ones=89 value_ok=True -> OK
+n=41453992322 decimal_digits=11 UB=73 ones=73 value_ok=True -> OK
+n=479722258242785 decimal_digits=15 UB=100 ones=100 value_ok=True -> OK
+OK 16, FAIL 0, aborted 0

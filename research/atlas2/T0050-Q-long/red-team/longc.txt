@@ -1,0 +1,16 @@
+== (1) a' = (3^m+1)/4 ==
+m=3 a'=7 prime=True len3=2 C(a')=6 delta=0.686
+m=5 a'=61 prime=True len3=4 C(a')=13 delta=1.774
+m=7 a'=547 prime=True len3=6 C(a')=20 delta=2.784
+m=9 a'=4921 prime=False len3=8 C(a')=26 delta=2.785
+m=11 a'=44287 prime=False len3=10 C(a')=33 delta=3.786
+m=13 a'=398581 prime=True len3=12 C(a')=39 delta=3.786
+m=15 a'=3587227 prime=False len3=14 C(a')=45 delta=3.786
+a'=547 M=8 K=16 c=a' W_c=10 side-regime=False: C(x)+UB(y) = 24 + 45 = 69 vs bound 70
+a'=547 M=16 K=32 c=a' W_c=26 side-regime=True: C(x)+UB(y) = 24 + 94 = 118 vs bound 118
+
+== (2) exact side-regime (Q-) search with longer c, prime heads a < 2187, Z <= LIM ==
+points tested by kind: {'c=ja': 1706, 'len3c=4': 6023, 'len3c=5': 6405}
+violations: 1  by kind: {'len3c=4': 1}
+  a=59 K=14 c=27 W_c=10 x,y=(7, 40313592) cost=57 bound=58 len3c=4
+max W_c among violations: 10

@@ -64,7 +64,8 @@ Bez těchto výhrad by šlo o Outcome B.
    - S prahem $A_1\ell^e+B_1$ místo lineárního je $\#U(X)\ge\exp(c(\log X)^{1/e})$.
    - Podmínka (ii) i omezené $\Delta$ tu odpadají úplně.
 4. **Důsledek 3 (bloková rodina).** `PROVEN` relativně k T0047 Větě 6′, T0039 Větě 1 a `l1star_count_sub` (R-0364,
-   `FORMALLY VERIFIED`). T0041 Důsledek 7 a T0050 Tvrzení 2 platí s množinou `good` bez podmínky na $\Delta$: stabilní členy
+   `FORMALLY VERIFIED`). Počítací část (dichotomie nad `l1star_count_sub`) je `FORMALLY VERIFIED` jako `dichotomy_count_sub`
+   (dodatek 25. 12., R-0389). T0041 Důsledek 7 a T0050 Tvrzení 2 platí s množinou `good` bez podmínky na $\Delta$: stabilní členy
    s $\mu(a)+\gamma(a)\ge2$ a (Q)$(a;2,\bar T)$. Nestabilní členy se počítají samy.
    - Kdyby (Q) platilo pro všechny (nebo skoro všechny) stabilní členy s $\mu\ge2$, stačil by polynomiální podíl členů
      s $\mu(a)\ge2$, tedy aritmetická podmínka ($\mu(a)\ge2$ právě když $\gcd(a,\prod_{m\le\ell}(3^m-1))=1$, T0039 Lemma 2b).
@@ -179,7 +180,13 @@ $\#U(X_n)\ge\tfrac12|\{\text{členy s }\mu+\gamma\ge2\text{ nestabilní nebo s (
   členy je to 44,7 %. Bloková rodina T0039 (jiná populace, liché $n$) má 29–40 % (`OBSERVATION`).
 - Důkaz podílu by znamenal síto modulo prvočísla s malým řádem trojky až do $3^\ell$ (T0039 Tvrzení 4 (c)), takže prvočíselná
   cesta (Důsledek 2) je jednodušší.
-- Dichotomii jsme v Leanu neformalizovali. Je to dvouřádkový argument nad `l1star_count_sub`.
+- **Lean (dodatek 25. 12.).** `dichotomy_count_sub` v `lean/IntegerComplexity/Atlas2/Dichotomy.lean` je `l1star_count_sub`
+  s předpokladem „každý vybraný člen má nestabilní hlavu `fama es l`, nebo splňuje (L1*)“. Závěr: existuje seznam
+  `lst` bez opakování, `|goodBlk| ≤ 2·|lst|` a každé číslo v `lst` je nestabilní a `≤ X`. Důkaz rozdělí výběr na dva
+  filtry (`length_filter_split`). Stabilní hlavy jdou do `l1star_count_sub`; nestabilní hlavy jsou samy čísla `≤ X`
+  (`fama < 3^(ℓ+1) ≤ X`) a jsou různé (`fama_inj`). `#print axioms`: `[propext, Classical.choice, Quot.sound]`, bez `sorry`
+  a bez `native_decide`. Formalizována je jen počítací redukce. Odvození (L1*) pro stabilní hlavy z (Q) (T0047 Věta 6′,
+  T0039 Věta 1) zůstává papírové.
 
 ## Data
 
@@ -246,7 +253,8 @@ Prostředí: Linux x86-64, Python 3.13, numpy 2.5, jedno jádro, celkem pod 1 CP
   - Věta 1 z T0039 je relativní ke kalkulu cest rukopisu (T0030 Lemma 4). V Leanu (`F_mu_lower`) je pro $\gamma\ge1$.
 - Důsledek 2: pro (ii) stačí R-0338 (`FORMALLY VERIFIED`). Počet prvočísel je z BMOR2018: čten jen abstrakt na arXivu,
   číslo věty v článku jsme neověřili (`LITERATURE`).
-- Lean: dichotomie ani Důsledek 2 formalizované nejsou. `l1star_count_sub` je jen pro blokovou rodinu.
+- Lean: počítací část Důsledku 3 je od 25. 12. formalizovaná (`dichotomy_count_sub`, jen bloková rodina). Důsledek 2
+  formalizovaný není.
 - Data:
   - Oponentura nezávisle přepočítala sken (`red-team/my_newmembers.py`, psaný jen podle PREREG): všechna čísla souhlasí.
   - Poklesy $D=3$ certifikovala oponentura druhou cestou bez tabulky EXP-0011 (`red-team/my_certify2.py`). Horní mez $C(3a)$ má

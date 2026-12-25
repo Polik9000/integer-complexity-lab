@@ -1006,3 +1006,12 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   - reproduction details are added.
 - Side work during T0053 (T0049-self, scratch only): the strong digit inequality Σs(T) ≥ n+1+Σσ(R_t) − [|R₁|=1]σ_{R₁} held in all
   sampled chains (four (n, q) settings, 150 trials each, no violation). This is an OBSERVATION, not recorded as a result.
+
+## 2026-12-25: Atlas II loop T0053 addendum (Lean) — dichotomy count for the block family (Claude Code)
+
+- New file `lean/IntegerComplexity/Atlas2/Dichotomy.lean` with `length_filter_split`, `fama_inj` and `dichotomy_count_sub`.
+- `dichotomy_count_sub` replaces the hypothesis "(L1*) for every selected member" of `l1star_count_sub` with "the head is unstable,
+  or (L1*) holds". It gives at least half as many distinct unstable numbers ≤ X as there are selected members.
+- This is the counting part of T0053 Důsledek 3, now `FORMALLY VERIFIED` (R-0389). The (Q) → (L1*) step stays on paper.
+- `lake build` passes; `#print axioms` lists `[propext, Classical.choice, Quot.sound]`.
+- T0053 README updated in three places: the Důsledek 3 label, the Lean paragraph, and "Co ověřeno".

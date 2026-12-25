@@ -130,3 +130,7 @@ import IntegerComplexity
 -- T0048: factors of a leader (Atlas2/Leader.lean)
 #print axioms IntegerComplexity.Atlas.min_split
 #print axioms IntegerComplexity.Atlas.leader_no_three
+-- T0053: dichotomy count for the block family (Atlas2/Dichotomy.lean)
+#print axioms IntegerComplexity.Atlas.length_filter_split
+#print axioms IntegerComplexity.Atlas.fama_inj
+#print axioms IntegerComplexity.Atlas.dichotomy_count_sub

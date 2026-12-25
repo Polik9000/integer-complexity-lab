@@ -1,0 +1,53 @@
+n=2 qs=(1, 1) h=2 l=[14, 42]
+   1/2        inner  min slack 1  D-classes at best: ['clean_r']
+   1|2        inner  min slack 0  D-classes at best: ['clean_r', 'clean_r']
+   accepted-state D_t classes: {'clean_r': 567}
+   final-state D_t classes:    {'clean_r': 70}
+n=2 qs=(1, 3) h=6 l=[22, 66]
+   1/2        inner  min slack 5  D-classes at best: ['clean_r']
+   1|2        inner  min slack 2  D-classes at best: ['clean_r', 'clean_r']
+   accepted-state D_t classes: {'clean_r': 384}
+   final-state D_t classes:    {'clean_r': 70}
+n=1 qs=(1, 1, 1) h=1 l=[10, 30, 90]
+   1/23       inner  min slack 1  D-classes at best: ['clean_r']
+   1|2/3      inner  min slack 1  D-classes at best: ['clean_r', 'clean_r']
+   1|2|3      inner  min slack None  D-classes at best: None
+   1|3/2      inner  min slack 1  D-classes at best: ['clean_r', 'clean_r']
+   1|3|2      inner  min slack None  D-classes at best: None
+   1|23       inner  min slack None  D-classes at best: None
+   2/13       inner  min slack 3  D-classes at best: ['clean_r']
+   2|1/3      inner  min slack 2  D-classes at best: ['clean_r', 'clean_r']
+   2|1|3      inner  min slack None  D-classes at best: None
+   2|3/1      inner  min slack 3  D-classes at best: ['clean_r', 'clean_r']
+   2|3|1      inner  min slack None  D-classes at best: None
+   2|13       inner  min slack None  D-classes at best: None
+   3|1/2      inner  min slack 2  D-classes at best: ['clean_r', 'clean_r']
+   3|1|2      inner  min slack None  D-classes at best: None
+   12/3       inner  min slack 2  D-classes at best: ['clean_r']
+   12|3       inner  min slack None  D-classes at best: None
+   13/2       inner  min slack 2  D-classes at best: ['clean_r']
+   13|2       inner  min slack None  D-classes at best: None
+   accepted-state D_t classes: {'clean_r': 110}
+   final-state D_t classes:    {'clean_r': 180}
+n=2 qs=(2, 2, 2) h=16 l=[42, 126, 378]
+   1/23       inner  min slack 13  D-classes at best: ['clean_r']
+   1|2/3      inner  min slack 7  D-classes at best: ['clean_r', 'clean_r']
+   1|2|3      inner  min slack 7  D-classes at best: ['clean_r', 'clean_r', 'clean_r']
+   1|3/2      inner  min slack 7  D-classes at best: ['clean_r', 'clean_r']
+   1|3|2      inner  min slack 5  D-classes at best: ['clean_r', 'clean_r', 'clean_r']
+   1|23       inner  min slack 7  D-classes at best: ['clean_r', 'clean_r']
+   2/13       inner  min slack 25  D-classes at best: ['clean_r']
+   2|1/3      inner  min slack 11  D-classes at best: ['clean_r', 'clean_r']
+   2|1|3      inner  min slack 7  D-classes at best: ['clean_r', 'clean_r', 'clean_r']
+   2|3/1      inner  min slack 17  D-classes at best: ['clean_r', 'clean_r']
+   2|3|1      inner  min slack 9  D-classes at best: ['clean_r', 'clean_r', 'clean_r']
+   2|13       inner  min slack 13  D-classes at best: ['clean_r', 'clean_r']
+   3|1/2      inner  min slack 9  D-classes at best: ['clean_r', 'clean_r']
+   3|1|2      inner  min slack 9  D-classes at best: ['clean_r', 'clean_r', 'clean_r']
+   12/3       inner  min slack 13  D-classes at best: ['clean_r']
+   12|3       inner  min slack 11  D-classes at best: ['clean_r', 'clean_r']
+   13/2       inner  min slack 13  D-classes at best: ['clean_r']
+   13|2       inner  min slack 11  D-classes at best: ['clean_r', 'clean_r']
+   accepted-state D_t classes: {'clean_r': 1201, 'other': 59}
+   final-state D_t classes:    {'clean_r': 485, 'other': 5}
+   'other' D_t: nonzero gap digits median 1 max 2; longest gap run of 2s median 0 max 1

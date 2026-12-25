@@ -1,0 +1,138 @@
+== part A: per-step inequality for broad-clean D (collision K0, K0+{k}) ==
+n=2 qs=(1, 1) lam=11: min [s(A_R D) - s(D) - sigma(R)N(D)] = -6   example R=(0,) nodes={'2': 689, '12': 20, '{}': 1} lhs=14 rhs=20
+n=2 qs=(1, 3) lam=15: min [s(A_R D) - s(D) - sigma(R)N(D)] = -13   example R=(1,) nodes={'1': 4781968, '12': 11} lhs=20 rhs=33
+n=2 qs=(2, 1) lam=13: min [s(A_R D) - s(D) - sigma(R)N(D)] = -14   example R=(0,) nodes={'2': 18703, '12': 49} lhs=12 rhs=26
+n=1 qs=(1, 1, 1) lam=8: min [s(A_R D) - s(D) - sigma(R)N(D)] = -6   example R=(0,) nodes={'3': 2069, '13': 59} lhs=14 rhs=20
+n=2 qs=(1, 3, 7) lam=51: min [s(A_R D) - s(D) - sigma(R)N(D)] = -13   example R=(1,) nodes={'1': 129137888, '12': 25} lhs=28 rhs=41
+n=1 qs=(1, 2, 2) lam=11: min [s(A_R D) - s(D) - sigma(R)N(D)] = -8   example R=(2,) nodes={'12': 6221, '123': 34} lhs=11 rhs=19
+== part B (restricted family, nodes in S_t): min slack [Theorem C bound, strong form, (N)] per order ==
+n=2 qs=(1, 1) h=2 lam=11 l=[14, 42]: overall min slack [0, 0, 0]
+   1/2        inner    valid 1113  min slack C=0 strong=1 N=1
+   1|2        inner    valid  923  min slack C=0 strong=0 N=0
+   2/1        top-down valid 1153  min slack C=0 strong=2 N=3
+   2|1        top-down valid  962  min slack C=0 strong=0 N=1
+   12         top-down valid 1252  min slack C=0 strong=0 N=1
+   Theorem C bound violations: []
+n=2 qs=(1, 3) h=6 lam=15 l=[22, 66]: overall min slack [0, 0, 2]
+   1/2        inner    valid 1158  min slack C=0 strong=3 N=5
+   1|2        inner    valid  949  min slack C=0 strong=0 N=2
+   2/1        top-down valid 1159  min slack C=0 strong=2 N=3
+   2|1        top-down valid  944  min slack C=2 strong=2 N=3
+   12         top-down valid 1249  min slack C=4 strong=4 N=5
+   Theorem C bound violations: []
+n=2 qs=(2, 1) h=4 lam=13 l=[18, 54]: overall min slack [0, 0, 1]
+   1/2        inner    valid 1116  min slack C=0 strong=1 N=1
+   2/1        top-down valid 1137  min slack C=0 strong=4 N=7
+   2|1        top-down valid  988  min slack C=0 strong=0 N=3
+   1|2        inner    valid  956  min slack C=1 strong=1 N=1
+   12         top-down valid 1267  min slack C=2 strong=2 N=5
+   Theorem C bound violations: []
+n=1 qs=(1, 1, 1) h=1 lam=8 l=[10, 30, 90]: overall min slack [0, 0, 1]
+   1/23       inner    valid  330  min slack C=0 strong=1 N=1
+   1|2/3      inner    valid  276  min slack C=0 strong=0 N=1
+   1|2|3      inner    valid  222  min slack C=0 strong=0 N=1
+   1|3/2      inner    valid  255  min slack C=0 strong=0 N=1
+   1|3|2      inner    valid  214  min slack C=0 strong=0 N=1
+   Theorem C bound violations: []
+n=2 qs=(1, 3, 7) h=42 lam=51 l=[94, 282, 846]: overall min slack [0, 7, 15]
+   1/23       inner    valid  373  min slack C=0 strong=52 N=54
+   1|2/3      inner    valid  304  min slack C=0 strong=7 N=16
+   2/13       inner    valid  332  min slack C=0 strong=37 N=38
+   3/12       top-down valid  327  min slack C=0 strong=17 N=18
+   2|1/3      inner    valid  265  min slack C=2 strong=9 N=17
+   Theorem C bound violations: []
+n=1 qs=(1, 2, 2) h=4 lam=11 l=[16, 48, 144]: overall min slack [0, 0, 3]
+   1/23       inner    valid  352  min slack C=0 strong=4 N=5
+   1|2/3      inner    valid  258  min slack C=0 strong=0 N=3
+   1|2|3      inner    valid  225  min slack C=0 strong=0 N=3
+   1|3/2      inner    valid  259  min slack C=0 strong=2 N=5
+   1|3|2      inner    valid  230  min slack C=0 strong=2 N=5
+   Theorem C bound violations: []
+== part C (broad family, any K): min slack [Theorem C bound, strong form, (N)] per order ==
+n=2 qs=(1, 1) h=2 lam=11 l=[14, 42]: overall min slack [0, 0, 0]
+   1/2        inner    valid  987  min slack C=0 strong=1 N=1
+   1|2        inner    valid  860  min slack C=0 strong=0 N=0
+   2/1        top-down valid 1122  min slack C=0 strong=2 N=3
+   2|1        top-down valid  958  min slack C=0 strong=0 N=1
+   12         top-down valid 1279  min slack C=0 strong=0 N=1
+   Theorem C bound violations: []
+n=2 qs=(1, 3) h=6 lam=15 l=[22, 66]: overall min slack [0, 0, 2]
+   1/2        inner    valid 1042  min slack C=0 strong=3 N=5
+   1|2        inner    valid  820  min slack C=0 strong=0 N=2
+   2/1        top-down valid 1133  min slack C=0 strong=2 N=3
+   2|1        top-down valid  943  min slack C=2 strong=2 N=3
+   12         top-down valid 1232  min slack C=4 strong=4 N=5
+   Theorem C bound violations: []
+n=2 qs=(2, 1) h=4 lam=13 l=[18, 54]: overall min slack [0, 0, 1]
+   1/2        inner    valid 1008  min slack C=0 strong=1 N=1
+   2/1        top-down valid 1137  min slack C=0 strong=4 N=7
+   2|1        top-down valid  947  min slack C=0 strong=0 N=3
+   1|2        inner    valid  833  min slack C=1 strong=1 N=1
+   12         top-down valid 1282  min slack C=2 strong=2 N=5
+   Theorem C bound violations: []
+n=1 qs=(1, 1, 1) h=1 lam=8 l=[10, 30, 90]: overall min slack [0, 0, 1]
+   1/23       inner    valid  298  min slack C=0 strong=1 N=1
+   1|2/3      inner    valid  203  min slack C=0 strong=0 N=1
+   1|2|3      inner    valid  181  min slack C=0 strong=0 N=1
+   1|3/2      inner    valid  207  min slack C=0 strong=0 N=1
+   1|3|2      inner    valid  181  min slack C=0 strong=0 N=1
+   Theorem C bound violations: []
+n=2 qs=(1, 3, 7) h=42 lam=51 l=[94, 282, 846]: overall min slack [0, 9, 15]
+   1/23       inner    valid  309  min slack C=0 strong=52 N=54
+   2/13       inner    valid  323  min slack C=0 strong=37 N=38
+   3/12       top-down valid  349  min slack C=0 strong=17 N=18
+   2|1/3      inner    valid  223  min slack C=2 strong=9 N=17
+   1|2/3      inner    valid  210  min slack C=3 strong=10 N=19
+   Theorem C bound violations: []
+n=1 qs=(1, 2, 2) h=4 lam=11 l=[16, 48, 144]: overall min slack [0, 0, 3]
+   1/23       inner    valid  292  min slack C=0 strong=4 N=5
+   1|2/3      inner    valid  199  min slack C=0 strong=0 N=3
+   1|2|3      inner    valid  197  min slack C=0 strong=0 N=3
+   1|3/2      inner    valid  186  min slack C=0 strong=0 N=3
+   1|3|2      inner    valid  174  min slack C=0 strong=2 N=5
+   Theorem C bound violations: []
+== part C' (broad family + targeted collisions): min slack [Theorem C bound, strong form, (N)] per order ==
+n=2 qs=(1, 1) h=2 lam=11 l=[14, 42]: overall min slack [0, 0, 0]
+   1/2        inner    valid  609  min slack C=0 strong=1 N=1
+   1|2        inner    valid  482  min slack C=0 strong=0 N=0
+   2/1        top-down valid 1153  min slack C=0 strong=2 N=3
+   2|1        top-down valid  958  min slack C=0 strong=0 N=1
+   12         top-down valid 1250  min slack C=0 strong=0 N=1
+   Theorem C bound violations: []
+n=2 qs=(1, 3) h=6 lam=15 l=[22, 66]: overall min slack [0, 2, 3]
+   1/2        inner    valid  573  min slack C=0 strong=3 N=5
+   2/1        top-down valid 1147  min slack C=0 strong=2 N=3
+   2|1        top-down valid  966  min slack C=2 strong=2 N=3
+   1|2        inner    valid  473  min slack C=3 strong=3 N=5
+   12         top-down valid 1263  min slack C=4 strong=4 N=5
+   Theorem C bound violations: []
+n=2 qs=(2, 1) h=4 lam=13 l=[18, 54]: overall min slack [0, 0, 1]
+   1/2        inner    valid  641  min slack C=0 strong=1 N=1
+   2/1        top-down valid 1111  min slack C=0 strong=4 N=7
+   2|1        top-down valid  949  min slack C=0 strong=0 N=3
+   1|2        inner    valid  600  min slack C=1 strong=1 N=1
+   12         top-down valid 1252  min slack C=2 strong=2 N=5
+   Theorem C bound violations: []
+n=1 qs=(1, 1, 1) h=1 lam=8 l=[10, 30, 90]: overall min slack [0, 0, 1]
+   1/23       inner    valid  257  min slack C=0 strong=1 N=1
+   1|2/3      inner    valid  152  min slack C=0 strong=2 N=3
+   1|2|3      inner    valid  153  min slack C=0 strong=2 N=3
+   1|3/2      inner    valid  135  min slack C=0 strong=0 N=1
+   1|3|2      inner    valid  151  min slack C=0 strong=0 N=1
+   Theorem C bound violations: []
+n=2 qs=(1, 3, 7) h=42 lam=51 l=[94, 282, 846]: overall min slack [0, 11, 15]
+   3/12       top-down valid  341  min slack C=0 strong=17 N=18
+   2/13       inner    valid  266  min slack C=3 strong=43 N=44
+   12/3       inner    valid  300  min slack C=5 strong=12 N=20
+   3|2/1      top-down valid  251  min slack C=9 strong=11 N=15
+   1/23       inner    valid  240  min slack C=10 strong=64 N=66
+   Theorem C bound violations: []
+n=1 qs=(1, 2, 2) h=4 lam=11 l=[16, 48, 144]: overall min slack [0, 0, 3]
+   1/23       inner    valid  248  min slack C=0 strong=4 N=5
+   2/13       inner    valid  252  min slack C=0 strong=4 N=5
+   2|1/3      inner    valid  173  min slack C=0 strong=0 N=3
+   3/12       top-down valid  347  min slack C=0 strong=4 N=5
+   12/3       inner    valid  273  min slack C=0 strong=0 N=3
+   Theorem C bound violations: []
+== part D: remark, t = 1 with c_{R_1} D_1 = 3^{l_min} - 1 ==
+   {'l2': 30, 'sT1': 1, 'claimed': 61}

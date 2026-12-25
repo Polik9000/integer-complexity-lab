@@ -1015,3 +1015,28 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - This is the counting part of T0053 Důsledek 3, now `FORMALLY VERIFIED` (R-0389). The (Q) → (L1*) step stays on paper.
 - `lake build` passes; `#print axioms` lists `[propext, Classical.choice, Quot.sound]`.
 - T0053 README updated in three places: the Důsledek 3 label, the Lean paragraph, and "Co ověřeno".
+
+## 2026-12-25: Atlas II loop T0049-self (interim, red team integrated) — r-seed digit inequality for clean chains (Claude Code)
+
+- Own task T0049-self: the digit inequality (N) for heads that are products of r seeds, any peel order
+  (`research/atlas2/T0049-r-seeds/README.md`). Outcome B (interim). Recorded as R-0390.
+- Proven:
+  - Lemma R and Věta T (top-down orders); the proof is now in the README, not only in NOTES.md.
+  - Lemma O (windowed subtraction, a corollary of Kummer's carry identity).
+  - Věta C (any order, every D_t level-clean with nodes in the unpeeled seeds S_t).
+  - The combination: each D_t clean or short.
+- Red team (independent context, same model; `red-team/phase1.md`, `phase2.md`). Verdict: correct with fixes; 4 major findings,
+  all integrated:
+  - (1) Věta C as first stated (nodes in all subsets of [r]) had a wrong non-overlap step; counterexample s(a_1 D) = 30 < 32.
+    Restricted to nodes in S_t, the proof is correct and the bound sharp. The broad version holds numerically (slack ≥ 36 when a
+    collision occurs) but is unproven.
+  - (3) The per-step condition (P) is false: valid chains violate it by −32 (r = 4) and −33 (t = 1 analogue, r = 3), while (N)
+    holds with large slack. Next step changed to an argument amortized over several steps.
+  - (4) The claim that only borrow blocks remain open was an overclaim; the uncovered class is every D_t that is neither clean nor
+    short.
+  - Minor findings: strict +1 bound at t = 1 in the combination remark; Lemma O not "new"; drec.txt covers r ≤ 3 only (the r = 4 run
+    timed out); scratch strong-form claim dropped; adv.py has no power on the open case (2262 of 2321 accepted D_t are already
+    covered by Věta C).
+- New data from the red team: exact digit DP for r = 2 over all D_1 (10 instances, q_1 = 1, q_2 ≤ 4, n ≤ 2, g ≤ 2). (N) holds with
+  slack down to 0, and the T0046 conditions fail in every instance (`OBSERVATION` for the reading).
+- Records: RESULTS R-0390, RQ-15, main.md §8.2 update and Appendix A (R-0389, R-0390), PREHLED.

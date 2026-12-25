@@ -1040,3 +1040,15 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - New data from the red team: exact digit DP for r = 2 over all D_1 (10 instances, q_1 = 1, q_2 ≤ 4, n ≤ 2, g ≤ 2). (N) holds with
   slack down to 0, and the T0046 conditions fail in every instance (`OBSERVATION` for the reading).
 - Records: RESULTS R-0390, RQ-15, main.md §8.2 update and Appendix A (R-0389, R-0390), PREHLED.
+
+## 2026-12-25: Atlas II loop T0055 (Lean) — T0052 Tvrzení 1 and T0053 Věta 1 in counting form (Claude Code)
+
+- New file `lean/IntegerComplexity/Atlas2/Barrier.lean` (`research/atlas2/T0055-lean/README.md`). Recorded as R-0391.
+  - `barrier_family`: T0052 Tvrzení 1, first inequality, integer form (shift_family + gap_prime + new `cube_star`, a³ ≤ 3^(C_*(a))).
+  - `unstable_of_margin`: T0053 Lemma E (= R-0350) for every a ≡ 2 (mod 3), generalizing `l1star_unstable`.
+  - `nval_inj`: distinctness of N_a = a3^(k_a) + (a+1)/3 when 3 ∤ a < 3^(k_a) (the T0053 choice of k_a satisfies this).
+  - `dichotomy_count`, `dichotomy_count_Q`: T0053 Věta 1 in counting form for any finite list of heads; in the second, (Q) is an
+    abstract hypothesis and T0047 Věta 6′ ((Q) ⇒ (L1*)) an assumption.
+- `lake build` passes (46 jobs); no `sorry`, no `native_decide`; `#print axioms`: `[propext, Classical.choice, Quot.sound]` for all five.
+- Not formalized: Věta 6′, the second inequality of T0052 Tvrzení 1 (rests on LITERATURE), T0053 Důsledek 2.
+- Done while the T0054 red team runs; T0054 records follow after its integration.

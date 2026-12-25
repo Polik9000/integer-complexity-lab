@@ -253,8 +253,10 @@ Prostředí: Linux x86-64, Python 3.13, numpy 2.5, jedno jádro, celkem pod 1 CP
   - Věta 1 z T0039 je relativní ke kalkulu cest rukopisu (T0030 Lemma 4). V Leanu (`F_mu_lower`) je pro $\gamma\ge1$.
 - Důsledek 2: pro (ii) stačí R-0338 (`FORMALLY VERIFIED`). Počet prvočísel je z BMOR2018: čten jen abstrakt na arXivu,
   číslo věty v článku jsme neověřili (`LITERATURE`).
-- Lean: počítací část Důsledku 3 je od 25. 12. formalizovaná (`dichotomy_count_sub`, jen bloková rodina). Důsledek 2
-  formalizovaný není.
+- Lean: počítací část Důsledku 3 je od 25. 12. formalizovaná (`dichotomy_count_sub`, jen bloková rodina). Věta 1
+  v počítací podobě pro libovolnou konečnou množinu hlav je formalizovaná jako `dichotomy_count` a `dichotomy_count_Q`
+  (T0055, R-0391), včetně Lemmatu E (`unstable_of_margin`) a různosti čísel $N_a$ (`nval_inj`, stačí $a<3^{k_a}$). Krok
+  (Q) ⇒ (L1*) (T0047 Věta 6′) je v `dichotomy_count_Q` předpoklad. Důsledek 2 formalizovaný není.
 - Data:
   - Oponentura nezávisle přepočítala sken (`red-team/my_newmembers.py`, psaný jen podle PREREG): všechna čísla souhlasí.
   - Poklesy $D=3$ certifikovala oponentura druhou cestou bez tabulky EXP-0011 (`red-team/my_certify2.py`). Horní mez $C(3a)$ má

@@ -27,3 +27,4 @@ import IntegerComplexity.Atlas2.Cubic
 import IntegerComplexity.Atlas2.TwoBlock
 import IntegerComplexity.Atlas2.Leader
 import IntegerComplexity.Atlas2.Dichotomy
+import IntegerComplexity.Atlas2.Barrier

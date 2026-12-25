@@ -7,7 +7,7 @@ update, rows R-0300–R-0361), the task notes `research/atlas2/T0001`–`T0018`,
 `lean/IntegerComplexity/Atlas2/`, and the project manuscript on drop patterns at commit `3276432`.*
 *Updated 2026-12-24 (loop task T0038): rows R-0349–R-0362 integrated, a table of all formally verified statements with their
 axioms (Section 2.4), and the open problems restructured around the route to $X^c$ (Section 8.1).*
-*Updated 2026-12-25 (loop tasks T0053, T0049-self): R-0387–R-0390 (dichotomy: the route to $X^c$ needs only (Q) for prime heads, counting part in Lean; r-seed digit inequality for clean chains; Sections 8.1, 8.2, Appendix A).*
+*Updated 2026-12-25 (loop tasks T0053, T0049-self, T0055): R-0387–R-0391 (dichotomy: the route to $X^c$ needs only (Q) for prime heads, counting part in Lean, also for general head sets; r-seed digit inequality for clean chains; T0052 barrier in Lean; Sections 8.1, 8.2, Appendix A).*
 *Updated 2026-12-25 (loop task T0052): R-0385, R-0386 (barrier for a polynomial $K_{\max}$ bound; Section 8.1, Appendix A).*
 *Updated 2026-12-25 (loop task T0051): rows R-0363–R-0384 (R-0383, R-0384 from task T0050) integrated (Sections 8.1, 8.2, Appendix A), the
 Lean table extended to all Atlas II files with freshly printed axioms (Section 2.4), the three open targets stated exactly
@@ -1119,7 +1119,8 @@ at one point $k=P(\ell,r)$ for every member $a=3^\ell+\sum_{i<r}3^{\ell_i}+11$, 
   fixes, Outcome A only as a borderline case. The hole is bypassed, not closed. The route now rests on (Q) alone, but for
   *dense* heads ($s(a)\approx\ell$), where sharing was seen (R-0371), so this is not evidence that (Q) is within reach. A
   pre-registered test on new family members found certified $\Delta(a)\ge3$ (R-0388). The counting part for the block family is
-  formalized (`dichotomy_count_sub`, R-0389); deriving (L1*) from (Q) is not.
+  formalized (`dichotomy_count_sub`, R-0389), and so is Věta 1 in counting form for any finite head list, with Lemma E and
+  the distinctness of the $N_a$ (`dichotomy_count`, R-0391); deriving (L1*) from (Q) is not.
 - **Alternatives**: restrict to prime $a$ (needs counts of primes with prescribed sparse ternary digits, beyond current methods),
   or replace "prime" by "no small divisors" and exclude divisor paths with large $d$ by the weight bound.
 
@@ -1168,7 +1169,8 @@ $\mathrm{popcount}(m-1)\ge(1/\beta-1)\log_2m-O(\log\log m)$. A Cramér-type heur
 expects $\approx0.60\ln M$ prime $a_m$ up to $M$ (3.4 expected, 5 found, for $m\le1400$), so any bound with base below $2^{2/3}$
 contradicts the standard heuristic; bases in $[2^{2/3},2)$ are not affected by this family. A pre-registered table test of
 negative sharing ($729\le H<6561$) found no node in the side regime (weak form with $t=-0.93$, `COMPUTATIONALLY VERIFIED`), but
-blocks up to $W=7$ at $d\approx5.2$; it cannot separate polynomial from exponential growth.
+blocks up to $W=7$ at $d\approx5.2$; it cannot separate polynomial from exponential growth. The first inequality
+$h\le K_{\max}(\delta(a)+2)$ is machine-checked in integer form (`barrier_family`, R-0391).
 
 *Update 25 Dec (T0049-self interim, R-0390).* The unconditional route to "not polynomial" is $r$ seed factors. The needed digit
 inequality (N) for the D-recurrence $3^{i_{t-1}}T_t=A_{R_t}D_t-D_{t-1}$ is proven for top-down peel orders (Věta T) and, for any
@@ -1185,7 +1187,7 @@ stabilization would require an optimal expression for $3^jn$ to keep paying for 
 carry chains do not pay. Dense numbers do have long bridges (the dips of R-0329), so any such lemma must use sparsity or the
 leader structure.
 
-## Appendix A. Index of RESULTS rows R-0300–R-0390
+## Appendix A. Index of RESULTS rows R-0300–R-0391
 
 Short form of the status; the full text is quoted in the section given.
 
@@ -1282,6 +1284,7 @@ Short form of the status; the full text is quoted in the section given.
 | R-0388 | 8.1 | $\Delta\ge3$ for six members and counts `COMPUTATIONALLY VERIFIED`; trends, post-hoc split `OBSERVATION` |
 | R-0389 | 8.1 | `FORMALLY VERIFIED` (`dichotomy_count_sub`) |
 | R-0390 | 8.2 | Lemma R, Věta T, Lemma O, Věta C (restricted) `PROVEN`; (P) `REFUTED`; $r=2$ exact test `COMPUTATIONALLY VERIFIED`, reading `OBSERVATION` |
+| R-0391 | 8.1, 8.2 | `FORMALLY VERIFIED` (`barrier_family`, `unstable_of_margin`, `nval_inj`, `dichotomy_count`, `dichotomy_count_Q`) |
 
 Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `REFUTED` (T0040; again unconditionally and `FORMALLY VERIFIED`, T0044); H-0009
 `CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$, and up to a polynomial factor for all $n$, R-0356); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`; H-0014 `CONJECTURE`.

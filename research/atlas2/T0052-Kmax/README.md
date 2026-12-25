@@ -231,7 +231,9 @@ Prostředí: Linux x86-64, Python 3, numpy, jedno jádro. Celkem pod 1 CPU-min (
   - T0040 Věta 1 (`PROVEN` relativně ke kvalitativní afinní rekurenci, Lean `column`, a T0030 Lemmatu 4, Lean `Path.gap_lower`);
   - T0048 Důsledek 3 (b′) (`PROVEN` relativně k AZ2012 Thm 1.6, `LITERATURE`, a T0047 Větě 1, papírový důkaz).
 
-  Složení zkontrolovala nezávislá AI (oponentura, fáze 1 bez čtení README). Lean ne.
+  Složení zkontrolovala nezávislá AI (oponentura, fáze 1 bez čtení README). První nerovnost je od 25. 12. v Leanu
+  (`barrier_family`, T0055, R-0391), v celočíselném tvaru: hypotéza $3^{C(a)+2}<3^{s(A)}a^3$, závěr libovolně velká $N$
+  s $K(N)\ge h$ a $3^{C_*(N)}a^3<3^{C(a)+2}N^3$. Druhá nerovnost v Leanu není.
 - Heuristika je heuristika. $\kappa$ a očekávané počty spočetly dvě implementace.
 - P1 je konečné tvrzení ověřené dvěma implementacemi nad jednou tabulkou (`COMPUTATIONALLY VERIFIED`). P2, P3′,
   $W^{obs}_{\mathrm{neg}}$ a struktura kandidátů jsou `OBSERVATION`, protože $\delta_{st}$ je jen pozorované.

@@ -1,7 +1,7 @@
 # Atlas II – přehled pro vedoucího projektu
 
 *Interní dokument: nic odsud neodesílat (časopisy, arXiv, autoři). Tajný ale není, leží ve veřejném repozitáři. Stav
-k 25. 12. 2026 po úkolech T0053 a T0049-self (větev `research/loop`, řádky RESULTS.md R-0300 až R-0390).
+k 25. 12. 2026 po úkolech T0053, T0049-self a T0055 (větev `research/loop`, řádky RESULTS.md R-0300 až R-0391).
 Podrobné anglické shrnutí s přesnými zněními je v `main.md`.*
 
 ## Shrnutí pro středoškoláka
@@ -81,6 +81,7 @@ Tady se za dva dny změnilo nejvíc.
 - **Bariéra pro polynomiální horní mez** (T0052, R-0385): polynomiální mez pro $K$ (i každá s bází pod $\sqrt2$) by
   znamenala, že čísla $a_m$ jsou od jistého $m$ všechna složená. Heuristika čeká nekonečně mnoho prvočísel $a_m$ (do $m=1400$
   čeká 3,4, nalezeno 5), takže taková mez nejspíš neplatí. Podle téže heuristiky to platí i pro báze pod $2^{2/3}$.
+  První krok bariéry je v Leanu (`barrier_family`, R-0391).
 - **Program $r$ semínek** (T0049-self, průběžně, R-0390): potřebná ciferná nerovnost (N) je dokázaná pro pořadí odloupnutí
   „od největšího“ a pro libovolné pořadí, pokud mají mezilehlá čísla „čistý“ tvar. Přirozená kroková redukce zbytku neplatí
   (oponent našel protipříklad), takže zbytek potřebuje argument přes více kroků. Kdyby (N) platila obecně, vyšlo by
@@ -122,7 +123,8 @@ Cíl: dokázat, že nestabilních čísel do $X$ je aspoň $X^c$. Postupně jsme
    - Platí-li (Q) s lineárním prahem pro polynomiální podíl prvočísel každé úrovně, je $\#U(X)\ge X^c$ pro každé
      $c<1/(22/3+A_1)$.
    - Výhrada oponenta: díru jsme obešli, ne uzavřeli. (Q) zůstává a týká se teď *hustých* hlav, u kterých se dřív ukázalo sdílení.
-   - Počítací část pro blokovou rodinu je v Leanu (`dichotomy_count_sub`, R-0389).
+   - Počítací část je v Leanu, pro blokovou rodinu (`dichotomy_count_sub`, R-0389) i pro libovolnou konečnou množinu hlav
+     (`dichotomy_count`, R-0391). Krok od (Q) k (L1*) v Leanu není.
 
 ### 1.8 Menší výsledky
 - Obrovské, ale explicitní horní meze pro nejmenší čísla s daným průběhem (R-0309, R-0310).

@@ -134,3 +134,9 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.length_filter_split
 #print axioms IntegerComplexity.Atlas.fama_inj
 #print axioms IntegerComplexity.Atlas.dichotomy_count_sub
+-- T0055: T0052 Tvrzení 1 (first inequality) and T0053 Věta 1 (counting form) (Atlas2/Barrier.lean)
+#print axioms IntegerComplexity.Atlas.barrier_family
+#print axioms IntegerComplexity.Atlas.unstable_of_margin
+#print axioms IntegerComplexity.Atlas.nval_inj
+#print axioms IntegerComplexity.Atlas.dichotomy_count
+#print axioms IntegerComplexity.Atlas.dichotomy_count_Q

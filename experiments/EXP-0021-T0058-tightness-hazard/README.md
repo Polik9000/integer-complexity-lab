@@ -60,4 +60,12 @@ Intel Xeon @ 2.30 GHz (4 vCPU), 15 GB RAM, Linux 6.18, cc (Ubuntu 13.3.0), Pytho
 
 ## Results
 
-(appended after the run)
+(appended after the run; see below)
+
+## Held-out check Q1 (registered after the main run, before looking at the odd blocks)
+
+After the run I looked at the S2 bins of blocks 16, 20, 24, 28 and 30 only. In blocks 20, 24, 28 the hazard looked like a
+function of the **relative** defect z = d + 1/2 − mean δ(b) alone. Q1 tests this on the odd blocks 21, 23, 25, 27, 29, whose
+bins had not been looked at. φ(z) is the log-linear interpolation of the nine points from blocks 20, 24, 28 with
+z ∈ [0.3, 2.8] (`q1.py`). **Prediction:** every odd-block bin with ≥ 10⁵ members and z inside the range of these points has
+h/φ ∈ [0.8, 1.25].

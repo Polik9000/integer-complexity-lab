@@ -202,7 +202,9 @@ python3 -I research/atlas2/T0046-product-heads/red-team/rt_cubic.py   # asi 1 mi
 * `FORMALLY VERIFIED`: Věta 1 (`cubic_family`, `cubic_t`, `cubic_t2`), Důsledek 2 (`not_quadratic`, `not_quadratic_large`)
   a všechna pomocná lemmata.
 * `COMPUTATIONALLY VERIFIED` (jen sanity check): identity konstrukce a vzorec `zfull` pro malé parametry.
-* `PROVEN`, neformalizováno (zostřeno po oponentuře): $\delta_{st}(N)\in[2q_1+q_2-o(1),\,2q_1+q_2+n+1]$. Důkaz dolní meze:
+* `PROVEN`, od 25. 12. i `FORMALLY VERIFIED` (T0057, R-0393: `cubic_head_lower`, `cubic_family_two`, `cubic_t2_two`, celočíselně
+  $3^{2q_1+q_2}N^3\le2\cdot3^{C_*(N)}$, tj. dolní mez s $\log_32$ místo $o(1)$); zostřeno po oponentuře:
+  $\delta_{st}(N)\in[2q_1+q_2-o(1),\,2q_1+q_2+n+1]$. Důkaz dolní meze:
   $\ell_2$ leží za prahem `trajectory` pro $(a_1,c_2a_1)$, takže $C_*(a)=3\ell_2+\min_jF(a_1,3^jc_2a_1)$. Je
   $s(c_2a_1)=q_2+2q_1q_2$ (kopie $c_1$ v oknech délky $q_1n$ a mocniny $3^{\ell_1+iq_1n}$ nad nimi se nepřekrývají). Pro každé
   odloupnutí $3^jc_2a_1=T+3^va_1y$ je $s(T)+s(y)\ge s(c_2a_1)-2q_1s(y)\ge q_2$ (pro $s(y)\le q_2$; jinak triviálně). Podle

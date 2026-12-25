@@ -140,3 +140,12 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.nval_inj
 #print axioms IntegerComplexity.Atlas.dichotomy_count
 #print axioms IntegerComplexity.Atlas.dichotomy_count_Q
+-- T0057: δ_st → ∞ in the quadratic and cubic families (Atlas2/StableLower.lean)
+#print axioms IntegerComplexity.Atlas.star_lower_of_F
+#print axioms IntegerComplexity.Atlas.cube_two
+#print axioms IntegerComplexity.Atlas.K_of_columns_two
+#print axioms IntegerComplexity.Atlas.quad_family_two
+#print axioms IntegerComplexity.Atlas.quad_q_two
+#print axioms IntegerComplexity.Atlas.cubic_head_lower
+#print axioms IntegerComplexity.Atlas.cubic_family_two
+#print axioms IntegerComplexity.Atlas.cubic_t2_two

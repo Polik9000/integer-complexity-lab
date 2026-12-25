@@ -1,7 +1,7 @@
 # Atlas II – přehled pro vedoucího projektu
 
 *Interní dokument: nic odsud neodesílat (časopisy, arXiv, autoři). Tajný ale není, leží ve veřejném repozitáři. Stav
-k 25. 12. 2026 po úkolech T0053, T0049-self, T0055 a T0054 (větev `research/loop`, řádky RESULTS.md R-0300 až R-0392).
+k 25. 12. 2026 po úkolech T0053, T0049-self, T0055, T0054 a T0057 (větev `research/loop`, řádky RESULTS.md R-0300 až R-0393).
 Podrobné anglické shrnutí s přesnými zněními je v `main.md`.*
 
 ## Shrnutí pro středoškoláka
@@ -70,7 +70,8 @@ Tady se za dva dny změnilo nejvíc.
   - prvočíslo $a=482\cdot3^{14}-1$ dává číslo s $K\ge14$ a $\delta_{st}<7{,}13$ (R-0365; Lean `not_H0008'`, R-0375);
   - bez prvočísel: rodina s $K\ge(\delta_{st}-2)^2/8$ (R-0372, R-0373; Lean `quad_family`, `not_linear`, `not_H0008`).
 - **Ani kvadratická mez neplatí:** hlavy, které jsou součinem dvou „semínek“, dávají $K\ge(\delta_{st}-2)^3/54$ (R-0376, R-0377;
-  Lean `cubic_t2`, `not_quadratic`).
+  Lean `cubic_t2`, `not_quadratic`). Od T0057 je v Leanu i dolní mez $\delta_{st}$ v obou rodinách (R-0393), takže jde
+  o růst ve skutečném $\delta_{st}$, které roste nade všechny meze.
 - **Horní mez:** $K\le2^{\delta_{st}+O(\log\delta_{st})}$ (R-0358). T0048 ji znovu dokazuje kratší cestou s menší konstantou
   (R-0381). Části jsou v Leanu (`min_split`, `leader_no_three`).
 - **Velké $K$ vynucuje „záporné sdílení“** (R-0382): v optimálním zápisu se objeví dlouhý blok dvojek, který je levnější než
@@ -181,6 +182,7 @@ Celkem 105 vypsaných vět: 76× pCQ, 26× pQ, 3× p a 3 bez axiomů. Žádná n
 | `quad_family`, `not_linear`, `not_H0008` | `Quadratic.lean` | kvadratická rodina pro $K$; vyvrácení H-0008 | R-0372, R-0373 | pCQ |
 | `shift_family`, `a482_family`, `not_H0008'` / `a482_prime` / `a482_chk` | `ShiftPrime.lean` | posunutá konstrukce; $482\cdot3^{14}-1$ je prvočíslo (jádrem Leanu) | R-0375 | pCQ / pQ / žádné |
 | `cubic_family`, `cubic_t2`, `not_quadratic`, `not_quadratic_large` | `Cubic.lean` | kubická rodina; žádná kvadratická mez | R-0376, R-0377 | pCQ |
+| `quad_family_two`, `cubic_family_two`, `cubic_t2_two`, `cubic_head_lower` | `StableLower.lean` | dolní meze $\delta_{st}$ v obou rodinách | R-0393 | pCQ |
 | `prod_block_neg`, `prod_bridge_neg` / `sum_neg`, `pow_inherit_neg` / `prod_inherit_neg` | `TwoBlock.lean` | algebraické kroky pro bloky dvojek | R-0378 | pCQ / pQ / p |
 | `min_split`, `leader_no_three` | `Leader.lean` | koncové činitele „vůdce“ jsou minimalizátory | R-0381 | pCQ |
 

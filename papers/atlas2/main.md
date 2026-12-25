@@ -7,7 +7,7 @@ update, rows R-0300–R-0361), the task notes `research/atlas2/T0001`–`T0018`,
 `lean/IntegerComplexity/Atlas2/`, and the project manuscript on drop patterns at commit `3276432`.*
 *Updated 2026-12-24 (loop task T0038): rows R-0349–R-0362 integrated, a table of all formally verified statements with their
 axioms (Section 2.4), and the open problems restructured around the route to $X^c$ (Section 8.1).*
-*Updated 2026-12-25 (loop tasks T0053, T0049-self, T0055, T0054): R-0387–R-0392 (dichotomy: the route to $X^c$ needs only (Q) for prime heads, counting part in Lean, also for general head sets; r-seed digit inequality for clean chains; T0052 barrier in Lean; (Q_lin) not decided, route paused; Sections 8.1, 8.2, Appendix A).*
+*Updated 2026-12-25 (loop tasks T0053, T0049-self, T0055, T0054, T0057): R-0387–R-0393 (dichotomy: the route to $X^c$ needs only (Q) for prime heads, counting part in Lean, also for general head sets; r-seed digit inequality for clean chains; T0052 barrier in Lean; (Q_lin) not decided, route paused; lower bounds for $\delta_{st}$ in the quadratic and cubic families in Lean; Sections 8.1, 8.2, Appendix A).*
 *Updated 2026-12-25 (loop task T0052): R-0385, R-0386 (barrier for a polynomial $K_{\max}$ bound; Section 8.1, Appendix A).*
 *Updated 2026-12-25 (loop task T0051): rows R-0363–R-0384 (R-0383, R-0384 from task T0050) integrated (Sections 8.1, 8.2, Appendix A), the
 Lean table extended to all Atlas II files with freshly printed axioms (Section 2.4), the three open targets stated exactly
@@ -304,6 +304,7 @@ Classical.choice, Quot.sound`; **pQ** = `propext, Quot.sound`; **p** = `propext`
 | `F_gen_lower`, `wrap_cond`, `no_pow`, `quad_lower`, `wrap_upper`, `K_of_columns`, `quad_family`, `not_linear`, `not_H0008` | `Quadratic.lean` | quadratic family $K\ge qn$, $\delta_{st}\le2q+n+2$; no bound $K\le c\,\delta_{st}$; H-0008 (a) false | R-0372, R-0373 | pCQ |
 | `shift_family`, `a482_C`, `a482_star`, `a482_family`, `not_H0008'` / `a482_prime`, `chk_spec`, `prime_of_chk` / `a482_chk` | `ShiftPrime.lean` | shifted construction; $482\cdot3^{14}-1$ prime (kernel trial division, `decide +kernel`); H-0008 (a) false via this prime | R-0375 | pCQ / pQ / none |
 | `cubic_family`, `cubic_t`, `cubic_t2`, `not_quadratic`, `not_quadratic_large` | `Cubic.lean` | product-of-seed heads: $K\ge q_1q_2n$, $\delta_{st}\le2q_1+q_2+n+1$; no bound $K\le c\,\delta_{st}^2$ | R-0376, R-0377 | pCQ |
+| `star_lower_of_F`, `K_of_columns_two`, `quad_family_two`, `cubic_head_lower`, `cubic_family_two`, `cubic_t2_two` / `cube_two` | `StableLower.lean` | matching lower bounds: $\delta_{st}\ge2q+1-\log_32$ (quadratic), $\delta_{st}\ge2q_1+q_2-\log_32$ (cubic); $C_*(a_1a_2)\ge C_*(a_1)+C_*(a_2)$ for the T0046 head | R-0393 | pCQ / pQ |
 | `prod_block_neg`, `prod_bridge_neg` / `sum_neg`, `pow_inherit_neg` / `prod_inherit_neg` | `TwoBlock.lean` | algebraic steps of the path theorem for a block of twos and Lemma 2⁻ | R-0378 | pCQ / pQ / p |
 | `min_split`, `leader_no_three` | `Leader.lean` | terminal factors of a leader are minimizers for their 3-free parts; a leader with $K\ge1$ has no tight factor 3 (T0048 Lemma 1 (a), (c)) | R-0381 | pCQ |
 
@@ -1197,7 +1198,7 @@ stabilization would require an optimal expression for $3^jn$ to keep paying for 
 carry chains do not pay. Dense numbers do have long bridges (the dips of R-0329), so any such lemma must use sparsity or the
 leader structure.
 
-## Appendix A. Index of RESULTS rows R-0300–R-0392
+## Appendix A. Index of RESULTS rows R-0300–R-0393
 
 Short form of the status; the full text is quoted in the section given.
 
@@ -1296,6 +1297,7 @@ Short form of the status; the full text is quoted in the section given.
 | R-0390 | 8.2 | Lemma R, Věta T, Lemma O, Věta C (restricted) `PROVEN`; (P) `REFUTED`; $r=2$ exact test `COMPUTATIONALLY VERIFIED`, reading `OBSERVATION` |
 | R-0391 | 8.1, 8.2 | `FORMALLY VERIFIED` (`barrier_family`, `unstable_of_margin`, `nval_inj`, `dichotomy_count`, `dichotomy_count_Q`) |
 | R-0392 | 8.1 | Remark 1, Věta 2, Tvrzení 3, Pozorování 4 `PROVEN`; violations `COMPUTATIONALLY VERIFIED`; trends `OBSERVATION`; route via (Q) paused |
+| R-0393 | 2.4, 8.2 | `FORMALLY VERIFIED` (`quad_family_two`, `cubic_head_lower`, `cubic_family_two`, `cubic_t2_two`, …) |
 
 Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `REFUTED` (T0040; again unconditionally and `FORMALLY VERIFIED`, T0044); H-0009
 `CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$, and up to a polynomial factor for all $n$, R-0356); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`; H-0014 `CONJECTURE`.

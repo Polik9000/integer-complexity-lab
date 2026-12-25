@@ -1067,3 +1067,14 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   head for a3^k + 1; nothing uniform in a found. Recorded in BIBLIOGRAPHY.md.
 - Red team (new context, `red-team/`): correct with fixes; 3 MAJOR (data relevance, prediction power, Věta 2 bounds periods not W),
   all integrated. Third hit of the same obstacle: (Q) paused; next: T0049-self.
+
+## 2026-12-25: Atlas II loop T0057 (Lean) — lower bounds for δ_st in the quadratic and cubic families (Claude Code)
+
+- New file `lean/IntegerComplexity/Atlas2/StableLower.lean` (`research/atlas2/T0057-lean/README.md`), recorded as R-0393.
+  - `star_lower_of_F`, `K_of_columns_two`, `cube_two`: a uniform column lower bound gives 3^D N³ ≤ m·3^(C_*(N)) for the witnesses.
+  - `quad_family_two`: δ_st(N) ∈ [2q+1 − log₃2, 2q+n+2] (T0044 family).
+  - `cubic_head_lower`: C_*(a₁a₂) ≥ C_*(a₁) + C_*(a₂) for the T0046 head (the T0046 red-team argument, now machine-checked).
+  - `cubic_family_two`, `cubic_t2_two`: δ_st(N) ∈ [2q₁+q₂ − log₃2, 2q₁+q₂+n+1]; K ≥ 4t³+2t² with δ_st ∈ [4t+1 − log₃2, 6t+2].
+- `lake build` passes (47 jobs); no `sorry`, no `native_decide`; axioms `[propext, Classical.choice, Quot.sound]` (`cube_two`:
+  `[propext, Quot.sound]`). The original `quad_family`/`cubic_family` are unchanged.
+- T0056 is claimed by another worker; T0057 taken instead.

@@ -15,8 +15,9 @@ netriviální rozklad $a=df$ má $C_*(d)+C_*(f)>C_*(a)+H$.
    a $\delta_{st}(N)\le2q+n+2$. Pro $n=2q$ to dává $K(N)\ge2q^2$ a $\delta_{st}(N)\le4q+2$, tedy
    $$K(N)\ \ge\ \tfrac18\bigl(\delta_{st}(N)-2\bigr)^2$$
    na nekonečné posloupnosti s $\delta_{st}\to\infty$. Nepotřebujeme žádné prvočíslo ani numerický certifikát.
-   (Že v rodině $\delta_{st}(N)\to\infty$, je jednořádkový důsledek, který Lean nezapisuje: podle `stable_bound` je
-   $C_*(N)\ge3k+C_*(a)$, tedy $\delta_{st}(N)\ge\delta_{st}(a)-o(1)=2q+1-o(1)$; `PROVEN`.)
+   (Že v rodině $\delta_{st}(N)\to\infty$, je jednořádkový důsledek: podle `stable_bound` je
+   $C_*(N)\ge3k+C_*(a)$, tedy $\delta_{st}(N)\ge\delta_{st}(a)-o(1)=2q+1-o(1)$; `PROVEN`. Od 25. 12. je v Leanu jako
+   `quad_family_two`, celočíselně $3^{2q+1}N^3\le2\cdot3^{C_*(N)}$, tj. $\delta_{st}(N)\ge2q+1-\log_32$; T0057, R-0393.)
 2. **Důsledek 2 (`FORMALLY VERIFIED`, `not_linear`, `not_H0008`).** Žádná mez $K\le c\cdot\delta_{st}$ neplatí. H-0008 (a) je
    vyvrácena formálně, bez prvočíselného certifikátu a bez Věty A z R-0308. Stačí kvalitativní afinní rekurence, kterou Lean má.
 3. **Tvrzení 3.** Cenu obalu omezuje přenášení: lemma $s(T)+s(a')\,s(y)\ge2h+1$ je `PROVEN` (elementární). Důsledek

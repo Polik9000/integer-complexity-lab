@@ -28,3 +28,4 @@ import IntegerComplexity.Atlas2.TwoBlock
 import IntegerComplexity.Atlas2.Leader
 import IntegerComplexity.Atlas2.Dichotomy
 import IntegerComplexity.Atlas2.Barrier
+import IntegerComplexity.Atlas2.StableLower

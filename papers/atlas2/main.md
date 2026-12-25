@@ -8,6 +8,7 @@ update, rows R-0300–R-0361), the task notes `research/atlas2/T0001`–`T0018`,
 *Updated 2026-12-24 (loop task T0038): rows R-0349–R-0362 integrated, a table of all formally verified statements with their
 axioms (Section 2.4), and the open problems restructured around the route to $X^c$ (Section 8.1).*
 *Updated 2026-12-25 (loop tasks T0053, T0049-self, T0055, T0054, T0057): R-0387–R-0393 (dichotomy: the route to $X^c$ needs only (Q) for prime heads, counting part in Lean, also for general head sets; r-seed digit inequality for clean chains; T0052 barrier in Lean; (Q_lin) not decided, route paused; lower bounds for $\delta_{st}$ in the quadratic and cubic families in Lean; Sections 8.1, 8.2, Appendix A).*
+*Updated 2026-12-25 (loop task T0058): R-0401–R-0403 (upper side of the density of $U$: reduction, obstacle for the named methods, EXP-0021 data, H-0016; Sections 7.1, 8).*
 *Updated 2026-12-25 (loop task T0060): R-0400 (Horner certificates of T0054 in Lean; Section 2.4, Appendix A).*
 *Updated 2026-12-25 (loop task T0049-self, continuation): R-0398, R-0399 (digit inequality (N) for every peel order with spread levels; exponential lower bound $K_{\max}(D)\ge3^{\lfloor D/3\rfloor-1}$; Sections 8, 8.2, Appendix A).*
 *Updated 2026-12-25 (loop task T0052): R-0385, R-0386 (barrier for a polynomial $K_{\max}$ bound; Section 8.1, Appendix A).*
@@ -905,6 +906,19 @@ $b=12$, 52.6 % at $b=29$), and the chance of a drop depends mainly on the defect
 heuristic "positive density below 1" that T0002 derives from this needs a limit shape of the defect distribution, which
 is not known.
 
+*Update 25 Dec (T0058, R-0401–R-0403).* An upper bound $\#U(X)=o(X)$ is not decided.
+- **Reduction** (`PROVEN`). $n\in U$ iff $3^kn\in F_1=\{m: C(3m)\le C(m)+2\}$ for some $k$, and $xT_x\subseteq U$ for unstable $x$, where
+  $T_x=\{y: C(xy)=C(x)+C(y)\}$. So $o(X)$ would force $d(F_1)=0$ and $d(T_x)=0$ for every unstable $x$.
+- **Counting barrier** (`PROVEN` relative to KO 2026 Thm 2). For fixed $K_0$, $\{n:\exists k\le K_0,\ \delta(3^kn)\le0.06\log_3n\}$ has
+  density 0, so the counting lower bound cannot certify instability in boundedly many steps. With R-0306 and R-0307, the known
+  methods decide only a density-0 set. An aggregate comparison of level counts of $C$ on $[X,2X]$ and $[3X,6X]$ to within $o(X)$
+  is not excluded.
+- **Data** (EXP-0021, `OBSERVATION`). Tightness $t_x$ falls slowly for $x\in\{2,\dots,11,107\}$. At fixed $\lfloor\delta\rfloor$ the
+  first-step hazard falls with size. In the relative defect $z=\delta-\overline\delta(b)$ it is approximately size-independent on
+  $z\in[0.4,2.2]$: a pre-registered interpolation test on the odd blocks passed 10/10 cells. For $z\le0$ it rises with size.
+- **H-0016** (`CONJECTURE`): positive lower density, with predictions for $b=30..33$. At least 7.87 % of $3\nmid n$ are unstable
+  at $b=26$ (T0001).
+
 The basic structure facts R-0300–R-0302 and the table R-0303 are in Sections 1.4–1.5; R-0304 is in Section 5.2.
 
 ### 7.2 The subtraction inequality H-0009 (R-0325, R-0328)
@@ -968,7 +982,9 @@ without proof; the note recommends closing this track. Nothing was submitted to 
    Banach density 1 and lower Banach density 0, also inside every progression (R-0352, R-0355); every certificate of bounded level, and every
    separation-based certificate, covers a density-0 set (R-0306, R-0307); data give only lower bounds of about 6–8 % per
    block (R-0305). By R-0306 a density statement needs certificates of unbounded level, i.e. lower bounds for $\|n\|$ at
-   unbounded defect (typically with error below 1, T0002).
+   unbounded defect (typically with error below 1, T0002). Upper side (T0058, R-0401–R-0403): $\#U(X)=o(X)$ would force
+   $d(F_1)=0$; the counting bound of KO cannot certify instability in boundedly many steps; data and a heuristic suggest
+   positive density (H-0016).
 2. **A power of $X$.** Is $\#U(X)\ge X^c$ for some $c>0$, or at least $\exp(c(\log X)^{1/d})$? This is the main open target;
    what is known and what remains is in Section 8.1.
 3. **The constant in $\exp(c(\ln\ln X)^2)$.** For the separation method $c\in[0.1547,1.524]$ (R-0350, R-0319); R-0350
@@ -1218,7 +1234,7 @@ stabilization would require an optimal expression for $3^jn$ to keep paying for 
 carry chains do not pay. Dense numbers do have long bridges (the dips of R-0329), so any such lemma must use sparsity or the
 leader structure.
 
-## Appendix A. Index of RESULTS rows R-0300–R-0400 (R-0394–R-0397: task T0056, to be integrated)
+## Appendix A. Index of RESULTS rows R-0300–R-0403 (R-0394–R-0397: task T0056, to be integrated)
 
 Short form of the status; the full text is quoted in the section given.
 
@@ -1321,9 +1337,12 @@ Short form of the status; the full text is quoted in the section given.
 | R-0398 | 8, 8.2 | Věta Z, Věta C′, Důsledek N\* `PROVEN` (hand proof, AI red team); exact $r=3,4$ tests `COMPUTATIONALLY VERIFIED` |
 | R-0399 | 8, 8.2 | Lemma P, F `PROVEN`; Věta R, Důsledek E `PROVEN` relative to R-0398; $r=2$ `FORMALLY VERIFIED` (`cubic_family`) |
 | R-0400 | 2.4, 8.1 | `FORMALLY VERIFIED` (`horner_minus`, `horner_minus_delta`, `alt_plus`, `alt_plus_delta`, …) |
+| R-0401 | 7.1, 8 | reduction `PROVEN`; counting barrier `PROVEN` relative to KO Thm 2; obstacle for named methods |
+| R-0402 | 7.1 | counts `COMPUTATIONALLY VERIFIED`; collapse on $z\in[0.4,2.2]$ `OBSERVATION` |
+| R-0403 | 7.1, 8 | H-0016 `CONJECTURE` |
 
 Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `REFUTED` (T0040; again unconditionally and `FORMALLY VERIFIED`, T0044); H-0009
-`CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$, and up to a polynomial factor for all $n$, R-0356); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`; H-0014 `CONJECTURE` (its consequence "K not polynomial" now unconditional, R-0399).
+`CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$, and up to a polynomial factor for all $n$, R-0356); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`; H-0014 `CONJECTURE` (its consequence "K not polynomial" now unconditional, R-0399); H-0016 `CONJECTURE` (positive density of $U$, R-0403).
 
 ## Appendix B. Sources read (from BIBLIOGRAPHY.md) — basis of the "not found" statements
 

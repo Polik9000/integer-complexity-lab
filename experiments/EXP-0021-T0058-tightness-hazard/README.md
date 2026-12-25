@@ -60,7 +60,50 @@ Intel Xeon @ 2.30 GHz (4 vCPU), 15 GB RAM, Linux 6.18, cc (Ubuntu 13.3.0), Pytho
 
 ## Results
 
-(appended after the run; see below)
+Run 2026-12-25 on the machine above: `stats` 20.7 s wall, 20.4 s user (`stats.jsonl`, 257 lines, 18 KB). Git commit
+of the code: d894ec6 (unchanged). The outputs (`stats.jsonl`, `score.txt`, `q1.txt`, `model.txt`) are committed together with
+this section, after the predictions (d894ec6) and Q1 (91881a1). Git shows only that the predictions were committed before the
+results, not the time of the run; the code is deterministic and the red team reproduced every output byte for byte.
+
+Scoring (`score.txt`):
+- **P1 PASS.** t_x(b) strictly decreasing for all seven x. For example t_2: 90.65 % (b = 20) → 89.72 % (b = 29); t_11:
+  34.14 % → 32.32 % (b = 27). x = 107 is not part of P1: 6.40 % (b = 20) → 5.83 % (b = 24).
+- **P2 PASS.** h(b, d) increasing in d (b = 24, 28).
+- **P3 FAIL.** At fixed d the hazard falls with size: d = 6 gives 22.06 % (b = 20), 6.32 % (24), 1.62 % (28).
+- **P4 PASS.** Increments of mean δ: 0.209, 0.207, 0.205, 0.203, 0.201, 0.200, 0.199, 0.197, 0.196 (b = 20→21 … 28→29).
+- **P5 FAIL** (narrowly): sum witnesses explain 49.5 % of F1 in blocks 24..29. All of them have j = 1; no case needed
+  2 ≤ j ≤ 100. The share falls from 59.3 % (b = 12) to 48.9 % (b = 30).
+
+Held-out check **Q1 PASS** (`q1.txt`): 10/10 cells, h/φ ∈ [0.922, 1.135]. Block 29 ratios are 1.04–1.14.
+
+Notes on Q1 (from the red team, `research/atlas2/T0058-U-upper/red-team/phase2.md`):
+- The Q1 text above says "nine points"; `q1.py` uses eight (bin b = 20, d = 7 has 4 010 < 10⁴ members). The code is binding.
+- Q1 is an **interpolation** test: the odd blocks lie between the blocks 20/24/28/30 already seen, and their aggregate F1 shares
+  (R-0305) and mean δ (P4 output) were known. It is sharp in the drift rate: it passes only for a shift of 0.18–0.20 per block
+  (0.15 and 0.22 fail), and the actual increments are 0.196–0.209.
+- The partial block 30, seen before Q1 was registered, has a bin in the tested range with ratio 1.52 (d = 7, z = 0.41). On a fine
+  grid with z computed per number this is mostly a bin-centre artefact (z ≈ 0.4: 7.64 % against 7.00 % at b = 29).
+- z taken at the bin centre is off by up to 0.3 from the true mean z of the bin, so the z axis of φ is shifted.
+- On a fine grid (z per number, width 0.2, `red-team/indep_check.txt`) the collapse holds within about ±7 % for b = 28–30 on
+  z ∈ [0.4, 2.2] (b = 25 is 10–17 % lower for z < 1). For z ≤ 0 the hazard at fixed z **rises** with size (z ∈ [−0.4, −0.2):
+  0.87 / 1.18 / 1.28 / 1.33 % at b = 25 / 28 / 29 / 30). About half of the numbers have z ≤ 0. The range z ∈ [0.3, 2.8] was
+  chosen after looking at blocks 20/24/28.
+
+Post-hoc (`model.py`, `model.txt`, no evidence label):
+- The sd of δ (3 ∤ n) rises slowly from 0.73 (b = 14) to 0.80 (b = 30).
+- A hazard model φ(z − s·j), with s ≈ 0.32 per factor 3, gives at b = 26: 5.28 / 7.88 / 9.07 % for H = 1/2/3 against the
+  observed 5.84 / 7.26 / 7.87 %, and 9.86 % for H = 40.
+- The cumulative shares hide a larger per-step error (red team): the model's hazards at steps 2 and 3 are 1.8–2.1 times the
+  observed ones (b = 26: 2.74 % against 1.51 %, 1.29 % against 0.66 %; b = 22: 2.48 % against 1.19 %), and step 1 is
+  underestimated by 6–10 %. Numbers that did not drop at step 1 have a lower hazard than their z predicts, so "Markov in z"
+  is refuted by these data. The model's 9–10 % is not supported; the observed lower bound is 7.87 % among 3 ∤ n (b = 26,
+  H = 3).
+
+Labels:
+- The counts are `COMPUTATIONALLY VERIFIED` (finite, one implementation). The F1 shares agree with R-0305 in every block
+  (e.g. 6.202 % at b = 29), and the sanity values agree with R-0302.
+- Trends and the collapse are `OBSERVATION`.
+- The model is a heuristic.
 
 ## Held-out check Q1 (registered after the main run, before looking at the odd blocks)
 

@@ -1142,3 +1142,29 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - Differences from the text: Lean needs only M > 0, and the inequality itself does not use M d = c(3^e − 1). Statement
   match checked by hand; no independent review of the Lean file.
 - Per the reviewer's wind-down decision (STATE.md, 15:18 UTC), T0058 and T0060 are worker-1's last tasks.
+
+## 2026-12-25: Atlas II loop T0058 (upper side of the density of U) — obstacle for named methods, EXP-0021, H-0016 (Claude Code)
+
+- Task: a nontrivial upper bound for #U(X), ideally o(X). Not obtained; Outcome C (`research/atlas2/T0058-U-upper/README.md`).
+- R-0401:
+  - Tvrzení 1 (`PROVEN`): n ∈ U iff 3^k n ∈ F1 for some k, and x T_x ⊆ U for unstable x, so o(X) would force d(F1) = 0
+    and d(T_x) = 0 for every unstable x.
+  - Tvrzení 2 (`PROVEN` relative to KO 2026 Thm 2): the counting bound cannot certify instability in boundedly many steps
+    outside a density-0 set.
+  - With R-0306/R-0307 the known methods decide only a density-0 set. An aggregate level-count argument is not excluded.
+- EXP-0021 (R-0402), exact table to 4·10⁹, 21 s CPU.
+  - Predictions P1–P5 were registered at d894ec6, the held-out check Q1 at 91881a1.
+  - P1, P2, P4 passed. P3 failed: at fixed ⌊δ⌋ the hazard falls with size. P5 failed narrowly: sum witnesses explain 49.5 %,
+    always with j = 1.
+  - Q1 passed 10/10. It is an interpolation test, sharp in the drift rate.
+- H-0016 (R-0403, `CONJECTURE`): positive lower density, with predictions for b = 30..33.
+- Red team (two phases, independent context): **correct with fixes**.
+  - It reproduced every output byte for byte, with an independent numpy check on five blocks.
+  - Fixes applied:
+    - heuristics no longer stated as facts;
+    - the collapse restricted to z ∈ [0.4, 2.2] (for z ≤ 0 the hazard rises with size);
+    - the upper half of the heuristic and the model's 9–10 % withdrawn (the per-step hazards at steps 2–3 are overestimated
+      1.8–2.1×);
+    - the obstacle narrowed to the named methods, and the aggregate route recorded;
+    - the bin-30 cell, the "eight points" and the N for block 33 corrected.
+- Per the reviewer's wind-down decision, this is worker-1's last task besides T0060 (R-0400).

@@ -2,7 +2,7 @@
 
 *Interní dokument: nic odsud neodesílat (časopisy, arXiv, autoři). Tajný ale není, leží ve veřejném repozitáři. Stav
 k 25. 12. 2026 po úkolech T0053, T0049-self, T0055, T0054 a T0057 (větev `research/loop`, řádky RESULTS.md R-0300 až R-0393) a po
-dokončení T0049-self (R-0398, R-0399). Řádky R-0394 až R-0397 (T0056, druhý výzkumník) tu zatím zapracované nejsou.
+dokončení T0049-self (R-0398, R-0399), T0060 (R-0400) a T0058 (R-0401 až R-0403). Řádky R-0394 až R-0397 (T0056, druhý výzkumník) tu zatím zapracované nejsou.
 Podrobné anglické shrnutí s přesnými zněními je v `main.md`.*
 
 ## Shrnutí pro středoškoláka
@@ -99,6 +99,12 @@ Tady se za dva dny změnilo nejvíc.
   konstantu ($0{,}155$ proti $1{,}524$).
 - Nestabilní čísla neobsahují žádnou nekonečnou aritmetickou posloupnost (R-0323).
 - R-0307 stojí na Větě 2 Konyagina a Oganesyana, jejíž důkaz jsme nekontrolovali.
+- **Horní strana hustoty** (T0058, R-0401):
+  - Kdyby nestabilních čísel byl nulový podíl, muselo by pro skoro všechna $n$ platit $\|3n\|=\|n\|+3$. Pro každé nestabilní
+    $x$ by navíc skoro žádné $y$ nesplňovalo $\|xy\|=\|x\|+\|y\|$.
+  - Počítací dolní mez Konyagina–Oganesyana nestabilitu v omezeném počtu kroků neprokáže, s výjimkou množiny nulové hustoty.
+  - Známé metody tedy rozhodnou jen nulový podíl čísel. Nevyloučená zůstává „agregátní“ cesta: porovnat počty čísel na
+    jednotlivých hladinách složitosti, bez určení složitosti jednotlivých čísel.
 
 ### 1.6 Dlouhé úseky (R-0352, R-0355)
 - Pro každé $L$ existuje $L$ po sobě jdoucích nestabilních čísel i $L$ po sobě jdoucích stabilních. Platí to i uvnitř každé
@@ -170,7 +176,7 @@ Mathlibu, bez `sorry`, bez `native_decide`, bez nových axiomů. Axiomy vypsal `
 - **pQ** = `propext, Quot.sound`;
 - **p** = jen `propext`.
 
-Celkem 105 vypsaných vět: 76× pCQ, 26× pQ, 3× p a 3 bez axiomů. Žádná nepoužívá `sorryAx`.
+Celkem 105 vypsaných vět: 76× pCQ, 26× pQ, 3× p a 3 bez axiomů. Žádná nepoužívá `sorryAx`. T0060 přidává 10 vět (8× pCQ, 2× pQ), v tomto počtu nejsou.
 
 | Věta v Leanu | Soubor | Co říká | Řádek | Axiomy |
 |---|---|---|---|---|
@@ -190,6 +196,7 @@ Celkem 105 vypsaných vět: 76× pCQ, 26× pQ, 3× p a 3 bez axiomů. Žádná n
 | `quad_family_two`, `cubic_family_two`, `cubic_t2_two`, `cubic_head_lower` | `StableLower.lean` | dolní meze $\delta_{st}$ v obou rodinách | R-0393 | pCQ |
 | `prod_block_neg`, `prod_bridge_neg` / `sum_neg`, `pow_inherit_neg` / `prod_inherit_neg` | `TwoBlock.lean` | algebraické kroky pro bloky dvojek | R-0378 | pCQ / pQ / p |
 | `min_split`, `leader_no_three` | `Leader.lean` | koncové činitele „vůdce“ jsou minimalizátory | R-0381 | pCQ |
+| `horner_minus`, `horner_minus_delta`, `alt_plus`, `alt_plus_delta`, `horner_cert`, `alt_cert`, … / `horner_eq`, `alt_eq` | `Horner.lean` | Hornerův certifikát z T0054 prodlouží úsek jen o omezený počet period | R-0400 | pCQ / pQ |
 
 **Co tabulka neříká:**
 - Že znění v Leanu říkají to, co chceme, musí ještě přečíst člověk (oddíl 7).
@@ -227,6 +234,12 @@ Platí jen pro čísla, která program skutečně prošel.
 - **H-0013** (`CONJECTURE`): viz oddíl 6.2.
 - **H-0014** (`CONJECTURE`): rodina $a_m$ obsahuje nekonečně mnoho prvočísel. Dala by exponenciální $K$ v $\delta_{st}$; to už
   platí i bez ní (R-0399), s lepší bází.
+- **H-0016** (`CONJECTURE`, T0058, R-0402, R-0403): nestabilní čísla mají kladný podíl.
+  - Opora: u čísel o něco dražších, než je pro jejich velikost obvyklé, je šance na pokles v prvním kroku přibližně stejná pro
+    všechny velikosti. Prošlo to předregistrovaným interpolačním testem.
+  - U „levných“ čísel šance s velikostí roste.
+  - Do $4\cdot10^9$ je nestabilních aspoň 7,9 % čísel nedělitelných třemi.
+  - Předpovědi pro větší tabulku jsou zapsané.
 - **R-0374** (`CONJECTURE`, obecná verze): jednoduchý „obal“ s hlavou-semínkem nedá víc než kvadratické $K$.
 
 ## 6. Otevřené cíle s přesnou formulací
@@ -279,7 +292,8 @@ $C(a3^k+b)\ge3k+C(a)+3$ pro každé $k\ge\ell+\ell_{r-1}$.
   činiteli (R-0348).
 
 ### 6.4 Další otevřené otázky
-1. **Hustota** (Altmanova otázka): mají nestabilní čísla kladný podíl? Podle bariér na to známé metody nestačí.
+1. **Hustota** (Altmanova otázka): mají nestabilní čísla kladný podíl? Podle bariér na to známé metody nestačí (R-0306,
+   R-0307, R-0401). Data a heuristika ukazují na kladný podíl (H-0016).
 2. **$K$ proti $\delta_{st}$:** $K$ není polynomiální v $\delta_{st}$ (R-0399). Víme $3^{D/3-O(1)}\le K_{\max}(D)\le2^{D+O(\log D)}$. Otevřená je báze exponenciály (mezi $3^{1/3}$ a 2) a formalizace pro $r\ge3$.
 3. **Konstanta** v $\exp(c(\ln\ln X)^2)$ pro separační metodu: $c\in[0{,}155;\,1{,}524]$.
 4. **Nejmenší svědci:** čtyři zbývající průběhy, nejmenší $n$ se zlevněním 4.

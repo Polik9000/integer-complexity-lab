@@ -1,0 +1,86 @@
+== F1 share (3 not| n), wsum vs w1 ==
+10 full 3.221% wsum/f1=0.636 w1==wsum
+11 full 3.297% wsum/f1=0.600 w1==wsum
+12 full 3.149% wsum/f1=0.593 w1==wsum
+13 full 3.406% wsum/f1=0.570 w1==wsum
+14 full 3.808% wsum/f1=0.570 w1==wsum
+15 full 3.841% wsum/f1=0.558 w1==wsum
+16 full 4.074% wsum/f1=0.566 w1==wsum
+17 full 4.435% wsum/f1=0.552 w1==wsum
+18 full 4.509% wsum/f1=0.540 w1==wsum
+19 full 4.749% wsum/f1=0.541 w1==wsum
+20 full 4.926% wsum/f1=0.529 w1==wsum
+21 full 5.099% wsum/f1=0.527 w1==wsum
+22 full 5.271% wsum/f1=0.520 w1==wsum
+23 full 5.425% wsum/f1=0.514 w1==wsum
+24 full 5.565% wsum/f1=0.509 w1==wsum
+25 full 5.705% wsum/f1=0.506 w1==wsum
+26 full 5.837% wsum/f1=0.502 w1==wsum
+27 full 5.966% wsum/f1=0.499 w1==wsum
+28 full 6.087% wsum/f1=0.495 w1==wsum
+29 full 6.202% wsum/f1=0.492 w1==wsum
+30 PART 6.296% wsum/f1=0.489 w1==wsum
+== t_x shares for x=107 and x=2 ==
+107 [(10, 10.98, 1), (11, 10.18, 1), (12, 8.06, 1), (13, 8.7, 1), (14, 7.91, 1), (15, 7.46, 1), (16, 7.32, 1), (17, 7.0, 1), (18, 6.79, 1), (19, 6.55, 1), (20, 6.4, 1), (21, 6.23, 1), (22, 6.06, 1), (23, 5.94, 1), (24, 5.83, 1), (25, 5.95, 0)]
+2 [(10, 92.39, 1), (11, 92.31, 1), (12, 92.16, 1), (13, 91.72, 1), (14, 91.67, 1), (15, 91.55, 1), (16, 91.22, 1), (17, 91.01, 1), (18, 90.91, 1), (19, 90.73, 1), (20, 90.65, 1), (21, 90.47, 1), (22, 90.34, 1), (23, 90.24, 1), (24, 90.14, 1), (25, 90.04, 1), (26, 89.96, 1), (27, 89.87, 1), (28, 89.8, 1), (29, 89.72, 1), (30, 89.66, 0)]
+== hazard table b x d (count, %) ==
+20 [(3, 45486, 0.04), (4, 242061, 0.37), (5, 319130, 3.78), (6, 85437, 22.06), (7, 4010, 63.97), (8, 37, 94.59), (9, 2, 100.0)]
+24 [(3, 90341, 0.02), (4, 1077084, 0.1), (5, 4444330, 0.84), (6, 4567505, 6.32), (7, 965628, 27.99), (8, 36126, 68.92), (9, 261, 95.02), (10, 1, 100.0)]
+28 [(3, 151075, 0.01), (4, 2795574, 0.05), (5, 25379656, 0.24), (6, 79491739, 1.62), (7, 61577148, 9.65), (8, 9325433, 36.67), (9, 230508, 78.33), (10, 1148, 97.82)]
+== author phi (8 points), applied to all blocks 14..30, cells t>=1e5 inside range ==
+points 8
+14 
+15 
+16 
+17 
+18 
+19 d4 z=-0.45 r=out; d5 z=0.55 r=0.803
+20 d4 z=-0.66 r=out; d5 z=0.34 r=1.000
+21 d4 z=-0.87 r=out; d5 z=0.13 r=out; d6 z=1.13 r=0.996
+22 d4 z=-1.08 r=out; d5 z=-0.08 r=out; d6 z=0.92 r=0.982
+23 d4 z=-1.28 r=out; d5 z=-0.28 r=out; d6 z=0.72 r=0.922; d7 z=1.72 r=0.990
+24 d4 z=-1.48 r=out; d5 z=-0.48 r=out; d6 z=0.52 r=1.000; d7 z=1.52 r=1.000
+25 d4 z=-1.68 r=out; d5 z=-0.68 r=out; d6 z=0.32 r=out; d7 z=1.32 r=1.017; d8 z=2.32 r=1.021
+26 d3 z=-2.88 r=out; d4 z=-1.88 r=out; d5 z=-0.88 r=out; d6 z=0.12 r=out; d7 z=1.12 r=0.988; d8 z=2.12 r=1.014
+27 d3 z=-3.08 r=out; d4 z=-2.08 r=out; d5 z=-1.08 r=out; d6 z=-0.08 r=out; d7 z=0.92 r=0.942; d8 z=1.92 r=0.973
+28 d3 z=-3.28 r=out; d4 z=-2.28 r=out; d5 z=-1.28 r=out; d6 z=-0.28 r=out; d7 z=0.72 r=1.000; d8 z=1.72 r=1.000; d9 z=2.72 r=1.000
+29 d3 z=-3.48 r=out; d4 z=-2.48 r=out; d5 z=-1.48 r=out; d6 z=-0.48 r=out; d7 z=0.52 r=1.135; d8 z=1.52 r=1.071; d9 z=2.52 r=1.037
+30 d4 z=-2.59 r=out; d5 z=-1.59 r=out; d6 z=-0.59 r=out; d7 z=0.41 r=1.523; d8 z=1.41 r=1.068; d9 z=2.41 r=1.010
+== extended phi: all bins of 20/24/28 with t>=1e4, no z restriction ==
+points [(-3.28, 0.011), (-2.48, 0.015), (-2.28, 0.049), (-1.66, 0.037), (-1.48, 0.1), (-1.28, 0.239), (-0.66, 0.368), (-0.48, 0.839), (-0.28, 1.622), (0.34, 3.785), (0.52, 6.319), (0.72, 9.648), (1.34, 22.063), (1.52, 27.993), (1.72, 36.667), (2.52, 68.92), (2.72, 78.333)]
+extended phi monotone in z: False
+14 
+15 
+16 
+17 
+18 
+19 d4 z=-0.45 r=0.542 MISS; d5 z=0.55 r=0.803
+20 d4 z=-0.66 r=1.000; d5 z=0.34 r=1.000
+21 d4 z=-0.87 r=0.798 MISS; d5 z=0.13 r=0.917; d6 z=1.13 r=0.996
+22 d4 z=-1.08 r=0.573 MISS; d5 z=-0.08 r=0.811; d6 z=0.92 r=0.982
+23 d4 z=-1.28 r=0.546 MISS; d5 z=-0.28 r=0.742 MISS; d6 z=0.72 r=0.922; d7 z=1.72 r=0.990
+24 d4 z=-1.48 r=1.000; d5 z=-0.48 r=1.000; d6 z=0.52 r=1.000; d7 z=1.52 r=1.000
+25 d4 z=-1.68 r=1.731 MISS; d5 z=-0.68 r=1.514 MISS; d6 z=0.32 r=1.208; d7 z=1.32 r=1.017; d8 z=2.32 r=1.021
+26 d3 z=-2.88 r=0.969; d4 z=-1.88 r=1.517 MISS; d5 z=-0.88 r=1.269 MISS; d6 z=0.12 r=1.091; d7 z=1.12 r=0.988; d8 z=2.12 r=1.014
+27 d3 z=-3.08 r=0.850; d4 z=-2.08 r=1.097; d5 z=-1.08 r=1.059; d6 z=-0.08 r=0.984; d7 z=0.92 r=0.942; d8 z=1.92 r=0.973
+28 d3 z=-3.28 r=1.000; d4 z=-2.28 r=1.000; d5 z=-1.28 r=1.000; d6 z=-0.28 r=1.000; d7 z=0.72 r=1.000; d8 z=1.72 r=1.000; d9 z=2.72 r=1.000
+29 d4 z=-2.48 r=2.499 MISS; d5 z=-1.48 r=1.809 MISS; d6 z=-0.48 r=1.362 MISS; d7 z=0.52 r=1.135; d8 z=1.52 r=1.071; d9 z=2.52 r=1.037
+30 d4 z=-2.59 r=2.575 MISS; d5 z=-1.59 r=2.969 MISS; d6 z=-0.59 r=2.159 MISS; d7 z=0.41 r=1.523 MISS; d8 z=1.41 r=1.068; d9 z=2.41 r=1.010
+== discrimination: replace mean delta(b) by mean(24) + c*(b-24); phi from 20/24/28 (z in [0.3,2.8] as author);
+   Q1 cells: odd blocks 21..29, t>=1e5, z in range; report n cells, min/max ratio, pass ==
+c=0.00 phi_pts=7 monotone=False cells=12 ratio=[0.722, 10.252] pass=False
+c=0.10 phi_pts=6 monotone=False cells=9 ratio=[0.500, 1.238] pass=False
+c=0.15 phi_pts=6 monotone=True cells=9 ratio=[0.659, 1.402] pass=False
+c=0.18 phi_pts=7 monotone=True cells=10 ratio=[0.874, 1.089] pass=True
+c=0.20 phi_pts=8 monotone=True cells=11 ratio=[0.921, 1.168] pass=True
+c=0.22 phi_pts=8 monotone=True cells=10 ratio=[0.826, 1.769] pass=False
+c=0.25 phi_pts=8 monotone=True cells=9 ratio=[0.749, 1.689] pass=False
+c=0.30 phi_pts=8 monotone=False cells=10 ratio=[0.334, 2.572] pass=False
+c=0.40 phi_pts=7 monotone=False cells=9 ratio=[0.171, 5.735] pass=False
+== coarse third moment of delta from unit bins (bin centres; indicative only) ==
+20 skew~-0.166
+24 skew~-0.151
+28 skew~-0.177
+== model: implied per-step hazards vs T0001 conditional hazards (b=22, 26) ==
+22 model h1=4.96 h2=2.48 h3=1.01 observed (T0001) h1,h2,h3 = (5.27, 1.19, 0.51)
+26 model h1=5.28 h2=2.74 h3=1.29 observed (T0001) h1,h2,h3 = (5.84, 1.51, 0.66)

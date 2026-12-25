@@ -110,3 +110,14 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.cubic_family
 #print axioms IntegerComplexity.Atlas.cubic_t
 #print axioms IntegerComplexity.Atlas.not_quadratic
+-- T0046 red-team fixes: weakened hypothesis 2q1+1 ≤ q2, t-line q2 = 2t+1, large-D form, remaining helpers
+#print axioms IntegerComplexity.Atlas.s_mod2
+#print axioms IntegerComplexity.Atlas.two_le_s_two_mul
+#print axioms IntegerComplexity.Atlas.cubic_t2
+#print axioms IntegerComplexity.Atlas.not_quadratic_large
+#print axioms IntegerComplexity.Atlas.rep_s
+#print axioms IntegerComplexity.Atlas.rep_add
+#print axioms IntegerComplexity.Atlas.rep_lt
+#print axioms IntegerComplexity.Atlas.rep_mod
+#print axioms IntegerComplexity.Atlas.qTail_rep
+#print axioms IntegerComplexity.Atlas.c0_eq

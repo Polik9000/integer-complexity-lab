@@ -21,3 +21,4 @@
   infinite family (Lean `cubic_family`, `not_quadratic`: no bound K ≤ c·δ_st²). H-0014 remains the only route in the
   repository to an exponential lower bound; an unconditional superpolynomial bound via r seed factors is proposed in T0046
   (not proven).
+- **Addendum (2026-12-25, T0046 red team).** The hypothesis 3q1+1 ≤ q2 weakens to 2q1+1 ≤ q2 (`cubic_t2`): K ≥ (δ_st − 2)³/54.

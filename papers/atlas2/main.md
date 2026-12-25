@@ -955,7 +955,7 @@ without proof; the note recommends closing this track. Nothing was submitted to 
    recovered the factor 2 lost in $s(c_r)+s(b)\approx2r$. The machine-checked constant is $\approx0.0076$ (R-0351).
 4. **K versus $\delta_{st}$.** H-0008 ($K\le2\delta_{st}-2$) holds for $\delta_{st}<4.61$ (R-0344) but is false in general (R-0365,
    R-0366); unconditionally $K\ge(\delta_{st}-2)^2/8$ on an infinite family, machine-checked (R-0372, R-0373), and with
-   product-of-seed heads even $K\ge\tfrac{9}{512}(\delta_{st}-2)^3$ (R-0376, R-0377). Open: is $K$ polynomial in
+   product-of-seed heads even $K\ge\tfrac{1}{54}(\delta_{st}-2)^3$ (R-0376, R-0377). Open: is $K$ polynomial in
    $\delta_{st}$ (no, if H-0014 holds), and is $K_{\max}(N)$ polylogarithmic? See Section 8.2.
 5. **H-0010 with the exact constant** ($s(n)\le2^{\delta(n)+3}$). Proven up to a factor polynomial in $\delta$ (R-0356), which
    already gives the base 2 of the onset (R-0358). Open: the constant; a proof must avoid multiplicative treatment of small
@@ -1045,13 +1045,13 @@ $\delta_{st}(N)\le2q+n+2$, so $K\ge(\delta_{st}-2)^2/8$ infinitely often. Lean (
 negation of H-0008 (a) with no axioms beyond the standard three. A carry count shows that, if the minimal column is a single wrap with $3\nmid T$ and the head is a seed, this scheme
 cannot do better than quadratic (the general version is a conjecture, R-0374). The text below is the pre-T0040 analysis.
 
-*Update 25 Dec (T0046, R-0376, R-0377).* The seed assumption is essential. Take two seeds $a_1=3^{\ell_1}+c_1$,
+*Update 25 Dec (T0046, R-0376, R-0377).* The seed assumption cannot simply be dropped. Take two seeds $a_1=3^{\ell_1}+c_1$,
 $a_2=3^{\ell_2}+c_2$ with $c_1=2\sum_{i<q_1}3^{in}$ and $c_2=\sum_{i<q_2}3^{iq_1n}$, so that $c_1c_2=2\sum_{i<q_1q_2}3^{in}$ and
 $Uc_1c_2+1=3^h$ with $h=q_1q_2n$. The head $a=a_1a_2$ costs at most $C(a_1)+C(a_2)$ (defect about $2q_1+q_2$), but the wrap
 $3^hb=Ua+1$ sees the tail $c_1c_2$ of weight $2q_1q_2$. With a relative gap for the product (the only cheap factorization is
 $a_1\cdot a_2$) and a two-level path bound (paths may peel $a_1$ and then $a_2$, or the reverse), every column below $h$ costs
-at least $C_*(a_1)+C_*(a_2)+n+2$ when $3q_1+1\le q_2$ and $q_2+1\le2q_1n$. Hence $K(N)\ge q_1q_2n$ with
-$\delta_{st}(N)\le2q_1+q_2+n+1$, e.g. $K\ge9t^3+3t^2$ with $\delta_{st}\le8t+2$. Lean (`Atlas2/Cubic.lean`) proves this and that no
+at least $C_*(a_1)+C_*(a_2)+n+2$ when $2q_1+1\le q_2$ and $q_2+1\le2q_1n$. Hence $K(N)\ge q_1q_2n$ with
+$\delta_{st}(N)\le2q_1+q_2+n+1$, e.g. $K\ge4t^3+2t^2$ with $\delta_{st}\le6t+2$, i.e. $K\ge(\delta_{st}-2)^3/54$. Lean (`Atlas2/Cubic.lean`) proves this and that no
 bound $K\le c\,\delta_{st}^2$ holds. More factors may give quasi-polynomial growth (open).
 
 H-0008 ($K(n)\le2\delta_{st}(n)-2$) is proven for $\delta_{st}<4.61$ (R-0344); in general only $K(n)\le2^{\delta_{st}+O(\log\delta_{st})}$ is

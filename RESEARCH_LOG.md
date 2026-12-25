@@ -816,3 +816,20 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   instances, all OK. The path lower bound itself is checked only by Lean (the numbers are astronomically large).
 - Next step proposed: r factors with nested tails (quasi-polynomial K if the peel-order conditions generalize). Nothing sent
   anywhere.
+
+## 2026-12-25: Atlas II loop T0046-self (red team) — correct with fixes; hypothesis weakened, constant 1/54 (Claude Code)
+
+- Independent-context AI check (same model), `research/atlas2/T0046-product-heads/red-team/` (phase 1 written before the
+  README was read). Verdict: correct with fixes, no major finding. Lean build, axioms, faithfulness and a by-hand
+  reconstruction of every lemma: no gap. Second independent implementation of the identity check (`rt_cubic.py`, 15 636
+  instances), inequality grid for n ≤ 40, q1 ≤ 15, and a non-exhaustive search for cheap peelings: no failure.
+- Adopted improvements: `s(x) ≡ x (mod 2)` gives `s(2m) ≥ 2`, so `3q1+1 ≤ q2` weakens to `2q1+1 ≤ q2` in `cubic_lower` /
+  `cubic_family` (`s_mod2`, `two_le_s_two_mul`); new `cubic_t2` (K ≥ 4t³+2t², δ_st ≤ 6t+2, i.e. K ≥ (δ_st−2)³/54) and
+  `not_quadratic_large` (also D ≥ Y). Asymptotic constant 4/225 → 1/54 (analysis, optimal for K = q1q2n vs 2q1+q2+n).
+  Sharper `PROVEN` lower bound δ_st(N) ≥ 2q1+q2−o(1) (C_*(a) = C_*(a1)+C_*(a2) via `trajectory` + `F_gen_lower`, not
+  formalized).
+- Corrected wording: "(ii) of R-0374 is essential" → (i) and (ii) cannot both be dropped, (ii) provably fails, (i) unproven
+  here; the R-0374 conjecture does not apply (its premise, a gap ≥ s(b), fails for product heads) — the earlier reason was
+  invalid. Minor text fixes (non-explicit thresholds, (δ2b) bounds, reproduction block, axioms for all 24 declarations).
+- Updated R-0376, R-0377, RQ-15, H-0014 (addendum), paper, `lean/README.md`, `CheckAxioms.lean`. `lake build` and
+  `pytest` (222) pass.

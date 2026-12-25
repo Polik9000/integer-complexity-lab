@@ -1,0 +1,64 @@
+== Part A (digit-position construction, block slicing) ==
+n<=4, q1<=2: parameter triples: 21; Z instances (all admissible i, 1<=m<=U): 1475
+n<=5, q1<=3: parameter triples: 84; Z instances: 15636
+== Part B (worst-case digit-sum enumeration, n<=40, q1<=15) ==
+conditions as in Lean (3q1+1<=q2, q2+1<=2q1n, s(2m)>=1): failures = 0
+weakened 2q1+1<=q2 with parity s(2m)>=2: failures = 0
+weakened 2q1+1<=q2 WITHOUT parity: failures = 11698 (first: [('d1b', 2, 1, 3, 1, 2), ('d1b', 2, 2, 5, 1, 2)])
+necessity: ('d2a with q2=2q1n', (3, 2, 12), 4, 'needs', 5)
+necessity: ('d1b with q2=3q1, s2m=1', (6, 2, 6), 7, 'needs', 8)
+parity s(m)=m mod 2 and s(2m)>=2 for m<=2e5: ok
+== Part C (adversarial, not exhaustive; l1, l2 minimal) ==
+(n,q1,q2)=(2, 1, 3) [only weakened condition] G=n+2=4  evals=38898  violations=0 []
+    min beta  = 12  (needed: 7)
+    min d1a   = 9  (needed: 4)
+    min d2a   = 7  (needed: 4)
+    min d1b   = 6  (needed: 4)
+    min d2b   = 31  (needed: 4)
+(n,q1,q2)=(3, 1, 3) [only weakened condition] G=n+2=5  evals=95920  violations=0 []
+    min beta  = 13  (needed: 8)
+    min d1a   = 13  (needed: 5)
+    min d2a   = 10  (needed: 5)
+    min d1b   = 12  (needed: 5)
+    min d2b   = 46  (needed: 5)
+(n,q1,q2)=(3, 1, 4) [Lean conditions] G=n+2=5  evals=162941  violations=0 []
+    min beta  = 16  (needed: 9)
+    min d1a   = 16  (needed: 5)
+    min d2a   = 10  (needed: 5)
+    min d1b   = 8  (needed: 5)
+    min d2b   = 58  (needed: 5)
+(n,q1,q2)=(3, 1, 5) [Lean conditions] G=n+2=5  evals=247610  violations=0 []
+    min beta  = 19  (needed: 10)
+    min d1a   = 19  (needed: 5)
+    min d2a   = 10  (needed: 5)
+    min d1b   = 9  (needed: 5)
+    min d2b   = 70  (needed: 5)
+(n,q1,q2)=(2, 2, 7) [Lean conditions] G=n+2=4  evals=774892  violations=0 []
+    min beta  = 40  (needed: 11)
+    min d1a   = 17  (needed: 4)
+    min d2a   = 11  (needed: 4)
+    min d1b   = 24  (needed: 4)
+    min d2b   = 121  (needed: 4)
+(n,q1,q2)=(4, 1, 4) [Lean conditions] G=n+2=6  evals=301523  violations=0 []
+    min beta  = 17  (needed: 10)
+    min d1a   = 21  (needed: 6)
+    min d2a   = 13  (needed: 6)
+    min d1b   = 9  (needed: 6)
+    min d2b   = 77  (needed: 6)
+== Part D (constants) ==
+not_quadratic arithmetic c<=1e5: True
+9/512: 9t^3+3t^2 >= (9/512)(8t)^3 for t<=1e4: True
+D | Kmax(3q1+1) (q1,q2,n) K/D^3 | Kmax(2q1+1) (q1,q2,n) K/D^3
+   (25, 240, (3, 10, 8), 0.01536, 252, (4, 9, 7), 0.01613)
+   (50, 2052, (6, 19, 18), 0.01642, 2176, (8, 17, 16), 0.01741)
+   (100, 17160, (13, 40, 33), 0.01716, 17952, (16, 33, 34), 0.01795)
+   (200, 139672, (26, 79, 68), 0.01746, 145926, (33, 67, 66), 0.01824)
+   (400, 1127840, (53, 160, 133), 0.01762, 1176252, (66, 133, 134), 0.01838)
+   (800, 9062152, (106, 319, 268), 0.0177, 9445926, (133, 267, 266), 0.01845)
+   (1600, 72658560, (213, 640, 533), 0.01774, 75709452, (266, 533, 534), 0.01848)
+4/225: 0.01778
+1/54: 0.01852
+9/512: 0.01758
+T0044 best at E=24: 60
+assertion failures: 0 []
+CPU time: 61.9 s

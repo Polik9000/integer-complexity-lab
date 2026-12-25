@@ -449,9 +449,24 @@ theorem zfull {n q1 q2 ℓ1 ℓ2 i m Z c1 c2 : Nat} (hn : 1 ≤ n) (hq1 : 1 ≤ 
 
 /-! ### The columns below the wrap -/
 
+/-- `s x ≡ x (mod 2)`, since `3 ≡ 1 (mod 2)`. (Red team T0046, finding 3.) -/
+theorem s_mod2 (x : Nat) : s x % 2 = x % 2 := by
+  induction x using Nat.strongRecOn with
+  | ind x ih =>
+    by_cases hx : x = 0
+    · subst hx; simp
+    · rw [digit x]
+      have := ih (x/3) (by omega)
+      omega
+
+theorem two_le_s_two_mul {m : Nat} (hm : 1 ≤ m) : 2 ≤ s (2*m) := by
+  have h1 := s_mod2 (2*m)
+  have h2 : s (2*m) ≠ 0 := fun h => by have := s_eq_zero _ h; omega
+  omega
+
 /-- Below the wrap every certificate for the cubic head pays `star a₁ + star a₂ + n + 2`. -/
 theorem cubic_lower {n q1 q2 ℓ1 ℓ2 j c1 c2 b H1 H2 : Nat} (hn : 1 ≤ n) (hq1 : 1 ≤ q1)
-    (hq2 : 3*q1 + 1 ≤ q2) (hq2' : q2 + 1 ≤ 2*q1*n)
+    (hq2 : 2*q1 + 1 ≤ q2) (hq2' : q2 + 1 ≤ 2*q1*n)
     (hc1 : c1 = qTail n q1) (hc2 : c2 = rep (q1*n) q2)
     (hl1 : 2*(q1*q2*n) + n ≤ ℓ1) (hl2 : ℓ1 + 2*(q1*q2*n) + 2*n + 2 ≤ ℓ2) (hj : j < q1*q2*n)
     (hb : 3^(q1*q2*n)*b = qOnes n*((3^ℓ1 + c1)*(3^ℓ2 + c2)) + 1)
@@ -529,7 +544,7 @@ theorem cubic_lower {n q1 q2 ℓ1 ℓ2 j c1 c2 b H1 H2 : Nat} (hn : 1 ≤ n) (hq
           rw [Nat.add_mul, Nat.one_mul, Nat.mul_assoc]
         have e2 : q1 * (n+1) = q1*n + q1 := Nat.mul_succ _ _
         have e3 : q1*(2*n) = 2*(q1*n) := Nat.mul_left_comm _ _ _
-        have : 3*q1 + 1 ≤ q2*n := Nat.le_trans hq2 hq2n
+        have : 2*q1 + 1 ≤ q2*n := Nat.le_trans hq2 hq2n
         omega
       · omega
     · intro T1 y' w hy' hyeq
@@ -552,13 +567,13 @@ theorem cubic_lower {n q1 q2 ℓ1 ℓ2 j c1 c2 b H1 H2 : Nat} (hn : 1 ≤ n) (hq
         omega
       rcases Nat.lt_or_ge (s T1) (s m + 2) with hlt | hge
       · have f1 : q1 * s T1 ≤ q1 * (s m + 1) := Nat.mul_le_mul_left _ (by omega)
-        have f2 : (3*q1+1) * s m ≤ q2 * s m := Nat.mul_le_mul_right _ hq2
-        have f3 : q1 ≤ q1 * s (2*m) := Nat.le_mul_of_pos_right _ h2m
+        have f2 : (2*q1+1) * s m ≤ q2 * s m := Nat.mul_le_mul_right _ hq2
+        have f3 : q1 * 2 ≤ q1 * s (2*m) := Nat.mul_le_mul_left q1 (two_le_s_two_mul hm1)
         have f4 : q1 ≤ q1 * s m := Nat.le_mul_of_pos_right _ hm1'
         have e1 : (1 + 2*q1) * s T1 = s T1 + 2*(q1 * s T1) := by
           rw [Nat.add_mul, Nat.one_mul, Nat.mul_assoc]
         have e2 : q1 * (s m + 1) = q1 * s m + q1 := Nat.mul_succ _ _
-        have e3 : (3*q1+1) * s m = 3*(q1 * s m) + s m := by
+        have e3 : (2*q1+1) * s m = 2*(q1 * s m) + s m := by
           rw [Nat.add_mul, Nat.one_mul, Nat.mul_assoc]
         omega
       · omega
@@ -605,7 +620,7 @@ theorem cubic_lower {n q1 q2 ℓ1 ℓ2 j c1 c2 b H1 H2 : Nat} (hn : 1 ≤ n) (hq
 
 /-- T0046 (integer form): for `n, q₁ ≥ 1`, `q₂ ≥ 3q₁+1`, `2q₁n ≥ q₂+1` and every `X` there is `N ≥ X` with
 `K N ≥ q₁q₂n` and `3^(star N) ≤ 3^(2q₁+q₂+n+1) N^3`, i.e. `δ_st(N) ≤ 2q₁+q₂+n+1`. -/
-theorem cubic_family (n q1 q2 X : Nat) (hn : 1 ≤ n) (hq1 : 1 ≤ q1) (hq2 : 3*q1 + 1 ≤ q2)
+theorem cubic_family (n q1 q2 X : Nat) (hn : 1 ≤ n) (hq1 : 1 ≤ q1) (hq2 : 2*q1 + 1 ≤ q2)
     (hq2' : q2 + 1 ≤ 2*q1*n) :
     ∃ N, X ≤ N ∧ q1*q2*n ≤ K N ∧ 3^(star N) ≤ 3^(2*q1+q2+n+1) * N^3 := by
   have hq2a : 1 ≤ q2 := by omega
@@ -703,6 +718,35 @@ theorem not_quadratic (c X : Nat) : ∃ N D, X ≤ N ∧ 3^(star N) ≤ 3^D * N^
   have h2 : c*(10*t)*(10*t) = 100*(c*(t*t)) := by grind
   have h3 : t*(3*t+1)*(3*t) = 9*(t*(t*t)) + 3*(t*t) := by grind
   have h4 : t*(t*t) = 12*(c*(t*t)) + 12*(t*t) := by rw [← ht]; grind
+  have h5 : 1 ≤ t*t := Nat.mul_pos (by omega) (by omega)
+  omega
+
+/-- `q₁ = t`, `q₂ = 2t+1`, `n = 2t` (admissible after the red-team weakening `2q₁+1 ≤ q₂`):
+`K N ≥ 4t³+2t²` with `δ_st(N) ≤ 6t+2`, i.e. `K ≥ (δ_st − 2)³/54`. -/
+theorem cubic_t2 (t X : Nat) (ht : 1 ≤ t) :
+    ∃ N, X ≤ N ∧ t*(2*t+1)*(2*t) ≤ K N ∧ 3^(star N) ≤ 3^(6*t+2) * N^3 := by
+  have h : 2*t + 1 + 1 ≤ 2*t*(2*t) := by
+    have h1 : t ≤ t*t := Nat.le_mul_of_pos_left t (by omega)
+    have e : 2*t*(2*t) = 4*(t*t) := by ac_rfl
+    omega
+  obtain ⟨N, hX, hK, hs⟩ := cubic_family (2*t) t (2*t+1) X (by omega) ht (by omega) h
+  refine ⟨N, hX, hK, ?_⟩
+  rwa [show 2*t + (2*t+1) + 2*t + 1 = 6*t+2 by omega] at hs
+
+/-- `not_quadratic` with arbitrarily large `D` (red team T0046, finding 7). -/
+theorem not_quadratic_large (c X Y : Nat) :
+    ∃ N D, X ≤ N ∧ Y ≤ D ∧ 3^(star N) ≤ 3^D * N^3 ∧ c*D*D < K N := by
+  obtain ⟨N, hX, hK, hs⟩ := cubic_t (12*c+12+Y) X (by omega)
+  refine ⟨N, 8*(12*c+12+Y)+2, hX, by omega, hs, ?_⟩
+  generalize ht : 12*c+12+Y = t at hK
+  have h1 : c*(8*t+2)*(8*t+2) ≤ c*(10*t)*(10*t) :=
+    Nat.mul_le_mul (Nat.mul_le_mul_left _ (by omega)) (by omega)
+  have h2 : c*(10*t)*(10*t) = 100*(c*(t*t)) := by grind
+  have h3 : t*(3*t+1)*(3*t) = 9*(t*(t*t)) + 3*(t*t) := by grind
+  have h4 : 12*(c*(t*t)) + 12*(t*t) ≤ t*(t*t) := by
+    have : 12*c+12 ≤ t := by omega
+    have := Nat.mul_le_mul_right (t*t) this
+    grind
   have h5 : 1 ≤ t*t := Nat.mul_pos (by omega) (by omega)
   omega
 

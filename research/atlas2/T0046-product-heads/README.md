@@ -10,21 +10,22 @@ rozklad $a=df$ má $C_*(d)+C_*(f)>C_*(a)+H$).
 
 ## Verdikt
 
-**Outcome A: kvadratická bariéra je nepodmíněně překonaná, $K$ roste aspoň kubicky v $\delta_{st}$. Superpolynomiální cíl
-splněn není.**
+**Outcome A: kvadratická bariéra je nepodmíněně překonaná, na nekonečné rodině roste $K$ aspoň kubicky v $\delta_{st}$.
+Superpolynomiální cíl splněn není.** (Po oponentuře zeslabena podmínka na $q_2$ a zlepšena konstanta, viz „Oprava po oponentuře“.)
 
-1. **Věta 1 (`FORMALLY VERIFIED`, Lean `cubic_family`).** Pro všechna $n,q_1\ge1$ a $q_2$ s $3q_1+1\le q_2$ a
+1. **Věta 1 (`FORMALLY VERIFIED`, Lean `cubic_family`).** Pro všechna $n,q_1\ge1$ a $q_2$ s $2q_1+1\le q_2$ a
    $q_2+1\le2q_1n$ existují libovolně velká $N$ s
    $$K(N)\ \ge\ q_1q_2n,\qquad \delta_{st}(N)\ \le\ 2q_1+q_2+n+1$$
    (v Leanu celočíselně: $3^{C_*(N)}\le3^{2q_1+q_2+n+1}N^3$). Speciálně (`cubic_t`) pro $q_1=t$, $q_2=3t+1$, $n=3t$:
-   $K(N)\ge9t^3+3t^2$ a $\delta_{st}(N)\le8t+2$, tedy
-   $$K(N)\ \ge\ \tfrac{9}{512}\bigl(\delta_{st}(N)-2\bigr)^3 .$$
+   $K(N)\ge9t^3+3t^2$ a $\delta_{st}(N)\le8t+2$. Po oponentuře (`cubic_t2`) i $q_1=t$, $q_2=2t+1$, $n=2t$:
+   $K(N)\ge4t^3+2t^2$ a $\delta_{st}(N)\le6t+2$, tedy
+   $$K(N)\ \ge\ \tfrac{1}{54}\bigl(\delta_{st}(N)-2\bigr)^3 .$$
    Žádné prvočíslo ani numerický certifikát se nepoužívá.
-2. **Důsledek 2 (`FORMALLY VERIFIED`, `not_quadratic`).** Pro každé $c$ existují libovolně velká $N$ a $D$ s
-   $\delta_{st}(N)\le D$ a $K(N)>c\,D^2$. Žádná mez $K\le c\cdot\delta_{st}^2$ tedy neplatí. Pro
-   $K_{\max}(D):=\sup\{K(n):\delta_{st}(n)\le D\}$ to dává $K_{\max}(8t+2)\ge9t^3+3t^2$. Při optimálním poměru
-   ($n\approx\tfrac52q_1$, $q_2\approx3q_1$) vychází asymptoticky $K_{\max}(D)\gtrsim\tfrac{4}{225}D^3$ (rozbor, jednoduchá
-   optimalizace; konstantu Lean nezapisuje).
+2. **Důsledek 2 (`FORMALLY VERIFIED`, `not_quadratic`, `not_quadratic_large`).** Pro každé $c$, $X$ a $Y$ existují $N\ge X$ a
+   $D\ge Y$ s $\delta_{st}(N)\le D$ a $K(N)>c\,D^2$. Žádná mez $K\le c\cdot\delta_{st}^2$ tedy neplatí. Pro
+   $K_{\max}(D):=\sup\{K(n):\delta_{st}(n)\le D\}$ to dává $K_{\max}(6t+2)\ge4t^3+2t^2$ (okamžitý důsledek `cubic_t2`). Při
+   optimálním poměru ($2q_1\approx q_2\approx n\approx D/3$, AG nerovnost) vychází asymptoticky $K_{\max}(D)\gtrsim\tfrac{1}{54}D^3$
+   (rozbor; pro $K=q_1q_2n$ proti $2q_1+q_2+n$ je to optimum; konstantu Lean nezapisuje).
 3. **Proč to obchází Tvrzení 3 z T0044 (rozbor).** R-0374 omezuje jedno-obalové schéma na $K\lesssim\delta_{st}^2/8$ za
    předpokladu (ii) $\delta_{st}(a)\ge s(a\bmod3^h)-o(1)$. Součinová hlava $a=a_1a_2$ ho porušuje. Defekt je nejvýš součet
    ($C(a)\le C(a_1)+C(a_2)$, tedy $\delta_{st}(a)\lesssim2q_1+q_2$), kdežto obal vidí konec $a\bmod3^h=c_1c_2$ s vahou
@@ -32,7 +33,7 @@ splněn není.**
 4. **Cena.** Hlavu je potřeba kontrolovat proti všem rozkladům. Jeden okraj nestačí, protože rozklad $a_1\cdot a_2$ je levný
    záměrně. Místo něj máme *relativní okraj* (`prod_head`: jiný rozklad než $\{a_1,a_2\}$ je dražší o $n+2$) a
    *dvouúrovňovou dolní mez* (`F_two_lower`): cesta smí odloupnout $a_1$ a pak $a_2$, nebo obráceně. Každé pořadí má vlastní
-   ciferný argument (níže (δ1a)–(δ2b)) a z nich pocházejí podmínky $q_2\ge3q_1+1$ a $2q_1n\ge q_2+1$.
+   ciferný argument (níže (δ1a)–(δ2b)) a z nich pocházejí podmínky $q_2\ge2q_1+1$ a $2q_1n\ge q_2+1$.
 5. **Superpolynomiální cíl (rozbor, neověřeno).** Se $r$ faktory se zdá dosažitelné $K\gtrsim n\prod q_k$ při
    $\delta_{st}\lesssim\sum q_k+n$. Pokud se podmínky typu (δ1b) zobecní jako $q_{k+1}\ge3(q_1+\dots+q_k)+1$, dávalo by to
    kvazipolynomiální $K\ge\delta_{st}^{\,c\log\delta_{st}}$, tedy nepodmíněnou superpolynomiální mez (srov. H-0014). Překážkou je
@@ -43,7 +44,7 @@ splněn není.**
 Pro středoškoláka: $C(n)$ je nejmenší počet jedniček, ze kterých jde $n$ složit sčítáním a násobením. Když $n$ násobíme
 trojkou, cena roste nejvýš o 3. Od jistého počtu násobení $K(n)$ se už „průměrná cena za trojku“ nezlepšuje a $\delta_{st}$ měří,
 o kolik je $n$ v tom ustáleném stavu dražší než ideál. T0044 ukázal, že $K$ může růst jako druhá mocnina $\delta_{st}$, a
-dokázal, že jednoduchá konstrukce víc nedá. Tady je hlava čísla součinem dvou „pěkných“ čísel. Její cena je jen *součet* cen
+dokázal, že jednoduchá konstrukce víc nedá (za předpokladů (i), (ii) z R-0374). Tady je hlava čísla součinem dvou „pěkných“ čísel. Její cena je jen *součet* cen
 obou činitelů, ale „past“, ze které se musí výraz dostat (obal $3^hb=Ua+1$), vidí *součin* jejich ocásků. Uniknout z pasti
 brzy je proto mnohem dražší, než kolik stojí samotná hlava, a $K$ roste jako třetí mocnina. V repozitáři je to první
 nepodmíněná mez $K$ vs $\delta_{st}$ nad kvadratickou. V přečtených zdrojích jsme nepodmíněnou superkvadratickou dolní mez
@@ -51,14 +52,15 @@ pro $K$ vůči $\delta_{st}$ nenašli.
 
 ## Věta 1: konstrukce
 
-Parametry $n,q_1\ge1$, $3q_1+1\le q_2$, $q_2+1\le2q_1n$; $h:=q_1q_2n$. Repunit v základu $3^L$ je
+Parametry $n,q_1\ge1$, $2q_1+1\le q_2$, $q_2+1\le2q_1n$; $h:=q_1q_2n$. Repunit v základu $3^L$ je
 $R(q;L)=1+3^L+\dots+3^{(q-1)L}$ (Lean `rep L q`).
 
 * $U=(3^n-1)/2$ ($s(U)=n$), $c_1=2R(q_1;n)$ ($s(c_1)=2q_1$, Lean `qTail n q₁`), $c_2=R(q_2;q_1n)$ ($s(c_2)=q_2$).
 * $c_1c_2=2R(q_1q_2;n)=:c_0$ (`c0_eq`, `rep_mul`), tedy $Uc_0+1=3^h$ (`qTail_spec`) a $s(c_0)=2q_1q_2$.
 * $a_1=3^{\ell_1}+c_1$ s $\ell_1$ za explicitním prahem seedu pro okraj $n+2+q_2$ (`seed_explicit`) a $\ell_1\ge2h+n$.
-* $a_2=3^{\ell_2}+c_2$ s $\ell_2$ za prahem `prod_head` (závisí na $a_1$), za prahem seedu pro okraj $n+1$ a
-  $\ell_2\ge\ell_1+2h+2n+2$.
+* $a_2=3^{\ell_2}+c_2$ s $\ell_2$ za prahem `prod_head` (závisí na $a_1$; **neexplicitní**, pochází z `Ev` ve
+  `stable_bound`/`trajectory`), za explicitním prahem seedu pro okraj $n+1$ a $\ell_2\ge\ell_1+2h+2n+2$. Také $k$ v
+  (D) je neexplicitní (jako v T0044).
 * $a=a_1a_2$, $b=3^{\ell_2-h}(3^{\ell_1}U+c_1U)+3^{\ell_1-h}c_2U+1$, takže $3^hb=Ua+1$ a $s(b)=1+n+2q_1n+q_2n$.
 * $N=3^ka+b$ pro velké $k$.
 
@@ -86,8 +88,9 @@ $a_1=di$, a pak $C_*(f)\ge3\ell_2+C_*(i)$ (`stable_bound`). Okraj $a_1$ ($n+2+q_
 | (δ2b) | … a pak $a_1$: $y=T_1+3^wa_1y'$ | $s(T)+s(T_1)+s(y')\ge n+2$ |
 
 Ostatní kroky pokrývá okraj: jiný rozklad hlavy podle (A)(ii), posun ($u=1$) a přičítání jako v T0044. Po odloupnutí
-$a_1$ zbývá hlava $a_2$ s okrajem $n+1$ a na ni se použije `F_gen_lower` s cílem $G-s(T)$. Obráceně totéž s hlavou $a_1$. Ve
-dvouúrovňovém případě (β) a (δ*) se cena $C_*(a)\ge S-q_2$ doplácí ciferným součtem.
+$a_1$ zbývá hlava $a_2$ s okrajem $n+1$ a na ni se použije `F_gen_lower` s cílem $G-s(T)$. Obráceně totéž s hlavou $a_1$. Tam, kde
+cesta skončí v celé hlavě nebo ji celou odloupne, tedy v (α) a (β), se rozdíl $q_2$ mezi $S$ a dolní mezí $C_*(a)\ge S-q_2$
+z (A)(i) doplácí ciferným součtem. V (δ1\*), (δ2\*) se platí přímo $C_*(a_1)+C_*(a_2)=S$ a cifry musí dodat jen $n+2$.
 
 *Klíčové lemma (`zfull`).* Je-li $3^iZ=am+1$ s $1\le m\le U$ a $1\le i\le h$, pak
 $Z=3^{\ell_2-i}(3^{\ell_1}m+c_1m)+3^{\ell_1-i}c_2m+W$ s $3^iW=c_0m+1$. Bloky se nepřekrývají, takže
@@ -98,48 +101,57 @@ Odloupnutí celého $a$ z $x$ (`peel_m`) dá $3^iT=am+1$ s $1\le m<U$ a $n=s(U)\
 * (α): $m=U$, $W=3^{h-i}$: $s(x)=1+n+2q_1n+q_2n\ge n+2+q_2$.
 * (β): $s(T)+s(y)\ge(s(m)+s(y))+q_1+q_2+1\ge n+q_2+2$.
 * (δ1a): $s(x)\le s(T)+s(a_1)s(y)=s(T)+(1+2q_1)s(y)$ (`sa`, `sm`). Pro $s(y)\le n+1$ je
-  $s(T)+s(y)\ge s(x)-2q_1(n+1)\ge n+q_2n+1-2q_1\ge n+2$, protože $q_2n\ge3q_1+1$.
+  $s(T)+s(y)\ge s(x)-2q_1(n+1)\ge n+q_2n+1-2q_1\ge n+2$, protože $q_2n\ge2q_1+1$.
 * (δ1b): $Z=T+3^va_1T_1$ splňuje $x=Z+3^{v+w}ay'$, takže na $Z$ platí `zfull` a
   $s(m)+q_1s(2m)+q_2s(m)+s(W)\le s(T)+(1+2q_1)s(T_1)$. Pro $s(T_1)\le s(m)+1$ vychází
-  $s(T)+s(T_1)\ge2s(m)+1+q_1s(m)-q_1\ge s(m)+2$ (zde se použije $q_2\ge3q_1+1$). Spolu s $s(m)+s(y')\ge n$ to stačí.
+  $s(T)+s(T_1)\ge s(m)+2q_1+q_2s(m)+1-2q_1(s(m)+1)=s(m)(q_2-2q_1+1)+1\ge s(m)+2$. Zde se použije $q_2\ge2q_1+1$ a
+  $s(2m)\ge2$: platí $s(x)\equiv x\pmod2$ (protože $3\equiv1$), takže $s(2m)$ je sudé a nenulové (`s_mod2`,
+  `two_le_s_two_mul`; původní verze měla $s(2m)\ge1$ a potřebovala $q_2\ge3q_1+1$). Spolu s $s(m)+s(y')\ge n$ to stačí.
 * (δ2a): $s(x)\le s(T)+(1+q_2)s(y)$. Pro $s(y)\le n+1$ je $s(T)+s(y)\ge n+2q_1n+1-q_2\ge n+2$, protože $2q_1n\ge q_2+1$.
 * (δ2b) (`blockA5`): $Z=T+a_2T_1'$ s $T_1'=3^vT_1$, $Z=3^eH+L$, $e=\ell_2-i$, $H=3^{\ell_1}m+c_1m<3^{\ell_1+n}$,
   $L=3^{\ell_1-i}c_2m+W<3^P$, $P=\ell_1+h+n$ a $e\ge P+n+2$. Protože $a_2=3^{i+e}+c_2$, je $3^iT_1'\le H$ a
   $D:=H-3^iT_1'$ splňuje $T+c_2T_1'=3^eD+L$.
   - $D=0$ nastat nemůže: dávalo by $3^iT=1$.
-  - Je-li $c_2T_1'\le L$, pak $T=3^eD+(L-c_2T_1')$, kde $L-c_2T_1'\ne0$ (jinak $c_2\mid1$). Odtud $s(T)\ge s(D)+1$ a
+  - Je-li $c_2T_1'\le L$, pak $T=3^eD+(L-c_2T_1')$, kde $L-c_2T_1'\ne0$ (jinak $c_2\mid1$) a $L-c_2T_1'<3^e$ (z
+    $L<3^P\le3^e$), takže bloky se nepřekrývají. Odtud $s(T)\ge s(D)+1$ a
     $s(H)\le s(D)+s(T_1)$, tedy $s(T)+s(T_1)\ge s(H)+1\ge s(m)+2$.
-  - Je-li $c_2T_1'>L$ (výpůjčka), pak $T=3^e(D-1)+(3^e-(c_2T_1'-L))$ a dolní blok má nahoře aspoň $e-P$ dvojek (`full`).
+  - Je-li $c_2T_1'>L$ (výpůjčka), pak $T=3^e(D-1)+(3^e-(c_2T_1'-L))$. Protože $c_2T_1'\le c_2H<3^h\cdot3^{\ell_1+n}=3^P$
+    (Lean `hT1R`, `hcR`), je $c_2T_1'-L<3^P$, takže dolní blok má nahoře aspoň $e-P$ dvojek (`full`).
     Tedy $s(T)\ge2(e-P)\ge2n+4$.
 
 **(D) Sestavení (`K_of_columns`).** Sloupce $j<h$ stojí aspoň $S+n+2$, sloupec $h$ nejvýš $S+n+1$. Podle afinní rekurence
 (`trajectory`) je proto $K(N)\ge h$ pro $N=3^ka+b$ s velkým $k$ a $C_*(N)\le3k+S+n+1$. Z $a\ge3^{\ell_1+\ell_2}$ plyne
 $3^{C_*(N)}\le3^{2q_1+q_2+n+1}N^3$. ∎
 
-Podmínky a kde se používají: $q_2\ge3q_1+1$ v (δ1b) (a v (δ1a)), $2q_1n\ge q_2+1$ v (δ2a), $q_2\ge2$ pro $c_2>1$ v (δ2b).
-Okraj $a_1$ musí být $\ge n+2+q_2$, protože relativní okraj (A)(ii) je měřen od $C_*(a_1)+C_*(a_2)$ a $C_*(a)$ může být až o
-$q_2$ menší.
+Podmínky a kde se používají: $q_2\ge2q_1+1$ v (δ1b) (a v (δ1a) jen $q_2n\ge2q_1+1$), $2q_1n\ge q_2+1$ v (δ2a), $q_2\ge2$ pro
+$c_2>1$ v (δ2b). Okraj $a_1$ musí být $\ge n+2+q_2$, protože v `prod_head` je pro levný kofaktor $f=(3^{\ell_2}+c_2)i$ zaručeno
+jen $C_*(f)\ge3\ell_2+C_*(i)$ (`stable_bound`), tedy bez $s(c_2)=q_2$, které stojí samotné $a_2$. Okraj $a_1$ proto musí
+zaplatit $q_2$ navíc k $G=n+2$ (předpoklad `G + s c2 ≤ H1`).
 
 ## Důsledek 2 (`FORMALLY VERIFIED`)
 
 `not_quadratic`: pro každé $c$ a $X$ je $N\ge X$ a $D$ s $3^{C_*(N)}\le3^DN^3$ a $cD^2<K(N)$. Důkaz bere `cubic_t` s
-$t=12c+12$, $D=8t+2$: $cD^2\le100ct^2<(108c+108)t^2\le9t^3\le K(N)$.
+$t=12c+12$, $D=8t+2$: $cD^2\le100ct^2<(108c+108)t^2\le9t^3\le K(N)$. `not_quadratic_large` (po oponentuře) totéž s
+$t=12c+12+Y$, takže navíc $D\ge Y$.
 
 ## Srovnání s T0044 a s R-0374
 
 | | hlava | obal vidí | $K\ge$ | $\delta_{st}\le$ | v $\delta=D$ |
 |---|---|---|---|---|---|
 | T0044 | seed $3^\ell+3^h+c_0$ | $s(c_0)=2q$ | $qn$ | $2q+n+2$ | $(D-2)^2/8$ |
-| T0046 | $(3^{\ell_1}+c_1)(3^{\ell_2}+c_2)$ | $s(c_1c_2)=2q_1q_2$ | $q_1q_2n$ | $2q_1+q_2+n+1$ | $\approx\tfrac4{225}D^3$ |
+| T0046 | $(3^{\ell_1}+c_1)(3^{\ell_2}+c_2)$ | $s(c_1c_2)=2q_1q_2$ | $q_1q_2n$ | $2q_1+q_2+n+1$ | $\approx\tfrac1{54}D^3$ |
 
 R-0374 (lemma o přenášení) platí i tady: $s(T)+s(a')s(y)\ge2h+1$. Věta 1 ho neporušuje. Porušuje jen předpoklad (ii) jeho
 důsledku: $\delta_{st}(a)\approx2q_1+q_2$ (nejvýš, `cm`), ale $s(a\bmod3^h)=s(c_0)=2q_1q_2$. Kubická rodina tak
-potvrzuje, že předpoklad (ii) v R-0374 je podstatný. Zároveň vyvrací obecnou verzi bez (ii) v podobě
-„$K<(\delta_{st}+O(1))^2/8$“. Formulace CONJECTURE v R-0374 obsahuje člen $s(a)-\delta_{st}(a)$ a s Větou 1 je slučitelná
-($s(a)-\delta_{st}(a)\ge2q_1q_2-q_2$ je velké).
+ukazuje, že předpoklady (i), (ii) z R-0374 nelze vypustit oba. Předpoklad (ii) zde prokazatelně neplatí. Předpoklad (i) (minimum
+sloupců nabyté jediným obalem s $3\nmid T$) pro tuto rodinu dokázaný nemáme. Je-li minimum nabyto obalem v kroku $h$, což je
+pravděpodobné, ale nedokázané, je podstatný právě (ii). Zároveň rodina vyvrací obecnou verzi bez (ii) v podobě
+„$K<(\delta_{st}+O(1))^2/8$“. Formulace CONJECTURE v R-0374 se Věty 1 netýká, protože součinová hlava nesplňuje její
+předpoklad (stabilní hlava s okrajem $\ge s(b)$): rozklad $a_1\cdot a_2$ stojí nejvýš $C_*(a)+q_2$ (`prod_head`, část 2), kdežto
+$s(b)=1+n+2q_1n+q_2n>q_2$. (Mimochodem $s(a)=1+2q_1+q_2+2q_1q_2$ přesně, takže $s(a)-\delta_{st}(a)\ge1+2q_1q_2$.)
 
 Horní mez: podle R-0373/R-0358 je $K_{\max}(D)\le2^{D+O(\log D)}$ (`PROVEN` relativně k `LITERATURE`). Mezi
-$\tfrac4{225}D^3$ a $2^D$ zůstává mezera (T0048 a návrh níže).
+$\tfrac1{54}D^3$ a $2^D$ zůstává mezera (T0048 a návrh níže).
 
 ## Data a kontroly
 
@@ -154,6 +166,9 @@ stejném $\delta_{st}$. Například $(n,q_1,q_2)=(4,2,15)$: $K\ge120$ při $\del
 nejvýš 60. Cestovou dolní mez numericky ověřit nejde: $\ell_1,\ell_2$ leží nad explicitními prahy seedu (řádově
 $2\cdot3^{13(s(c)+H+4)}$), takže čísla jsou astronomická. Tu ověřuje jen Lean. Tato kontrola je
 `COMPUTATIONALLY VERIFIED` jen pro uvedené identity a malá $n$. Je nezávislá na Leanu (jiný jazyk, přímý výpočet).
+Oponent napsal druhou nezávislou implementaci `red-team/rt_cubic.py` (čísla stavěná z pozic cifer, ne z rekurencí). Ta
+reprodukuje 1475 instancí a rozšiřuje kontrolu na $n\le5$, $q_1\le3$ (84 trojic, 15 636 instancí, vše OK). Záznam
+v `experiments/` k tomu není (kontrola pod 1 s na úrovni poznámky, stejně jako v T0044).
 
 ## Lean
 
@@ -163,16 +178,20 @@ $2\cdot3^{13(s(c)+H+4)}$), takže čísla jsou astronomická. Tu ověřuje jen L
 * hlava: `prod_head` (relativní okraj a $C_*(a)\ge3\ell_2+C_*(a_1)$, z `sep_mul`, `cancel3`, `stable_bound`);
 * cesty: `two_aux`, `F_two_lower` (dvouúrovňová dolní mez);
 * aritmetika: `peel_m`, `zstruct`, `zsum`, `zfull`, `blockA5`;
-* sloupce a rodina: `cubic_lower`, `cubic_family`, `cubic_t`, `not_quadratic`.
+* sloupce a rodina: `cubic_lower`, `cubic_family`, `cubic_t`, `not_quadratic`;
+* po oponentuře: `s_mod2`, `two_le_s_two_mul`, `cubic_t2`, `not_quadratic_large` (a zeslabený předpoklad $2q_1+1\le q_2$ v
+  `cubic_lower`, `cubic_family`).
 
-`lake build` projde (42 jobů, asi 13 s). `#print axioms` všech nových vět: jen `propext`, `Classical.choice`, `Quot.sound`,
-některé jen `propext`, `Quot.sound`. Bez `sorry` a bez `native_decide`. Řádky jsou v `lean/scripts/CheckAxioms.lean`.
+`lake build` projde (42 jobů, asi 9 s). `#print axioms` všech 24 nových deklarací: jen `propext`, `Classical.choice`,
+`Quot.sound`, některé jen podmnožina. Bez `sorry` a bez `native_decide`. Řádky jsou v `lean/scripts/CheckAxioms.lean`.
+Nerovnost s $\tfrac1{54}$ (resp. $\tfrac9{512}$) a řádky pro $K_{\max}$ jsou okamžité důsledky, ne samostatné věty v Leanu.
 
 ## Jak reprodukovat
 
 ```bash
-cd lean && lake build && lake env lean scripts/CheckAxioms.lean | tail -14
+(cd lean && lake build && lake env lean scripts/CheckAxioms.lean | tail -24)
 python3 research/atlas2/T0046-product-heads/check_cubic.py
+python3 -I research/atlas2/T0046-product-heads/red-team/rt_cubic.py   # asi 1 min
 ```
 
 (z kořene repozitáře). Kód: větev `research/loop`. Prostředí: 4vláknový Xeon 2,1 GHz, 15 GB RAM, Python 3.13, Lean 4.35.0
@@ -180,11 +199,20 @@ python3 research/atlas2/T0046-product-heads/check_cubic.py
 
 ## Co ověřeno a co ne
 
-* `FORMALLY VERIFIED`: Věta 1 (`cubic_family`, `cubic_t`), Důsledek 2 (`not_quadratic`) a všechna pomocná lemmata.
+* `FORMALLY VERIFIED`: Věta 1 (`cubic_family`, `cubic_t`, `cubic_t2`), Důsledek 2 (`not_quadratic`, `not_quadratic_large`)
+  a všechna pomocná lemmata.
 * `COMPUTATIONALLY VERIFIED` (jen sanity check): identity konstrukce a vzorec `zfull` pro malé parametry.
-* `PROVEN`, neformalizováno: $\delta_{st}(N)\to\infty$ podél rodiny. Podle `stable_bound` a (A)(i) je
-  $C_*(N)\ge3k+C_*(a)\ge3k+3\ell_1+3\ell_2+2q_1$, tedy $\delta_{st}(N)\ge2q_1-o(1)$. Pro `not_quadratic` to není potřeba.
-* Rozbor (ne tvrzení): konstanta $\tfrac4{225}$, zobecnění na $r$ faktorů, kvazipolynomiální odhad.
+* `PROVEN`, neformalizováno (zostřeno po oponentuře): $\delta_{st}(N)\in[2q_1+q_2-o(1),\,2q_1+q_2+n+1]$. Důkaz dolní meze:
+  $\ell_2$ leží za prahem `trajectory` pro $(a_1,c_2a_1)$, takže $C_*(a)=3\ell_2+\min_jF(a_1,3^jc_2a_1)$. Je
+  $s(c_2a_1)=q_2+2q_1q_2$ (kopie $c_1$ v oknech délky $q_1n$ a mocniny $3^{\ell_1+iq_1n}$ nad nimi se nepřekrývají). Pro každé
+  odloupnutí $3^jc_2a_1=T+3^va_1y$ je $s(T)+s(y)\ge s(c_2a_1)-2q_1s(y)\ge q_2$ (pro $s(y)\le q_2$; jinak triviálně). Podle
+  `F_gen_lower` s $G=q_2$ a okrajem $n+2+q_2$ je $F(a_1,\cdot)\ge C_*(a_1)+q_2$, tedy $C_*(a)=C_*(a_1)+C_*(a_2)=S$ (horní mez
+  z `cm`). S `stable_bound` pak $C_*(N)\ge3k+S$ a $\delta_{st}(N)\ge2q_1+q_2-o(1)$. Na přímce $t$ tedy
+  $\delta_{st}\ge5t+1-o(1)$ a rodina je kubická i ve skutečném $\delta_{st}$. „$\delta_{st}\to\infty$“ platí, když $q_1\to\infty$
+  nebo $q_2\to\infty$; při pevných $q_1,q_2$ a $n\to\infty$ dolní mez neroste (tam $\delta_{st}\to\infty$ plyne jen z R-0358,
+  protože $K\to\infty$). Konzistence s R-0344 (H-0008 pro $\delta_{st}<4{,}61$, tedy tam $K\le7$): všichni členové mají
+  $\delta_{st}\ge2q_1+q_2-o(1)\ge5-o(1)>4{,}61$ ($o(1)$ je v $k$ a je tu menší než $0{,}01$), takže se na ně R-0344 nevztahuje. Argument navrhl oponent, autor ho přepočítal.
+* Rozbor (ne tvrzení): konstanta $\tfrac1{54}$, zobecnění na $r$ faktorů, kvazipolynomiální odhad.
 * Neověřujeme, že mez je pro tuto rodinu těsná ($K(N)$ může být větší než $h$).
 
 ## Návrh dalšího kroku
@@ -201,4 +229,26 @@ python3 research/atlas2/T0046-product-heads/check_cubic.py
 
 ## Oponentura
 
-Viz `red-team/` (doplní se po oponentuře).
+Nezávislá AI kontrola v odděleném kontextu (tentýž model), `red-team/phase1.md` (psáno před čtením README) a
+`red-team/phase2.md`. Verdikt: **správně, s opravami**. Žádný závažný nález. Lean sestavení, axiomy, věrnost formulací a ruční
+rekonstrukce všech lemmat bez mezery. Druhá nezávislá implementace kontroly identit (`rt_cubic.py`, 15 636 instancí), mřížka
+nerovností (α)–(δ2a) pro $n\le40$, $q_1\le15$ bez selhání a cílené hledání levných odloupnutí (asi $1{,}6\cdot10^6$ pokusů,
+není vyčerpávající) bez porušení.
+
+## Oprava po oponentuře
+
+| nález | závažnost | oprava |
+|---|---|---|
+| 1 zdůvodnění slučitelnosti s domněnkou R-0374 | střední | opraveno: předpoklad domněnky (okraj $\ge s(b)$) součinová hlava nesplňuje; $s(a)$ přesně |
+| 2 „(ii) je podstatný“ přehnané | střední | opraveno zde, v R-0377 a v článku: (i), (ii) nelze vypustit oba, (ii) zde neplatí, (i) nedokázáno |
+| 3 podmínka $q_2\ge2q_1+1$ stačí | zlepšení | převzato do `Cubic.lean` (`s_mod2`, `two_le_s_two_mul`, `cubic_t2`); konstanta $\tfrac1{54}$ |
+| 4 ostřejší dolní mez $\delta_{st}$ | zlepšení | převzato (`PROVEN`, neformalizováno), rozsah „$\to\infty$“ upřesněn |
+| 5 důvod okraje $n+2+q_2$ | drobná | opraveno |
+| 6 neexplicitní práh $\ell_2$, $k$ | drobná | doplněno |
+| 7 libovolně velké $D$ | drobná | `not_quadratic_large` v `Cubic.lean` |
+| 8 dvě meze v (δ2b) | drobná | doplněno |
+| 9 „(β) a (δ\*)“ | drobná | opraveno na (α) a (β) |
+| 10 blok reprodukce | drobná | opraveno (podslupka) |
+| 11 axiomy jen 14 z 20 | drobná | `CheckAxioms.lean` teď tiskne všech 24 nových deklarací |
+| 12 rozsah formulací | drobná | doplněno „na nekonečné rodině“ a „za předpokladů (i), (ii) z R-0374“ |
+| 13 záznam kontroly | drobná | odkaz na `rt_cubic.py` jako druhou implementaci |

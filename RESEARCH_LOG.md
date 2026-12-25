@@ -967,3 +967,42 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - Side work during T0052 (T0049-self, commit 29a4cee): Lemma R (every positive multiple of a base-3^L repunit R(q;L) has ternary
   digit sum ≥ q, ≥ 2q for 2R) re-proves Věta T. Every top-down peel order satisfies the digit condition for all q_k ≥ 1. Inner
   multi-group runs remain open.
+
+## 2026-12-25: Atlas II loop T0053 (condition (ii) without bounded Δ) — dichotomy, prime heads, pre-registered data, red team (Claude Code)
+
+- Task correction: the task asked for a polynomial share of block-family members with bounded Δ(a). That is not needed. A member
+  with Δ(a) ≥ 1 is itself unstable (Lemma D, literally the Lean definition `Unstable`). Only members with Δ(a) = 0 need the
+  T0047 Věta 6′ route, and for them t₀ = 2 and the threshold is the constant T₀ = 2^(3+2ψ(2)) ≈ 2^21.6. Bounding Δ itself is an
+  (L1*)-type problem and stays out of reach.
+- Věta 1 (R-0387): for any finite set of heads a ≡ 2 (mod 3), unstable heads plus the numbers a3^(k_a)+b of stable heads (with
+  s(b) ≥ 3, μ+γ ≥ 2, (Q)(a;2,T_a), k_a as in Věta 6′ (iii)) give ≥ half as many distinct unstable numbers. After the red team,
+  distinctness is proved for all levels and any k_a.
+- Důsledek 2: prime heads a ≡ 2 (mod 3) have F(a,b) = C_*(a)+s(b) (R-0338), so (ii) is exactly s(b) ≥ 3. If a polynomial share of
+  each level is unstable or satisfies (Q) with a linear threshold A₁ℓ+B₁, then #U(X) ≥ X^c for every c < 1/(22/3+A₁). Counting uses
+  the explicit PNT for progressions (Bennett–Martin–O'Bryant–Rechnitzer 2018, abstract read; added to BIBLIOGRAPHY as BMOR2018).
+  Důsledek 3 drops the Δ-condition for the block family as well, but its share condition (μ ≥ 2) stays unproven.
+- Verdict: borderline Outcome A. The hole (ii) is bypassed, not proved. The route to X^c still rests on (Q), now for a polynomial
+  share of dense prime heads. That is the obstacle T0047 recommended abandoning, and it is not obviously weaker than (Q) for sparse
+  heads. Nothing unconditional is new.
+- Pre-registration (PREREG 573f31e, script and results 77968d1; R-0388):
+  - P1, P3, P4 hold;
+  - P2 fails: six new members have a certified Δ(a) ≥ 3, all with C(3a) = C(a);
+  - P5 fails for ℓ = 19 because the table cannot cover 62.5 % of the members, which the pre-registration misjudged.
+  Exploration: 18.47 % of 504,914 primes ≡ 2 (mod 3) near 3^18 are certified unstable. Post hoc: 61 of the 101 T0050 side-regime
+  violations lie at unstable prime heads.
+- Red team (independent context, same model; red-team/phase1.md, phase2.md). Verdict: correct with fixes, no blocker or major. It
+  re-ran the scan independently (all numbers agree) and certified the six drop-3 members without the EXP-0011 table. Fixes
+  integrated:
+  - the verdict is now a borderline A with caveats;
+  - dense heads are discussed;
+  - Corollary 3 is narrowed and labelled;
+  - the PNT citation is exact;
+  - the (ii) dependency is R-0338;
+  - distinctness is proved for all levels;
+  - Lemma D/E are cited as not new;
+  - the gloss of (Q) is corrected;
+  - population mix-ups are fixed (44.7 % among odd members);
+  - Δ_obs = 0 is no longer called stable, and the observation is split by a mod 3;
+  - reproduction details are added.
+- Side work during T0053 (T0049-self, scratch only): the strong digit inequality Σs(T) ≥ n+1+Σσ(R_t) − [|R₁|=1]σ_{R₁} held in all
+  sampled chains (four (n, q) settings, 150 trials each, no violation). This is an OBSERVATION, not recorded as a result.

@@ -7,6 +7,7 @@ update, rows R-0300–R-0361), the task notes `research/atlas2/T0001`–`T0018`,
 `lean/IntegerComplexity/Atlas2/`, and the project manuscript on drop patterns at commit `3276432`.*
 *Updated 2026-12-24 (loop task T0038): rows R-0349–R-0362 integrated, a table of all formally verified statements with their
 axioms (Section 2.4), and the open problems restructured around the route to $X^c$ (Section 8.1).*
+*Updated 2026-12-25 (loop task T0053): R-0387, R-0388 (dichotomy: the route to $X^c$ needs only (Q) for prime heads; Section 8.1, Appendix A).*
 *Updated 2026-12-25 (loop task T0052): R-0385, R-0386 (barrier for a polynomial $K_{\max}$ bound; Section 8.1, Appendix A).*
 *Updated 2026-12-25 (loop task T0051): rows R-0363–R-0384 (R-0383, R-0384 from task T0050) integrated (Sections 8.1, 8.2, Appendix A), the
 Lean table extended to all Atlas II files with freshly printed axioms (Section 2.4), the three open targets stated exactly
@@ -1107,6 +1108,17 @@ at one point $k=P(\ell,r)$ for every member $a=3^\ell+\sum_{i<r}3^{\ell_i}+11$, 
   `COMPUTATIONALLY VERIFIED` / `OBSERVATION` (R-0384); red team: correct with fixes (all major findings about the data
   interpretation). We keep the T0047 conclusion in the sharpened form: the route is on hold until a relative lower bound
   that grows with $W$ is available; restricting $\mathrm{len}_3c$ in (Q⁻) to $O(\delta)$ is recommended.
+  *Update 25 Dec (T0053, R-0387, R-0388).* The condition on $F(a,b)$ and the share of members with bounded $\Delta$ drop out by
+  a dichotomy: a head with $\Delta(a)\ge1$ is itself unstable (this is the Lean definition of `Unstable`), and a stable head has
+  $t_0=2$, hence the constant threshold $T_0=2^{3+2\psi(2)}$ in Věta 6′. So for any finite set of heads $a\equiv2\pmod3$ the
+  unstable heads and the numbers $a3^{k_a}+b$ of the stable heads satisfying $s(b)\ge3$, $\mu+\gamma\ge2$ and (Q) give at least
+  half as many distinct unstable numbers. With *all* primes $a\equiv2\pmod3$ as heads (not primes with sparse digits),
+  $F(a,b)=C_*(a)+s(b)$ (R-0338), and the count comes from the explicit prime number theorem for progressions (BMOR2018). If a
+  polynomial share of each level is unstable or satisfies (Q) with threshold $A_1\ell+B_1$, then $\#U(X)\ge X^c$ for every
+  $c<1/(22/3+A_1)$. — `PROVEN` relative to Věta 6′, T0039 Věta 1 / R-0338 and `LITERATURE` (R-0387); red team: correct with
+  fixes, Outcome A only as a borderline case. The hole is bypassed, not closed. The route now rests on (Q) alone, but for
+  *dense* heads ($s(a)\approx\ell$), where sharing was seen (R-0371), so this is not evidence that (Q) is within reach. A
+  pre-registered test on new family members found certified $\Delta(a)\ge3$ (R-0388).
 - **Alternatives**: restrict to prime $a$ (needs counts of primes with prescribed sparse ternary digits, beyond current methods),
   or replace "prime" by "no small divisors" and exclude divisor paths with large $d$ by the weight bound.
 
@@ -1164,7 +1176,7 @@ stabilization would require an optimal expression for $3^jn$ to keep paying for 
 carry chains do not pay. Dense numbers do have long bridges (the dips of R-0329), so any such lemma must use sparsity or the
 leader structure.
 
-## Appendix A. Index of RESULTS rows R-0300–R-0386
+## Appendix A. Index of RESULTS rows R-0300–R-0388
 
 Short form of the status; the full text is quoted in the section given.
 
@@ -1257,6 +1269,8 @@ Short form of the status; the full text is quoted in the section given.
 | R-0384 | 8.1, 8.0 | counts `COMPUTATIONALLY VERIFIED`; growth of the longest violating block `OBSERVATION` (cannot discriminate) |
 | R-0385 | 8.1 | barrier `PROVEN` relative to T0040 Věta 1 and T0048 Důsledek 3; heuristic counts computation (two implementations), heuristic no label |
 | R-0386 | 8.1 | side-regime statement `COMPUTATIONALLY VERIFIED`; block lengths `OBSERVATION` |
+| R-0387 | 8.1 | `PROVEN` relative to T0047 Věta 6′, T0039 Věta 1 / R-0338, R-0364 and `LITERATURE` (BMOR2018); Lemma D, E elementary |
+| R-0388 | 8.1 | $\Delta\ge3$ for six members and counts `COMPUTATIONALLY VERIFIED`; trends, post-hoc split `OBSERVATION` |
 
 Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `REFUTED` (T0040; again unconditionally and `FORMALLY VERIFIED`, T0044); H-0009
 `CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$, and up to a polynomial factor for all $n$, R-0356); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`; H-0014 `CONJECTURE`.

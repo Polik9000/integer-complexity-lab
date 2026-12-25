@@ -111,6 +111,13 @@ Cíl: dokázat, že nestabilních čísel do $X$ je aspoň $X^c$. Postupně jsme
      Předregistrovaný test neselhal, ale podle oponenta neměl téměř žádnou sílu;
    - důkaz polynomiálního prahu chybí. Zbývá jediná překážka: relativní dolní mez pro čísla s periodickým blokem, která
      roste s délkou úseku.
+5. **T0053 (25. 12.; R-0387, R-0388):** podmínka na $F(a,b)$ a podíl členů s omezeným $\Delta$ odpadají.
+   - Hlava s $\Delta(a)\ge1$ je sama nestabilní, takže se započítá přímo (dichotomie). Stabilní hlava má konstantní práh.
+   - Jako hlavy stačí vzít všechna prvočísla $a\equiv2\pmod3$. Pro ně je $F(a,b)=C_*(a)+s(b)$ (R-0338) a jejich počet dává věta
+     o prvočíslech v aritmetických posloupnostech.
+   - Platí-li (Q) s lineárním prahem pro polynomiální podíl prvočísel každé úrovně, je $\#U(X)\ge X^c$ pro každé
+     $c<1/(22/3+A_1)$.
+   - Výhrada oponenta: díru jsme obešli, ne uzavřeli. (Q) zůstává a týká se teď *hustých* hlav, u kterých se dřív ukázalo sdílení.
 
 ### 1.8 Menší výsledky
 - Obrovské, ale explicitní horní meze pro nejmenší čísla s daným průběhem (R-0309, R-0310).
@@ -219,6 +226,9 @@ dostaneme podle prahu:
 - $T$ lineární v $\delta(a)$ nebo v $\ell$: $\#U(X)\ge X^c$;
 - $T$ polynomiální stupně $e$: $\#U(X)\ge\exp(c(\log X)^{1/e})$;
 - $T$ exponenciální (dokázané, T0050 Tvrzení 1, R-0383): nic nového.
+
+Od T0053 (R-0387) není podmínka na $F(a,b)$ ani podíl členů s omezeným $\Delta$ potřeba: nestabilní hlavy se počítají přímo. Pro
+prvočíselné hlavy stačí $s(b)\ge3$ a (Q) pro polynomiální podíl hlav dané úrovně.
 
 **Stav:**
 - (Q⁻) při malém $T$ selhává (101 porušení i ve vedlejším režimu);

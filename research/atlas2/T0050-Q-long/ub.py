@@ -35,6 +35,14 @@ _STRUCT = sorted({d for j in range(1, 81) for d in (3 ** j + 1, (3 ** j + 1) // 
                    if d > DMAX} | {d for j in range(1, 81) for num, q in ((3 ** j + 1, 4), (3 ** j - 1, 8))
                                    if num % q == 0 and num // q > DMAX for d in [num // q]})
 _memo = {}
+NODES = 0           # nodes expanded since the last reset (memory/time guard used by test.py)
+CAP = None          # if set, UB raises UBAbort after CAP new nodes
+
+
+class UBAbort(Exception):
+    pass
+
+
 BIG = 3 ** 40  # above this only the subtraction to the next multiple of 3 is tried (speed)
 
 
@@ -46,6 +54,10 @@ def UB(n, sub=True):
     v = _memo.get(key)
     if v is not None:
         return v[0]
+    global NODES
+    NODES += 1
+    if CAP is not None and NODES > CAP:
+        raise UBAbort(n)
     best, how = None, None
     if n % 3 == 0:
         best, how = UB(n // 3) + 3, ('m', 3)

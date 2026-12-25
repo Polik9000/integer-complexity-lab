@@ -1,157 +1,277 @@
 # Atlas II – přehled pro vedoucího projektu
 
-*Interní, tj. neodesílat (časopisy, arXiv, autorům); tajné to není, je to ve veřejném repozitáři. Stav k 24. 12. 2026, aktualizováno v úkolu T0038 (větev `research/loop`, RESULTS.md řádky R-0300 až R-0362). Podrobné
-anglické shrnutí s přesnými zněními je v `main.md`.*
+*Interní dokument: nic odsud neodesílat (časopisy, arXiv, autoři). Tajný ale není, leží ve veřejném repozitáři. Stav
+k 25. 12. 2026 po úkolu T0051 (větev `research/loop`, řádky RESULTS.md R-0300 až R-0384; R-0383 a R-0384 jsou z T0050).
+Podrobné anglické shrnutí s přesnými zněními je v `main.md`.*
 
-**O co jde.** Složitost $\|n\|$ je nejmenší počet jedniček, kterými lze zapsat číslo $n$ pomocí sčítání a násobení.
-Vynásobit číslo třemi stojí nejvýš tři jedničky navíc, ale někdy méně. Číslo je **nestabilní**, když se mu takové
-„zlevnění“ někdy (po jednom nebo více ztrojnásobeních) stane. Atlas II zkoumá, kolik nestabilních čísel je, jak dlouho
-zlevňování trvá a jak malá jsou nejmenší čísla s daným průběhem. Výchozí bod je rukopis projektu (Věta E: každý konečný
-průběh poklesů nastává), který zatím nikdo z lidí nerecenzoval.
+## Shrnutí pro středoškoláka
 
-**Důležité upozornění.** Žádný člověk zatím nic z toho nekontroloval. Kontroly dělali jen AI oponenti v novém kontextu,
-tedy tentýž model (Claude) s čistou pamětí. Je to nezávislost kontextu, ne nezávislost modelu. Nic z toho také
-neprohlašujeme za nové. Můžeme říct jen to, že jsme to nenašli v článcích, které jsme četli, a řadu z nich jsme četli
-jen zčásti.
+Každé kladné celé číslo jde zapsat jen pomocí jedniček, sčítání, násobení a závorek, například $6=(1+1)\cdot(1+1+1)$.
+**Složitost** $\|n\|$ je nejmenší počet jedniček, který na to stačí. Například $\|6\|=5$.
 
-## 1. Co je dokázané
+Protože $3=1+1+1$, vynásobit číslo třemi stojí nejvýš tři jedničky navíc. Většinou přesně tři, ale ne vždy:
+- $\|107\|=16$, ale $\|321\|=\|3\cdot107\|=18$, ne $19$;
+- číslu, u kterého se takové „zlevnění“ někdy stane (po jednom nebo více ztrojnásobeních), říkáme **nestabilní**;
+- 107 je nejmenší číslo, u kterého takové zlevnění vidíme v naší přesné tabulce (do $4\cdot10^9$).
 
-Štítek `PROVEN` znamená, že existuje písemný důkaz v repozitáři. Často je to důkaz „za předpokladu“ (podmíněný), a pak to
-uvádím.
+Atlas II se ptá, kolik nestabilních čísel je, jak dlouho zlevňování trvá a jak malá jsou nejmenší čísla s daným
+chováním. Za dva dny smyčky (23.–25. 12.) jsme došli k tomuto:
 
-- **Nestabilních čísel je hodně (R-0317).** Do hranice $X$ jich je (pro dost velká $X$) víc než jakákoli pevná mocnina $\log X$, přesněji
-  aspoň $\exp(0{,}155\,(\ln\ln X)^2)$ (R-0350; dříve $0{,}077$, R-0317). Dříve jsme znali jen řád $\log X$. Pořád je to ale nepatrný zlomek všech čísel.
-  O tom, jestli nestabilní čísla tvoří kladný podíl, to neříká nic. Důkaz stojí na Větě A (následující bod) a na lemmatech
+1. **Nestabilních čísel je „hodně“.** Do hranice $X$ jich je víc než jakákoli mocnina $\log X$. I tak je to asi nepatrný
+   zlomek všech čísel. Slabší verzi zkontroloval počítačový ověřovač důkazů Lean.
+2. **Zlevňování může trvat dlouho.** Počet ztrojnásobení, po který se číslo ještě zlevňuje, umí být aspoň třetí mocnina
+   jeho „nadváhy“ (o kolik jedniček je dražší, než by muselo). Domněnku, že roste jen lineárně, jsme vyvrátili. Obojí je
+   ověřené v Leanu.
+3. **Levná čísla mají ve trojkové soustavě málo číslic.** Kdo má malou nadváhu, má malý trojkový ciferný součet (Věta W).
+4. **Hlavní otevřený cíl: aspoň $X^c$ nestabilních čísel.** Umíme ho převést na jedinou nerovnost (Q), přesněji na to,
+   jak rychle roste její práh. Data ji nevyvracejí, ale ani nerozhodnou. Důkaz chybí. Je to jedna konkrétní věc, kterou
+   by šlo zkoumat dál.
+
+Nic z toho zatím nekontroloval žádný člověk. Kontroly dělala jen AI (tentýž model v novém kontextu) a počítač (Lean,
+přesné tabulky).
+
+**Důležité upozornění.** Kontroly „oponentů“ jsou nezávislé jen kontextem, ne modelem. Nic neprohlašujeme za nové. Můžeme
+jen říct, že jsme to nenašli ve zdrojích, které jsme četli, a řadu z nich jsme četli jen zčásti (oddíl 7).
+
+## 1. Hlavní dokázané věty
+
+Štítek `PROVEN` znamená, že v repozitáři je písemný důkaz. Když důkaz stojí na něčem dalším (lemmata rukopisu, věta
+z literatury, nedokázaná hypotéza), je to uvedeno.
+
+### 1.1 Kolik je nestabilních čísel
+- **Do $X$ je aspoň $\exp(0{,}155\,(\ln\ln X)^2)$ nestabilních čísel** (R-0350, dříve $0{,}077$ v R-0317). Je to víc než
+  každá mocnina $\log X$. Dříve se znal jen řád $\log X$. O kladném podílu to neříká nic. Stojí to na Větě A a na lemmatech
   rukopisu.
-  - **V Leanu (počítačová kontrola důkazu):** slabší, kvalitativní verze „pro každé $r$ je jich aspoň konst.·$(\log X)^{r+1}$“
-    je strojově ověřená (R-0331, `FORMALLY VERIFIED`). Od T0029 je v Leanu ověřený i tvar s $\exp(\dots)$, jen s menší konstantou ($0{,}0076$, R-0351). Že znění v Leanu opravdu
-    říká to, co chceme, musí ještě přečíst člověk.
-- **Kdy začne platit vzorec pro čísla tvaru $a\cdot3^k+b$ (Věta A, R-0308).** Rukopis říká jen „pro dost velká $k$“.
-  Máme explicitní práh. Je obrovský (exponenciální v tzv. defektu čísla $\Lambda$). **Exponenciála je nutná** a od T0031 známe i její
-  základ: práh je řádu $2^{\Lambda+O(\log\Lambda)}$ (R-0358) a dolní mez je zhruba $2^{\Lambda}$ (R-0329), takže základ je přesně 2. Ukázali jsme
-  příklady, kdy vzorec selže ještě při exponenciálně velkém $k$, pro $a=1$ (R-0329) i pro každé pevné $a\ge2$ (R-0333).
-  Jádro těchto protipříkladů (nerovnosti pro ceny) je ověřené v Leanu (`dip`, `dipA`); závěry o prazích jsou ruční důkazy.
-  Podmínky: Věta A stojí na lemmatech rukopisu.
-- **Bariéry známých metod.** Metody založené na „separačním lemmatu“ (to je i metoda rukopisu) pokryjí jen množinu
-  nulové hustoty, takže kladný podíl nestabilních čísel jimi dokázat nelze (R-0306 opírá o větu o pokrytí z literatury, R-0307 o Větu 2
-  Konyagina–Oganesyana, jejíž důkaz jsme nekontrolovali). Celkem dokážou pokrýt
-  nejvýš zhruba $\exp(1{,}5\,(\ln\ln X)^2)$ čísel (R-0319, opírá se o lemmata rukopisu). Tvar
-  $\exp(c(\ln\ln X)^2)$ z R-0317 je tedy pro tuto metodu nejlepší možný; konstanty se ale liší (0,155 proti 1,524). Dále: v nestabilních číslech není žádná nekonečná
-  aritmetická posloupnost (R-0323, opět s lemmaty rukopisu).
-- **Meze pro délku zlevňování $K$ a celkové zlevnění $\Delta$ (R-0314).** Horní meze jsou zlepšené dosazením nového
-  výsledku z literatury (Konyagin–Oganesyan 2026; jeho důkaz jsme nekontrolovali). Dolní meze rostou jen jako
-  $\log\log N$. Mezi dolní a horní mezí je velká mezera.
-- **Podmíněný výsledek (R-0326).** Kdyby určité prahy byly lineární místo exponenciálních, bylo by nestabilních čísel aspoň
-  $X^c$. Předpoklad v obecné podobě ale **neplatí** (R-0329, R-0333). I pro konkrétní rodinu z T0007 neplatí (R-0339,
-  protipříklad se 47místným prvočíslem; ověřeno počítačem nad větou z Leanu). Otevřená zůstává jen verze pro členy rodiny
-  s velkou mezerou mezi exponenty, kterou Věta 7 skutečně používá. Ta se navíc dá zúžit na jedinou jednostrannou mez
-  v jednom bodě, (L1\*) (R-0346); druhý předpoklad (L2_G) podle R-0346 potřeba není. Data a předregistrovaný test podporují
-  hypotézu H-0013. Další postup je v bodě „Cesta k $X^c$“ níže.
-- **Mocniny dvojky (R-0349).** Rozdíl mezi cenou $2^a$ a teoretickým minimem $3\log_3 2^a$ roste nade všechny meze (důkaz přes
-  Altmanovo pokrytí a větu o S-jednotkách; neefektivní). Efektivní verzi dává T0031 (R-0357, viz níže). Domněnka $\|2^a\|=2a$
-  zůstává otevřená.
-- **Menší výsledky:** obrovské, ale explicitní horní meze pro nejmenší čísla s daným průběhem (R-0309, R-0310);
-  ekvivalence dvou forem hypotézy H-0008 (R-0320); hypotéza H-0009 platí pro nekonečnou třídu čísel, za předpokladu jedné
-  věty z literatury (R-0328).
+- **V Leanu:** pro každé $r$ aspoň konst.$\cdot(\log X)^{r+1}$ (`many_unstable`, R-0331). Dále tvar s $\exp(c(\ln\ln X)^2)$,
+  jen s menší konstantou $0{,}0076$ (`super_unstable`, R-0351).
 
-- **Dlouhé úseky (T0030, R-0352).** Pro každé $L$ existuje $L$ po sobě jdoucích nestabilních čísel, a také $L$ po sobě
-  jdoucích stabilních čísel. Obě množiny tedy v libovolně dlouhém okně úplně převládnou, a žádná z nich nemá omezené
-  mezery. V tabulce je nejdelší úsek nestabilních čísel dlouhý 22 (od 169 866 667; R-0353). Ověřeno i v Leanu (kvalitativně).
-  Totéž platí uvnitř každé aritmetické posloupnosti (T0033, R-0355, také v Leanu).
+### 1.2 Kdy začne platit vzorec pro $a\cdot3^k+b$ (Věta A)
+- Rukopis říká „pro dost velká $k$“. Máme explicitní práh (R-0308).
+- **Exponenciála je nutná a má základ přesně 2:**
+  - práh je řádu $2^{\Lambda+O(\log\Lambda)}$ (R-0358, přes Větu W);
+  - existují příklady, kdy vzorec selže ještě při $k\approx2^\Lambda$: pro $a=1$ (R-0329) i pro každé pevné $a\ge2$ (R-0333).
+    Nerovnosti pro ceny jsou v Leanu (`dip`, `dipA`).
 
-- **Ciferný součet a defekt (T0031, R-0356 až R-0358).** Číslo s defektem $\delta$ má trojkový ciferný součet nejvýš
-  $2^{\delta+1}(\delta+2)^2(14{,}5+2{,}53\log_2(\delta+2))$, tedy zhruba $2^{\delta}$ až na mnohočlen v $\delta$ (R-0356). Dřív to byla jen
-  hypotéza H-0010 (ta s přesnou konstantou zůstává otevřená). Důsledky:
-  - práh ve Větě A má základ přesně 2, a to bez předpokladů (R-0358);
-  - délka zlevňování je nejvýš $K\le N^{0{,}3503}$ místo dřívějšího $N^{3{,}27}$ (R-0358);
-  - $\|2^a\|$ je aspoň o zhruba $\log_2\log a$ větší než dolní mez $3a\log_32$, a to efektivně (R-0357, přes větu Bugeauda a Kaneka,
-    kterou jsme si přečetli ve zdroji).
+### 1.3 Ciferný součet a defekt (Věta W, R-0356)
+- Číslo s defektem $\delta$ má trojkový ciferný součet nejvýš $2^{\delta+1}(\delta+2)^2(14{,}5+2{,}53\log_2(\delta+2))$, tedy
+  $2^{\delta}$ až na mnohočlen v $\delta$. Stojí na Altmanově pokrytí (2015). Poslední kombinatorický krok je v Leanu
+  (`s_terms_bound`, R-0360).
+- Důsledky:
+  - základ 2 v prahu Věty A (R-0358);
+  - délka zlevňování je nejvýš $K\le N^{0{,}3503}$ (R-0358);
+  - $\|2^a\|$ převyšuje dolní mez $3a\log_32$ aspoň o zhruba $\log_2\log a$, efektivně (R-0357, přes Bugeauda a Kaneka).
+  - Neefektivně už dřív: rozdíl roste nade všechny meze (R-0349, S-jednotky).
+- Dřívější úkoly T0022 a T0026 tvrdily, že tahle cesta je zablokovaná. To byla chyba, opravy jsou zapsané (R-0314, R-0342,
+  R-0348).
 
-  Opírá se o Altmanovo pokrytí z roku 2015. Dřívější úkoly T0022 a T0026 tvrdily, že tahle cesta je zablokovaná; to byla chyba,
-  opravy jsou zapsané u nich i v RESULTS (R-0314, R-0342, R-0348).
+### 1.4 Jak dlouho trvá zlevňování ($K$ proti stabilnímu defektu $\delta_{st}$)
+Tady se za dva dny změnilo nejvíc.
+- **H-0008 neplatí** (lineární mez $K\le2\delta_{st}-2$). Dvě nezávislá vyvrácení:
+  - prvočíslo $a=482\cdot3^{14}-1$ dává číslo s $K\ge14$ a $\delta_{st}<7{,}13$ (R-0365; Lean `not_H0008'`, R-0375);
+  - bez prvočísel: rodina s $K\ge(\delta_{st}-2)^2/8$ (R-0372, R-0373; Lean `quad_family`, `not_linear`, `not_H0008`).
+- **Ani kvadratická mez neplatí:** hlavy, které jsou součinem dvou „semínek“, dávají $K\ge(\delta_{st}-2)^3/54$ (R-0376, R-0377;
+  Lean `cubic_t2`, `not_quadratic`).
+- **Horní mez:** $K\le2^{\delta_{st}+O(\log\delta_{st})}$ (R-0358). T0048 ji znovu dokazuje kratší cestou s menší konstantou
+  (R-0381). Části jsou v Leanu (`min_split`, `leader_no_three`).
+- **Velké $K$ vynucuje „záporné sdílení“** (R-0382): v optimálním zápisu se objeví dlouhý blok dvojek, který je levnější než
+  jeho vlastní hlava. Opačný směr je otevřený.
+- **Podmíněně exponenciální $K$:** pokud má rodina $a_m$ nekonečně mnoho prvočísel (hypotéza H-0014), je $K$ v podstatě
+  exponenciální v $\delta_{st}$. Dokázaná prvočísla ($m=5,7,18,155,295$) dávají až $K\ge884$ při $\delta_{st}<16{,}11$
+  (R-0366).
 
-- **Cesta k $X^c$ (R-0354, R-0359, R-0361, R-0362).** Aby nestabilních čísel bylo aspoň $X^c$, stačí jedna nerovnost (L1\*) pro
-  členy rodiny z T0007. To je ověřené i v Leanu (R-0359): kdo dokáže (L1\*), dostane mocninný počet strojově ověřený.
-  - S polynomiálním místo lineárního prahem by vyšlo aspoň $\exp(c(\log X)^{1/d})$ (R-0354).
-  - Posunový přenos (R-0361): nad prahem polynomiálním v $r$ může (L1\*) selhat jen ze dvou důvodů: (A) horní polovina $a$ jde levně
-    navázat na dolní polovinu $b$ (přes rozklad $a$), nebo (B) optimální zápis přeskočí dlouhý úsek nul pomocí přenosů.
-  - T0037 (R-0362): pro členy s aspoň 19 nenulovými číslicemi může (A) nastat jen přes dělitele čísla $a$. U prvočíselných $a$ je
-    (A) vyloučeno. Pro složená $a$ zbývá přesně popsaná nerovnost. U (B) jsme přirozeného kandidáta na potřebné lemma vyvrátili.
+### 1.5 Bariéry známých metod
+- Metody založené na „separačním lemmatu“ (i metoda rukopisu) pokryjí jen množinu nulové hustoty (R-0306, R-0307). Celkem
+  pokryjí nejvýš zhruba $\exp(1{,}5\,(\ln\ln X)^2)$ čísel (R-0319). Tvar z R-0317 je pro tuto metodu nejlepší možný, až na
+  konstantu ($0{,}155$ proti $1{,}524$).
+- Nestabilní čísla neobsahují žádnou nekonečnou aritmetickou posloupnost (R-0323).
+- R-0307 stojí na Větě 2 Konyagina a Oganesyana, jejíž důkaz jsme nekontrolovali.
 
-## 1a. Co je ověřené v Leanu
+### 1.6 Dlouhé úseky (R-0352, R-0355)
+- Pro každé $L$ existuje $L$ po sobě jdoucích nestabilních čísel i $L$ po sobě jdoucích stabilních. Platí to i uvnitř každé
+  aritmetické posloupnosti. V Leanu kvalitativně (`unstable_runs`, `stable_runs`, `…_progression`).
+- V tabulce je nejdelší úsek nestabilních čísel dlouhý 22 (od 169 866 667; R-0353).
 
-Lean je program, který kontroluje důkazy krok za krokem. Všechny věty níže jsou v `lean/IntegerComplexity/Atlas2/`, bez `sorry`
-a bez nových axiomů. „Standardní“ axiomy jsou `propext, Classical.choice, Quot.sound` (u dvou vět jen `propext, Quot.sound`).
-Úplná tabulka se soubory je v `main.md`, oddíl 2.4.
+### 1.7 Cesta k $X^c$: co je dokázané podmíněně
+Cíl: dokázat, že nestabilních čísel do $X$ je aspoň $X^c$. Postupně jsme ho zúžili:
+1. **(L1\*) stačí** (R-0346, R-0359). Stačí jediná nerovnost $C(a3^k+b)\ge3k+C(a)+3$ v jednom bodě $k=P(\ell,r)$ pro členy
+   rodiny z T0007. Lean: lineární práh dává $X^c$, polynomiální stupně $d$ dává $\exp(c(\log X)^{1/d})$ (`l1star_count`,
+   `l1star_power`). Stačí to i pro vybranou podrodinu s polynomiálním podílem (`l1star_count_sub`, R-0364).
+2. **(A) je vyloučené pro prvočíselné $a$** (R-0362, R-0363; Lean `F_mu_lower`, R-0367). Selhání (L1\*) má dvě možné příčiny,
+   (A) levné navázání hlavy na ocas a (B) „most“ přes dlouhý úsek nul. Pro prvočíselné $a$ zbývá jen (B).
+3. **Mosty mají strukturu** (T0041, T0047; R-0368–R-0370, R-0378, R-0379; algebraické kroky v Leanu, `Bridge.lean`,
+   `TwoBlock.lean`). Optimální zápis buď dědí blok až dolů, nebo narazí na jediný „součinový most“. Proto stačí podmínka (Q),
+   viz oddíl 6.1 (Věta 6′, R-0379).
+4. **T0050 (25. 12.; R-0383, R-0384):**
+   - (Q) platí s exponenciálním prahem $T\approx2^{\delta}$, ale to nic nového nedává;
+   - lineární práh $T=O(\delta)$ by stačil na $X^c$, polynomiální na $\exp(c(\log X)^{1/e})$;
+   - data (hlavy do 19 683, $\delta\le6{,}7$) jsou v souladu s lineárním i s exponenciálním prahem a nerozhodnou.
+     Předregistrovaný test neselhal, ale podle oponenta neměl téměř žádnou sílu;
+   - důkaz polynomiálního prahu chybí. Zbývá jediná překážka: relativní dolní mez pro čísla s periodickým blokem, která
+     roste s délkou úseku.
 
-| Věta v Leanu | Co říká | Řádek |
-|---|---|---|
-| `many_unstable` | pro každé $r$ je nestabilních čísel do $X$ aspoň konst.·$(\log X)^{r+1}$ | R-0331 |
-| `super_unstable` | aspoň $\exp(0{,}0076\,(\ln\ln X)^2)$ | R-0351 |
-| `dip`, `dipA`, `dipG` | nerovnosti pro ceny, na kterých stojí protipříklady k lineárním prahům | R-0329, R-0333, R-0338 |
-| `F_prime` | vzorec $F(a,b)=C_*(a)+s(b)$ pro $a$ bez vlastních dělitelů | R-0338 |
-| `unstable_runs`, `stable_runs` | libovolně dlouhé úseky nestabilních / stabilních čísel | R-0352 |
-| `unstable_runs_progression`, `stable_runs_progression` | totéž v každé aritmetické posloupnosti | R-0355 |
-| `l1star_count`, `l1star_power`, `triple_cost` | **podmíněně:** z (L1\*) plyne $X^c$ (nebo $\exp(c(\log X)^{1/d})$) | R-0359 |
-| `s_terms_bound` | poslední krok Věty W (ciferný součet součtu mocnin trojky) | R-0360 |
+### 1.8 Menší výsledky
+- Obrovské, ale explicitní horní meze pro nejmenší čísla s daným průběhem (R-0309, R-0310).
+- Ekvivalence dvou forem H-0008 (R-0320).
+- H-0009 platí pro nekonečnou třídu čísel, za předpokladu jedné věty z literatury (R-0328).
+- Meze pro $K$ a $\Delta$ dosazením Konyagina–Oganesyana (R-0314).
 
-Věta W sama v Leanu není, jen její poslední krok. Že znění vět v Leanu říkají to, co chceme, musí ještě přečíst člověk.
+## 2. Vyvrácené hypotézy
 
-## 2. Co je ověřené počítačem (konečná tvrzení)
+| Hypotéza | Co tvrdila | Vyvrácení | Štítek |
+|---|---|---|---|
+| **H-0008** | délka zlevňování je lineární v defektu: $K\le2\delta_{st}-2$ | prvočíslo $482\cdot3^{14}-1$ (R-0365); bez prvočísel kvadratická rodina (R-0372, R-0373) | `REFUTED`, v Leanu (`not_H0008`, `not_H0008'`) |
+| každá mez $K\le c\,\delta_{st}$ | — | R-0373 | `FORMALLY VERIFIED` (`not_linear`) |
+| každá mez $K\le c\,\delta_{st}^2$ | — | kubická rodina (R-0377) | `FORMALLY VERIFIED` (`not_quadratic`, `not_quadratic_large`) |
+| **(L1) pro pevné $a$** (T0011) | vzorec Věty A platí od prahu lineárního v $\delta_{st}(a)+s(b)$, pro všechna $a$ a $b$ | $a=1$ (R-0329), každé pevné $a\ge2$ (R-0333): selhání při exponenciálně velkém $k$ | `REFUTED`; nerovnosti v Leanu (`dip`, `dipA`), závěr o prazích ručně |
+| (L1) pro rodinu T0007 v obecném tvaru (H-0011) | lineární nástup vzorce pro členy rodiny | člen s $r=72$ má selhání až do $k\approx3{,}4\cdot10^{15}$ (R-0339) | `REFUTED` |
+| **H-0012** | (L1\*) pro rodinu T0007 už od $k\ge\ell+6$ | předregistrovaný test T1: 16 porušení (EXP-0017, certifikát ověřen `verify.py`) | `REFUTED` |
+| aditivita defektu přes bloky | $\delta(A3^K+B)\ge\delta_{st}(A)+\delta(B)-O(1)$ | $A=B=(3^m-1)/2$ (R-0362) | `REFUTED` |
+| relativní aditivita bez podmínky na délku hlavy | — | bloky se záporným sdílením délky $\gtrsim D^2/504$ (R-0382) | `REFUTED` (vyvrácení `PROVEN` relativně k AZ2012) |
 
-Platí jen pro čísla, která program skutečně prošel. O všech číslech nic neříkají.
+Všechny záznamy zůstávají v repozitáři, nic se nemaže.
 
-- **Přesná tabulka složitostí do $4\cdot10^9$** (R-0303). Prošla nezávislou kontrolou.
-- **Podíl čísel s viditelným zlevněním v blocích roste:** z 3,8 % na 6,2 % (čísla nedělitelná 3, jedno ztrojnásobení;
-  R-0305). Jsou to jen dolní meze. Skutečný podíl nestabilních čísel nevidíme, protože o většině velkých čísel tabulka
-  nerozhodne.
-- **Nejmenší čísla s danou délkou zlevňování $K=2,\dots,8$:** 3 019, 1 787, 10 929, 3 643, 38 249, 249 779, 217 697
-  (R-0327, R-0332, R-0337).
-- **Nejmenší číslo s celkovým zlevněním 3 je 166 571** (R-0336). Pro zlevnění 2 je to 683 (R-0313). Pro zlevnění 4 víme
-  jen, že leží mezi 590 399 a 4 721 323 (R-0335).
-- **Přesná nejmenší čísla pro 27 z 31 sledovaných průběhů** (R-0335, R-0336).
-- **Podmínky těchto výsledků.** Opírají se o vlastní certifikáty a vlastní kontrolní program (pravidlo B-6: kontrolor
-  s pevným zněním tvrzení, podvržené kopie odmítnuty; ty se ale zkoušely na úrovni 34 a nepravdivá tvrzení na úrovních
-  23–30, na úrovních 40–43 dodatečně v EXP-0013, kde byla všechna odmítnuta). Platí za předpokladu několika vět z literatury, které jsme
-  nepřepočítali, a správnosti pravidel prořezávání. Ta pravidla prověřil jen AI oponent (tentýž model). Konstrukce pokrytí
-  i kontrola existují ve dvou nezávislých implementacích (T0020, tentýž model v novém kontextu) a dávají všude stejné
-  výsledky.
-- **Kontrola vstupu Věty W** (R-0360): všech 36 „vůdců“ s defektem pod 1 do $4\cdot10^9$ odpovídá seznamu z literatury.
-- **Data k T0037** (R-0362): u většiny z 2 568 členů rodiny s $\ell\le19$ existuje levně vypadající rozklad $a=d\cdot e$. Je to
-  efekt malých čísel, s dokázanými větami to není v rozporu.
-- **Testy hypotéz bez porušení:** H-0008 na 65 milionech čísel (R-0321), H-0009 na 20 447 dvojicích (R-0325), H-0010 na
-  2,3 milionu čísel (R-0334). Hypotézy tím **nejsou** dokázané.
+## 3. Co je ověřené v Leanu
 
-## 3. Co je jen hypotéza nebo pozorování
+Lean kontroluje důkazy krok za krokem. Všechny věty níže jsou v `lean/IntegerComplexity/Atlas2/`, Lean 4.35.0 bez
+Mathlibu, bez `sorry`, bez `native_decide`, bez nových axiomů. Axiomy vypsal `lake env lean scripts/CheckAxioms.lean`
+25. 12. 2026 po `lake build` (44 úloh):
+- **pCQ** = `propext, Classical.choice, Quot.sound` (standardní);
+- **pQ** = `propext, Quot.sound`;
+- **p** = jen `propext`.
 
-- **H-0005** (`OBSERVATION`): podíl čísel s viditelným zlevněním rostl v blocích $2^{12}$ až $2^{29}$ (jen dolní meze,
-  konečná data). Šest předem zapsaných předpovědí vyšlo, ale
-  růst se zpomaluje. Data nerozliší, jestli se blíží nějaké hranici, nebo roste dál.
-- **H-0006, H-0007** (`OBSERVATION`, pracovní hypotézy podle dat do $4\cdot10^9$): nejmenší svědci rostou „jen“
-  jednoexponenciálně; největší celkové zlevnění do $N$ roste jako $\log N$.
-- **H-0008** (`REFUTED`, T0040): délka zlevňování *není* lineární v defektu. Pro čísla se stabilním defektem pod 4,61
-  platí (R-0344), obecně ne: existuje $N$ s $K\ge14$ a $\delta_{st}<7{,}13$ a v rodině $a_m$ až $K\ge884$ při $\delta_{st}<16{,}11$
-  (R-0365, R-0366). Horní mez zůstává $K\le2^{\delta_{st}+O(\log\delta_{st})}$ (R-0358). Pokud má rodina $a_m$ nekonečně mnoho
-  prvočísel (H-0014), je i tato exponenciála v podstatě ostrá.
-- **H-0009** (`CONJECTURE`): čísla těsně pod $a\cdot3^k$ nejsou levná. To by dalo „součtovou“ polovinu separace
-  s lineárním prahem.
-- **H-0010** (`CONJECTURE`): ciferný součet ve trojkové soustavě je nejvýš $2^{\delta(n)+3}$. Až na mnohočlen v $\delta$ je to už
-  dokázané pro všechna čísla (R-0356) a pro defekt pod 4,61 i s konstantou 2,393 (R-0341). Otevřená je jen přesná konstanta.
-- **H-0013** (`CONJECTURE`): nerovnost (L1\*) platí pro každé $k\ge\ell+\ell_{r-1}$. Prošla předregistrovaným testem (448 členů, žádné
-  porušení). Pro členy s velkou mezerou by dala $X^c$.
-- **R-0330** (`OBSERVATION`): „součinová“ polovina separace v doslovném znění v datech ($k\le20$) selhává u 1 118 z 9 600
-  dvojic; o velkých $k$ to nic neříká.
+Celkem 105 vypsaných vět: 76× pCQ, 26× pQ, 3× p a 3 bez axiomů. Žádná nepoužívá `sorryAx`.
 
-## 4. Nejdůležitější otevřené otázky
+| Věta v Leanu | Soubor | Co říká | Řádek | Axiomy |
+|---|---|---|---|---|
+| `many_unstable` | `Count.lean` | pro každé $r$: aspoň konst.$\cdot(\log X)^{r+1}$ nestabilních čísel do $X$ | R-0331 | pCQ |
+| `super_unstable` | `SuperCount.lean` | aspoň $\exp(0{,}0076(\ln\ln X)^2)$ | R-0351 | pCQ |
+| `capture_explicit`, `affine_explicit` | `Onset.lean` | explicitní Věta A (hrubé konstanty) | R-0331 | pCQ |
+| `dip`, `dipA`, `dipG`, `F_prime` | `Dips*.lean` | nerovnosti pro ceny za protipříklady k lineárním prahům; $F(a,b)=C_*(a)+s(b)$ pro prvočíselné $a$ | R-0329, R-0333, R-0338 | pCQ |
+| `unstable_runs`, `stable_runs`, `…_progression` | `Runs.lean` | libovolně dlouhé úseky, i v posloupnostech | R-0352, R-0355 | pCQ |
+| `triple_cost`, `l1star_count`, `l1star_power` | `Reduction.lean` | **podmíněně:** (L1\*) ⇒ $X^c$, resp. $\exp(c(\log X)^{1/d})$ | R-0359 | pCQ |
+| `l1star_count_sub` / `goodBlk_all` | `SubCount.lean` | totéž pro vybranou podrodinu | R-0364 | pCQ / pQ |
+| `s_terms_bound` | `Weight.lean` | poslední krok Věty W | R-0360 | pQ |
+| `Path.mu_lower`, `F_mu_lower` / `muGe_two`, `muGe_prime` | `MuBound.lean` | dolní mez pro $F(a,b)$ přes aritmetické $\mu(a)$ (vylučuje (A) pro prvočísla) | R-0367 | pCQ / pQ |
+| `prod_block`, `prod_bridge`, `path_or_bridge`, `F_of_digit_bounds` / `sum_bridge` / `prod_inherit` | `Bridge.lean` | struktura mostů přes blok nul | R-0368 | pCQ / pQ / p |
+| `quad_family`, `not_linear`, `not_H0008` | `Quadratic.lean` | kvadratická rodina pro $K$; vyvrácení H-0008 | R-0372, R-0373 | pCQ |
+| `shift_family`, `a482_family`, `not_H0008'` / `a482_prime` / `a482_chk` | `ShiftPrime.lean` | posunutá konstrukce; $482\cdot3^{14}-1$ je prvočíslo (jádrem Leanu) | R-0375 | pCQ / pQ / žádné |
+| `cubic_family`, `cubic_t2`, `not_quadratic`, `not_quadratic_large` | `Cubic.lean` | kubická rodina; žádná kvadratická mez | R-0376, R-0377 | pCQ |
+| `prod_block_neg`, `prod_bridge_neg` / `sum_neg`, `pow_inherit_neg` / `prod_inherit_neg` | `TwoBlock.lean` | algebraické kroky pro bloky dvojek | R-0378 | pCQ / pQ / p |
+| `min_split`, `leader_no_three` | `Leader.lean` | koncové činitele „vůdce“ jsou minimalizátory | R-0381 | pCQ |
 
-1. **Hustota nestabilních čísel** (Altmanova otázka). Mají nestabilní čísla kladný podíl? Metody, které známe, to podle našich
-   bariér rozhodnout nemohou. Potřebná by byla úplně nová metoda dolních mezí.
-2. **Mocninný počet $X^c$.** Stačí dokázat (L1\*) (hypotéza H-0013), závěr je pak ověřený v Leanu. Podle T0036 a T0037 zbývá vyloučit
-   (A) pro složená $a$ (přesně popsaná nerovnost o hustých dělitelích $a/d$) a (B) dlouhé přenosové mosty, kde chybí lemma
-   o „sčítání defektů“ přes oddělené bloky číslic.
-3. **$K$ proti $\delta_{st}$.** H-0008 neplatí (T0040). Otevřené zůstává, zda je $K$ aspoň polynomiální v $\delta_{st}$ (podle H-0014 ne)
-   a zda je $K_{\max}(N)$ polylogaritmické v $N$.
-4. **Hypotéza H-0010 s přesnou konstantou.** Základ exponenciály ve Větě A už je vyřešený (R-0358); zbývá jen konstanta.
-5. **Lidská kontrola.** Důkazy R-0308, R-0317 a R-0356 (Věta W), znění vět v Leanu (oddíl 1a) a pravidla prořezávání u certifikátů zatím četla jen
-   AI. Pro další krok (třeba sepsání článku) je potřeba recenzent – člověk. Také stojí za to zjistit, co obsahuje
-   ohlášená práce Altmana a Ariase de Reyny „The Complexity of $q3^k+r$“, která se může s Větou A překrývat.
+**Co tabulka neříká:**
+- Že znění v Leanu říkají to, co chceme, musí ještě přečíst člověk (oddíl 7).
+- `l1star_*` jsou podmíněné, jejich předpoklad (L1\*) je otevřený.
+- Věta W sama v Leanu není, jen její poslední krok.
+- Konstanty $0{,}155$, $1/54$ a další z ručních důkazů v Leanu nejsou.
+
+## 4. Co je ověřené počítačem (konečná tvrzení)
+
+Platí jen pro čísla, která program skutečně prošel.
+- **Přesná tabulka složitostí do $4\cdot10^9$** (R-0303), nezávisle zkontrolovaná.
+- **Nejmenší čísla s danou délkou zlevňování** $K=2,\dots,8$: 3 019, 1 787, 10 929, 3 643, 38 249, 249 779, 217 697 (R-0327,
+  R-0332, R-0337).
+- **Nejmenší číslo s celkovým zlevněním 3** je 166 571 (R-0336), se zlevněním 2 je to 683 (R-0313). Pro zlevnění 4 jen
+  interval [590 399, 4 721 323] (R-0335). Přesná minima pro 27 z 31 sledovaných průběhů.
+- **Podmínky těchto výsledků:**
+  - vlastní certifikáty a kontrolor podle pravidla B-6;
+  - věty z literatury, které jsme nepřepočítali;
+  - pravidla prořezávání, která prověřil jen AI oponent;
+  - dvě nezávislé implementace (T0020).
+- **Testy hypotéz bez porušení:** H-0009 (R-0325), H-0010 (R-0334), H-0013 (EXP-0018, 448 členů). Testy hypotézy
+  nedokazují.
+- **Testy aditivity a (Q):**
+  - porušení při malých délkách bloku jsou tisíce (R-0371, R-0380);
+  - vedlejší režim (Q⁻) nestačí: 101 porušení v tabulce (R-0384);
+  - délka nejdelšího porušujícího úseku sedí na $4\delta+O(1)$ stejně jako na $2^\delta+O(1)$, takže data nerozhodnou (R-0384).
+
+## 5. Co je jen hypotéza nebo pozorování
+
+- **H-0005** (`OBSERVATION`): podíl čísel s viditelným zlevněním rostl v blocích $2^{12}$ až $2^{29}$ (3,8 % → 6,2 %, jen
+  dolní meze). Růst se zpomaluje.
+- **H-0006, H-0007** (`OBSERVATION`): nejmenší svědci rostou jednoexponenciálně; největší celkové zlevnění do $N$ roste jako
+  $\log N$.
+- **H-0009** (`CONJECTURE`): čísla těsně pod $a\cdot3^k$ nejsou levná (součtová polovina separace).
+- **H-0013** (`CONJECTURE`): viz oddíl 6.2.
+- **H-0014** (`CONJECTURE`): rodina $a_m$ obsahuje nekonečně mnoho prvočísel. Dala by exponenciální $K$ v $\delta_{st}$.
+- **R-0374** (`CONJECTURE`, obecná verze): jednoduchý „obal“ s hlavou-semínkem nedá víc než kvadratické $K$.
+
+## 6. Otevřené cíle s přesnou formulací
+
+Značení: $C(n)=\|n\|$, $\delta(n)=C(n)-3\log_3n$, $C_*(n)=\min_kC(3^kn)-3k$ (stabilní cena), $\delta_{st}$ je stabilní
+defekt, $\Delta=C-C_*$, $s$ je trojkový ciferný součet.
+
+### 6.1 Podmínka (Q) (T0047, Věta 6′; R-0379)
+Pro prvočíselnou hlavu $a$ a práh $T$:
+- **(Q⁻)** pro každé $K$ a $1\le c<3^K$ s $K-\mathrm{len}_3c\ge T$: každý rozklad $a3^K-c=xy$, $2\le x\le y$, kde trojkově volné
+  části obou činitelů nejsou 1 ani $a$, splňuje $C(x)+C(y)\ge3K+C(a)+2$;
+- **(Q⁺)** pro každé $\beta$ a $L$ s $\beta-\mathrm{len}_3L\ge T$: každý rozklad $a3^\beta+L=xy$, $2\le x\le y$, kde trojkově volná
+  část $x$ není 1 ani $a$, splňuje $C(x)+C(y)\ge3\beta+C(a)+3$.
+
+Obojí se žádá i ve „vedlejším režimu“ délek z T0047. Složené $a$ mají obecnou verzi pro každý dělitel $H$ hlavy, s rezervou
+$\delta_{st}(H)+\Delta(a)+2$.
+
+**Co by to dalo.** S podmínkou $F(a,b)\ge C_*(a)+\Delta(a)+3$ a s polynomiálním podílem dobrých členů blokové rodiny
+dostaneme podle prahu:
+- $T$ lineární v $\delta(a)$ nebo v $\ell$: $\#U(X)\ge X^c$;
+- $T$ polynomiální stupně $e$: $\#U(X)\ge\exp(c(\log X)^{1/e})$;
+- $T$ exponenciální (dokázané, T0050 Tvrzení 1, R-0383): nic nového.
+
+**Stav:**
+- (Q⁻) při malém $T$ selhává (101 porušení i ve vedlejším režimu);
+- data jsou v souladu s lineárním i s exponenciálním prahem a mezi nimi nerozhodnou;
+- doporučení: omezit v (Q⁻) délku ocasu $c$ na $O(\delta)$, víc Věta 6′ nepotřebuje;
+- *vyvrátil by ji* rozklad s levnými činiteli při délce úseku nad každou lineární funkcí $\delta(a)$.
+
+### 6.2 H-0013 (`CONJECTURE`)
+Pro $a=3^\ell+\sum_{i<r}3^{\ell_i}+11$ ($3\le\ell_1<\dots<\ell_{r-1}<\ell$) a $b=(a+1)/3$ platí
+$C(a3^k+b)\ge3k+C(a)+3$ pro každé $k\ge\ell+\ell_{r-1}$.
+- Pro členy s mezerou $\ell\ge c\,\ell_{r-1}$ je to lineární práh, takže dává $X^c$, a to strojově ověřeně přes
+  `l1star_power`.
+- Prošla předregistrovaným testem (448 členů).
+- Je to přímo (L1\*) pro všechny členy. (Q) mluví jen o mostech a (L1\*) dává jen pro „dobré“ členy, spolu s dalšími
+  podmínkami.
+
+### 6.3 H-0010 až na mnohočlen
+**H-0010:** $s(n)\le2^{\delta(n)+3}$ pro všechna $n$.
+- **Dokázáno** až na mnohočlen: $s(n)\le2^{\delta(n)+1}(\delta(n)+2)^2(14{,}5+2{,}53\log_2(\delta(n)+2))$ (Věta W, R-0356,
+  relativně k Altmanovi 2015).
+- Pro $\delta<4{,}61$ dokázáno i s konstantou: $s(n)\le2^{\delta(n)+2{,}393}$ (R-0341).
+- Otevřené: odstranit mnohočlen, tj. $\log_2s(n)-\delta(n)\le O(1)$. Důkaz se musí vyhnout násobnému zacházení s malými
+  činiteli (R-0348).
+
+### 6.4 Další otevřené otázky
+1. **Hustota** (Altmanova otázka): mají nestabilní čísla kladný podíl? Podle bariér na to známé metody nestačí.
+2. **$K$ proti $\delta_{st}$:** je $K$ polynomiální v $\delta_{st}$? Podle H-0014 ne. Víme $D^3/54\lesssim K_{\max}(D)\le2^{D+O(\log D)}$.
+3. **Konstanta** v $\exp(c(\ln\ln X)^2)$ pro separační metodu: $c\in[0{,}155;\,1{,}524]$.
+4. **Nejmenší svědci:** čtyři zbývající průběhy, nejmenší $n$ se zlevněním 4.
+
+## 7. Co čeká na člověka
+
+1. **Přečíst znění definic v Leanu.** Strojová kontrola ověřuje jen to, že důkaz odpovídá znění. Že znění říká, co chceme,
+   musí potvrdit člověk. Týká se definic `C`, `L`, `star` ($C_*$), `len3`, `s`, `Unstable`, `Stable`, `ManyUnstable`
+   (`Target.lean`), `L1StarAt`/`L1StarOn`, `goodBlk`, `Gap`, `MuGe`, `Path`. Dále znění `not_H0008`, `not_linear`,
+   `not_quadratic`, `a482_prime`. Recenzent smyčky (AI) část z nich četl.
+2. **Ověřit citované zdroje, které jsme nečetli celé:**
+   - Stewart 1980 (nečteno, plný text nedostupný; jen citace v Altman–Zelinsky 2012 a Mittal–Sharma 2024);
+   - Evertse–Schlickewei–Schmidt 2002 (jen abstrakt; použito v R-0349);
+   - Konyagin–Oganesyan 2026 (Věta 2 použita v R-0307 a R-0314, důkaz nekontrolován);
+   - Guy 1986, Mahler–Popken 1953, Iraids a kol. 2014 (nečteno);
+   - Bugeaud–Kaneko 2017 (čtena Věta 1.2 a Důsledek 1.5);
+   - ohlášená práce Altmana a Ariase de Reyny „The Complexity of $q3^k+r$“, která se může překrývat s Větou A (nedostupná).
+
+   Seznam se stavem čtení je v `BIBLIOGRAPHY.md`.
+3. **Originalita.** Nic jsme neprohlásili za nové. Kdyby se výsledky měly někam posílat, musí člověk projít literaturu,
+   hlavně práce Altmana a Ariase de Reyny a Konyagina–Oganesyana.
+4. **Ruční důkazy, které četla jen AI**, seřazeno podle důležitosti:
+   - Věta A (R-0308);
+   - hlavní počítací věta (R-0317, R-0350);
+   - Věta W (R-0356);
+   - posunutá konstrukce (R-0365);
+   - mosty a bloky dvojek (R-0369, R-0378, R-0379);
+   - horní mez pro $K$ (R-0381, R-0382).
+5. **Pravidla prořezávání** u certifikátů nejmenších svědků (pravidlo B-6) prověřil jen AI oponent.
+6. **Rozhodnutí pro Tobiáše:**
+   - sloučit, nebo nesloučit PR #32 (větev `research/loop`) do `main`;
+   - zda a koho kontaktovat (nikoho jsme nekontaktovali, nic jsme neodeslali);
+   - zda hledat lidského recenzenta.

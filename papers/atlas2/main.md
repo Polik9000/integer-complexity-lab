@@ -7,6 +7,10 @@ update, rows R-0300–R-0361), the task notes `research/atlas2/T0001`–`T0018`,
 `lean/IntegerComplexity/Atlas2/`, and the project manuscript on drop patterns at commit `3276432`.*
 *Updated 2026-12-24 (loop task T0038): rows R-0349–R-0362 integrated, a table of all formally verified statements with their
 axioms (Section 2.4), and the open problems restructured around the route to $X^c$ (Section 8.1).*
+*Updated 2026-12-25 (loop task T0051): rows R-0363–R-0384 (R-0383, R-0384 from task T0050) integrated (Sections 8.1, 8.2, Appendix A), the
+Lean table extended to all Atlas II files with freshly printed axioms (Section 2.4), the three open targets stated exactly
+(Section 8.0), and a list of what needs a human (Section 8, item 9). A Czech overview with a half-page summary for
+non-specialists is in `PREHLED.md`.*
 
 ---
 
@@ -29,7 +33,7 @@ appears.
 **Review status.** **No human has reviewed any result in this document**: not the proofs, not the Lean target statements,
 not the certificate checker. Independent checks were done by AI referees in fresh contexts with the same model (Claude):
 red-team subagents in tasks T0003, T0007, T0011 (referee "D"), T0012 (referees A, B, C), T0014 ("E"), T0016 ("F") and
-T0015/T0018 ("G"), further referees in later loop tasks T0021–T0037 (their phase-1 and phase-2 notes are in the
+T0015/T0018 ("G"), further referees in later loop tasks T0021–T0050 (their phase-1 and phase-2 notes are in the
 `red-team/` folders of the task directories), and the reviewer of the Atlas II research loop (a Claude instance in a claude.ai project, as set up in the loop's
 README in the project's private control repository; this is not the ChatGPT reviewer of CLAUDE.md §2, who has not seen
 these results). When RESULTS.md says
@@ -273,8 +277,9 @@ maximality re-checked by the referee's own scan and own table up to $5.2\cdot10^
 
 All theorems are in namespace `IntegerComplexity.Atlas`, files under `lean/IntegerComplexity/Atlas2/`, Lean 4.35.0 core
 (no Mathlib), no `sorry`, no `native_decide`, no new axioms. Axioms as printed by `lake env lean scripts/CheckAxioms.lean`
-on branch `research/loop` after `lake build` (36 jobs, rebuilt 2026-12-24 for T0038): **pCQ** = `propext, Classical.choice,
-Quot.sound`; **pQ** = `propext, Quot.sound`.
+on branch `research/loop` after `lake build` (44 jobs, rebuilt and re-printed 2026-12-25 for T0051): **pCQ** = `propext,
+Classical.choice, Quot.sound`; **pQ** = `propext, Quot.sound`; **p** = `propext`. Of the 105 statements printed by the script
+(Atlas II and older files), 76 use pCQ, 26 pQ, 3 p, 3 no axioms; none uses `sorryAx`.
 
 | Lean theorem | File | What it says (informally) | Row | Axioms |
 |---|---|---|---|---|
@@ -291,9 +296,18 @@ Quot.sound`; **pQ** = `propext, Quot.sound`.
 | `triple_cost` | `Reduction.lean` | $C(3N)\le3k+C(a)+5$ for family members (T0025 Lemma 1) | R-0359 | pCQ |
 | `l1star_count`, `l1star_power` | `Reduction.lean` | (L1\*) at a polynomial point $\Rightarrow$ $2^n$ unstable numbers $\le X$ when $A((5G+2)(n+1))^d<\mathrm{len3}\,X$; at a linear point $\Rightarrow\#U(X)\ge(X/B)^{1/A}$ | R-0359 | pCQ |
 | `s_terms_bound` | `Weight.lean` | $s(\sum c_i3^{e_i})\le\#\text{terms}\cdot2B$ if all $c_i<3^B$ (last step of Věta W) | R-0360 | pQ |
+| `l1star_count_sub` / `goodBlk_all` | `SubCount.lean` | (L1\*) for the members selected by any Boolean test gives that many distinct unstable numbers $\le X$ / without selection $2^n$ members | R-0364 | pCQ / pQ |
+| `Path.one_lower`, `Path.mu_lower`, `F_mu_lower`, `gap_prime` / `muGe_two`, `muGe_prime` | `MuBound.lean` | $F(a,b)\ge C_*(a)+\min(s(b),M+H+2)$ under `Gap a H` and `MuGe a b M`; both hold for prime $a$ | R-0367 | pCQ / pQ |
+| `prod_block`, `prod_bridge`, `path_or_bridge`, `F_of_no_bridge`, `F_of_digit_bounds` / `sum_bridge` / `prod_inherit` | `Bridge.lean` | bridges over a zero block (T0041 Lemma 1 (b), Lemma 2, structural Věta 4, Důsledek 5 with digit bounds as hypotheses) | R-0368 | pCQ / pQ / p |
+| `F_gen_lower`, `wrap_cond`, `no_pow`, `quad_lower`, `wrap_upper`, `K_of_columns`, `quad_family`, `not_linear`, `not_H0008` | `Quadratic.lean` | quadratic family $K\ge qn$, $\delta_{st}\le2q+n+2$; no bound $K\le c\,\delta_{st}$; H-0008 (a) false | R-0372, R-0373 | pCQ |
+| `shift_family`, `a482_C`, `a482_star`, `a482_family`, `not_H0008'` / `a482_prime`, `chk_spec`, `prime_of_chk` / `a482_chk` | `ShiftPrime.lean` | shifted construction; $482\cdot3^{14}-1$ prime (kernel trial division, `decide +kernel`); H-0008 (a) false via this prime | R-0375 | pCQ / pQ / none |
+| `cubic_family`, `cubic_t`, `cubic_t2`, `not_quadratic`, `not_quadratic_large` | `Cubic.lean` | product-of-seed heads: $K\ge q_1q_2n$, $\delta_{st}\le2q_1+q_2+n+1$; no bound $K\le c\,\delta_{st}^2$ | R-0376, R-0377 | pCQ |
+| `prod_block_neg`, `prod_bridge_neg` / `sum_neg`, `pow_inherit_neg` / `prod_inherit_neg` | `TwoBlock.lean` | algebraic steps of the path theorem for a block of twos and Lemma 2⁻ | R-0378 | pCQ / pQ / p |
+| `min_split`, `leader_no_three` | `Leader.lean` | terminal factors of a leader are minimizers for their 3-free parts; a leader with $K\ge1$ has no tight factor 3 (T0048 Lemma 1 (a), (c)) | R-0381 | pCQ |
 
-**What the table does not say.** `l1star_count` and `l1star_power` are *conditional*: their hypothesis `L1StarAt G P` (the
-one-point margin (L1\*)) is open. No human has read the Lean target statements (`ManyUnstable`, `L1StarAt`, `Unstable`,
+**What the table does not say.** `l1star_count`, `l1star_power` and `l1star_count_sub` are *conditional*: their hypothesis
+`L1StarAt G P` / `L1StarOn G P good` (the one-point margin (L1\*)) is open. `Bridge.lean` and `TwoBlock.lean` formalize the
+algebraic steps only; the path theorems that use them (R-0369, R-0378) and Věta 6′ (R-0379) are paper proofs. No human has read the Lean target statements (`ManyUnstable`, `L1StarAt`, `Unstable`,
 `Stable`, and the F3 definitions of `C`, `L`, `star`, `len3` they rest on). Věta W itself (R-0356) is *not* formalized; only its
 last combinatorial step is. The quantitative constants of R-0317, R-0350 and R-0352 are not formalized.
 
@@ -967,11 +981,48 @@ without proof; the note recommends closing this track. Nothing was submitted to 
    111 (coverings of level 45–54), the least $n$ with $\Delta=4$ (590399 needs level 44, a full decision at least
    level 48), and the least $n$
    with $d_1\ge6$ (none $\le4\cdot10^9/3$, R-0312).
-9. **Review and literature.** Human review of R-0308, R-0310, R-0317 (hand proofs) and of the Lean targets
-   (`ManyUnstable`, `L1StarAt`, `Unstable`, `Stable`, `dip`, `dipA`, and the F3 definitions they rely on; Section 2.4); human check of the pruning lemmas behind R-0332;
-   reading the literature theorems in (A1); finding out what the announced work "The Complexity of $q3^k+r$" contains.
+9. **What needs a human** (T0051). (i) Reading the Lean definitions and target statements: `C`, `L`, `star`, `len3`, `s`,
+   `Unstable`, `Stable`, `ManyUnstable` (`Target.lean`), `L1StarAt`/`L1StarOn`, `goodBlk`, `Gap`, `MuGe`, `Path`, and the
+   statements of `not_H0008`, `not_linear`, `not_quadratic`, `a482_prime` (Section 2.4); the loop reviewer (AI) read some of
+   them. (ii) Checking cited sources that we did not read in full: Stewart 1980 (not read; full text not accessible; known
+   only through Altman–Zelinsky 2012 and Mittal–Sharma 2024), Evertse–Schlickewei–Schmidt 2002 (abstract only; used in
+   R-0349), Konyagin–Oganesyan 2026 (Thm 2 used in R-0307 and R-0314; proofs not checked), Guy 1986, Mahler–Popken 1953,
+   Iraids et al. 2014 (not read), Bugeaud–Kaneko 2017 (Thm 1.2 and Cor. 1.5 read), the announced work "The Complexity of
+   $q3^k+r$" (not available). (iii) Originality: we claim none; a human literature search would be needed before anything is
+   submitted. (iv) The hand proofs read only by AI referees: R-0308, R-0317/R-0350, R-0356, R-0365, R-0369, R-0378/R-0379,
+   R-0381/R-0382, and the pruning lemmas behind R-0332. (v) Decisions for the project lead: merging PR #32, contacts (none
+   made), a human referee.
 
 ---
+
+### 8.0 The three open targets, stated exactly
+
+Notation as in Section 1.2; $\mathrm{tf}(x)$ is the 3-free part of $x$, $\mathrm{len}_3c$ the number of ternary digits.
+
+**(Q) — the remaining condition on the route to $X^c$** (T0047 Věta 6′ and Tvrzení 3, R-0379; T0050). For a prime head $a$
+and a threshold $T$:
+- (Q⁻) for all $K$ and $1\le c<3^K$ with $W_c=K-\mathrm{len}_3c\ge T$ (and in the side regime $W_c\ge\mathrm{len}_3a+\mathrm{len}_3c+2$):
+  every factorization $a3^K-c=xy$, $2\le x\le y$, with $\mathrm{tf}(x),\mathrm{tf}(y)\notin\{1,a\}$ has $C(x)+C(y)\ge3K+C(a)+2$;
+- (Q⁺) for all $\beta$ and $L$ with $W=\beta-\mathrm{len}_3L\ge T$ (and $W\ge2(\mathrm{len}_3L+\mathrm{len}_3a+2)$): every
+  factorization $a3^\beta+L=xy$, $2\le x\le y$, with $\mathrm{tf}(x)\notin\{1,a\}$ has $C(x)+C(y)\ge3\beta+C(a)+3$.
+
+For composite $a$ the condition is required for every divisor $H>1$ of $a$, with margin $\delta(x)+\delta(y)>\delta_{st}(H)+\Delta(a)+2$.
+Together with $F(a,b)\ge C_*(a)+\Delta(a)+3$ and a polynomial share of good block-family members, a threshold $T$ linear in
+$\delta(a)$ (or in $\ell$) gives $\#U(X)\ge X^c$, a polynomial one of degree $e$ gives $\exp(c(\log X)^{1/e})$, and the exponential
+threshold that is known (T0050 Tvrzení 1, R-0383) gives nothing new (Section 8.1). Data: violations at small $W$ are common, also in the
+side regime of (Q⁻) (R-0384). The longest violating blocks fit $4\delta(a)+O(1)$ and equally $2^{\delta(a)}+O(1)$ ($\delta\le6.7$), so
+the data cannot decide between a linear and an exponential threshold, and the pre-registered test of the linear model had
+almost no power. *Would refute a linear threshold:* a family of prime heads with violations at $W$ above every linear
+function of $\delta(a)$.
+
+**H-0013** (`CONJECTURE`). For $a=3^\ell+\sum_{i<r}3^{\ell_i}+11$ with $3\le\ell_1<\dots<\ell_{r-1}<\ell$ ($\ell_0:=2$ if $r=1$) and
+$b=(a+1)/3$: $C(a3^k+b)\ge3k+C(a)+3$ for every $k\ge\ell+\ell_{r-1}$. For members with $\ell\ge c\,\ell_{r-1}$ this is (L1\*) with
+a linear threshold, so it gives $\#U(X)\ge X^c$ through the formally verified `l1star_power`. Passed a pre-registered test
+(EXP-0018). Unlike (Q), it is (L1\*) itself for all members; (Q) concerns only product bridges and gives (L1\*) for good members.
+
+**H-0010 up to a polynomial** (`CONJECTURE` with a proven weakening). H-0010: $s(n)\le2^{\delta(n)+3}$ for all $n$. Proven:
+$s(n)\le2^{\delta(n)+1}(\delta(n)+2)^2(14.5+2.53\log_2(\delta(n)+2))$ for all $n$ (Věta W, R-0356, relative to `LITERATURE`), and
+$s(n)\le2^{\delta(n)+2.39267}$ for $\delta(n)<4.61$ (R-0341). Open: $\log_2s(n)-\delta(n)=O(1)$, i.e. removing the polynomial factor.
 
 ### 8.1 The route to $X^c$: what is proved and what is open
 
@@ -1018,6 +1069,12 @@ at one point $k=P(\ell,r)$ for every member $a=3^\ell+\sum_{i<r}3^{\ell_i}+11$, 
 - **(A) for composite $a$**: the relative inequality above, in particular for $d=2$ when $r$ is odd. It needs lower bounds for
   $\Delta$ and $\gamma$ of the dense cofactor $a/d$ that are tied to the structure of $a$; absolute bounds are too weak, since
   Věta W gives only $\delta\gtrsim\log_2s(a/d)\approx\log_2\ell$ and no explicit numbers of defect $(\log n)^\varepsilon$ are known.
+  *Update 24 Dec (T0039, R-0363, R-0364; Lean R-0367).* For $a\equiv2\pmod3$ and $b=(a+1)/3$,
+  $F(a,b)\ge C_*(a)+\min(s(b),1+\mu(a)+\gamma(a))$, where $\mu(a)=\min\{s(t):1\le t<b,\ \gcd(3t-1,a)>1\}$ is purely arithmetic
+  ($\mu=\infty$ for prime $a$). So (A) is excluded whenever $\Delta(a)\le\min(r-1,\mu(a)+\gamma(a)-2)$. A sieve by roughness
+  alone does not give this (one would need $\mu\ge r+1$). `l1star_count_sub` (Lean) turns (L1\*) on any selected sub-family
+  with a polynomial share into the same counts as `l1star_count`. — `PROVEN` (the $F$ bound under the path-calculus
+  conditions of T0030 Lemma 4); Lean parts `FORMALLY VERIFIED` (pCQ).
 - **(B)**: a form of additivity of the defect over separated digit blocks that survives the repunit counterexample, or a family
   whose upper part cannot share structure with a carry block. *Update 24 Dec (T0041, R-0369–R-0371; Lean R-0368).* Tight
   products are now analysed: a factor $u$ either divides the head (the block is inherited) or the cofactor carries a periodic
@@ -1037,6 +1094,18 @@ at one point $k=P(\ell,r)$ for every member $a=3^\ell+\sum_{i<r}3^{\ell_i}+11$, 
   $(H3^K\pm E)/u$, whose digit sum is dominated by the periodic block of $h_0/u$; digit-sum bounds therefore cannot see the
   head, and we found no other method. This is the third time the same obstacle appears; we consider the route closed until a
   lower bound for numbers with a periodic block, relative to their head, is available.
+  *Update 25 Dec (T0050, R-0383, R-0384).* The small-$W$ counterexamples are not what decides the route: only the growth of
+  the threshold $T$ in (Q) does. An exponential threshold holds for free (for (Q⁻) at every $W_c>2^{\tau+2\psi(\tau)-1}$,
+  $\tau=\delta(a)+2$, every $c$ and every factorization, since $s(a3^K-c)\ge2W_c$ and $s(xy)\le s(x)s(y)$) and gives nothing:
+  `l1star_count_sub` needs a polynomial point, and by hand the block family gives at most $(\log X)^{1+o(1)}$. A threshold
+  linear in $\delta(a)$ or $\ell$ would give $\#U(X)\ge X^c$, a polynomial one $\exp(c(\log X)^{1/e})$ (Section 8.0). Lemma 3
+  ($C(x)+C(y)\ge3K+C_*(H)-C(c)$ for every factorization of $H3^K-c$) is a relative lower bound for the minus side up to
+  $C(c)$, but without growth in $W$; the plus side has no analogue. Data: the (Q⁻) side regime is not enough (101
+  violations in the table); the longest violating blocks fit both $4\delta+O(1)$ and $2^\delta+O(1)$, and plus-side
+  violations are longer. — `PROVEN` (R-0383, relative to Věta W, Věta 6′ and `l1star_count_sub`); data
+  `COMPUTATIONALLY VERIFIED` / `OBSERVATION` (R-0384); red team: correct with fixes (all major findings about the data
+  interpretation). We keep the T0047 conclusion in the sharpened form: the route is on hold until a relative lower bound
+  that grows with $W$ is available; restricting $\mathrm{len}_3c$ in (Q⁻) to $O(\delta)$ is recommended.
 - **Alternatives**: restrict to prime $a$ (needs counts of primes with prescribed sparse ternary digits, beyond current methods),
   or replace "prime" by "no small divisors" and exclude divisor paths with large $d$ by the weight bound.
 
@@ -1083,7 +1152,7 @@ stabilization would require an optimal expression for $3^jn$ to keep paying for 
 carry chains do not pay. Dense numbers do have long bridges (the dips of R-0329), so any such lemma must use sparsity or the
 leader structure.
 
-## Appendix A. Index of RESULTS rows R-0300–R-0362
+## Appendix A. Index of RESULTS rows R-0300–R-0384
 
 Short form of the status; the full text is quoted in the section given.
 
@@ -1152,8 +1221,30 @@ Short form of the status; the full text is quoted in the section given.
 | R-0360 | 4.5, 2.4 | `COMPUTATIONALLY VERIFIED` + `FORMALLY VERIFIED` |
 | R-0361 | 8.1 | `PROVEN` relative to `LITERATURE` |
 | R-0362 | 8.1 | `PROVEN` (conditional on the covering as R-0341; unconditional for $r\ge2501$ rel. to `LITERATURE`); data `COMPUTATIONALLY VERIFIED` |
+| R-0363 | 8.1 | `PROVEN` (under the path-calculus conditions of T0030 Lemma 4); data `COMPUTATIONALLY VERIFIED`, trends `OBSERVATION` |
+| R-0364 | 8.1, 2.4 | Lean part `FORMALLY VERIFIED`; conditional statement `PROVEN` relative to T0036 and R-0363 |
+| R-0365 | 8.2 | `PROVEN` relative to the affine recurrence and T0030 Lemma 4; H-0008 `REFUTED` |
+| R-0366 | 8.2 | algebra `PROVEN`; primality `COMPUTATIONALLY VERIFIED`; infinite statement conditional on H-0014 |
+| R-0367 | 8.1, 2.4 | `FORMALLY VERIFIED` |
+| R-0368 | 8.1, 2.4 | `FORMALLY VERIFIED` (digit-sum bounds as hypotheses) |
+| R-0369 | 8.1 | `PROVEN` (Důsledek 5 relative to R-0356); structural part `FORMALLY VERIFIED` (R-0368) |
+| R-0370 | 8.1 | `PROVEN` relative to (RA)/(RP), R-0356 and T0039 Věta 1 |
+| R-0371 | 8.1 | counts `COMPUTATIONALLY VERIFIED`; trends `OBSERVATION` |
+| R-0372 | 8.2, 2.4 | `FORMALLY VERIFIED` (`quad_family`) |
+| R-0373 | 8.2, 2.4 | `FORMALLY VERIFIED` (`not_linear`, `not_H0008`) |
+| R-0374 | 8.2 | lemma `PROVEN`; general version `CONJECTURE` |
+| R-0375 | 8.2, 2.4 | `FORMALLY VERIFIED` |
+| R-0376 | 8.2, 2.4 | `FORMALLY VERIFIED` (`cubic_family`, `cubic_t`, `cubic_t2`) |
+| R-0377 | 8.2, 2.4 | `FORMALLY VERIFIED` (`not_quadratic`, `not_quadratic_large`); constant 1/54 analysis |
+| R-0378 | 8.1, 2.4 | `PROVEN`; algebraic steps and Lemma 2⁻ `FORMALLY VERIFIED` |
+| R-0379 | 8.1, 8.0 | `PROVEN` (conditional on the stated hypotheses) |
+| R-0380 | 8.1 | counts `COMPUTATIONALLY VERIFIED`; sharing at small $W$ `OBSERVATION` |
+| R-0381 | 8.2, 2.4 | `PROVEN` relative to `LITERATURE`; Lemma 1 (a), (c) steps `FORMALLY VERIFIED` |
+| R-0382 | 8.2 | `PROVEN` relative to T0047 Věta 1 and `LITERATURE` (AZ2012 Thm 1.6) |
+| R-0383 | 8.1, 8.0 | `PROVEN` (relative to Věta W, Věta 6′, T0039 Věta 1, `l1star_count_sub`; Lemma 3 elementary) |
+| R-0384 | 8.1, 8.0 | counts `COMPUTATIONALLY VERIFIED`; growth of the longest violating block `OBSERVATION` (cannot discriminate) |
 
-Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `REFUTED` (T0040); H-0009
+Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `REFUTED` (T0040; again unconditionally and `FORMALLY VERIFIED`, T0044); H-0009
 `CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$, and up to a polynomial factor for all $n$, R-0356); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`; H-0014 `CONJECTURE`.
 
 ## Appendix B. Sources read (from BIBLIOGRAPHY.md) — basis of the "not found" statements

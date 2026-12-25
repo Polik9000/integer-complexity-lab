@@ -8,6 +8,7 @@ update, rows R-0300–R-0361), the task notes `research/atlas2/T0001`–`T0018`,
 *Updated 2026-12-24 (loop task T0038): rows R-0349–R-0362 integrated, a table of all formally verified statements with their
 axioms (Section 2.4), and the open problems restructured around the route to $X^c$ (Section 8.1).*
 *Updated 2026-12-25 (loop tasks T0053, T0049-self, T0055, T0054, T0057): R-0387–R-0393 (dichotomy: the route to $X^c$ needs only (Q) for prime heads, counting part in Lean, also for general head sets; r-seed digit inequality for clean chains; T0052 barrier in Lean; (Q_lin) not decided, route paused; lower bounds for $\delta_{st}$ in the quadratic and cubic families in Lean; Sections 8.1, 8.2, Appendix A).*
+*Updated 2026-12-25 (loop task T0049-self, continuation): R-0398, R-0399 (digit inequality (N) for every peel order with spread levels; exponential lower bound $K_{\max}(D)\ge3^{\lfloor D/3\rfloor-1}$; Sections 8, 8.2, Appendix A).*
 *Updated 2026-12-25 (loop task T0052): R-0385, R-0386 (barrier for a polynomial $K_{\max}$ bound; Section 8.1, Appendix A).*
 *Updated 2026-12-25 (loop task T0051): rows R-0363–R-0384 (R-0383, R-0384 from task T0050) integrated (Sections 8.1, 8.2, Appendix A), the
 Lean table extended to all Atlas II files with freshly printed axioms (Section 2.4), the three open targets stated exactly
@@ -972,8 +973,10 @@ without proof; the note recommends closing this track. Nothing was submitted to 
    recovered the factor 2 lost in $s(c_r)+s(b)\approx2r$. The machine-checked constant is $\approx0.0076$ (R-0351).
 4. **K versus $\delta_{st}$.** H-0008 ($K\le2\delta_{st}-2$) holds for $\delta_{st}<4.61$ (R-0344) but is false in general (R-0365,
    R-0366); unconditionally $K\ge(\delta_{st}-2)^2/8$ on an infinite family, machine-checked (R-0372, R-0373), and with
-   product-of-seed heads even $K\ge\tfrac{1}{54}(\delta_{st}-2)^3$ (R-0376, R-0377). Open: is $K$ polynomial in
-   $\delta_{st}$ (no, if H-0014 holds), and is $K_{\max}(N)$ polylogarithmic? See Section 8.2.
+   product-of-seed heads even $K\ge\tfrac{1}{54}(\delta_{st}-2)^3$ (R-0376, R-0377). With $r$ seed factors and spread levels,
+   $K$ is not polynomial in $\delta_{st}$: $K_{\max}(D)\ge3^{\lfloor D/3\rfloor-1}$ for $D\ge9$ (R-0398, R-0399; hand proof with AI red
+   team, $r=2$ machine-checked). Open: the base of the exponential, between $3^{1/3}$ and 2, and whether $K_{\max}(N)$ is
+   polylogarithmic in $N$ (the family above has astronomically large $N$). See Section 8.2.
 5. **H-0010 with the exact constant** ($s(n)\le2^{\delta(n)+3}$). Proven up to a factor polynomial in $\delta$ (R-0356), which
    already gives the base 2 of the onset (R-0358). Open: the constant; a proof must avoid multiplicative treatment of small
    factors (R-0348).
@@ -1191,6 +1194,21 @@ chains (digits in gaps, borrow blocks) need an argument amortized over several s
 dropping the T0046 peel conditions (`OBSERVATION`). If (N) held without conditions, $q_k=2$ would give $K_{\max}(D)\ge2^{D/2-2}$
 (not claimed).
 
+*Update 25 Dec (T0049-self, R-0398, R-0399).* (N) holds for every peel order and every chain once the levels are spread:
+$\ell_1\ge\Gamma$, $\ell_k\ge2\sum_{j<k}\ell_j+\Gamma$ with an explicit $\Gamma_0(C)$ that depends only on the cost bound $C$, $r$, $h$
+and $n$ (Věta Z, Věta C′, Důsledek N\*; no condition on $q_k$). The proof does not follow chains step by step. It sums them into
+the identity $\sum_tA_{P_{t-1}}X_t=AU+1$. A digit in a gap of some $D_t$ would then force a long run of twos in $X_1$ (2 per digit).
+What remains are pieces at the windows $\ell(K)-\delta_1$, $K\subseteq S_t$, where Věta C applies. The reduction from (N) to $K$
+generalizes `prod_head` (relative gap of a seed product, measured against the unpeeled seeds) and `two_aux` (paths over $r$
+levels). It gives $K(N)\ge n\prod q_k$ with $\delta_{st}(N)\le2q_1+\sum_{k\ge2}q_k+n+1$. With $n=3$, $q_1=1$, $q_k=3$:
+$$K_{\max}(D)\ \ge\ 3^{\lfloor D/3\rfloor-1}\ \ge\ 2^{0.528D-2.65}\qquad(D\ge9),$$
+so $3^{D/3-O(1)}\le K_{\max}(D)\le2^{D+O(\log D)}$. This is `PROVEN` relative to the hand proof of Věta Z (each part reviewed by
+an AI red team in a fresh context, verdict "correct with fixes"); for $r=2$ ($D\le11$) it is the machine-checked `cubic_family`.
+Consequences:
+- H-0014 (a) is no longer needed for "not polynomial", and the base $3^{1/3}\approx1.442$ beats the $2^{1/2}$ of H-0014 (b).
+- The premise $\beta<1/2$ of the T0052 barrier is false for $K_{\max}$, and, through T0048 Důsledek 3, for $W_{neg}$.
+- The heuristic window $[3^{1/3},2^{2/3})$ of the barrier remains.
+
 H-0008 ($K(n)\le2\delta_{st}(n)-2$) is proven for $\delta_{st}<4.61$ (R-0344); in general only $K(n)\le2^{\delta_{st}+O(\log\delta_{st})}$ is
 known (R-0358), and the base 2 there is what the weight bound gives. A polynomial bound $K\le\mathrm{poly}(\delta_{st})$ would already
 give $K_{\max}(N)\le(\log N)^{O(1)}$. *Analysis (T0036, no claim):* the obstruction is of the same kind as (B) above. Long
@@ -1198,7 +1216,7 @@ stabilization would require an optimal expression for $3^jn$ to keep paying for 
 carry chains do not pay. Dense numbers do have long bridges (the dips of R-0329), so any such lemma must use sparsity or the
 leader structure.
 
-## Appendix A. Index of RESULTS rows R-0300–R-0393
+## Appendix A. Index of RESULTS rows R-0300–R-0399 (R-0394–R-0397: task T0056, to be integrated)
 
 Short form of the status; the full text is quoted in the section given.
 
@@ -1298,9 +1316,11 @@ Short form of the status; the full text is quoted in the section given.
 | R-0391 | 8.1, 8.2 | `FORMALLY VERIFIED` (`barrier_family`, `unstable_of_margin`, `nval_inj`, `dichotomy_count`, `dichotomy_count_Q`) |
 | R-0392 | 8.1 | Remark 1, Věta 2, Tvrzení 3, Pozorování 4 `PROVEN`; violations `COMPUTATIONALLY VERIFIED`; trends `OBSERVATION`; route via (Q) paused |
 | R-0393 | 2.4, 8.2 | `FORMALLY VERIFIED` (`quad_family_two`, `cubic_head_lower`, `cubic_family_two`, `cubic_t2_two`, …) |
+| R-0398 | 8, 8.2 | Věta Z, Věta C′, Důsledek N\* `PROVEN` (hand proof, AI red team); exact $r=3,4$ tests `COMPUTATIONALLY VERIFIED` |
+| R-0399 | 8, 8.2 | Lemma P, F `PROVEN`; Věta R, Důsledek E `PROVEN` relative to R-0398; $r=2$ `FORMALLY VERIFIED` (`cubic_family`) |
 
 Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `REFUTED` (T0040; again unconditionally and `FORMALLY VERIFIED`, T0044); H-0009
-`CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$, and up to a polynomial factor for all $n$, R-0356); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`; H-0014 `CONJECTURE`.
+`CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$, and up to a polynomial factor for all $n$, R-0356); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`; H-0014 `CONJECTURE` (its consequence "K not polynomial" now unconditional, R-0399).
 
 ## Appendix B. Sources read (from BIBLIOGRAPHY.md) — basis of the "not found" statements
 

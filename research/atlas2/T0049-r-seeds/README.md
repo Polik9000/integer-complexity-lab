@@ -30,32 +30,46 @@ Součet $\sum_t$ jde přes neprázdná $R_t$. Pořadí je **shora dolů**, když
 
 ## Verdikt
 
-**Outcome B (průběžný).** (N) jsme dokázali pro dvě třídy řetězců, ale ne obecně.
-1. **Věta T** (`PROVEN`): pořadí shora dolů, libovolné $r$, bez podmínek na $q_k$. Důkaz je níže; dříve byl jen v `NOTES.md`.
-2. **Věta C** (`PROVEN` v opravené formulaci): libovolné pořadí, pokud je každé $D_t$ úrovňově čisté s uzly jen v
-   $S_t$. Bez podmínek na $q_k$. Mez je podle numeriky ostrá.
-   - Původní formulace měla uzly ve všech podmnožinách $[r]$ a měla chybný krok „nepřekrývání“ (oponentura, nález 1).
-   - Širší verze numericky drží, ale dokázaná není.
-3. **Spojení:** (N) platí pro každý řetězec, ve kterém je každé $D_t$ buď čisté (v zúženém smyslu), nebo krátké vůči $R_t$.
-4. **Lemma O** (`PROVEN`, elementární; přímý důsledek Kummerovy identity pro přenosy): ciferné odčítání po oknech.
+**Outcome A (25. 12. 2026, po druhé oponentuře).** Pro dost rozprostřené úrovně platí (N) pro každé pořadí a každý řetězec,
+včetně výpůjček, a bez podmínek na $q_k$. Z toho plyne exponenciální dolní mez pro $K$ vůči $\delta_{st}$.
+1. **Věta Z** (`ZAROVNANI.md`, `PROVEN`): je-li $\ell_1\ge\Gamma$ a $\ell_k\ge2\sum_{j<k}\ell_j+\Gamma$ s $\Gamma\ge\Gamma_0(C)$ ($\Gamma_0$ závisí
+   jen na $C,r,h,n$, ne na $\ell$), je v každém řetězci s cenou $\le C$ každé $D_t$ čisté. Kusy leží jen u oken $\ell(K)-\delta_1$,
+   $K\subseteq S_t$, a mají omezenou šířku.
+   - Klíč je globální identita $\sum_tA_{P_{t-1}}X_t=AU+1$. Cifra v mezeře by vynutila dlouhý běh dvojek v $X_1$.
+2. **Věta C′ a Důsledek N\*** (`ZAROVNANI.md`, `PROVEN`): Věta C s bázemi $\ell(K)-\delta_1$. Spolu s Větou Z dává (N) pro všechny
+   řetězce, kdykoli $\Gamma\ge\Gamma_0(C_0)$, $C_0=n+1+\sum_{k\ge2}\sigma_k$, $r\ge2$.
+3. **Věta R** (`HLAVY.md`, `PROVEN` relativně k N\*): pro $r\ge2$ a libovolná $n,q_k\ge1$ existují libovolně velká $N$ s
+   $K(N)\ge n\prod_kq_k$ a $\delta_{st}(N)\le2q_1+\sum_{k\ge2}q_k+n+1$.
+   - Lemma P zobecňuje `prod_head` (relativní okraj součinu), Lemma F zobecňuje `two_aux`/`F_two_lower` (cesty přes $r$ úrovní).
+4. **Důsledek E** (`HLAVY.md`): $K_{\max}(D)\ge3^{\lfloor D/3\rfloor-1}$ pro $D\ge9$ ($n=3$, $q_1=1$, $q_k=3$: $K\ge3^r$, $\delta_{st}\le3r+3$).
+   - Spolu s R-0358 tedy $3^{D/3-O(1)}\le K_{\max}(D)\le2^{D+O(\log D)}$.
+   - Pro $D=9,10,11$ ($r=2$) je to `FORMALLY VERIFIED` přes `cubic_family`.
 
-**Otevřené** jsou všechny řetězce, ve kterých je některé $D_t$ ani čisté, ani krátké. Patří sem:
-- jedničky a dvojky v mezerách mezi úrovněmi;
-- kusy delší než okno;
-- uzly mimo $S_t$;
-- bloky dvojek (výpůjčky).
+Oponentury (nezávislý kontext, stejný model): Věta Z, C′, N\* `red-team/Z-phase1.md`, `Z-phase2.md`; Lemma P, F, Věta R,
+Důsledek E `red-team/R-phase1.md`, `R-phase2.md`. Obě dopadly „správně s opravami“ a obě opravy jsou zapracované. První
+oponentura navíc odstranila podmínku (Q2) $q_k\ge2$.
 
-Přirozená kroková podmínka (P), která by z Lemmatu O dala (N), **neplatí**. Oponentura našla platné řetězce, kde (P) selže
-o 32 a 33, zatímco (N) v nich platí s velkou rezervou. Důkaz bude potřebovat amortizaci přes více kroků (oddíl
-„Co zbývá“).
+Starší části zůstávají v platnosti:
+- **Věta T** (`PROVEN`): pořadí shora dolů, libovolné $r$, bez podmínek na $q_k$ a bez rozprostření.
+- **Věta C** (`PROVEN`, zúžená formulace): čisté řetězce, libovolné pořadí.
+- **Lemma O** (`PROVEN`; Kummerova identita).
+- (P) **neplatí**. Věta Z ji obchází: výpůjčky se nesledují krok po kroku, ale vylučují se najednou přes identitu (krok 8).
 
-**Data** (`OBSERVATION`):
-- Oponentura napsala přesný test pro $r=2$ (`red-team/exact_r2.py`): číslicové DP přes *všechna* $D_1$, včetně výpůjček.
-- (N) platí pro pořadí `1/2` i `1|2` ve všech 10 testovaných instancích ($q_1=1$, $q_2\le4$, $n\le2$, $g\le2$). Rezerva klesá
-  až na 0. Pořadí `1|2` nemá pro $n=1$ žádný přípustný řetězec.
-- Podmínky T0046 ($q_2\ge2q_1+1$, $2q_1n\ge q_2+1$) přitom v žádné z těchto instancí neplatí. Pro ciferný krok tedy
-  pravděpodobně nejsou potřeba. Jde o konečný test jedné implementace.
-- Pro $r\ge3$ test přes všechna $D$ nemáme.
+**Co zůstává otevřené.** (N) bez rozprostření, tj. pro úrovně jen s $g\ge0$ z `README.md`. N\* potřebuje $g\ge\Gamma_0(C_0)-2h-2n$,
+například $\Gamma_0=1001$ pro $n=1$, $q=(1,2)$. Pro mez na $K$ to nevadí, protože úrovně jsou volné. Dále skutečný základ
+exponenciály (mezi $3^{1/3}$ a 2) a formalizace pro $r\ge3$.
+
+**Data** (`OBSERVATION`, konečné testy, jedna implementace s kontrolou hrubou silou):
+- $r=2$: `red-team/exact_r2.py` (číslicové DP přes všechna $D_1$). (N) platí v 10 instancích.
+- $r=3$ a $r=4$: `exact/lowcost.py` vyčerpá všechny řetězce s cenou pod mezí (relaxace $3\mid X_t$, výpůjčky v ceně).
+  - $r=3$: 6 instancí × 25 pořadí, minimum je všude $\ge$ mez $+1$.
+  - $r=4$: $n=1$, $q=(1,1,1,1)$ a $(2,1,1,1)$, všech 149 pořadí, minimum $\ge$ mez. Třetí instance $(1,1,1,2)$ skončila na paměť po 12 pořadích.
+  - Kontrola proti hrubé síle přes všechna $D$: 110/110 (`exact/brute_check.txt`). Úrovně jsou malé ($g\le1$), takže jde o data
+    mimo předpoklady N\*.
+- Čistota levných řetězců s rozprostřenými úrovněmi: `exact/clean.txt` a nezávisle `red-team/Z-enum.py` ($r\le3$, $\Gamma\le40$).
+  Nečisté cifry leží jen těsně pod okny, s posunem zhruba (cena $-c$)/2, nezávisle na $\ell$.
+- **Neúspěšný přístup:** cyklická relaxace modulo $3^m-1$ ($m\mid\ell_k$, $a_k\equiv1+c_k$, `exact/cyc.py`, `exact/cyc.txt`) je příliš
+  slabá. Selže už u pořadí shora dolů, kde (N) platí podle Věty T: $n=1$, $q=(1,1)$ dává relaxační mez 2 < 3 pro `2|1`, `12`, `2/1`.
 
 ## Proč by úspěch byl kvalitativně nový
 
@@ -66,12 +80,10 @@ Pro středoškoláka:
 - Konstrukce s $r$ „semínky“ by mohla dát růst rychlejší než každá mocnina.
 
 K tomu je potřeba ukázat, že každý pokus „utéct z pasti“ brzy je drahý. Pokusy se liší pořadím, v jakém se semínka
-oddělují:
-- pro pořadí „od největšího“ to umíme;
-- pro libovolné pořadí to umíme, pokud mezilehlá čísla mají „čistý“ tvar;
-- zbylé tvary umíme jen numericky, a pro $r=2$ přesně na malých instancích.
+oddělují. Teď to umíme pro všechna pořadí, pokud jsou semínka dost daleko od sebe (Věta Z). Vyšlo to: $K$ roste
+exponenciálně v $\delta_{st}$, se základem aspoň $3^{1/3}\approx1{,}44$ (horní mez má základ 2).
 
-Novost netvrdíme. Lemma O je známá identita (Kummer) v jiném tvaru.
+Novost netvrdíme: v přečtených zdrojích jsme takovou mez nenašli. Lemma O je známá identita (Kummer) v jiném tvaru.
 
 ## Lemma R a Věta T
 
@@ -185,8 +197,9 @@ $c_{R_t}D_t<3^{\ell_{\min R_t}}$. V $t=1$ je navíc potřeba ostrá nerovnost $c
 
 ## Co zbývá
 
-Nepokrytá jsou všechna $D_t$, která nejsou čistá ani krátká: cifry v mezerách, kusy delší než $\lambda$, uzly mimo $S_t$ a bloky
-dvojek.
+*Stav 25. 12. odpoledne.* Pro rozprostřené úrovně je tato část vyřešená Větou Z (`ZAROVNANI.md`). Text níže popisuje situaci
+před ní a proč krokový přístup selhal. Pro úrovně s malým $g$ zůstává (N) otevřená: nepokrytá jsou všechna $D_t$, která
+nejsou čistá ani krátká, tedy cifry v mezerách, kusy delší než $\lambda$, uzly mimo $S_t$ a bloky dvojek.
 
 **Kroková podmínka (P) neplatí.** Lemma O dává $s(T_{t+1})\ge s(E_{t+1})-s_{W_{t+1}}(D_t)$ s $W_{t+1}=\mathrm{supp}(E_{t+1})$. Pro (N)
 by proto stačilo dokázat dvě nerovnosti:
@@ -199,8 +212,8 @@ Obě ale obecně neplatí.
   - $r=3$, $n=1$, $q=(1,1,1)$, pořadí `2|1/3`: obdoba v $t=1$ selže o $-33$, přitom $\sum s(T_t)=132\ge3$.
 
 Nestačí ani silnější tvar (P′), který přičte bonus z Lemmatu O za jedničky v mezerách. Krokový přístup je pro výpůjčkové
-bloky principiálně ztrátový, protože bloky dvojek se zaplatí jinde (v příkladech v $T_1$). Důkaz (N) potřebuje
-**amortizaci přes více kroků**: sledovat blok dvojek od kroku, kde vznikne, do kroku, kde se zaplatí.
+bloky principiálně ztrátový, protože bloky dvojek se zaplatí jinde (v příkladech v $T_1$). Věta Z tuto amortizaci dělá
+globálně: všechny kroky sečte do identity $\sum_tA_{P_{t-1}}X_t=AU+1$ a výpůjčku vyloučí porovnáním kusů v jednom okně.
 
 ## Data
 
@@ -217,19 +230,10 @@ bloky principiálně ztrátový, protože bloky dvojek se zaplatí jinde (v př�
 - Dřívější tvrzení o silné formě z neuloženého skriptu jsme vypustili, protože skript není v repozitáři. Silnou formu pro
   čisté řetězce nezávisle ověřuje `red-team/my_vetaC.py`.
 
-## Co by z (N) plynulo (rozbor, neověřeno)
+## Co z (N) plyne
 
-Platí-li (N) obecně, zbývá zobecnit dvě části T0046 z $r=2$ na obecné $r$:
-- relativní okraj hlavy (`prod_head`);
-- dolní mez přes cesty (`F_two_lower`).
-
-Pak by konstrukce dávala $K\ge h=n\prod_kq_k$ při $\delta_{st}\le\sum_k\sigma_k+n+1$.
-- Kdyby (N) platila bez podmínek na $q_k$, stačilo by $q_k=2$ a $n=1$. Pak $\sigma_1=4$, $\sigma_k=2$, $K\ge2^r$ a
-  $\delta_{st}\le2r+4$, tedy $K_{\max}(D)\ge2^{D/2-2}$.
-- To je v souladu s horní mezí $K\le2^{\delta_{st}+O(\log\delta_{st})}$ (R-0358).
-- S podmínkami typu T0046 ($q_{k+1}\gtrsim3\sum_{j\le k}q_j$) by vyšla kvazipolynomiální mez.
-
-Ani jedno netvrdíme.
+Viz `HLAVY.md` (Věta R, Důsledek E). Dřívější rozbor („kdyby (N) platila bez podmínek, stačí $q_k=2$, $K_{\max}(D)\ge2^{D/2-2}$“) je
+teď dokázaný, a to v lepší podobě: $q_k=3$, $n=3$ dává základ $3^{1/3}\approx1{,}442>2^{1/2}$.
 
 ## Jak reprodukovat
 
@@ -243,21 +247,37 @@ cd red-team && python3 exact_r2.py > exact_r2.txt                               
 ```
 Ostatní skripty oponentury s časy jsou v `red-team/phase2.md`.
 
+Přesné testy pro $r=3,4$ (adresář `exact/`, Python 3.13, 1 jádro):
+```
+cd exact
+./run_r3.sh > r3.txt                                  # 6 instancí × 25 pořadí, asi 1 min (n=2 instance 50 s)
+./run_r4.sh > r4.txt                                  # 2 instance × 149 pořadí, 28 s a 128 s; třetí skončí na paměť
+python3 brute_check.py > brute_check.txt              # 3 min 29 s, 110/110 shod
+python3 clean_check.py 1 1,2 12 5 3 7                 # čistota levných řetězců, výstup v clean.txt (3 instance r=2)
+python3 cyc.py 1 1,1 1,2,3,6 > cyc.txt                # neúspěšná cyklická relaxace, < 1 s
+python3 minchain.py 1 1,1,1 0 5 '1|2|3'               # minimální řetězec (n q g mez pořadí)
+```
+Oponentura Věty Z a Věty R: příkazy jsou v `red-team/Z-phase1.md`, `Z-phase2.md`, `R-phase2.md` (dohromady asi 14 CPU-min).
+
 ## Co ověřeno a co ne
 
-- Lemma R, Věta T, Lemma O a Věta C (zúžená): ruční důkazy v tomto README, prošla je oponentura. Lemma O a Věta C mají
-  nezávislé numerické testy. V Leanu nic.
-- Širší verze Věty C (uzly mimo $S_t$): jen numericky.
-- (N) obecně: **neověřeno**. Pro $r=2$ konečný přesný test jedné implementace (`exact_r2.py`).
-- Důsledek pro $K$ navíc vyžaduje zobecnění `prod_head` a `F_two_lower` na $r$ seedů. Nezačato.
+- Lemma R, Věta T, Lemma O a Věta C (zúžená): ruční důkazy v tomto README, prošla je první oponentura. Lemma O a Věta C mají
+  nezávislé numerické testy.
+- Věta Z, Věta C′, Důsledek N\* (`ZAROVNANI.md`) a Lemma P, Lemma F, Věta R, Důsledek E (`HLAVY.md`): ruční důkazy. Každou část
+  prošla jedna nezávislá oponentura (stejný model) s numerickou kontrolou dílčích lemmat na malých instancích. Konstanty
+  $\Gamma_0$ jsou velké, takže numerika testuje jen jev, ne konstanty.
+- **Lean:** pro $r=2$ formálně ověřené `prod_head`, `two_aux`, `cubic_family` (T0046), a tím Důsledek E pro $D=9,10,11$. Pro $r\ge3$
+  nic, Věta Z ani Lemma F/P formalizované nejsou.
+- Prahy pro $\ell_k$ z Lemmatu P a $k$ jsou neexplicitní (z `Ev`), stejně jako v T0046. $\Gamma_0$ je explicitní.
 
 ## Návrh dalšího kroku
 
-1. **Amortizace výpůjček.** Sledovat blok dvojek z $D_{t+1}$ přes $E_{t+1}$ do $D_t$ a najít krok, kde se zaplatí; v příkladech
-   oponentury je to $T_1$. Nejdřív to zkusit pro $r=3$ a pořadí `2|1/3`.
-2. **Přesný test pro $r=3$.** Rozšířit číslicové DP z `exact_r2.py` na dvě proměnná $D_t$, aspoň pro $q=(1,1,1)$ a malé $n,g$.
-3. Dokázat širší verzi Věty C: uzel mimo $S_t$ vynutí výpůjčku přes mezeru.
-4. Zobecnit `prod_head` a `F_two_lower` na $r$ seedů (Lean má obojí pro $r=2$).
+1. **Lean pro redukci:** Lemma P (relativní okraj) a Lemma F pro obecné $r$ s ciferní podmínkou CC jako hypotézou. Pak by Věta R
+   byla `FORMALLY VERIFIED` relativně k (N) a na papíře by zůstala jen Věta Z s Větou C′.
+2. **Lean pro Větu Z:** okna, Lemma U/M, Lemma A (výpůjčky v mezeře) a indukce shora. Je to větší práce, ale vše je
+   elementární aritmetika v základu 3.
+3. **Základ exponenciály:** zlepšit dolní mez nad $3^{1/3}$ (jiné ocasy $c_k$, levnější hlava) nebo horní mez pod 2.
+4. (N) bez rozprostření ($g$ malé): nepotřebné pro $K$, ale přirozená otázka; data `exact/` naznačují, že platí.
 
 ## Oponentura
 
@@ -278,3 +298,36 @@ Nezávislý kontext, stejný model. Poznámky jsou v `red-team/phase1.md` a `red
 | 10 | Exponent v rozboru: $2^{D/2-2}$, ne $2^{D/3-O(\log D)}$ | NIT | opraveno, srovnání s R-0358 |
 | 11 | $\ell_1\ge2h+2n+g$ plyne ze superrůstu | NIT | uvedeno ve značení |
 | 12 | Upřesnit $N(D_t)$ a ostrost | NIT | doplněno |
+
+### Druhá oponentura: Věta Z, Věta C′, Důsledek N\* (25. 12.)
+
+Nezávislý kontext, stejný model. Fáze 1 (naslepo, vlastní výčet `red-team/Z-enum.py` ověřený hrubou silou 90/90) a fáze 2
+(řádek po řádku) jsou v `red-team/Z-phase1.md` a `Z-phase2.md`. Verdikt: **správně s opravami**, matematickou chybu
+oponentura nenašla a všechny konstanty sedí.
+
+| # | Nález | Závažnost | Oprava |
+|---|---|---|---|
+| 1 | (Q2) je zbytečná: porovnání kusů v okně $P_{t-1}$ dává $e_{t,\emptyset}\ge x_{t,\emptyset}$ přímo | zesílení | krok 8 přepsán, (Q2) vypuštěna z Věty Z, N\* i Věty R |
+| 2 | README v rozporu s novým tvrzením, chybí odkazovaný oddíl | nutná (dokumentace) | Verdikt a oddíly přepsány |
+| 3 | odkaz na `lowcost.py` bez cesty a příkazu | kosmetika | `exact/`, příkazy v „Jak reprodukovat“ |
+| 4 | krok 5: chybí zdůvodnění polohy cifry shluku | kosmetika | doplněno |
+| 5 | rovnost z kongruence potřebuje odhad rozdílu | kosmetika | odpadlo s nálezem 1 |
+| 6 | „levné pohlcení“ $3^{2\ell_k}$ je jev jednoho kroku | kosmetika | poznámka přepsána |
+| 7 | $\max(\cdot,w_1)$ zbytečné; věta o součtu tří kusů v Lemmatu U | kosmetika | upraveno |
+
+### Třetí oponentura: Lemma P, Lemma F, Věta R, Důsledek E (25. 12.)
+
+Nezávislý kontext, stejný model. Důsledek N\* byl pro ni černá skříňka. Fáze 1 (vlastní plán zobecnění z T0046 a Leanu,
+před čtením `HLAVY.md`) se s textem shoduje až na značení. Fáze 2 a numerické kontroly jsou v `red-team/R-phase1.md`,
+`R-phase2.md`, `R-checks.py`, `R-example.py`. Verdikt: **správně s opravami**.
+
+| # | Nález | Závažnost | Oprava |
+|---|---|---|---|
+| 1 | chybí evidenční štítky | nutná | doplněno v `HLAVY.md` (Stav) |
+| 2 | README v rozporu s `HLAVY.md` | nutná | přepsáno |
+| 3 | odvození D-rekurence a $D_t\ge1$ jen citováno | kosmetika | doplněno do Věty R |
+| 4 | $A_J\mid A_S$ s $J\not\subseteq S$ nastává (seed dělí seed) | kosmetika | věta u RelGap |
+| 5 | kolize značení ($g$, $v$, $c$), odčítání v $\mathbb Z$ | kosmetika | poznámka na začátku `HLAVY.md` |
+| 6 | „nejlepší základ“ jen vůči dokázané mezi $\delta_{st}$ | kosmetika | upřesněno |
+| 7 | $r=2$ už formálně ověřeno přes `cubic_family` | kosmetika | doplněno |
+| 8 | důsledky pro R-0385, R-0373, R-0377 a T0052 (cíl 1) | nutná při zápisu | v `RESULTS.md` (R-0395) |

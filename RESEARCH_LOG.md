@@ -1100,3 +1100,32 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   found hits below the threshold.
 - Failed or abandoned: nothing new. Proving the threshold ℓ + ℓ₁ directly was not attempted, because it is false for small ℓ.
 - Next: H-0015 for r = 2 needs the window [ℓ + ℓ₁, 3ℓ + c₀). Stability for r = 3 over S₄₃ looks feasible with the same solver.
+
+## 2026-12-25: Atlas II loop T0049-self (continuation) — (N) for every peel order, exponential lower bound for K_max (Claude Code)
+
+- Věta Z (R-0398, `research/atlas2/T0049-r-seeds/ZAROVNANI.md`): with spread levels ℓ_1 ≥ Γ, ℓ_k ≥ 2Σ_(j<k)ℓ_j + Γ, Γ ≥ Γ_0(C)
+  (explicit, independent of the ℓ_k), every relaxed chain of cost ≤ C has level-clean D_t with pieces only at windows
+  ℓ(K) − δ_1, K ⊆ S_t. The proof sums the chain into the identity Σ_t A_(P_(t−1))X_t = AU + 1. A digit in a gap then forces a
+  long run of twos in X_1 (Lemma A, 2 per digit); clusters and alignment (Lemmas B, C) and a top-down induction finish it.
+  Věta C′ (Věta C with these windows) and Důsledek N\* give (N) for every order and every chain, borrows included.
+- Věta R and Důsledek E (R-0399, `HLAVY.md`): Lemma P (relative gap of seed products, generalizing `prod_head`) and Lemma F
+  (paths over r levels, generalizing `two_aux`) reduce K(N) ≥ nΠq_k to (N). With n = 3, q_1 = 1, q_k = 3: K ≥ 3^r and
+  δ_st ≤ 3r + 3, so K_max(D) ≥ 3^(⌊D/3⌋−1) for D ≥ 9. This is the first unconditional superpolynomial (exponential) lower bound
+  in the repository; H-0014 (a) is no longer needed for it. R-0373, R-0377, R-0385 annotated; T0052 goal 1 (W_neg ≤ poly) is
+  false via T0048 Důsledek 3.
+- Red teams, fresh contexts, same model:
+  - Věta Z: blind enumeration with brute-force check, then a line-by-line review. Correct with fixes. Main finding: condition
+    (Q2) q_k ≥ 2 is unnecessary, since comparing pieces in the window P_(t−1) gives the needed inequality directly. Step 8 was
+    rewritten and (Q2) dropped.
+  - Věta R: blind reconstruction first, which matched up to notation, then a review with N\* as a black box. Correct with
+    fixes: missing labels, the README contradicted the new files, the D-recurrence derivation was only cited, and the note
+    that a seed can divide another seed (relative gap covers it) was missing.
+- Exact data (`exact/`, about 25 CPU-min in total): r = 3, 6 instances × 25 orders; r = 4, 2 instances × 149 orders; minimum
+  over all low-cost chains ≥ need. Brute-force cross-check 110/110. Clean-chain check for r = 2 at G = 12: 0 unclean.
+- Failed or abandoned:
+  - Cyclic relaxation modulo 3^m − 1 is too weak even for top-down orders (`exact/cyc.txt`).
+  - The r = 4 instance q = (1,1,1,2) ran out of memory after 12 orders; not needed after (Q2) was dropped.
+  - The r = 3 clean check at G = 6 was stopped after 16 CPU-min.
+- Not done: Lean for r ≥ 3. Γ_0 is large (1001 for n = 1, q = (1,2)); this is harmless for K, since levels are free.
+- Next: Lean for Lemma P and Lemma F with the chain condition as a hypothesis; the base of the exponential (between 3^(1/3)
+  and 2).

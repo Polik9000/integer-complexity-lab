@@ -22,3 +22,7 @@
   repository to an exponential lower bound; an unconditional superpolynomial bound via r seed factors is proposed in T0046
   (not proven).
 - **Addendum (2026-12-25, T0046 red team).** The hypothesis 3q1+1 ≤ q2 weakens to 2q1+1 ≤ q2 (`cubic_t2`): K ≥ (δ_st − 2)³/54.
+- **Context update (2026-12-25, T0049-self, R-0398, R-0399).** The consequence in (b), no bound K ≤ poly(δ_st), now holds without
+  (a): r seed factors with spread levels give K ≥ 3^r with δ_st ≤ 3r + 3, so K_max(D) ≥ 3^(⌊D/3⌋−1) for D ≥ 9 (`PROVEN` relative to
+  the hand proof of Věta Z / Důsledek N\*, AI red team; r = 2 `FORMALLY VERIFIED`). Its base 3^(1/3) ≈ 1.442 is larger than the
+  base 2^(1/2) of (b). Part (a), infinitely many prime a_m, remains a `CONJECTURE` and is no longer needed for "K not polynomial".

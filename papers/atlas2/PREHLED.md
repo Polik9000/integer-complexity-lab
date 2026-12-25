@@ -1,7 +1,8 @@
 # Atlas II – přehled pro vedoucího projektu
 
 *Interní dokument: nic odsud neodesílat (časopisy, arXiv, autoři). Tajný ale není, leží ve veřejném repozitáři. Stav
-k 25. 12. 2026 po úkolech T0053, T0049-self, T0055, T0054 a T0057 (větev `research/loop`, řádky RESULTS.md R-0300 až R-0393).
+k 25. 12. 2026 po úkolech T0053, T0049-self, T0055, T0054 a T0057 (větev `research/loop`, řádky RESULTS.md R-0300 až R-0393) a po
+dokončení T0049-self (R-0398, R-0399). Řádky R-0394 až R-0397 (T0056, druhý výzkumník) tu zatím zapracované nejsou.
 Podrobné anglické shrnutí s přesnými zněními je v `main.md`.*
 
 ## Shrnutí pro středoškoláka
@@ -83,10 +84,14 @@ Tady se za dva dny změnilo nejvíc.
   znamenala, že čísla $a_m$ jsou od jistého $m$ všechna složená. Heuristika čeká nekonečně mnoho prvočísel $a_m$ (do $m=1400$
   čeká 3,4, nalezeno 5), takže taková mez nejspíš neplatí. Podle téže heuristiky to platí i pro báze pod $2^{2/3}$.
   První krok bariéry je v Leanu (`barrier_family`, R-0391).
-- **Program $r$ semínek** (T0049-self, průběžně, R-0390): potřebná ciferná nerovnost (N) je dokázaná pro pořadí odloupnutí
-  „od největšího“ a pro libovolné pořadí, pokud mají mezilehlá čísla „čistý“ tvar. Přirozená kroková redukce zbytku neplatí
-  (oponent našel protipříklad), takže zbytek potřebuje argument přes více kroků. Kdyby (N) platila obecně, vyšlo by
-  $K_{\max}(D)\ge2^{D/2-2}$; to netvrdíme.
+- **Exponenciální dolní mez pro $K$ bez prvočísel** (T0049-self, R-0398, R-0399): $K_{\max}(D)\ge3^{\lfloor D/3\rfloor-1}$ pro
+  $D\ge9$, tedy $3^{D/3-O(1)}\le K_{\max}(D)\le2^{D+O(\log D)}$.
+  - Stav: `PROVEN` relativně k ručnímu důkazu, každou část prošla nezávislá AI oponentura. Pro $r=2$ ($D\le11$) je výsledek v Leanu.
+  - Hlava je součin $r$ „semínek“ $3^{\ell_k}+c_k$ s úrovněmi daleko od sebe. Klíčem je ciferná nerovnost (N) pro všechna
+    pořadí odloupnutí (Věta Z). Kroky řetězce se sečtou do jedné identity a cifra v mezeře by vynutila dlouhý, drahý běh
+    dvojek. Zbytek je zobecnění dvousemínkového důkazu z T0046.
+  - Důsledky: H-0014 už pro „$K$ není polynomiální“ nepotřebujeme a báze $3^{1/3}\approx1{,}442$ je lepší než $\sqrt2$.
+    Předpoklad bariéry T0052 ($\beta<1/2$) je nepravdivý. Otevřená zůstává skutečná báze mezi $3^{1/3}$ a 2.
 
 ### 1.5 Bariéry známých metod
 - Metody založené na „separačním lemmatu“ (i metoda rukopisu) pokryjí jen množinu nulové hustoty (R-0306, R-0307). Celkem
@@ -220,7 +225,8 @@ Platí jen pro čísla, která program skutečně prošel.
   $\log N$.
 - **H-0009** (`CONJECTURE`): čísla těsně pod $a\cdot3^k$ nejsou levná (součtová polovina separace).
 - **H-0013** (`CONJECTURE`): viz oddíl 6.2.
-- **H-0014** (`CONJECTURE`): rodina $a_m$ obsahuje nekonečně mnoho prvočísel. Dala by exponenciální $K$ v $\delta_{st}$.
+- **H-0014** (`CONJECTURE`): rodina $a_m$ obsahuje nekonečně mnoho prvočísel. Dala by exponenciální $K$ v $\delta_{st}$; to už
+  platí i bez ní (R-0399), s lepší bází.
 - **R-0374** (`CONJECTURE`, obecná verze): jednoduchý „obal“ s hlavou-semínkem nedá víc než kvadratické $K$.
 
 ## 6. Otevřené cíle s přesnou formulací
@@ -274,7 +280,7 @@ $C(a3^k+b)\ge3k+C(a)+3$ pro každé $k\ge\ell+\ell_{r-1}$.
 
 ### 6.4 Další otevřené otázky
 1. **Hustota** (Altmanova otázka): mají nestabilní čísla kladný podíl? Podle bariér na to známé metody nestačí.
-2. **$K$ proti $\delta_{st}$:** je $K$ polynomiální v $\delta_{st}$? Podle H-0014 ne. Víme $D^3/54\lesssim K_{\max}(D)\le2^{D+O(\log D)}$. Polynomiální horní mez by implikovala konečnost prvočísel $a_m$ (T0052); nepodmíněnou superpolynomiální dolní mez může dát program $r$ seedů (T0049-self).
+2. **$K$ proti $\delta_{st}$:** $K$ není polynomiální v $\delta_{st}$ (R-0399). Víme $3^{D/3-O(1)}\le K_{\max}(D)\le2^{D+O(\log D)}$. Otevřená je báze exponenciály (mezi $3^{1/3}$ a 2) a formalizace pro $r\ge3$.
 3. **Konstanta** v $\exp(c(\ln\ln X)^2)$ pro separační metodu: $c\in[0{,}155;\,1{,}524]$.
 4. **Nejmenší svědci:** čtyři zbývající průběhy, nejmenší $n$ se zlevněním 4.
 

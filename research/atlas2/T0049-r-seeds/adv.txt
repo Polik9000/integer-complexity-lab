@@ -1,0 +1,73 @@
+# command: CASES=... python3 adv.py <dir with drec.py> 30 3000 11  (cases listed in the n= lines)
+n=2 qs=(1, 3) h=6 sigma=[2, 3] l=[22, 66]
+   1|2          min slack 2  inner run
+   2/1          min slack 3  top-down
+   1/2          min slack 5  inner run
+   2|1          min slack 5  top-down
+   12           min slack 5  top-down
+   violations: 0
+n=2 qs=(1, 1) h=2 sigma=[2, 1] l=[14, 42]
+   1|2          min slack 0  inner run
+   1/2          min slack 1  inner run
+   2|1          min slack 1  top-down
+   12           min slack 1  top-down
+   2/1          min slack 3  top-down
+   violations: 0
+n=2 qs=(2, 1) h=4 sigma=[4, 1] l=[18, 54]
+   1/2          min slack 1  inner run
+   1|2          min slack 2  inner run
+   2|1          min slack 3  top-down
+   12           min slack 5  top-down
+   2/1          min slack 7  top-down
+   violations: 0
+n=2 qs=(1, 2) h=4 sigma=[2, 2] l=[18, 54]
+   1|2          min slack 1  inner run
+   1/2          min slack 3  inner run
+   2/1          min slack 3  top-down
+   2|1          min slack 3  top-down
+   12           min slack 3  top-down
+   violations: 0
+n=2 qs=(1, 3, 7) h=42 sigma=[2, 3, 7] l=[94, 282, 846]
+   1|2|3        min slack 9  inner run
+   1|3|2        min slack 9  inner run
+   1|3/2        min slack 12  inner run
+   2|1|3        min slack 12  inner run
+   12|3         min slack 12  inner run
+   3|2/1        min slack 15  top-down
+   violations: 0
+n=3 qs=(1, 2, 5) h=30 sigma=[2, 2, 5] l=[72, 216, 648]
+   1|2|3        min slack 6  inner run
+   1|3|2        min slack 8  inner run
+   2|1|3        min slack 8  inner run
+   12|3         min slack 8  inner run
+   1|3/2        min slack 10  inner run
+   3|1|2        min slack 11  inner run
+   violations: 0
+n=2 qs=(2, 2, 2) h=16 sigma=[4, 2, 2] l=[42, 126, 378]
+   1|2|3        min slack 5  inner run
+   1|3|2        min slack 5  inner run
+   1|2/3        min slack 7  inner run
+   1|3/2        min slack 7  inner run
+   1|23         min slack 7  inner run
+   2|1|3        min slack 7  inner run
+   violations: 0
+n=1 qs=(1, 1, 1) h=1 sigma=[2, 1, 1] l=[10, 30, 90]
+   1/23         min slack 1  inner run
+   1|2/3        min slack 1  inner run
+   1|3/2        min slack 1  inner run
+   2|1/3        min slack 2  inner run
+   3|1/2        min slack 2  inner run
+   12/3         min slack 2  inner run
+   violations: 0
+n=1 qs=(1, 2, 2) h=4 sigma=[2, 2, 2] l=[16, 48, 144]
+   1|2/3        min slack 3  inner run
+   1|3/2        min slack 3  inner run
+   2|1/3        min slack 3  inner run
+   12/3         min slack 3  inner run
+   1/23         min slack 5  inner run
+   2/13         min slack 5  inner run
+   violations: 0
+
+real	1m4.450s
+user	1m4.416s
+sys	0m0.004s

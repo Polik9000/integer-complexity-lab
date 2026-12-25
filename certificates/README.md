@@ -29,6 +29,7 @@ also kernel-checked in Lean (`lean/IntegerComplexity/Certificates/`).
 | `atlas2/ATLAS2-T0056-H0013-l5-l1-4-k9.json` | 335·3^9 + 112 | 48 | This repository, loop T0056 (refutes H-0013, r = 2) |
 | `atlas2/ATLAS2-T0056-H0013-l6-l1-3-k9.json` | 767·3^9 + 256 | 51 | This repository, loop T0056 (refutes H-0013, r = 2) |
 | `atlas2/ATLAS2-T0056-H0013-l6-l1-3-k11.json` | 767·3^11 + 256 | 57 | This repository, loop T0056 (refutes H-0013, r = 2) |
+| `atlas2/ATLAS2-T0059-N4-122.json` | 2^15·(3^10+1)·(3^20+1) | 122 | This repository, loop T0059 (upper bound of R-0405; exact value `CONJECTURE` per B-6) |
 
 ## Lower-bound certificates (`lower/`)
 

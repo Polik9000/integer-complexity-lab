@@ -12,19 +12,26 @@ solid b with 1 < b <= n/2.  Every leader N with delta(N) < k alpha is efficientl
 (Def. 4.6: N = f(3^n1, ..., 3^nr) and ||N|| = C + 3 (n1 + ... + nr)).
 
 Pairs are low-defect trees in the format of T0015 ldp.py: (K, ((sub, c), ...)) is K * prod (sub * x + c).  Duplicates
-of the same polynomial keep the smallest C (a pair with larger C on the same polynomial represents nothing more and has
-a larger defect function).  The output keeps only pairs whose minimal defect delta_{f,C}(0,...,0) is < k alpha (the
-defect function increases in every variable, so the others represent no number of defect < k alpha).
+of the same polynomial up to renaming of variables keep the smallest C.  Justification (Prop. 4.5): if (f, C) and
+(f, C') are both built and C' > C, then ||f(3^e)|| <= C + 3 sum e < C' + 3 sum e, so (f, C') efficiently represents
+nothing; every later operation depends only on the polynomial and adds to C, so each descendant of (f, C') is dominated
+by the same descendant of (f, C) in the same way.  The output keeps only pairs whose minimal defect delta_{f,C}(0,...,0)
+is < k alpha (the defect function increases in every variable, so the others represent no number of defect < k alpha).
 
 PRUNING (at every level).  delta_min(f, C) := delta_{f,C}(0, ..., 0) = C - 3 log_3 f(1, ..., 1) is the minimum of the
 defect function.  A pair with f(1,...,1) >= 3 and delta_min >= k alpha is dropped: every pair built from it by items
 (1)-(3) has delta_min at least as large, because delta_min(f (x) g) = delta_min(f) + delta_min(g), delta_min(v h) =
 delta_min(h) + delta(v), and delta_min(f (x) x + b) - delta_min(f) = ||b|| - 3 log_3(1 + b/f(1)) > 0 for f(1) >= 3 and
 solid b (b = 1: 1 - 3 log_3(4/3) > 0; b >= 2: ||b|| >= 3 log_3 b > 3 log_3(1 + b/3)), and descendants again have value
->= 3 at (1, ..., 1).  So the final set still covers every leader of defect < k alpha.
+>= 3 at (1, ..., 1).  This uses delta_min(g) >= 0 for every built pair (Prop. 4.5 at e = 0 and ||m|| >= 3 log_3 m) and
+delta(v) >= 0.  So the final set still covers every leader of defect < k alpha.  --no-prune switches this off.
+The product loop (levels >= 3) additionally stops as soon as delta_min(f) + delta_min(g) >= k alpha (exact: delta_min is
+additive under (x)); this cut is kept even with --no-prune.  It never drops a product with f(1,...,1) * g(1,...,1) < 3,
+because the only pairs with value < 3 at (1,...,1) are (1, 1), (2, 2) and (x + 1, 2), with delta_min <= 1, and k alpha > 2
+whenever the product loop runs (asserted below).
 
 Comparisons delta(n) < alpha and the T_alpha size condition are done in exact integer arithmetic (alpha = p/q).
-Usage: python3 build_cover.py K P Q OUT.txt [--cross COST.BIN]
+Usage: python3 build_cover.py K P Q OUT.txt [--cross COST.BIN] [--no-prune] [--count]
 """
 import math, os, sys, itertools
 from fractions import Fraction
@@ -41,10 +48,10 @@ def delta_lt(C, n, p, q):
     return e < 0 or 3 ** e < n ** (3 * q)
 
 
-def main():
-    k, p, q, out = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
+def basic_sets(p, q):
+    """exact table C, B_alpha, T_alpha and solids_for(level) for alpha = p/q (also used by tests/test_t0059_cover_sets.py)"""
     alpha = Fraction(p, q)
-    assert 0 < alpha < 1 and k >= 1
+    assert 0 < alpha < 1
     # Lemma W1 (T0031): leaders with delta < alpha are <= 512 or of the form 3^j + 1 with 3^j < 3/((1-alpha) ln 3);
     # elements of T_alpha are < 1 + 3/((1-alpha) ln 3).
     tb = 1 + 3 / ((1 - float(alpha)) * L3)
@@ -52,13 +59,6 @@ def main():
     tmax = int(tb) + 2
     NMAX = 4 * max(bmax, 512) * tmax + 10
     cx = complexity_table(NMAX)
-    if '--cross' in sys.argv:                       # second implementation: the C table of EXP-0011
-        import mmap
-        fh = open(sys.argv[sys.argv.index('--cross') + 1], 'rb')
-        mm = mmap.mmap(fh.fileno(), 0, access=mmap.ACCESS_READ)
-        bad = sum(1 for n in range(1, NMAX + 1) if mm[n] != cx[n])
-        print('cross-check with cost.bin on [1, %d]: %d mismatches' % (NMAX, bad))
-        assert bad == 0
     C = lambda n: cx[n]
 
     def leader(n):
@@ -84,14 +84,29 @@ def main():
     T = [1] + [n for n in range(2, tmax + 50) if t_size(n) and m_irreducible(n)
                and not any(solid(b) and C(n) == C(n - b) + C(b) for b in range(2, n // 2 + 1))]
     assert all(t_size(n) for n in T) and not t_size(tmax + 49)
-    print('alpha = %s, k = %d, k alpha = %s' % (alpha, k, k * alpha))
-    print('B_alpha (%d):' % len(B), B)
-    print('T_alpha (%d):' % len(T), T)
 
     def solids_for(level):  # solid b with ||b|| < level*alpha + 3 log_3 2  (level = k+1 of the construction)
         lim = float(level * alpha) + 3 * math.log(2) / L3
         cmax = math.ceil(lim) - 1 if abs(lim - round(lim)) > 1e-9 else round(lim) - 1
         return [b for b in range(1, int(3 ** (cmax / 3)) + 2) if C(b) <= cmax and solid(b)]
+    return dict(alpha=alpha, cx=cx, NMAX=NMAX, C=C, B=B, T=T, solids_for=solids_for)
+
+
+def main():
+    k, p, q, out = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
+    assert k >= 1
+    bs = basic_sets(p, q)
+    alpha, cx, NMAX, C, B, T, solids_for = (bs[x] for x in ('alpha', 'cx', 'NMAX', 'C', 'B', 'T', 'solids_for'))
+    if '--cross' in sys.argv:                       # second implementation: the C table of EXP-0011
+        import mmap
+        fh = open(sys.argv[sys.argv.index('--cross') + 1], 'rb')
+        mm = mmap.mmap(fh.fileno(), 0, access=mmap.ACCESS_READ)
+        bad = sum(1 for n in range(1, NMAX + 1) if mm[n] != cx[n])
+        print('cross-check with cost.bin on [1, %d]: %d mismatches' % (NMAX, bad))
+        assert bad == 0
+    print('alpha = %s, k = %d, k alpha = %s' % (alpha, k, k * alpha))
+    print('B_alpha (%d):' % len(B), B)
+    print('T_alpha (%d):' % len(T), T)
 
     const = lambda n: (n, ())
     def mul(a, b):
@@ -141,10 +156,11 @@ def main():
         return Cc - 3 * math.log(ev1(t)) / L3
 
     COUNT_ONLY = '--count' in sys.argv
+    PRUNE = '--no-prune' not in sys.argv
     nprod = [0]
     S = {1: {}}
     def add(level, t, Cc):
-        if ev1(t) >= 3 and dmin(t, Cc) >= target + 1e-9:
+        if PRUNE and ev1(t) >= 3 and dmin(t, Cc) >= target + 1e-9:
             return          # neither it nor any descendant can represent a number of defect < k alpha (see PRUNING)
         kk = key(t)
         old = S[level].get(kk)
@@ -164,6 +180,7 @@ def main():
                     for u in combo[1:]: t = mul(t, u)
                     add(2, t, sum(C(u[0]) for u in combo))
         else:
+            assert target > 2       # the product-loop cut below relies on it (see docstring)
             for i in range(2, lev):
                 j = lev + 1 - i
                 if not (2 <= j <= lev - 1) or i > j: continue

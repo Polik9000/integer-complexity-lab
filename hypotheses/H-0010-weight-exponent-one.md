@@ -31,3 +31,16 @@
 
 Proven up to a factor polynomial in δ: s(n) ≤ 2^(δ(n)+1)(δ(n)+2)²(14.5 + 2.53 log₂(δ(n)+2)) for all n (R-0356, `PROVEN` relative to
 `LITERATURE`). The exponent base 2 is sharp. Open: the constant 3 (i.e. removing the polynomial factor).
+
+## Update 2026-12-25 (loop T0059)
+
+- For δ(n) < 3.96, H-0010 holds with the exact constant, relative to the literature alone (R-0404, `PROVEN` relative to
+  `LITERATURE`, finite step `COMPUTATIONALLY VERIFIED` by two independent implementations). There
+  log₂ s(n) − δ(n) ≤ c₄ = 2.39188515605…, attained at N₄ = 2¹⁵(3¹⁰+1)(3²⁰+1). For δ < 2.97 the exact supremum is
+  c₃ = 2.39188515527… (at N₃ = 2¹⁵(3¹⁰+1), the table maximum). This removes condition (A2) of R-0341 for this range. The
+  range is shorter than 4.61 because the covering is Altman's literal S_(k,0.99) with k ≤ 4; k = 5 is out of reach in
+  Python (about 2·10⁸ candidate products).
+- H-0010 holds for all n < 3⁶², independent of (A2) (R-0404, Corollary 2).
+- The stronger form sup_n (log₂ s(n) − δ(n)) < 2.393 cannot go below c_∞ = c₂ − 3log₃(1 − 3^(−10)) =
+  2.3918851560508589910…: the family 2¹⁵·Π(3^(10·2^i)+1) reaches values arbitrarily close to it with δ → ∞ (R-0406, `PROVEN`).
+- Status of H-0010 stays `CONJECTURE`. The asymptotic statement (δ → ∞) is open.

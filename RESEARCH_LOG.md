@@ -1168,3 +1168,47 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
     - the obstacle narrowed to the named methods, and the aggregate route recorded;
     - the bin-30 cell, the "eight points" and the N for block 33 corrected.
 - Per the reviewer's wind-down decision, this is worker-1's last task besides T0060 (R-0400).
+
+## 2026-12-25: Atlas II loop T0059 (H-0010 for bounded defect from Altman's covering) — exact constant for δ < 3.96 (Claude Code)
+
+- Task: prove H-0010 for as large a defect bound D₀ as possible using only the literature, without the pruning rules of
+  T0015/T0020 that R-0341 depends on (condition (A2)). Outcome A for D₀ = 3.96 (`research/atlas2/T0059-H0010-bounded-defect/`).
+- Altman 2015 (arXiv:1310.2894v2, same SHA-256 as in BIBLIOGRAPHY) re-read verbatim: Def. 2.8, Thm 2.9, Def. 4.6–4.8,
+  Prop. 4.2, 4.5, 4.9 and the construction in the proof of Thm 4.10.
+- `build_cover.py` builds S_(k,0.99) literally: k = 2, 3, 4 give 628 / 31,561 / 1,346,459 pairs, about 100 s for k = 4.
+  B has 20 elements, T has 71, solid b are {1}, {1}, {1,6}.
+  The pruning at every level is an elementary lemma. `--no-prune` gives byte-identical sets; for k = 4 that run has
+  7,879,029 pairs at level 4 and takes 207 s.
+- `bound.py` computes a per-pair region bound. For each k the largest upper bound equals the largest attained value:
+  c₂ at 2¹⁵, c₃ at N₃, c₄ at N₄ = 2¹⁵(3¹⁰+1)(3²⁰+1). The top pairs were rechecked in 60-digit Decimal.
+  R-0404 (Věta 1, Corollary 2: H-0010 for n < 3⁶² without (A2)), R-0405 (‖N₄‖ = 122: upper bound certified, exact value
+  `CONJECTURE` per B-6), R-0406 (the best constant overall is ≥ c_∞ = 2.39188515605085899).
+- Checks:
+  - Coverage against the exact table: k = 2, 3, 4 give 970 / 22,855 / 290,338 leaders ≤ 10⁷, 0 missing.
+  - The T0022 evaluator (uncapped) confirms < 2.3919.
+  - Unit tests for B, T and the solid b against an independent DP (`tests/test_t0059_cover_sets.py`).
+  - Lean `DefectMono.lean`: `lin_pow_mono`, `s_two_terms`, no sorry.
+- Failed attempt: a k = 5 build for α = 0.99 passed 4 GB at the intermediate level 4 and was stopped. For α = 0.93
+  (δ < 4.65) the count is 2,430,171 other pairs and 201,466,589 candidate products before deduplication, out of reach in
+  Python. Next step: C with product screening.
+- Red team: three reviews (independent reimplementation, proof against the source, code audit), each with an adversarial
+  verifier. No substantive error.
+  - The reimplementation, written from the paper before reading our code, gives the same pair sets and C values for
+    k = 2, 3, 4 and the same suprema. It uses a different evaluator: branch and bound on boxes. It is committed in
+    `red-team/reimpl/` and was rerun from the repository for k = 3, 4.
+  - Major finding fixed: the first commit (a292b07) claimed a second independent build "supplied by the red team" before
+    the red team had run. The sentence was written in advance and was false when written. It now points to the real
+    second implementation.
+  - Also fixed:
+    - labels (Corollary 1 per B-6; the conditional label of Věta 1 and Corollary 2);
+    - the dedup lemma and δ_min ≥ 0, with Prop. 4.2 and 4.5 added to the cited statements;
+    - `--no-prune`;
+    - n = 1 in `cover_check.py`;
+    - blind spots of the coverage check (T, B element 244, b = 6), now covered by unit tests;
+    - the strict attained-value test in `bound.py` (outputs unchanged);
+    - δ(13) = 0.9958;
+    - a broken `\rfloor`;
+    - the Lean docstring reference.
+  - Reports are in `red-team/reports/`.
+- Process slips in the loop records: two progress timestamps were written a few minutes off the `date -u` output and were
+  corrected in the coordinator.

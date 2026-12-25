@@ -10,13 +10,16 @@ If N is efficiently represented there, delta(N) = delta_{f,C}(e).  Regions with 
 point of defect < D0 and are skipped.  For L empty the region is one point and both quantities are exact.  Every E gives
 a valid bound; the program keeps the smallest over a schedule of E.  'att' is the largest exact point value
 log2 s(f(3^e)) - delta_{f,C}(e) with delta_{f,C}(e) < D0 seen in the box [0,E]^d (a lower bound for the supremum over
-the numbers of defect < D0, because delta(N) <= delta_{f,C}(e) by Altman 2015 Prop. 4.9(1)).
+the numbers of defect < D0, because delta(N) <= delta_{f,C}(e) by Altman 2015 Prop. 4.9(1)); a point counts for 'att'
+only if delta_{f,C}(e) < D0 - 1e-9 (strict, safe direction), and the decimal stage re-checks it with the exact test.
+D0 must not exceed k alpha of the covering (the covering file does not record k and alpha: the caller is responsible).
 Usage: python3 bound.py COVER.txt P Q [STOP] [EMAX]
 """
 import math, os, sys, itertools
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'T0015-alg8-certificate'))
-from ldp import parse_line          # parser only; the polynomial expansion below is independent of T0022
+from ldp import parse_line          # parser only.  expand() below re-implements the same algorithm as ldp.t_poly (not an
+                                    # independent method); the T0059 red team checked it against direct tree evaluation
 
 L3 = math.log(3)
 
@@ -94,7 +97,7 @@ def pair_bound(pl, d, C, E, D0):
             val = math.log2(sb) - dl
             if val > best:
                 best, arg = val, (Lmask, tuple(pw))
-            if nbig == 0 and val > att:
+            if nbig == 0 and dl < D0 - 1e-9 and val > att:
                 att, attarg = val, tuple(pw)
     return best, arg, att, attarg
 

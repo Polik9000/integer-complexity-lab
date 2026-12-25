@@ -1,0 +1,16 @@
+{
+ "id": "ATLAS2-T0059-N4-122",
+ "n": "6746754873363660800",
+ "n_form": "2^15 * (3^10 + 1) * (3^20 + 1)",
+ "claim": "||n|| <= 122; hence log2 s(n) - delta(n) >= c_4 = 6 - 122 + 3 log_3 n = 2.39188515605...  (s(n) = 64)",
+ "ones": 122,
+ "evidence_status": "COMPUTATIONALLY VERIFIED (upper bound only). Equality ||n|| = 122 follows from T0059 Theorem 1 (sup over delta < 2.97 of log2 s - delta is c_3), but its lower bound rests on a non-exhaustive computation and has no B-6 certificate, so the exact value is CONJECTURE.",
+ "provenance": {
+  "source": "T0059, research/atlas2/T0059-H0010-bounded-defect/README.md (Theorem 1, Corollary 1); expression suggested by the T0059 red team",
+  "repository": "Polik9000/integer-complexity-lab, branch research/loop",
+  "date": "2026-12-25"
+ },
+ "method": "explicit product expression: 2^15 with 30 ones, 3^10 + 1 with 31 ones, 3^20 + 1 with 61 ones",
+ "notes": "The four shifted copies of 2^15 < 3^10 in the ternary expansion do not overlap, so s(n) = 4 s(2^15) = 64.",
+ "expression": "((1+1)*(1+1)*(1+1)*(1+1)*(1+1)*(1+1)*(1+1)*(1+1)*(1+1)*(1+1)*(1+1)*(1+1)*(1+1)*(1+1)*(1+1))*((1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)+1)*((1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)*(1+1+1)+1)"
+}

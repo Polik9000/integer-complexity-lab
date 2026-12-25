@@ -1,7 +1,7 @@
 import IntegerComplexity.Atlas2.Weight
 
 /-! The two elementary facts behind the region bound of loop task T0059
-(`research/atlas2/T0059-H0010-bounded-defect/README.md`, Lemma R).
+(`research/atlas2/T0059-H0010-bounded-defect/README.md`, Krok 4).
 
 * `lin_pow_mono`: if a multilinear polynomial with nonnegative coefficients is written as `A·x + B` in one variable
   (`A`, `B` are the values of the parts with and without `x`), then raising that variable from `3^m` to `3^(m+j)`

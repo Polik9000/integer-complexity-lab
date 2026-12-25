@@ -1,0 +1,20 @@
+primes l <= 1000: kappa = 2.6917
+  expected number of prime a_m, 5 <= m <= 100: 1.91
+  expected number of prime a_m, 5 <= m <= 300: 2.58
+  expected number of prime a_m, 5 <= m <= 1400: 3.53
+  expected number of prime a_m, 5 <= m <= 10000: 4.73
+  expected number of prime a_m, 5 <= m <= 1000000: 7.55
+  expected number of prime a_m with m = 2^j + 1, j >= 2: 0.267 (finite sum)
+observed (R-0366): m = 5, 7, 18, 155, 295 for m <= 1400 (5 primes)
+primes l <= 10000: kappa = 2.6199
+  expected number of prime a_m, 5 <= m <= 100: 1.86
+  expected number of prime a_m, 5 <= m <= 300: 2.52
+  expected number of prime a_m, 5 <= m <= 1400: 3.43
+  expected number of prime a_m, 5 <= m <= 10000: 4.61
+  expected number of prime a_m, 5 <= m <= 1000000: 7.35
+  expected number of prime a_m with m = 2^j + 1, j >= 2: 0.260 (finite sum)
+observed (R-0366): m = 5, 7, 18, 155, 295 for m <= 1400 (5 primes)
+
+real	0m5.443s
+user	0m5.436s
+sys	0m0.000s

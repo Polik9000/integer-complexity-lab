@@ -30,3 +30,4 @@ import IntegerComplexity.Atlas2.Dichotomy
 import IntegerComplexity.Atlas2.Barrier
 import IntegerComplexity.Atlas2.StableLower
 import IntegerComplexity.Atlas2.PlusCost
+import IntegerComplexity.Atlas2.Horner

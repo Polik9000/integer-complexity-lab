@@ -8,6 +8,7 @@ update, rows R-0300–R-0361), the task notes `research/atlas2/T0001`–`T0018`,
 *Updated 2026-12-24 (loop task T0038): rows R-0349–R-0362 integrated, a table of all formally verified statements with their
 axioms (Section 2.4), and the open problems restructured around the route to $X^c$ (Section 8.1).*
 *Updated 2026-12-25 (loop tasks T0053, T0049-self, T0055, T0054, T0057): R-0387–R-0393 (dichotomy: the route to $X^c$ needs only (Q) for prime heads, counting part in Lean, also for general head sets; r-seed digit inequality for clean chains; T0052 barrier in Lean; (Q_lin) not decided, route paused; lower bounds for $\delta_{st}$ in the quadratic and cubic families in Lean; Sections 8.1, 8.2, Appendix A).*
+*Updated 2026-12-25 (loop task T0060): R-0400 (Horner certificates of T0054 in Lean; Section 2.4, Appendix A).*
 *Updated 2026-12-25 (loop task T0049-self, continuation): R-0398, R-0399 (digit inequality (N) for every peel order with spread levels; exponential lower bound $K_{\max}(D)\ge3^{\lfloor D/3\rfloor-1}$; Sections 8, 8.2, Appendix A).*
 *Updated 2026-12-25 (loop task T0052): R-0385, R-0386 (barrier for a polynomial $K_{\max}$ bound; Section 8.1, Appendix A).*
 *Updated 2026-12-25 (loop task T0051): rows R-0363–R-0384 (R-0383, R-0384 from task T0050) integrated (Sections 8.1, 8.2, Appendix A), the
@@ -308,6 +309,7 @@ Classical.choice, Quot.sound`; **pQ** = `propext, Quot.sound`; **p** = `propext`
 | `star_lower_of_F`, `K_of_columns_two`, `quad_family_two`, `cubic_head_lower`, `cubic_family_two`, `cubic_t2_two` / `cube_two` | `StableLower.lean` | matching lower bounds: $\delta_{st}\ge2q+1-\log_32$ (quadratic), $\delta_{st}\ge2q_1+q_2-\log_32$ (cubic); $C_*(a_1a_2)\ge C_*(a_1)+C_*(a_2)$ for the T0046 head | R-0393 | pCQ / pQ |
 | `prod_block_neg`, `prod_bridge_neg` / `sum_neg`, `pow_inherit_neg` / `prod_inherit_neg` | `TwoBlock.lean` | algebraic steps of the path theorem for a block of twos and Lemma 2⁻ | R-0378 | pCQ / pQ / p |
 | `min_split`, `leader_no_three` | `Leader.lean` | terminal factors of a leader are minimizers for their 3-free parts; a leader with $K\ge1$ has no tight factor 3 (T0048 Lemma 1 (a), (c)) | R-0381 | pCQ |
+| `horner_bound`, `horner_cert`, `horner_minus`, `horner_minus_delta`, `altG_bound`, `alt_cert`, `alt_plus`, `alt_plus_delta` / `horner_eq`, `alt_eq` | `Horner.lean` | Horner certificates of T0054: at most $(\Delta(a)+C(c)+1)/C(d)$ periods on the minus side, $(\Delta(a)+2)/C(3^p-1)$ in the alternating class on the plus side | R-0400 | pCQ / pQ |
 
 **What the table does not say.** `l1star_count`, `l1star_power` and `l1star_count_sub` are *conditional*: their hypothesis
 `L1StarAt G P` / `L1StarOn G P good` (the one-point margin (L1\*)) is open. `Bridge.lean` and `TwoBlock.lean` formalize the
@@ -1216,7 +1218,7 @@ stabilization would require an optimal expression for $3^jn$ to keep paying for 
 carry chains do not pay. Dense numbers do have long bridges (the dips of R-0329), so any such lemma must use sparsity or the
 leader structure.
 
-## Appendix A. Index of RESULTS rows R-0300–R-0399 (R-0394–R-0397: task T0056, to be integrated)
+## Appendix A. Index of RESULTS rows R-0300–R-0400 (R-0394–R-0397: task T0056, to be integrated)
 
 Short form of the status; the full text is quoted in the section given.
 
@@ -1318,6 +1320,7 @@ Short form of the status; the full text is quoted in the section given.
 | R-0393 | 2.4, 8.2 | `FORMALLY VERIFIED` (`quad_family_two`, `cubic_head_lower`, `cubic_family_two`, `cubic_t2_two`, …) |
 | R-0398 | 8, 8.2 | Věta Z, Věta C′, Důsledek N\* `PROVEN` (hand proof, AI red team); exact $r=3,4$ tests `COMPUTATIONALLY VERIFIED` |
 | R-0399 | 8, 8.2 | Lemma P, F `PROVEN`; Věta R, Důsledek E `PROVEN` relative to R-0398; $r=2$ `FORMALLY VERIFIED` (`cubic_family`) |
+| R-0400 | 2.4, 8.1 | `FORMALLY VERIFIED` (`horner_minus`, `horner_minus_delta`, `alt_plus`, `alt_plus_delta`, …) |
 
 Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `REFUTED` (T0040; again unconditionally and `FORMALLY VERIFIED`, T0044); H-0009
 `CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$, and up to a polynomial factor for all $n$, R-0356); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`; H-0014 `CONJECTURE` (its consequence "K not polynomial" now unconditional, R-0399).

@@ -154,3 +154,14 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.Path.plus_three
 #print axioms IntegerComplexity.Atlas.plus_three_r2
 #print axioms IntegerComplexity.Atlas.plus_three_r1
+-- T0060: Horner certificates of T0054 (Věta 2, Tvrzení 3) (Atlas2/Horner.lean)
+#print axioms IntegerComplexity.Atlas.horner_eq
+#print axioms IntegerComplexity.Atlas.horner_bound
+#print axioms IntegerComplexity.Atlas.horner_cert
+#print axioms IntegerComplexity.Atlas.horner_minus
+#print axioms IntegerComplexity.Atlas.horner_minus_delta
+#print axioms IntegerComplexity.Atlas.alt_eq
+#print axioms IntegerComplexity.Atlas.altG_bound
+#print axioms IntegerComplexity.Atlas.alt_cert
+#print axioms IntegerComplexity.Atlas.alt_plus
+#print axioms IntegerComplexity.Atlas.alt_plus_delta

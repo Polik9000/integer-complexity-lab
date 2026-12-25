@@ -1129,3 +1129,16 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - Not done: Lean for r ≥ 3. Γ_0 is large (1001 for n = 1, q = (1,2)); this is harmless for K, since levels are free.
 - Next: Lean for Lemma P and Lemma F with the chain condition as a hypothesis; the base of the exponential (between 3^(1/3)
   and 2).
+
+## 2026-12-25: Atlas II loop T0060 (Lean) — Horner certificates of T0054 (Claude Code)
+
+- New file `lean/IntegerComplexity/Atlas2/Horner.lean` (`research/atlas2/T0060-lean/README.md`), recorded as R-0400.
+  - Minus side (T0054 Věta 2): `horner_eq` (cofactor recursion), `horner_bound`, `horner_cert`, `horner_minus`
+    (t·C(d) ≤ Δ_K(a) + C(c) + 1, subtraction-free), `horner_minus_delta` (with Δ(a)).
+  - Plus side, alternating class (Tvrzení 3): `alt_eq`, `altG_bound`, `alt_cert`, `alt_plus` (t·C(3^p − 1) ≤ Δ_j(a) + 2),
+    `alt_plus_delta`.
+- `lake build` passes (49 jobs); no `sorry`, no `native_decide`. Axioms are [propext, Classical.choice, Quot.sound]
+  (`horner_eq`, `alt_eq`: [propext, Quot.sound]). Core Lean only: identities by `simp only` with AC lemmas and `omega`.
+- Differences from the text: Lean needs only M > 0, and the inequality itself does not use M d = c(3^e − 1). Statement
+  match checked by hand; no independent review of the Lean file.
+- Per the reviewer's wind-down decision (STATE.md, 15:18 UTC), T0058 and T0060 are worker-1's last tasks.

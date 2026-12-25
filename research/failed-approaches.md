@@ -57,3 +57,20 @@ what happened, why we think it failed, and what might still be worth trying.
   PR #30 manuscript), so only pairs with ab ≤ (log X)^{1/c} contribute up to X. Already listed as a dead end in loop STATE.md;
   confirmed quantitatively.
 
+
+## 2026-12-25: relative additivity for sparse heads, third attempt (loop T0047)
+
+- **Goal:** prove (RA)/(RP) of T0041 for sparse block-family heads, to get the linear threshold for (L1*) and a power count
+  #U(X) ≥ X^c (H-0013, R-0370). Third attempt at the same obstacle: T0037 §4 (additivity across blocks; (BA) false),
+  T0041 ((RA)/(RP) isolated, Věta 6), T0047.
+- **What T0047 achieved:** a path theorem for blocks of twos (R-0378: no bottom, no sum bridge) reduces everything to product
+  bridges; Věta 6 needs only (Q) (R-0379): a product bridge over a long block, i.e. the number (sparse head·3^K ± E)/u, must
+  cost more than δ_st(H) + Δ(a) + 2. For prime a this is an integer statement about factorizations of a·3^β ± E.
+- **Why it stops:** the only available lower bound for the bridge (Věta W, via digit sums) sees the long periodic block of
+  h₀/u, not the head, so it gives log₂W − O(log log W) with no relation to δ_st(H) — the exponential threshold of T0041
+  Důsledek 5 again. Path theorems work only for blocks of zeros and twos; for periodic blocks ("rational-block paths") the
+  naive comparison gives a threshold polynomial in a, i.e. worse. For sparse heads not even δ_st(H) is known beyond
+  log₂s(H) − ψ ≤ δ_st(H) ≤ s(H). Bounded r reproduces the known exp(c(log log X)²) (R-0351).
+- **Data:** pre-registered T47 (R-0380) shows sharing at small W (F2 fails, not an estimation artefact); the regime of
+  Věta 6′ (W ≥ 2^21) is beyond the table.
+- **Do not retry** without a new lower-bound principle for numbers with a periodic block relative to their head.

@@ -121,3 +121,9 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.rep_mod
 #print axioms IntegerComplexity.Atlas.qTail_rep
 #print axioms IntegerComplexity.Atlas.c0_eq
+-- T0047: blocks of twos (Atlas2/TwoBlock.lean)
+#print axioms IntegerComplexity.Atlas.sum_neg
+#print axioms IntegerComplexity.Atlas.prod_inherit_neg
+#print axioms IntegerComplexity.Atlas.pow_inherit_neg
+#print axioms IntegerComplexity.Atlas.prod_block_neg
+#print axioms IntegerComplexity.Atlas.prod_bridge_neg

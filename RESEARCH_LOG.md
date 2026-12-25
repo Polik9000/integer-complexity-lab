@@ -833,3 +833,20 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   invalid. Minor text fixes (non-explicit thresholds, (δ2b) bounds, reproduction block, axioms for all 24 declarations).
 - Updated R-0376, R-0377, RQ-15, H-0014 (addendum), paper, `lean/README.md`, `CheckAxioms.lean`. `lake build` and
   `pytest` (222) pass.
+
+## 2026-12-25: Atlas II loop T0047 (relative additivity for sparse heads) — all bridges are product bridges; route abandoned (Claude Code)
+
+- Task `loop/tasks/T0047.md` (high). Pre-registration `research/atlas2/T0047-sparse-RA/PREREG.md` committed (0375fc8)
+  before the test script existed.
+- **Věta 1 (`PROVEN`; steps `FORMALLY VERIFIED`):** path theorem for blocks of twos Y = H·3^K − c with W_c ≥ 2δ(Y) + 6:
+  sums keep the block (c ↦ c + x), products by divisors of the head inherit it, the path ends at H_m = 1 or at a product
+  bridge (P⁻); no bottom and no sum bridge. **Lemma 2⁻ (`FORMALLY VERIFIED`, new `lean/IntegerComplexity/Atlas2/TwoBlock.lean`):**
+  over a block of twos the cofactor's block satisfies e + u·Y = 3^W·(H mod u), as for zero blocks. (R-0378)
+- **Důsledek 2, Věta 6′, Tvrzení 3 (`PROVEN`, conditional):** (RA) follows from (RP⁻); Věta 6 needs only (Q) — product
+  bridges at block length ≥ T cost > δ_st(H) + Δ(a) + 2 (constant margin); for prime a an integer statement about
+  factorizations of a·3^β ± E. Bounded r: nothing beyond the known exp(c(log log X)²). (R-0379)
+- **T47 (pre-registered, 2582 new family heads):** F1 passes at the edge, F2 fails (sharing at small W; an exploratory check
+  shows it is not an estimation artefact), F2′ passes (thin), F3 fails by ≈ 10⁻⁹. (R-0380)
+- **Outcome C.** Third hit of the same obstacle (T0037 §4, T0041, T0047) without a new method: route to H-0013's power count
+  via relative additivity recommended abandoned; recorded in `research/failed-approaches.md`; RQ-17 updated.
+- `lake build` (43 jobs) and `pytest` (222) pass. Red team pending.

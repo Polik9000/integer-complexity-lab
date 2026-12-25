@@ -55,4 +55,4 @@ for l in (18, 19):
                 e = expr(3**bj * a); ev = evaluate(e)
                 ok = ev.value == 3**bj * a and ev.ones == best + 3 * bj
                 print(f"l={l} a={a} S={list(low)} C(a)={ca} j={bj} C(3^j a)={best + 3*bj} drop={ca - best} "
-                      f"parser: value ok, ones={ev.ones} -> {'certified' if ok else 'FAIL'}")
+                      f"parser: value {'ok' if ev.value == 3**bj * a else 'WRONG'}, ones={ev.ones} -> {'certified' if ok else 'FAIL'}")

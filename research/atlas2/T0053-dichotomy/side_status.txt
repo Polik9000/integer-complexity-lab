@@ -1,3 +1,9 @@
 prime heads: 326; Delta_obs = 0: 306; Delta_obs >= 1: 20
 side-regime (Q^-) violations at unstable heads: 61 in 13 heads: [107, 347, 383, 683, 719, 887, 1439, 1499, 1699, 1787, 1867, 2099, 2141]
 side-regime (Q^-) violations at Delta_obs=0 heads: 40 in 24 heads: [59, 89, 179, 269, 359, 563, 569, 643, 727, 809, 911, 971, 1049, 1123, 1223, 1277, 1283, 1291, 1523, 1721, 1823, 1979, 2003, 2083]
+a = 2 mod 3: heads 166 (Delta_obs = 0: 150, unstable: 16)
+  violations at unstable heads: 57 in 11 heads: [107, 347, 383, 683, 719, 887, 1439, 1499, 1787, 2099, 2141]
+  violations at Delta_obs=0 heads: 34 in 19 heads: [59, 89, 179, 269, 359, 563, 569, 809, 911, 971, 1049, 1223, 1277, 1283, 1523, 1721, 1823, 1979, 2003]
+a = 1 mod 3: heads 160 (Delta_obs = 0: 156, unstable: 4)
+  violations at unstable heads: 4 in 2 heads: [1699, 1867]
+  violations at Delta_obs=0 heads: 6 in 5 heads: [643, 727, 1123, 1291, 2083]

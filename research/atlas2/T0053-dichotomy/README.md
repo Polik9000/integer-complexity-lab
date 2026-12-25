@@ -20,19 +20,31 @@ polynomiální podíl členů blokové rodiny s omezeným $\Delta(a)$ a s podmí
   od členů s $\Delta(a)=0$, a tam platí triviálně. Podmínka „$\Delta(a)\le c_0$“ z T0041 Důsledku 7 a T0050 Tvrzení 2 z cesty
   k $X^c$ úplně vypadává (Věta 1).
 - **Bod 1 v původním znění je mimo dosah dnešních metod.** Horní mez $\Delta(a)\le B$ je dolní mez $C_*(a)\ge C(a)-B$, tedy
-  úloha typu (L1\*) (T0039 Tvrzení 3). Předregistrovaný test navíc ukazuje, že maximum $\Delta$ v rodině roste: na nových
-  členech je $\Delta(a)\ge3$ (certifikováno výrazy). „$\Delta\le2$ pro všechny členy“ tedy neplatí.
+  úloha typu (L1\*) (T0039 Tvrzení 3). Předregistrovaný test navíc ukazuje, že na nových členech je $\Delta(a)\ge3$
+  (certifikováno výrazy). „$\Delta\le2$ pro všechny členy“ tedy neplatí. Že maximum certifikovaného poklesu s $\ell$ roste, je jen
+  `OBSERVATION`.
 - Rodinu není nutné brát blokovou. S prvočíselnými hlavami odpadá i aritmetická část podmínky (ii) ($\mu=\gamma=\infty$) a počet
   hlav dává věta o prvočíslech v aritmetických posloupnostech místo síta.
 
 ## Verdikt
 
-**Outcome A pro účel úkolu.** Díra (ii) na cestě k $X^c$ je uzavřena, ale jinou cestou, než zadání navrhovalo. Bod 1 zadání
-v původním znění nedokazujeme a ukazujeme, že potřeba není. Cesta k $\#U(X)\ge X^c$ teď stojí **jen na (Q) s lineárním
-prahem pro stabilní prvočíselné hlavy** (Důsledek 2). Hypotéza (Q) sama zůstává otevřená (T0047, T0050).
+**Outcome A pro účel úkolu, hraniční.** Díru (ii) na cestě k $X^c$ jsme obešli, nedokázali. Výhrady (z oponentury):
+- **Obejití, ne důkaz.** Bod 1 zadání (omezené $\Delta$ pro většinu členů) zůstává nedokázaný. Ukazujeme jen, že na cestě
+  k $X^c$ není potřeba. Argument je elementární (dichotomie) a podmíněný výsledek se tím nepodmíněným nestává.
+- **Co zbývá.** Cesta k $\#U(X)\ge X^c$ stojí jen na hypotéze $(\mathrm Q_{\mathrm{lin}})$: (Q) s lineárním prahem pro
+  *polynomiální podíl* prvočíselných hlav $\mathcal P_\ell$, přičemž nestabilní prvočísla se počítají přímo (Důsledek 2).
+  Dál je relativní k Větě W (`LITERATURE`, Altman 2015) a k papírovým důkazům T0041 Věty 4 a T0047 Vět 1 a 6′.
+- **(Q) je stará překážka.** Je to přesně ta překážka, kvůli které T0047 doporučil cestu opustit (T0041, T0047, T0050).
+  Pro obecná prvočísla jde navíc o *husté* hlavy ($s(a)\approx\ell$, $\delta(a)$ lineární v $\ell$). U těch T0041 a R-0371
+  viděly sdílení, takže $(\mathrm Q_{\mathrm{lin}})$ pro prvočísla není zjevně slabší než (Q) pro řídké hlavy rodiny.
+- **Bloková rodina.** Pro ni (ii) neodpadá úplně: zbývá podíl členů s $\mu\ge2$, a ten dokázaný není (Důsledek 3).
 
-1. **Lemma D (dichotomie, `PROVEN`, triviální).** Pro každé $n\ge1$ platí: buď $n\in U$, nebo $\Delta(n)=0$.
-2. **Věta 1 (počet bez podmínky na $\Delta$).** `PROVEN` relativně k T0047 Větě 6′ a T0039 Větě 1.
+Bez těchto výhrad by šlo o Outcome B.
+
+1. **Lemma D (dichotomie, `PROVEN`, triviální).** Pro každé $n\ge1$ platí: buď $n\in U$, nebo $\Delta(n)=0$. V Leanu je to
+   přímo definice `Unstable n := 0 < n ∧ star n < C n`.
+2. **Věta 1 (počet bez podmínky na $\Delta$).** `PROVEN` relativně k T0047 Větě 6′ a T0039 Větě 1 (R-0363). Lean verze T0039
+   Věty 1 (`F_mu_lower`, R-0367) kryje jen $\gamma\ge1$; případ $\mu\ge2$, $\gamma=0$ je jen papírový.
    - Nechť $\mathcal A$ je konečná množina čísel $a\equiv2\pmod3$, $\ell_a\ge4$, a ke každému $a$ je dáno $k_a$.
    - Předpokládejme, že každé *stabilní* $a\in\mathcal A$ splňuje:
      - $s(b)\ge3$;
@@ -40,18 +52,23 @@ prahem pro stabilní prvočíselné hlavy** (Důsledek 2). Hypotéza (Q) sama z�
      - (Q)$(a;2,T_a)$ s $T_a\ge T_0$;
      - $k_a\ge5\ell_a+7+\lceil2(\delta(a)+2)/3\rceil+T_a$.
    - Pak všechna nestabilní $a\in\mathcal A$ a všechna čísla $N_a=a3^{k_a}+b$ pro stabilní $a\in\mathcal A$ jsou nestabilní.
-     Závisí-li $k_a$ jen na $\ell_a$, jsou čísla $N_a$ navzájem různá a nestabilních čísel do $\max_a N_a$ je aspoň $|\mathcal A|/2$.
-3. **Důsledek 2 (prvočíselné hlavy).** `PROVEN` relativně k Větě 1 a k větě o prvočíslech v aritmetických posloupnostech
-   (`LITERATURE`, klasická).
+     Čísla $N_a$ jsou navzájem různá a nestabilních čísel do $\max(\max\mathcal A,\max_a N_a)$ je aspoň $|\mathcal A|/2$.
+3. **Důsledek 2 (prvočíselné hlavy).** `PROVEN` relativně k Větě 1 (pro prvočísla stačí místo T0039 Věty 1 rovnost
+   $F(a,b)=C_*(a)+s(b)$, R-0338, Lean `F_prime`) a k explicitní verzi věty o prvočíslech v aritmetických posloupnostech
+   (`LITERATURE`: Bennett, Martin, O'Bryant, Rechnitzer, Illinois J. Math. 62 (2018), arXiv:1802.00085, abstrakt; viz
+   `BIBLIOGRAPHY.md`, BMOR2018).
    - $\mathcal P_\ell$ je množina prvočísel $a\equiv2\pmod3$ v $[3^\ell,3^{\ell+1})$ se $s(b)\ge3$.
    - Hypotéza $(\mathrm Q_{\mathrm{lin}})$: existují $A_1,B_1$ a polynom $q$ takové, že pro všechna velká $\ell$ je aspoň $|\mathcal P_\ell|/q(\ell)$
      prvočísel z $\mathcal P_\ell$ nestabilních, nebo splňuje (Q)$(a;2,A_1\ell+B_1)$.
    - Za $(\mathrm Q_{\mathrm{lin}})$ je $\#U(X)\ge X^c$ pro každé $c<1/(22/3+A_1)$ a všechna velká $X$.
    - S prahem $A_1\ell^e+B_1$ místo lineárního je $\#U(X)\ge\exp(c(\log X)^{1/e})$.
    - Podmínka (ii) i omezené $\Delta$ tu odpadají úplně.
-4. **Důsledek 3 (bloková rodina).** T0041 Důsledek 7 a T0050 Tvrzení 2 platí s množinou `good` bez podmínky na $\Delta$:
-   stabilní členy s $\mu(a)+\gamma(a)\ge2$ a (Q)$(a;2,\bar T)$. Nestabilní členy se počítají samy. Polynomiální podíl se tím
-   převádí na aritmetiku ($\mu(a)\ge2$ právě když $\gcd(a,\prod_{m\le\ell}(3^m-1))=1$, T0039 Lemma 2b).
+4. **Důsledek 3 (bloková rodina).** `PROVEN` relativně k T0047 Větě 6′, T0039 Větě 1 a `l1star_count_sub` (R-0364,
+   `FORMALLY VERIFIED`). T0041 Důsledek 7 a T0050 Tvrzení 2 platí s množinou `good` bez podmínky na $\Delta$: stabilní členy
+   s $\mu(a)+\gamma(a)\ge2$ a (Q)$(a;2,\bar T)$. Nestabilní členy se počítají samy.
+   - Kdyby (Q) platilo pro všechny (nebo skoro všechny) stabilní členy s $\mu\ge2$, stačil by polynomiální podíl členů
+     s $\mu(a)\ge2$, tedy aritmetická podmínka ($\mu(a)\ge2$ právě když $\gcd(a,\prod_{m\le\ell}(3^m-1))=1$, T0039 Lemma 2b).
+   - Dokázaná není ani ta: jde o síto s modulem rostoucím s $\ell$ a T0039 Tvrzení 4 je jen pro pevný modul.
 5. **Předregistrovaný test (`PREREG.md`, nové členy `fama`, $\ell=18,19$).**
    - P1, P3 a P4 platí.
    - **P2 neplatí:** 6 členů má certifikovaný pokles $D(a)=3$ (`COMPUTATIONALLY VERIFIED`: $C(a)$ z tabulky, $C(3a)$ výrazem
@@ -65,11 +82,12 @@ Pro středoškoláka: chceme ukázat, že „nestabilních“ čísel (taková, 
 mocnina $X^c$ mezi čísly do $X$. Dosavadní plán vyráběl z každého vhodného čísla $a$ jedno velké nestabilní číslo. Chtěl ale,
 aby se samo $a$ vynásobením trojkou zlevnilo jen málo, a to dokázat neumíme. Všimli jsme si, že to vůbec není potřeba. Když se
 $a$ zlevní, je samo nestabilní, takže ho započítáme přímo. Když se nezlevní, plán funguje. Navíc lze místo uměle sestrojených
-čísel brát prvočísla, kterých je dost a u kterých odpadá i druhá technická podmínka. Ze tří podmínek tak zbývá jedna.
+čísel brát prvočísla, kterých je dost a u kterých odpadá i druhá technická podmínka. Ze tří podmínek tak zbývá jedna. Je to ale ta nejtěžší, hypotéza (Q), na které tahle cesta uvízla už v dřívějších úkolech; nepodmíněný výsledek tedy zatím nemáme.
 
 **Nové v repozitáři** (v přečtených zdrojích jsme tento argument nenašli; novost netvrdíme):
-- dichotomie, která podmínku na $\Delta$ ruší;
-- převod cesty k $X^c$ na jedinou hypotézu (Q) pro stabilní prvočíselné hlavy, s explicitním exponentem;
+- dichotomie, která podmínku na $\Delta$ ruší (sama je triviální, v Leanu je to definice `Unstable`; nové je jen její použití
+  na cestě k $X^c$, `grep` v `research/` jiné použití nenašel);
+- převod cesty k $X^c$ na jedinou hypotézu $(\mathrm Q_{\mathrm{lin}})$ pro polynomiální podíl prvočíselných hlav, s explicitním exponentem;
 - data o $\Delta$ na nových členech;
 - pozorování, že porušení (Q) z T0050 se hromadí u nestabilních hlav (oddíl Data).
 
@@ -84,7 +102,8 @@ $C(3^0n)-0=C(n)$. Hodnoty jsou celočíselné. ∎
 
 *Důkaz.* $3N=a(3^{k+1}+1)+1$, tedy $C(3N)\le C(a)+C(3^{k+1})+C(1)+C(1)=C(a)+3k+5\le C(N)+2<C(N)+3$. ∎
 
-(Tento krok je obsažen v `l1star_count_sub`; zde ho píšeme pro libovolné $a$.)
+Lemma E není nové: pro libovolné $a$ je to R-0350 (T0028), v Leanu `l1star_unstable` (pro členy rodiny). Uvádíme ho jen kvůli
+úplnosti.
 
 **Důkaz Věty 1.**
 - Nestabilní $a\in\mathcal A$ leží v $U$ podle Lemmatu D.
@@ -95,8 +114,15 @@ $C(3^0n)-0=C(n)$. Hodnoty jsou celočíselné. ∎
   - rozsah: $1\le b<3^\ell$, protože $a\le3^{\ell+1}-2$ (pro $a=3^{\ell+1}-1$ je $b=3^\ell$ a $s(b)=1$).
 
   Věta 6′ dává $C(N_a)\ge3k_a+C(a)+3$ a Lemma E dává $N_a\in U$.
-- *Různost.* Pro $a\ne a'$ se stejným $\ell$ a $k=k(\ell)$ je $N_a-N_{a'}=(a-a')(3^k+\tfrac13)\ne0$. Nestabilní $a$ a čísla $N_{a'}$
-  se mohou překrývat, proto jen $\ge\max(|\mathcal A_U|,|\mathcal A_S|)\ge|\mathcal A|/2$. ∎
+- *Různost.* V trojkové soustavě má $N_a$ číslice $a$ na pozicích $[k_a,k_a+\ell_a]$, nuly na $[\ell_a,k_a)$ a číslice $b<3^{\ell_a}$
+  pod nimi.
+  - Při $k_a=k_{a'}$ plyne z $N_a=N_{a'}$ a $b,b'<3^{k_a}$ rovnost $a=a'$.
+  - Nechť $N_a=N_{a'}$ a $k_a>k_{a'}$. Obě čísla mají stejnou délku, takže $\ell_{a'}=\ell_a+k_a-k_{a'}>\ell_a$.
+  - Nejnižší číslice $a'$ je $2$ (protože $a'\equiv2\pmod3$) a leží na pozici $k_{a'}$, protože $b'<3^{k_{a'}}$.
+  - Přitom $\ell_a<\ell_{a'}<k_{a'}<k_a$, takže v $N_a$ je na pozici $k_{a'}$ nula. To je spor.
+
+  Předpoklad „$k_a$ závisí jen na $\ell_a$“ tedy není potřeba. Nestabilní $a$ a čísla $N_{a'}$ se mohou překrývat, proto jen
+  $\ge\max(|\mathcal A_U|,|\mathcal A_S|)\ge|\mathcal A|/2$, a to do $\max(\max\mathcal A,\max_aN_a)$. ∎
 
 *Poznámky.*
 - Podmínka na $\Delta$ z T0041 Důsledku 7 sloužila jen k tomu, aby byl práh $T(t_0)$ konstantní. U stabilních členů je
@@ -107,11 +133,14 @@ $C(3^0n)-0=C(n)$. Hodnoty jsou celočíselné. ∎
 ## Důsledek 2: prvočíselné hlavy
 
 Pro prvočíslo $a$ je $\mu(a)=\infty$ (z $a\mid3t-1$ plyne $t\ge b$) a $\gamma(a)=\infty$ (nemá dělitele $1<d<a$). Podmínka
-$\mu+\gamma\ge2$ tedy platí vždy a (ii) se redukuje na $s(b)\ge3$. To je T0037 Tvrzení 2(a) (pro prvočíselné $a$ je (A)
-vyloučeno). Pro prvočíselné $a$ mluví (Q) jen o jediné hlavě $H=a$. Pro stabilní $a$ je navíc $C(a3^K)=C(a)+3K$, takže
-(Q) zní celočíselně (T0047 Tvrzení 3 (c)) pro rozklady $xy$ s trojkově volnými částmi mimo $\{1,a\}$, v režimech délek z definice:
+$\mu+\gamma\ge2$ tedy platí vždy. Přímo: pro $a$ bez netriviálních dělitelů a $b<a$ je $F(a,b)=C_*(a)+s(b)$ (R-0338 (a), Lean
+`F_prime`, `FORMALLY VERIFIED`), takže (ii) pro stabilní prvočíslo je *přesně* $s(b)\ge3$.
+
+Pro prvočíselné $a$ mluví (Q) jen o jediné hlavě $H=a$. Pro stabilní $a$ je navíc $C(a3^K)=C(a)+3K$, takže (Q) zní celočíselně
+(T0047 Tvrzení 3 (c)). Týká se rozkladů $xy$ s trojkově volnými částmi mimo $\{1,a\}$, v režimech délek z definice:
 $$C(x)+C(y)\ge C(a3^K)+2\quad(a3^K-c=xy),\qquad C(x)+C(y)\ge C(a3^\beta)+3\quad(a3^\beta+L=xy).$$
-Slovy: součin těsně pod nebo nad $a3^K$ nesmí být o víc než o jedničku (resp. dvě) levnější, než by odpovídalo $a3^K$.
+Slovy: rozklad $xy$ čísla těsně pod $a3^K$ musí stát aspoň o 2 víc než $a3^K$, rozklad čísla těsně nad $a3^\beta$ aspoň o 3 víc.
+Strana „nad“ je tedy přísnější.
 
 *Důkaz Důsledku 2.*
 - Položme $\bar T(\ell)=\max(A_1\ell+B_1,T_0)$ a $k(\ell)=5\ell+7+\lceil(4\ell+8)/3\rceil+\bar T(\ell)$.
@@ -119,15 +148,18 @@ Slovy: součin těsně pod nebo nad $a3^K$ nesmí být o víc než o jedničku (
   - Protože (Q) je monotónní v $T$, plyne (Q)$(a;2,\bar T(\ell))$ z (Q)$(a;2,A_1\ell+B_1)$.
 - Věta 1 pro množinu $\mathcal A_\ell\subseteq\mathcal P_\ell$ z hypotézy dává aspoň $|\mathcal P_\ell|/(2q(\ell))$ nestabilních čísel do
   $Y_\ell:=3^{\ell+2+k(\ell)}$ (je $N_a<3^{\ell+1+k}+3^\ell$).
-- Počet hlav: podle věty o prvočíslech v aritmetických posloupnostech je počet prvočísel $\equiv2\pmod3$ v $[3^\ell,3^{\ell+1})$
-  roven $(1+o(1))\,3^\ell/(\ell\ln3)$. Prvočísel se $s(b)\le2$ je $O(\ell^2)$, protože $b<3^\ell$ je pak $3^i$, $2\cdot3^i$ nebo $3^i+3^j$.
-  Tedy $|\mathcal P_\ell|\ge3^\ell/(2\ell\ln3)$ pro velká $\ell$. Stačila by i slabší mez $3^\ell/\ell^{O(1)}$.
+- Počet hlav: podle BMOR2018 (abstrakt; $q=3$, $a=2$) je $|\theta(x;3,2)-x/2|<x/(160\ln x)$ pro $x\ge8\cdot10^9$.
+  - Pro $\ell\ge21$ je proto $\theta(3^{\ell+1};3,2)-\theta(3^\ell;3,2)\ge3^\ell(1-0{,}002)$.
+  - Každé prvočíslo přispívá nejvýš $(\ell+1)\ln3$, takže prvočísel $\equiv2\pmod3$ v $[3^\ell,3^{\ell+1})$ je aspoň $3^\ell/(2(\ell+1)\ln3)$.
+  - Prvočísel se $s(b)\le2$ je $O(\ell^2)$, protože $b\le3^\ell$ je pak $3^i$, $2\cdot3^i$ nebo $3^i+3^j$.
+  - Tedy $|\mathcal P_\ell|\ge3^\ell/(3(\ell+1)\ln3)$ pro velká $\ell$. Stačila by i slabší mez $3^\ell/\ell^{O(1)}$.
 - Pro $Y_\ell\le X<Y_{\ell+1}$ je $\log_3X<\log_3Y_{\ell+1}=(22/3+A_1)\ell+O(1)$. Proto
-  $\#U(X)\ge\#U(Y_\ell)\ge3^\ell/(4q(\ell)\ell\ln3)\ge X^{1/(22/3+A_1)}/(\log X)^{O(1)}$.
+  $\#U(X)\ge\#U(Y_\ell)\ge3^\ell/(6q(\ell)(\ell+1)\ln3)\ge X^{1/(22/3+A_1)}/(\log X)^{O(1)}$.
 - S prahem $A_1\ell^e+B_1$ je $\log_3Y_\ell=\Theta(\ell^e)$ a vychází $\exp(c(\log X)^{1/e})$. ∎
 
 *Číselná ilustrace (není tvrzení).* T0050 naměřil u prvočíselných hlav nejdelší porušení zhruba $4\delta(a)+O(1)\le8\ell+O(1)$.
-Kdyby tento tvar platil s rezervou, bylo by $A_1\approx8$ a $c\approx1/15{,}3\approx0{,}065$. U blokové rodiny vycházelo
+Kdyby tento tvar platil s rezervou, bylo by $A_1\approx8$ a $c\approx1/15{,}3\approx0{,}065$. Data ale stejně dobře sedí na
+$W^*\le2^{\delta}+O(1)$ (R-0384), a pak by práh lineární nebyl. U blokové rodiny vycházelo
 $c\lesssim10^{-8}$, ale hlavně kvůli hrubému odhadu $P+\ell+1\le A(\ell+r)$ s $A\ge T_0$ v Leanu.
 
 *Nepodmíněně nic nového.* T0050 Tvrzení 1 dává pro prvočíselné $a$ (Q) s prahem $2^{\delta(a)+O(\log\delta(a))}$. S dichotomií tedy každé
@@ -140,8 +172,11 @@ jinou cestou.
 `l1star_count_sub` (Lean) s množinou `good`$'$ = {$l\ge4$, $\Delta(a)=0$, $\mu(a)+\gamma(a)\ge2$, (Q)$(a;2,\bar T)$} dává $|\mathtt{good}'|$
 nestabilních čísel do $X_n$. Nestabilních členů je $|U_n|$ a leží pod $3^{\ell+1}\le X_n$. Odtud
 $\#U(X_n)\ge\tfrac12|\{\text{členy s }\mu+\gamma\ge2\text{ nestabilní nebo s (Q)}\}|$.
-- Polynomiální podíl tak stačí pro **aritmetickou** podmínku $\mu(a)\ge2$.
-- Data: 22,3 % u nových členů `fama` ($\ell=18,19$); v blokové rodině 29–40 % pro lichá $n$ (T0039).
+- Polynomiální podíl by stačil pro **aritmetickou** podmínku $\mu(a)\ge2$, ale jen pokud (Q) platí pro skoro všechny stabilní
+  členy s $\mu\ge2$ (viz Verdikt, bod 4). Jinak je potřeba polynomiální podíl množiny $(\{\mu+\gamma\ge2\}\cap\{(\mathrm Q)\})\cup U$,
+  a ta aritmetická není.
+- Data: $\mu\ge2$ má 22,3 % všech nových členů `fama` ($\ell=18,19$). Sudé členy mají $\mu=1$ ($2\mid3^1-1$), takže mezi lichými
+  členy je to 44,7 %. Bloková rodina T0039 (jiná populace, liché $n$) má 29–40 % (`OBSERVATION`).
 - Důkaz podílu by znamenal síto modulo prvočísla s malým řádem trojky až do $3^\ell$ (T0039 Tvrzení 4 (c)), takže prvočíselná
   cesta (Důsledek 2) je jednodušší.
 - Dichotomii jsme v Leanu neformalizovali. Je to dvouřádkový argument nad `l1star_count_sub`.
@@ -166,8 +201,9 @@ $\#U(X_n)\ge\tfrac12|\{\text{členy s }\mu+\gamma\ge2\text{ nestabilní nebo s (
   - $C(3a)\le C(a)$ dokládá výraz rekonstruovaný z tabulky a přijatý striktním parserem (hodnota i počet jedniček).
   - Příklad: $a=393\,859\,055=3^{18}+3^{14}+3^{13}+3^{10}+3^7+3^3+11$ a $C(a)=C(3a)=62$.
 
-  Maximum certifikovaného poklesu v rodině roste: 1 pro $\ell=10,12$, 2 pro $\ell=11$ a $13..17$ (T0039), 3 pro $\ell=18,19$. To odpovídá tomu, že
-  jediná dokázaná mez je $\Delta\le r-1$. Podíl členů s $D\ge3$ je ale malý (0,012 %).
+  Maximum certifikovaného poklesu $D$ v rodině roste: 1 pro $\ell=10,12$, 2 pro $\ell=11$ a $13..17$ (T0039), 3 pro $\ell=18,19$
+  (`OBSERVATION`; $D$ je jen dolní mez $\Delta$). To odpovídá tomu, že jediná dokázaná mez je $\Delta\le r-1$. Podíl členů s $D\ge3$
+  je malý: 0,012 % pro $\ell=18$ a 0,006 % pro obě úrovně dohromady (6 z 98 304).
 - **P5 pro $\ell=19$ neplatí kvůli pokrytí.** V předregistraci jsme napsali „pro $\ell=19$ jen $j\le1$“, ale u 62,5 % členů je
   $3a>4\cdot10^9$, takže nelze certifikovat nic. P1 tím také slábne. Je to chyba plánu, ne pozorování o rodině.
 - **Průzkum (bez předpovědi):** prvočísla $a\equiv2\pmod3$ v $[3^{18},3^{18}+2\cdot10^7)$, celkem 504 914. Certifikovaně nestabilních
@@ -175,38 +211,52 @@ $\#U(X_n)\ge\tfrac12|\{\text{členy s }\mu+\gamma\ge2\text{ nestabilní nebo s (
   u prvočíselných hlav $\equiv2\pmod3$ v datech velká (`OBSERVATION`).
 
 **Dodatečné pozorování (po testu, nepředregistrované; data T0050 `explore_small.txt`, `side.txt`).** Prvočíselných hlav
-$a<2187$ je 326, z nich 20 s $\Delta_{obs}\ge1$:
-- ze 101 porušení (Q⁻) ve vedlejším režimu jich 61 leží u nestabilních hlav (13 z 20 nestabilních hlav, mezi nimi 107);
+$a<2187$ je 326, z nich 20 s $\Delta_{obs}\ge1$ (certifikovaně nestabilní). $\Delta_{obs}=0$ znamená jen „pokles v tabulce
+nenalezen“, ne certifikovanou stabilitu.
+- Ze 101 porušení (Q⁻) ve vedlejším režimu jich 61 leží u nestabilních hlav (13 z 20 nestabilních hlav, mezi nimi 107).
 - 40 porušení leží u hlav s $\Delta_{obs}=0$ (24 z 306 hlav, nejmenší 59 a 89).
+- Jen hlavy $a\equiv2\pmod3$ (ty se týkají Důsledku 2): 57 porušení u 11 ze 16 nestabilních hlav a 34 porušení u 19 ze 150 hlav
+  s $\Delta_{obs}=0$. Hlavy $a\equiv1\pmod3$: 4 porušení u 2 ze 4 nestabilních a 6 u 5 ze 156 s $\Delta_{obs}=0$.
 
-Podle Důsledku 2 se porušení u nestabilních hlav na cestu k $X^c$ nepočítají. Zbylá porušení ale ukazují, že (Q) ve
-vedlejším režimu neplatí ani pro stabilní hlavy, takže práh $T$ v $(\mathrm Q_{\mathrm{lin}})$ je nutný (`OBSERVATION`).
+Podle Důsledku 2 se porušení u nestabilních hlav na cestu k $X^c$ nepočítají. Zbylá porušení ale ukazují, že (Q) ve vedlejším
+režimu neplatí ani pro hlavy s $\Delta_{obs}=0$, takže práh $T$ v $(\mathrm Q_{\mathrm{lin}})$ je nutný (`OBSERVATION`).
 
 ## Jak reprodukovat
 
-Tabulka EXP-0011 (`cost.bin`, 4 000 000 001 bajtů; viz `experiments/EXP-0011-*`), kořen repozitáře `<repo>`:
+Tabulka EXP-0011 (`cost.bin`, 4 000 000 001 bajtů, SHA-256 jako v R-0303; viz `experiments/EXP-0011-*`), kořen repozitáře
+`<repo>`, spouštěno z tohoto adresáře:
 ```
 (time (python3 newmembers.py <cost.bin> fama 18; python3 newmembers.py <cost.bin> fama 19; \
        python3 newmembers.py <cost.bin> primes 387420489 20000000)) > newmembers.txt 2>&1   # 5 s
 (time python3 drops3.py <cost.bin> <repo>) > drops3.txt 2>&1                                 # < 1 s
+python3 side_status.py ../T0050-Q-long > side_status.txt                                     # < 1 s
 ```
-Dodatečné pozorování: krátký výpočet nad `research/atlas2/T0050-Q-long/explore_small.txt` a `side.txt`
-(sloupec $\Delta_{obs}$, počty u hlav podle stavu) je v `side_status.py` → `side_status.txt`.
+- `newmembers.py` je z commitu 77968d1.
+- Po oponentuře se změnily jen dva skripty: `drops3.py` vypisuje skutečný výsledek kontroly hodnoty místo pevného „value ok“
+  (výsledek „certified“ ji zahrnoval už dřív) a `side_status.py` přidává rozdělení podle $a\bmod3$.
+- Nezávislé skripty oponentury jsou v `red-team/`, příkazy v `red-team/phase2.md`.
 
-Prostředí: Linux x86-64, Python 3, numpy, jedno jádro, celkem pod 1 CPU-min.
+Prostředí: Linux x86-64, Python 3.13, numpy 2.5, jedno jádro, celkem pod 1 CPU-min.
 
 ## Co ověřeno a co ne
 
-- Lemma D a Lemma E: elementární, plně zde.
+- Lemma D a Lemma E: elementární, plně zde. Lemma E je R-0350, Lemma D je definice `Unstable` v Leanu.
 - Věta 1: složení T0047 Věty 6′ a T0039 Věty 1.
-  - Věta 6′ je papírový důkaz, relativní k T0041 Větě 4, T0047 Větě 1 a Větě W.
-  - Věta 1 z T0039 je relativní ke kalkulu cest rukopisu (T0030 Lemma 4).
-- Důsledek 2: navíc věta o prvočíslech v aritmetických posloupnostech (`LITERATURE`, klasická; zdroj jsme v tomto úkolu
-  znovu nečetli).
+  - Věta 6′ je papírový důkaz, relativní k T0041 Větě 4, T0047 Větě 1 a Větě W (`LITERATURE`, Altman 2015).
+  - Věta 1 z T0039 je relativní ke kalkulu cest rukopisu (T0030 Lemma 4). V Leanu (`F_mu_lower`) je pro $\gamma\ge1$.
+- Důsledek 2: pro (ii) stačí R-0338 (`FORMALLY VERIFIED`). Počet prvočísel je z BMOR2018: čten jen abstrakt na arXivu,
+  číslo věty v článku jsme neověřili (`LITERATURE`).
 - Lean: dichotomie ani Důsledek 2 formalizované nejsou. `l1star_count_sub` je jen pro blokovou rodinu.
-- Data: jedna implementace skenu. Poklesy $D=3$ jsou certifikované výrazy a striktním parserem. Ostatní počty jsou konečná
-  tvrzení z jedné tabulky, trendy jsou `OBSERVATION`.
-- **Neověřeno:** (Q) samo; novost.
+- Data:
+  - Oponentura nezávisle přepočítala sken (`red-team/my_newmembers.py`, psaný jen podle PREREG): všechna čísla souhlasí.
+  - Poklesy $D=3$ certifikovala oponentura druhou cestou bez tabulky EXP-0011 (`red-team/my_certify2.py`). Horní mez $C(3a)$ má
+    tedy dva nezávislé výrazy, dolní mez $C(a)$ je z úplné tabulky (R-0303). $\Delta(a)\ge3$ je `COMPUTATIONALLY VERIFIED`.
+  - Ostatní počty jsou konečná tvrzení z jedné tabulky, trendy jsou `OBSERVATION`.
+  - Prvočíselné okno je podle oponentury reprezentativní: podíl s poklesem už v $j=1$ je 14,3 % v tomto okně a 14,5–14,7 % v oknech
+    u $4{,}2\cdot10^8$ až $1{,}15\cdot10^9$.
+  - Selhání P5 pro $\ell=19$ oponentura podpořila: mezi 24 576 členy s použitelným $j=1$ je podíl „$\mu\ge2$ nebo $D\ge1$“ 25,85 %.
+    Pokrytá podmnožina je ale vychýlená k menším $a$, takže jde jen o podporu.
+- **Neověřeno:** (Q) samo; $(\mathrm Q_{\mathrm{lin}})$ pro husté hlavy; podíl členů s $\mu\ge2$; novost.
 
 ## Návrh dalšího kroku
 
@@ -220,4 +270,26 @@ Prostředí: Linux x86-64, Python 3, numpy, jedno jádro, celkem pod 1 CPU-min.
 
 ## Oponentura
 
-(Doplní se po oponentuře v novém kontextu.)
+Nezávislý kontext (stejný model), poznámky `red-team/phase1.md` (naslepo, před čtením README) a `red-team/phase2.md`.
+- **Verdikt oponentury:** „správně s opravami“, žádný BLOCKER ani MAJOR.
+- Oponentura přepočítala sken i poklesy $D=3$ (viz Co ověřeno). Ověřila, že Věta 6′ nepoužívá žádnou vlastnost blokové
+  rodiny, která by pro obecná prvočísla selhala.
+- Outcome A přijímá jen s výhradami 1–3 níže, jinak by navrhla B.
+
+| # | Nález oponentury | Závažnost | Oprava |
+|---|---|---|---|
+| 1 | „Cesta k $X^c$ stojí jen na (Q)“ je příliš stručné | MINOR | Verdikt: (Q) pro polynomiální podíl, relativně k Větě W a papírovým větám; (Q) je stará překážka |
+| 2 | Obecná prvočísla jsou husté hlavy | MINOR | Verdikt, bod 3; „Neověřeno“ |
+| 3 | Důsledek 3 přehání „aritmetičnost“ a nemá štítek | MINOR | Štítek; podmínka „(Q) pro skoro všechny stabilní členy s $\mu\ge2$“; ani aritmetický podíl není dokázán |
+| 4 | Věta o prvočíslech v AP bez přesné citace | MINOR | BMOR2018 (abstrakt čten), explicitní výpočet pro $\ell\ge21$, záznam v `BIBLIOGRAPHY.md` |
+| 5 | Závislost pro (ii) uvedena špatně (T0037 Tvrzení 2(a)) | MINOR | R-0338 (`F_prime`) pro prvočísla; R-0367 jen pro $\gamma\ge1$ |
+| 6 | Různost jen pro stejné $\ell$; mez „do $\max N_a$“ | MINOR | Důkaz pro libovolná $\ell$ bez předpokladu na $k_a$; mez $\max(\max\mathcal A,\max N_a)$ |
+| 7 | Lemma D a E nejsou nové | NIT | Citace R-0350, `l1star_unstable`, definice `Unstable` |
+| 8 | Slovní výklad (Q) odporuje vzorcům | NIT | Opraveno: strana „nad“ je přísnější |
+| 9 | „Max $\Delta$ roste“ a 0,012 % | NIT | `OBSERVATION` o max. certifikovaném $D$; 0,012 % pro $\ell=18$, 0,006 % celkem |
+| 10 | 22,3 % vs. 29–40 % míchá populace | NIT | 44,7 % mezi lichými členy; populace odlišeny |
+| 11 | $\Delta_{obs}=0$ není certifikovaná stabilita | NIT | Přeformulováno; rozdělení podle $a\bmod3$ |
+| 12 | Reprodukce: příkaz `side_status.py`, verze; pevné „value ok“ v `drops3.py` | NIT | Doplněno; výpis `drops3.py` opraven, výstup se nezměnil |
+| 13 | Ilustrace $A_1\approx8$ bere jen lineární fit | NIT | Doplněno: $2^\delta$ sedí stejně dobře (R-0384) |
+| 14 | Outcome A hraniční | komentář | Verdikt přejmenován na „hraniční“ s výhradami |
+| 15 | RESULTS a log zatím neaktualizované | procedurální | Doplněno po oponentuře |

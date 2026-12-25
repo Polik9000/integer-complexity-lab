@@ -12,3 +12,11 @@ for l in open(os.path.join(d, 'side.txt')):
     viol[k] += 1; heads[k].add(int(h))
 for k in ('unstable', 'Delta_obs=0'):
     print(f"side-regime (Q^-) violations at {k} heads: {viol[k]} in {len(heads[k])} heads: {sorted(heads[k])}")
+# Split by a mod 3 (added after the red team; Corollary 2 concerns only heads a = 2 mod 3).
+for r3 in (2, 1):
+    hs = [r for r in rows if int(r[0]) % 3 == r3]
+    print(f"a = {r3} mod 3: heads {len(hs)} (Delta_obs = 0: {sum(1 for r in hs if r[2] == '0')}, unstable: {sum(1 for r in hs if r[2] != '0')})")
+    for k in ('unstable', 'Delta_obs=0'):
+        hk = sorted(h for h in heads[k] if h % 3 == r3)
+        vk = sum(1 for l in open(os.path.join(d, 'side.txt')) if int(l.split()[1]) % 3 == r3 and (st[l.split()[1]] != '0') == (k == 'unstable'))
+        print(f"  violations at {k} heads: {vk} in {len(hk)} heads: {hk}")

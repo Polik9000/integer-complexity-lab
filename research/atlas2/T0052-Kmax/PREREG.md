@@ -37,3 +37,14 @@ s $Z\le4\cdot10^9$.
 
 Test jen ověří, zda je záporné sdílení u malých čísel stejně krátké a vzácné jako v tréninku. Kdyby P2 selhala, existovalo
 by dlouhé záporné sdílení už u malých čísel. To by se týkalo pokusů zlepšit bázi 2 v horní mezi pro $K$.
+
+## Dodatek (zapsáno před spuštěním testu, po kontrole tréninku)
+
+Předpověď **P3** v původním znění neplatí ani na trénovacích datech. Byla to chyba zápisu: $W^{obs}_{\mathrm{neg}}(d)$ jsem četl
+jen v bodech $d=2;2{,}5;3$. Kandidát $H=59$ ($W=4$, $\delta(Z)=1{,}866$) dává $4>3(1{,}866+0{,}93)-5=3{,}39$. Původní znění
+nechávám a P3 nahrazuji tímto:
+- **P3′:** každý kandidát splňuje $W\le3(\delta(Z)+0{,}93)-4$. Na tréninku je $\max\bigl(W-3(\delta(Z)+0{,}93)\bigr)=-4{,}39$,
+  dosažené u $H=59$.
+
+Pravidla ani P1, P2 se nemění. Kontrolu stability skript nově vypisuje u každého kandidáta. V tréninku jsou stabilní všichni
+(343 z 343).

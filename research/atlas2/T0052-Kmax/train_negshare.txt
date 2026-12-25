@@ -40,4 +40,10 @@ longest negative-sharing blocks (H, K, c, W, delta(Z), delta_st^obs(H), side):
    718 5 14 2 3.042 4.042 False
    89 2 1 1 1.746 2.743 False
    173 5 55 1 1.931 2.928 False
+P1 (side regime): candidates 0, of which stable 0
+P2 (W >= 6): candidates 0, of which stable 0
+P3 (W > 3d - 5), withdrawn: candidates 1, of which stable 1
+      59 5 1 4 1.866 2.865 stable
+P3' (W > 3d - 4): candidates 0, of which stable 0
+stable candidates overall: 343 of 343
 heads with a node whose W is within 1 of the c = 1 edge: 0

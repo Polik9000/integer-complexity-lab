@@ -26,7 +26,7 @@ def main():
     lo, hi = int(sys.argv[2]), int(sys.argv[3])
     CMAX = int(sys.argv[4]) if len(sys.argv) > 4 else 242
     rows = []
-    nodes = []          # (H, K, c, W, deltaZ, dst_obs, side)
+    nodes = []          # (H, K, c, W, deltaZ, dst_obs, side, stable)
     npoints = 0
     nside_points = 0
     for H in range(max(lo, 2), hi):
@@ -41,6 +41,7 @@ def main():
             j += 1
             n *= 3
         shifts = j
+        stable = (shifts - 1 - last_change) >= 3   # PREREG rule: minimum attained >= 3 shifts before the table edge
         dst = best - 3 * math.log(H) / LOG3
         lH = len3(H)
         bestW, bestW_side = -1, -1
@@ -64,7 +65,7 @@ def main():
             nside_points += int(side.sum())
             neg = dZ < dst - 0.93
             for idx in np.nonzero(neg)[0]:
-                nodes.append((H, K, int(cs[idx]), int(W[idx]), float(dZ[idx]), dst, bool(side[idx])))
+                nodes.append((H, K, int(cs[idx]), int(W[idx]), float(dZ[idx]), dst, bool(side[idx]), stable))
                 bestW = max(bestW, int(W[idx]))
                 if side[idx]:
                     bestW_side = max(bestW_side, int(W[idx]))
@@ -85,6 +86,16 @@ def main():
     print("longest negative-sharing blocks (H, K, c, W, delta(Z), delta_st^obs(H), side):")
     for x in nodes[:25]:
         print("  ", x[0], x[1], x[2], x[3], f"{x[4]:.3f}", f"{x[5]:.3f}", x[6])
+    # pre-registered predictions (T0052 PREREG.md)
+    p1 = [x for x in nodes if x[6]]
+    p2 = [x for x in nodes if x[3] >= 6]
+    p3 = [x for x in nodes if x[3] > 3 * (x[4] + 0.93) - 5]
+    p3b = [x for x in nodes if x[3] > 3 * (x[4] + 0.93) - 4]   # P3' (PREREG addendum)
+    for name, lst in (('P1 (side regime)', p1), ('P2 (W >= 6)', p2), ('P3 (W > 3d - 5), withdrawn', p3), ("P3' (W > 3d - 4)", p3b)):
+        print(f"{name}: candidates {len(lst)}, of which stable {sum(1 for x in lst if x[7])}")
+        for x in lst[:10]:
+            print("     ", x[0], x[1], x[2], x[3], f"{x[4]:.3f}", f"{x[5]:.3f}", 'stable' if x[7] else 'unstable')
+    print(f"stable candidates overall: {sum(1 for x in nodes if x[7])} of {len(nodes)}")
     # censoring: heads whose longest block reaches the table edge
     cens = sum(1 for r in rows if r[4] >= 0 and r[4] >= r[5] - 1)
     print(f"heads with a node whose W is within 1 of the c = 1 edge: {cens}")

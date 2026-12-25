@@ -795,3 +795,24 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   δ_st(N) → ∞ labelled `PROVEN` (not formalized), Věta W in the form ω(log₂ s), R-0358 status, K_max(D) defined, reproduce
   block, Lean docstring "≥", consistency with R-0344, idealized heuristic constant, tightness observation.
 
+
+## 2026-12-25: Atlas II loop T0046-self (own task) — unconditional cubic family for K vs δ_st (Claude Code)
+
+- Own task `…/loop/tasks/T0046-self.md` (from the next-step proposal of T0044). `lean/IntegerComplexity/Atlas2/Cubic.lean`,
+  note `research/atlas2/T0046-product-heads/` (Czech). Outcome A for "beat the quadratic barrier unconditionally"; the
+  superpolynomial goal is not reached.
+- `FORMALLY VERIFIED` (R-0376, R-0377): heads a = (3^ℓ1 + c1)(3^ℓ2 + c2) with tails of weights 2q1 and q2 whose product
+  c1·c2 = 2(1 + 3^n + … ) has weight 2q1q2 and satisfies U·c1c2 + 1 = 3^h. `cubic_family`: K(N) ≥ q1·q2·n with
+  δ_st(N) ≤ 2q1+q2+n+1 (conditions 3q1+1 ≤ q2, q2+1 ≤ 2q1n); `cubic_t`: K ≥ 9t³+3t², δ_st ≤ 8t+2; `not_quadratic`: no
+  bound K ≤ c·δ_st². Standard axioms only, no sorry, module builds in seconds.
+- Method: relative gap of the product head (`prod_head`, the `transfer` argument with the gap of a1), two-level path lower
+  bound (`F_two_lower`, cases: whole peel, peel a1 then a2, peel a2 then a1, other factorization), digit-sum structure of the
+  peeled remainders (`zfull`), block/borrow argument when a2 is peeled first (`blockA5`). The conditions on q1, q2 come from
+  the two pure peel orders and from peeling a1 then a2.
+- Why it escapes R-0374: the head's defect is additive while the wrap sees a multiplicative weight, so assumption (ii) of
+  R-0374 fails; this also refutes the version "K < (δ_st + O(1))²/8 for all N" (the R-0374 conjecture with s(a) − δ_st(a) is
+  consistent).
+- Sanity check (independent Python, < 1 s): construction identities and the `zfull` digit formula for n ≤ 4, q1 ≤ 2, 1475
+  instances, all OK. The path lower bound itself is checked only by Lean (the numbers are astronomically large).
+- Next step proposed: r factors with nested tails (quasi-polynomial K if the peel-order conditions generalize). Nothing sent
+  anywhere.

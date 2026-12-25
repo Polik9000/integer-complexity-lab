@@ -17,3 +17,7 @@
 - **Context update (2026-12-24, T0044, R-0372).** Without any primes, K ≥ (δ_st − 2)²/8 holds on an infinite family (Lean
   `quad_family`). H-0014 is still the only route in the repository to a superpolynomial (exponential) lower bound; T0044
   proposes product-of-seed heads as a possible unconditional route (heuristic only).
+- **Context update (2026-12-25, T0046, R-0376).** Product-of-seed heads give unconditionally K ≥ (9/512)(δ_st − 2)³ on an
+  infinite family (Lean `cubic_family`, `not_quadratic`: no bound K ≤ c·δ_st²). H-0014 remains the only route in the
+  repository to an exponential lower bound; an unconditional superpolynomial bound via r seed factors is proposed in T0046
+  (not proven).

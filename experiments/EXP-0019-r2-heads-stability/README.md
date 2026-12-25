@@ -19,13 +19,15 @@ Run in `research/atlas2/T0056-H0013-r2/`.
 
 | command | result | time |
 |---|---|---:|
-| `stab_r2.py ../T0015-alg8-certificate/covering_S34.txt --mode a --brute 7` | 8 280 pairs, 5 720 skipped (corner defect ≥ 3), 10 families, all on E = {g = 2} ∪ {(4,3),(7,3)} with cost 3ℓ+3; bad 0, missed 0 | 13 s |
-| `… --mode lead --brute 7` | 0 families; bad 0, missed 0 | 8 s |
-| `stab_r2.py S34_t0020_alt.txt --mode a --brute 7` | 42 653 pairs, 25 412 skipped, 42 families, all on E with cost 3ℓ+3 | 36 s |
-| `… --mode lead --brute 7` | 7 families, all a = 119, J = 1, cost 3ℓ+3J+3 = C(a)+3 (harmless) | 28 s |
+| `stab_r2.py ../T0015-alg8-certificate/covering_S34.txt --mode a --brute 7` | 8 280 pairs, 5 720 skipped (corner defect ≥ 3), 10 families, all on E = {g = 2} ∪ {(4,3),(7,3)} with cost 3ℓ+3; 0 families without points; bad 0, missed 0 (skipped pairs brute-forced too, since the red-team fix) | 14 s |
+| `… --mode lead --brute 7` | 0 families; bad 0, missed 0 | 9 s |
+| `stab_r2.py S34_t0020_alt.txt --mode a --brute 7` | 42 653 pairs, 25 412 skipped, 42 families, all on E with cost 3ℓ+3; bad 0, missed 0 | 35 s |
+| `… --mode lead --brute 7` | 7 families, all a = 119, J = 1, cost 3ℓ+3J+3 = C(a)+3 (harmless); bad 0, missed 0 | 30 s |
 | `… --mode lead --budget-extra 2` (both coverings) | 0 families | < 10 s |
 | `… --budget-extra 5` and `7`, both modes (T0015) | 19 / 15 families, missed 0 (brute force up to exponent 8) | 13–19 s |
 | `check_alg7.py 50` | 1 128 members (4 ≤ ℓ ≤ 50), 0 failures | 57 s |
+| second implementation `red-team/reimpl/run.py a 0` / `lead 0` (cluster lemma, written without reading `expsolve.py`; T0015 covering, no skipping) | J = 0: 29 raw families (14 after merging), the same solution set, all on E with excess 0; J ≥ 1: 0 families | 39 s + 37 s |
+| `red-team/reimpl/verify.py a 0 pkl 80 40 14` | brute force with exponents ≤ 80/40/14 (d = 1/2/3): 44 solutions = 44 family points; 0 soundness failures | 14 s |
 
 Inputs: `covering_S34.txt` (committed, T0015). T0020's S₃₄: `python3 ../T0020-second-implementation/build.py 34`
 (23 s; `S34.txt` SHA-256 a95eee43fb563d84b8d5949dcff097d52562becab48928f8fb4a359862c0b168, equal to the T0020 record), then
@@ -35,14 +37,17 @@ SHA-256 2bea4eccec7bc388c0e0d5f73159630d8ae357ea507a620b5ad176f8e377aa0e (not co
 
 ## Conclusions and statuses
 
-- No representation of 3^J a (J ≥ 1) without a prefactor has cost ≤ C(a) + 3J − 1 over S₃₄ (both implementations):
-  `COMPUTATIONALLY VERIFIED` (finite step of Věta S, which is `PROVEN` conditional on the covering).
+- No representation of 3^J a (J ≥ 1) without a prefactor has cost ≤ C(a) + 3J − 1 over S₃₄ (both coverings): the
+  computer step of Věta S. It is a statement about all ℓ, so it is not labelled `COMPUTATIONALLY VERIFIED`. It rests on the
+  correctness of the solver, supported by two independent implementations with different algorithms, brute force and the
+  red team. Věta S is `PROVEN` conditional on INV₃₄ and on that step (red-team finding F4, 2026-12-25).
 - C(a) = 3ℓ + 3 exactly on E and C(a) = 3ℓ + 4 otherwise: the same status.
 - Per-member confirmation for ℓ ≤ 50 by an independent solver (Algorithm 7): `COMPUTATIONALLY VERIFIED`.
 
 ## What this does not show
 
 - Nothing about the covering's correctness itself (it is the stated condition).
-- Nothing about H-0013's threshold k ≥ ℓ + ℓ₁; Věta 1 of T0056 has the threshold 3ℓ + 5.12·10⁸.
-- The brute-force completeness test only covers exponents ≤ 7 or 8; completeness beyond that rests on the solver's proof
-  and the red team.
+- Nothing about the threshold k ≥ ℓ + ℓ₁ (H-0013 is refuted for ℓ ≤ 6; H-0015, for ℓ ≥ 7, is open; EXP-0020); Věta 1 of
+  T0056 has the threshold 3ℓ + 5.12·10⁸.
+- The brute-force completeness tests cover only exponents ≤ 7 or 8 (here) and ≤ 80/40/14 (second implementation).
+  Completeness beyond that rests on the two solvers' proofs and the red team (`research/atlas2/T0056-H0013-r2/red-team/`).

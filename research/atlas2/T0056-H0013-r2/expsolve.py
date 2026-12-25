@@ -16,8 +16,13 @@ Method ("peel the lowest power of 3"):
      D_k <= G - 1; branch (disjointly: D_1 <= G-1; D_1 >= G, D_2 <= G-1; ...) on D_k = t, t = 0..G-1, and substitute the
      equality (it eliminates one parameter, so the dimension drops).
 Termination: step 3 removes terms or lowers the dimension; step 2 adds a comparison that becomes decided.
-Soundness of pruning: a branch is dropped only if (a) its rational relaxation is empty (Fourier-Motzkin with integer
-Chvatal-Gomory rounding of each derived inequality, valid for integer points) or (b) the 3-adic contradiction of step 3.
+Soundness of pruning: a branch is dropped only if (a) Fourier-Motzkin elimination with integer Chvatal-Gomory rounding of
+each derived inequality (valid for integer points, so stronger than the rational relaxation) proves it has no integer
+point, (b) the 3-adic contradiction of step 3, or (c) an equality whose coefficient gcd does not divide its constant term
+(no integer solution; normalize_eq raises Infeasible).  Truncating the Fourier-Motzkin working set (at 4000 constraints)
+only drops constraints, so it can only enlarge the relaxation.
+Failure modes are loud, never silent: an equality with no coefficient +-1 or the node limit raise RuntimeError, which aborts
+the caller (stab_r2.py does not catch it), so a completed run certifies that neither occurred.
 """
 from math import gcd
 

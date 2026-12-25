@@ -221,6 +221,10 @@ def main():
     for line, t, C, poly, d in pairs:
         if corner_defect_ge3(poly, d, C, args.budget_extra):
             nskip += 1
+            if args.brute:     # cross-check of the corner-defect skip: a skipped pair must have no solution in the box
+                for s in brute(poly, d, C, args.mode, args.brute, args.budget_extra):
+                    nmiss += 1
+                    print('MISSED by skip:', line, s, flush=True)
             continue
         S, fams, nv, cost = run_pair(poly, d, C, args.mode, args.budget_extra)
         nodes += S.nodes

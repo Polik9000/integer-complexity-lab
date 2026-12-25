@@ -29,4 +29,7 @@
   affects only how C(a) is obtained: for a > 4·10⁸, C(a) := v, the ones count of an explicit expression (r = 1:
   3²(3^(ℓ−2)+1)+2 with 3ℓ+3 ones; r = 2: the expressions of `check_alg7.py`). v is certified exact by Algorithm 7 over S₃₄
   (T0015 certificate principle, conditional on INV₃₄). The whole of T1 (R1, R2, P) is then rerun unchanged.
-- **History:** 2026-12-25 formulated and T1 registered (T0056); amendment above.
+- **Result of T1 (EXP-0020, 2026-12-25).** Passed: no violation in R1 (80 members, 150 pairs) or R2 (37 members, 185
+  pairs). The power check P found 4 violations below the threshold (k = ℓ + ℓ_1 − 3 for ℓ_1 = ℓ − 2, k = ℓ + ℓ_1 − 1 for
+  ℓ_1 = ℓ − 3), all re-checked by the strict parser. Status stays `CONJECTURE` (weak support: heuristic search).
+- **History:** 2026-12-25 formulated and T1 registered (T0056); amendment above; T1 passed (EXP-0020).

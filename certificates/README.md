@@ -24,6 +24,11 @@ also kernel-checked in Lean (`lean/IntegerComplexity/Certificates/`).
 | `atlas2/ATLAS2-T0004-3P1x683.json` | 3·683 | 23 | This repository, loop T0004 (w((2)) = 683) |
 | `atlas2/ATLAS2-T0004-3P1x166571.json` | 3·166571 | 39 | This repository, loop T0004 (w((3)) = 166571) |
 | `atlas2/ATLAS2-T0004-3P2x3641.json` | 3^2·3641 | 31 | This repository, loop T0004 (w((0,1)) ≤ 3641) |
+| `atlas2/ATLAS2-T0056-H0013-l3-r1-k5.json` | 38·3^5 + 13 | 28 | This repository, loop T0056 (refutes H-0013, r = 1) |
+| `atlas2/ATLAS2-T0056-H0013-l5-r1-k7.json` | 254·3^7 + 85 | 40 | This repository, loop T0056 (refutes H-0013, r = 1) |
+| `atlas2/ATLAS2-T0056-H0013-l5-l1-4-k9.json` | 335·3^9 + 112 | 48 | This repository, loop T0056 (refutes H-0013, r = 2) |
+| `atlas2/ATLAS2-T0056-H0013-l6-l1-3-k9.json` | 767·3^9 + 256 | 51 | This repository, loop T0056 (refutes H-0013, r = 2) |
+| `atlas2/ATLAS2-T0056-H0013-l6-l1-3-k11.json` | 767·3^11 + 256 | 57 | This repository, loop T0056 (refutes H-0013, r = 2) |
 
 ## Lower-bound certificates (`lower/`)
 

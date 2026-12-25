@@ -1078,3 +1078,25 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
 - `lake build` passes (47 jobs); no `sorry`, no `native_decide`; axioms `[propext, Classical.choice, Quot.sound]` (`cube_two`:
   `[propext, Quot.sound]`). The original `quad_family`/`cubic_family` are unchanged.
 - T0056 is claimed by another worker; T0057 taken instead.
+
+## 2026-12-25: Atlas II loop T0056 — (L1*) for r = 2, stability of the heads 3^ℓ + 3^ℓ₁ + 11, H-0013 refuted (Claude Code, worker-2)
+
+- Lemma P (R-0394): every F-path costs ≥ C_*(a) + its addition cost. For b ≥ 1 an addition cost ≤ 2 gives only offsets in
+  E(a), so F(a, b) ≥ C_*(a) + 3 for every family member (any r; ℓ ≥ 3 when r = 1). Lean: `Atlas2/PlusCost.lean`
+  (`Path.plus_cost`, `Path.plus_three`, `plus_three_r1`, `plus_three_r2`); no `sorry`; axioms [propext, Classical.choice,
+  Quot.sound].
+- Věta S (R-0395): all heads 3^ℓ + 3^ℓ₁ + 11 are stable; C(a) = 3ℓ + 3 on {g = 2} ∪ {(4,3), (7,3)}, otherwise 3ℓ + 4. New
+  exact solver `expsolve.py` (peel the lowest power of 3) over both S₃₄ coverings, plus Algorithm 7 for ℓ ≤ 50 (EXP-0019).
+  Conditional on INV₃₄ and on the computer step.
+- Věta 1 (R-0396): with T0041 Důsledek 5, (L1*) holds for all r = 2 members from k ≥ 3ℓ + 5.12·10⁸, uniformly in the gap.
+- Red team in fresh contexts (6 agents: proof, solver, reimplementation; each with a verifier). No fatal error. Major finding:
+  **H-0013 fails at its own threshold** for ℓ ≤ 6 (5 cases in the exact table; EXP-0017 had started at k = ℓ + 6). Minor
+  findings: Důsledek P indexing (ℓ ≥ 3 for r = 1: a = 20); b ≥ 1 in Lemma P(ii); the label of Věta S now names the computer
+  step; Lean section added. Solver notes: docstring, skipped pairs now brute-forced, no-point families reported. The
+  reviewer's independent solver (cluster lemma) gives the same solution set and is kept in `red-team/reimpl/`.
+- H-0013 marked `REFUTED` with 5 certificates `ATLAS2-T0056-H0013-*` (R-0397; R-0347 and R-0354 annotated). Repaired as
+  H-0015 (ℓ ≥ 7). Its test T1 was registered before the run (ad5be47; amendment ba3f423 for C(a) > 4·10⁸ after the first
+  start crashed) and passed (EXP-0020): no violation in the never-scanned window or at ℓ ∈ {20, 21}, and the power check
+  found hits below the threshold.
+- Failed or abandoned: nothing new. Proving the threshold ℓ + ℓ₁ directly was not attempted, because it is false for small ℓ.
+- Next: H-0015 for r = 2 needs the window [ℓ + ℓ₁, 3ℓ + c₀). Stability for r = 3 over S₄₃ looks feasible with the same solver.

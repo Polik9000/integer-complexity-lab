@@ -1,0 +1,10 @@
+l=18 a=393859055 S=[3, 7, 10, 13, 14] C(a)=62 j=1 C(3^j a)=62 drop=3 parser: value ok, ones=62 -> certified
+l=18 a=575789807 S=[4, 6, 7, 10, 11, 13, 15, 16, 17] C(a)=63 j=1 C(3^j a)=63 drop=3 parser: value ok, ones=63 -> certified
+l=18 a=538057496 S=[4, 6, 7, 10, 11, 12, 13, 14, 15, 17] C(a)=63 j=1 C(3^j a)=63 drop=3 parser: value ok, ones=63 -> certified
+l=18 a=538016213 S=[3, 4, 5, 6, 9, 11, 12, 13, 14, 15, 17] C(a)=63 j=1 C(3^j a)=63 drop=3 parser: value ok, ones=63 -> certified
+l=19 a=1181572715 S=[3, 7, 11, 14, 15] C(a)=65 j=1 C(3^j a)=65 drop=3 parser: value ok, ones=65 -> certified
+l=19 a=1206931061 S=[3, 4, 7, 8, 9, 13, 16] C(a)=66 j=1 C(3^j a)=66 drop=3 parser: value ok, ones=66 -> certified
+
+real	0m0.304s
+user	0m0.588s
+sys	0m0.020s

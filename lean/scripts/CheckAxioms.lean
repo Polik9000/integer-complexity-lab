@@ -165,3 +165,6 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.alt_cert
 #print axioms IntegerComplexity.Atlas.alt_plus
 #print axioms IntegerComplexity.Atlas.alt_plus_delta
+-- T0059: monotonicity of the defect function and the two-part digit bound (Atlas2/DefectMono.lean)
+#print axioms IntegerComplexity.Atlas.lin_pow_mono
+#print axioms IntegerComplexity.Atlas.s_two_terms

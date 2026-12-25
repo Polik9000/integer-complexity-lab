@@ -1066,6 +1066,16 @@ at least $C_*(a_1)+C_*(a_2)+n+2$ when $2q_1+1\le q_2$ and $q_2+1\le2q_1n$. Hence
 $\delta_{st}(N)\le2q_1+q_2+n+1$, e.g. $K\ge4t^3+2t^2$ with $\delta_{st}\le6t+2$, i.e. $K\ge(\delta_{st}-2)^3/54$. Lean (`Atlas2/Cubic.lean`) proves this and that no
 bound $K\le c\,\delta_{st}^2$ holds. More factors may give quasi-polynomial growth (open).
 
+*Update 25 Dec (T0048, R-0381, R-0382).* The upper bound $K\le2^{\delta_{st}+O(\log\delta_{st})}$ (R-0358) has a short proof
+through the leader $m=3^Kn$: its terminal factors $3^{v_i}u_i$ (a maximal tight product decomposition) are minimizers for their
+own 3-free parts (Lean `min_split`), carry the whole defect, none is a power of 3, and $K\le\sum v_i$. Věta W bounds each $v_i$
+and convexity of $2^d$ leaves one expensive factor: $K\le P(D)(2^D+10.1D)+15.7D$. Conversely, if a terminal factor has
+$v\ge2.34d+8$, its large summand contains a node $Z=H3^{K'}-c$, $H\mid u$, $H>1$, with a long block of twos, $C(Z)\le C_*(H)+3K'-1$,
+and $Z$ is a tight product bridge (the (P⁻) end of T0047). So $K_{\max}(D)$ and the longest such "negatively sharing" block
+$W_{neg}(D)$ agree up to polynomial factors, and unconditionally such blocks exist with length $\gtrsim D^2/504$: relative
+additivity without a condition on the head length fails. The base of the exponential in $K_{\max}$ is a question about negative
+sharing over blocks of twos.
+
 H-0008 ($K(n)\le2\delta_{st}(n)-2$) is proven for $\delta_{st}<4.61$ (R-0344); in general only $K(n)\le2^{\delta_{st}+O(\log\delta_{st})}$ is
 known (R-0358), and the base 2 there is what the weight bound gives. A polynomial bound $K\le\mathrm{poly}(\delta_{st})$ would already
 give $K_{\max}(N)\le(\log N)^{O(1)}$. *Analysis (T0036, no claim):* the obstruction is of the same kind as (B) above. Long

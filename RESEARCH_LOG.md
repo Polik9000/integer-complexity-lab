@@ -866,3 +866,18 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   - The Věta 1 sanity check was 234 distinct triples, not 950, and did not check (d), (e). The red team's exhaustive `vt1_dfs.py` (219 roots, all tight paths, (a)–(c), (e)) found 0 violations.
   - Důsledek 2's θ step now has a justification. Three numerical slips in Věta 1 are fixed.
 - No conclusion changed. Outcome C and the recommendation to abandon the route stand.
+
+## 2026-12-25: Atlas II loop T0048 (upper bound for K vs δ_st) — already 2^(D+O(log)); K large ⇔ negative sharing (Claude Code)
+
+- Task premise corrected: the bound K(n) ≤ 2^(δ_st+O(log)) has held since T0031 Důsledek 3 (R-0358); K ≤ n^0.35 is its
+  corollary, not the best known form. STATE.md's "only n^0.35 known" is a misreading.
+- New (R-0381, R-0382, `research/atlas2/T0048-K-upper/`):
+  - Lemma 1: terminal factors 3^v u of the leader 3^K n are minimizers for their 3-free parts; none is a power of 3; they
+    carry the whole defect; K ≤ Σv. Steps (a), (c) in Lean (`Atlas2/Leader.lean`: `leader_no_three`, `min_split`).
+  - Věta 1: K ≤ P(D)(2^D+10.1D)+15.7D, a self-contained proof with a constant ≈ 9.3D times smaller than T0031.
+  - Věta 2: v ≥ 2.34d+8 forces, inside the large summand, a node H3^K' − c (H | u, H > 1) with a long block of twos that is
+    cheaper than its head and is a (P⁻) product bridge. Důsledek 3: K_max and W_neg agree up to polynomial factors.
+    Důsledek 4: unconditionally W_neg ≳ D²/504, so relative additivity without a head-length condition fails.
+- Not achieved: a polynomial upper bound, or a better base than 2. The obstacle is the same object as in T0047 (Q⁻), seen
+  from the other side.
+- Lean: `Leader.lean` registered in the build (44 jobs, axioms ⊆ propext, Classical.choice, Quot.sound). Red team pending.

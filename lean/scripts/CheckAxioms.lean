@@ -127,3 +127,6 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.pow_inherit_neg
 #print axioms IntegerComplexity.Atlas.prod_block_neg
 #print axioms IntegerComplexity.Atlas.prod_bridge_neg
+-- T0048: factors of a leader (Atlas2/Leader.lean)
+#print axioms IntegerComplexity.Atlas.min_split
+#print axioms IntegerComplexity.Atlas.leader_no_three

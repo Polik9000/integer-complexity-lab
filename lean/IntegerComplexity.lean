@@ -25,3 +25,4 @@ import IntegerComplexity.Atlas2.Quadratic
 import IntegerComplexity.Atlas2.ShiftPrime
 import IntegerComplexity.Atlas2.Cubic
 import IntegerComplexity.Atlas2.TwoBlock
+import IntegerComplexity.Atlas2.Leader

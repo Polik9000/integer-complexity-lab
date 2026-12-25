@@ -3,7 +3,7 @@ import IntegerComplexity.Atlas2.Bridge
 /-! Blocks of twos (T0047, Lemma 2⁻ and the inheriting steps of Věta 1).
 
 A number with a block of twos is `Z = H * 3^(α+W) − c` with `1 ≤ c ≤ 3^α`; we write it additively as `Z + c = H*3^(α+W)`.
-Its digits on positions `[α, α+W)` are all `2` (up to the borrow at position `α`).
+Its digits on positions `[α, α+W)` are all `2`, since `Z = (H−1)*3^(α+W) + 2*(3^α+…+3^(α+W−1)) + (3^α − c)`.
 
 * `sum_neg` (Věta 1, step (+)): subtracting a summand keeps the shape, the offset grows: `c ↦ c + x`.
 * `prod_inherit_neg` (Lemma 2⁻ (a), step (×)): if `Z = u*y` and `u ∣ H`, then `u ∣ c` and `y = (H/u)*3^(α+W) − c/u`.

@@ -149,3 +149,8 @@ import IntegerComplexity
 #print axioms IntegerComplexity.Atlas.cubic_head_lower
 #print axioms IntegerComplexity.Atlas.cubic_family_two
 #print axioms IntegerComplexity.Atlas.cubic_t2_two
+-- T0056: plus-cost lemma (Lemma P) and Důsledek P for r = 1, 2 (Atlas2/PlusCost.lean)
+#print axioms IntegerComplexity.Atlas.Path.plus_cost
+#print axioms IntegerComplexity.Atlas.Path.plus_three
+#print axioms IntegerComplexity.Atlas.plus_three_r2
+#print axioms IntegerComplexity.Atlas.plus_three_r1

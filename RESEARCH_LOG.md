@@ -936,3 +936,34 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   - new `excess.py` replaces an unscripted beyond-table remark;
   - 74 side-regime violations up to shifts, plus 25 more in T1.
 - Recommendation recorded: restrict len₃c in (Q⁻) to O(δ), since Věta 6′ uses no more.
+
+## 2026-12-25: Atlas II loop T0052 (K_max: polynomial or exponential?) — barrier for a polynomial bound, pre-registered data, red team (Claude Code)
+
+- Task correction: K_max and W_neg are not "polynomially equivalent"; only K_max(d) ≤ (d/e)·max(W_neg(d)+O(d), 2.34d+8) is proven
+  (T0048 after its red team). Item 2 under H-0014 is already done (R-0366, T0048 Důsledek 4).
+- Tvrzení 1 (R-0385): composing T0040 Věta 1 with T0048 Důsledek 3 (b′), every prime a ≡ −1 (mod 3^h) with
+  s((a+1)/3^h) ≥ ⌊δ(a)⌋+3 has h ≤ K_max(δ(a)+2) ≤ F(δ(a)+2). Consequences: a bound W_neg (or K_max) ≤ 2^(βd)·poly with β < 1/2,
+  in particular a polynomial one, makes a_m composite for all large m (contrapositive of R-0366 / T0048); with β < 1, large prime a_m
+  need popcount(m−1) ≥ (1/β−1)·log₂m − O(log log m) (added after the red team); only finitely many prime a_(2^j+1).
+- Heuristic with local factors (heur.py; κ ≈ 2.62): 3.4 expected vs 5 found for m ≤ 1400, ≈ 0.60·ln M overall. So a polynomial
+  bound, and any bound with base below 2^(2/3), contradicts the standard heuristic. The a_m barrier says nothing for bases in
+  [2^(2/3), 2).
+- Pre-registration (PREREG 97ffc2b, addendum 1218020 before the test: the original P3 already failed on training data), test
+  67b7001 (R-0386):
+  - P1 holds: no side-regime node, which is a computationally verified finite statement;
+  - P2 fails: W up to 7 at δ(Z) = 4.23;
+  - P3′ holds (the original P3 would also have held).
+  The data do not separate polynomial from exponential growth.
+- Red team (independent context, same model; red-team/phase1.md, phase2.md; it was interrupted by an API limit 03:25–07:45 UTC and
+  then resumed). Verdict: correct with fixes, no blocker. All outputs reproduce byte for byte, and an independent rescan gives an
+  identical candidate set. Fixes integrated:
+  - the heuristic reach is 2^(2/3), not √2;
+  - novelty is toned down to "new in the repository";
+  - "(Q⁻) holds in the window" is replaced by the weak form with t = −0.93;
+  - covering congruences are discussed: no covering by primes below a_155;
+  - dependencies are spelled out;
+  - the 3 ∤ c restriction is now explained;
+  - the heur.txt reproduction command is fixed.
+- Side work during T0052 (T0049-self, commit 29a4cee): Lemma R (every positive multiple of a base-3^L repunit R(q;L) has ternary
+  digit sum ≥ q, ≥ 2q for 2R) re-proves Věta T. Every top-down peel order satisfies the digit condition for all q_k ≥ 1. Inner
+  multi-group runs remain open.

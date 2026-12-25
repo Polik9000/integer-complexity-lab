@@ -3,7 +3,8 @@
 A node is negative-sharing if  delta(Z) < delta_st(H) - 0.93  (T0048 Důsledek 3), with delta_st(H) replaced by the observed
 delta_st^obs(H) = min_j C(3^j H) - 3j - 3 log3 H over 3^j H <= LIM. Since delta_st^obs >= delta_st, a node found here is a
 candidate (OBSERVATION), not a proof. W = K - len3(c) is its block length (a block of twos).
-Heads: 2 <= H < hi, 3 does not divide H, lo <= H. Tails: 1 <= c <= CMAX, c < 3^K, 3 does not divide c (3 | c is a shifted copy).
+Heads: 2 <= H < hi, 3 does not divide H, lo <= H. Tails: 1 <= c <= CMAX, c < 3^K, 3 does not divide c (a restriction: for c = 3^v c0 the block length W
+is the same but delta(Z) <= delta(Z/3^v), so such candidates need not be shifted copies; see README, red-team finding 11).
 Reports per head the longest negative-sharing block, the side regime W >= len3 H + len3 c + 2, and W_neg^obs(d) by d.
 Usage: python3 negshare.py <cost.bin> lo hi [CMAX]
 """

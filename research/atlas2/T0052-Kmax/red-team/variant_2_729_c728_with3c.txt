@@ -1,0 +1,55 @@
+heads 2 <= H < 729, cmax 728, with3c True
+points (3 not | c): 2370952, side-regime points: 58052, points with W >= 6: 956692
+min |margin| over all tested points: 6.900e-03
+[3 not | c] candidates 369, heads 105, side 0, stable 369, W>=6 0, P3' viol 0, P3 viol 1
+   W histogram {0: 270, 1: 75, 2: 18, 3: 4, 4: 2}
+   gap g = C(Z)-Lstar-3K {-2: 1, -1: 368}
+   max W - 3(delta(Z)+0.93): -4.386760653972926
+   d=2: W_neg^obs=0 (3)
+   d=2.5: W_neg^obs=1 (21)
+   d=3: W_neg^obs=4 (78)
+   d=3.5: W_neg^obs=4 (205)
+   d=4: W_neg^obs=4 (357)
+   d=4.5: W_neg^obs=4 (369)
+   d=5: W_neg^obs=4 (369)
+   d=6: W_neg^obs=4 (369)
+      59 5 1 4 1.866 2.865 - stable
+      607 6 7 4 2.500 3.500 - stable
+      179 4 2 3 2.835 3.835 - stable
+      413 5 7 3 2.552 3.552 - stable
+      607 8 191 3 2.500 3.500 - stable
+      689 4 1 3 2.154 3.154 - stable
+      179 3 1 2 2.835 3.835 - stable
+      263 5 13 2 2.785 3.784 - stable
+      359 6 79 2 2.935 3.934 - stable
+      479 3 1 2 3.147 4.147 - stable
+      479 4 5 2 3.147 4.147 - stable
+      503 3 1 2 3.014 4.013 - stable
+[3 | c (extra)] candidates 1209, heads 105, side 0, stable 1209, W>=6 0, P3' viol 0, P3 viol 5
+   W histogram {0: 903, 1: 219, 2: 63, 3: 15, 4: 9}
+   gap g = C(Z)-Lstar-3K {-2: 4, -1: 1205}
+   max W - 3(delta(Z)+0.93): -4.386760653972916
+   d=2: W_neg^obs=0 (14)
+   d=2.5: W_neg^obs=1 (89)
+   d=3: W_neg^obs=4 (331)
+   d=3.5: W_neg^obs=4 (744)
+   d=4: W_neg^obs=4 (1176)
+   d=4.5: W_neg^obs=4 (1209)
+   d=5: W_neg^obs=4 (1209)
+   d=6: W_neg^obs=4 (1209)
+      59 6 3 4 1.866 2.865 - stable
+      59 7 9 4 1.866 2.865 - stable
+      59 8 27 4 1.866 2.865 - stable
+      59 9 81 4 1.866 2.865 - stable
+      59 10 243 4 1.866 2.865 - stable
+      607 7 21 4 2.500 3.500 - stable
+      607 8 63 4 2.500 3.500 - stable
+      607 9 189 4 2.500 3.500 - stable
+      607 10 567 4 2.500 3.500 - stable
+      179 5 6 3 2.835 3.835 - stable
+      179 6 18 3 2.835 3.835 - stable
+      179 7 54 3 2.835 3.835 - stable
+
+real	0m2.110s
+user	0m2.089s
+sys	0m0.020s

@@ -78,6 +78,9 @@ Tady se za dva dny změnilo nejvíc.
 - **Podmíněně exponenciální $K$:** pokud má rodina $a_m$ nekonečně mnoho prvočísel (hypotéza H-0014), je $K$ v podstatě
   exponenciální v $\delta_{st}$. Dokázaná prvočísla ($m=5,7,18,155,295$) dávají až $K\ge884$ při $\delta_{st}<16{,}11$
   (R-0366).
+- **Bariéra pro polynomiální horní mez** (T0052, R-0385): polynomiální mez pro $K$ (i každá s bází pod $\sqrt2$) by
+  znamenala, že čísla $a_m$ jsou od jistého $m$ všechna složená. Heuristika čeká nekonečně mnoho prvočísel $a_m$ (do $m=1400$
+  čeká 3,4, nalezeno 5), takže taková mez nejspíš neplatí. Podle téže heuristiky to platí i pro báze pod $2^{2/3}$.
 
 ### 1.5 Bariéry známých metod
 - Metody založené na „separačním lemmatu“ (i metoda rukopisu) pokryjí jen množinu nulové hustoty (R-0306, R-0307). Celkem
@@ -242,7 +245,7 @@ $C(a3^k+b)\ge3k+C(a)+3$ pro každé $k\ge\ell+\ell_{r-1}$.
 
 ### 6.4 Další otevřené otázky
 1. **Hustota** (Altmanova otázka): mají nestabilní čísla kladný podíl? Podle bariér na to známé metody nestačí.
-2. **$K$ proti $\delta_{st}$:** je $K$ polynomiální v $\delta_{st}$? Podle H-0014 ne. Víme $D^3/54\lesssim K_{\max}(D)\le2^{D+O(\log D)}$.
+2. **$K$ proti $\delta_{st}$:** je $K$ polynomiální v $\delta_{st}$? Podle H-0014 ne. Víme $D^3/54\lesssim K_{\max}(D)\le2^{D+O(\log D)}$. Polynomiální horní mez by implikovala konečnost prvočísel $a_m$ (T0052); nepodmíněnou superpolynomiální dolní mez může dát program $r$ seedů (T0049-self).
 3. **Konstanta** v $\exp(c(\ln\ln X)^2)$ pro separační metodu: $c\in[0{,}155;\,1{,}524]$.
 4. **Nejmenší svědci:** čtyři zbývající průběhy, nejmenší $n$ se zlevněním 4.
 

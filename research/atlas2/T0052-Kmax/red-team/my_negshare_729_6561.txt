@@ -1,0 +1,31 @@
+heads 729 <= H < 6561, cmax 242, with3c False
+points (3 not | c): 5553684, side-regime points: 16412, points with W >= 6: 1774548
+min |margin| over all tested points: 6.629e-02
+[3 not | c] candidates 6688, heads 1350, side 0, stable 6688, W>=6 8, P3' viol 0, P3 viol 0
+   W histogram {0: 4504, 1: 1483, 2: 466, 3: 143, 4: 70, 5: 14, 6: 7, 7: 1}
+   gap g = C(Z)-Lstar-3K {-3: 1, -2: 88, -1: 6599}
+   max W - 3(delta(Z)+0.93): -6.173422457310913
+   d=2: W_neg^obs=- (0)
+   d=2.5: W_neg^obs=0 (7)
+   d=3: W_neg^obs=2 (137)
+   d=3.5: W_neg^obs=3 (748)
+   d=4: W_neg^obs=4 (2318)
+   d=4.5: W_neg^obs=6 (4908)
+   d=5: W_neg^obs=6 (6098)
+   d=6: W_neg^obs=7 (6688)
+      6029 9 7 7 4.231 5.231 - stable
+      2087 8 7 6 3.128 4.128 - stable
+      3023 7 1 6 4.116 5.116 - stable
+      4703 8 8 6 3.909 4.909 - stable
+      4703 10 80 6 3.909 4.909 - stable
+      5939 7 1 6 4.272 5.272 - stable
+      6299 9 17 6 4.111 5.111 - stable
+      6463 10 29 6 4.041 5.041 - stable
+      3551 7 5 5 3.676 4.676 - stable
+      3839 9 29 5 3.463 4.463 - stable
+      4174 8 14 5 3.235 4.235 - stable
+      4703 7 5 5 3.909 4.909 - stable
+
+real	0m2.852s
+user	0m2.808s
+sys	0m0.040s

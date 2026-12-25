@@ -1,0 +1,28 @@
+(1) binary-method expression for u_n has exactly 3(n-1)+E(n) ones and value u_n, 2 <= n <= 40: True
+(2) u_15 == u_5 * (3^10 + 3^5 + 1): True
+    expression u_5*(3^5(3^5+1)+1): value ok True, ones 47
+(3) n  C(u_n) [branch-and-bound]  un.txt  3(n-1)+E(n)
+    2    4  4  4
+    3    8  8  8
+    4   11  11  11
+    5   15  15  15
+    6   18  18  18
+    7   22  22  22
+    8   24  24  24
+    9   28  28  28
+   10   31  31  31
+   11   35  35  35
+   12   37  37  37
+   13   41  41  41
+   14   44  44  44
+   15   47  47  48   <-- below binary bound
+   16   49  49  49
+   17   53  53  53
+   18   56  56  56
+   19   60  60  60
+   20   62  62  62
+    all agree with un.txt: True; runtime 0.1 s
+
+real	0m0.157s
+user	0m0.149s
+sys	0m0.008s

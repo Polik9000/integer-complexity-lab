@@ -7,6 +7,7 @@ update, rows R-0300–R-0361), the task notes `research/atlas2/T0001`–`T0018`,
 `lean/IntegerComplexity/Atlas2/`, and the project manuscript on drop patterns at commit `3276432`.*
 *Updated 2026-12-24 (loop task T0038): rows R-0349–R-0362 integrated, a table of all formally verified statements with their
 axioms (Section 2.4), and the open problems restructured around the route to $X^c$ (Section 8.1).*
+*Updated 2026-12-25 (loop task T0052): R-0385, R-0386 (barrier for a polynomial $K_{\max}$ bound; Section 8.1, Appendix A).*
 *Updated 2026-12-25 (loop task T0051): rows R-0363–R-0384 (R-0383, R-0384 from task T0050) integrated (Sections 8.1, 8.2, Appendix A), the
 Lean table extended to all Atlas II files with freshly printed axioms (Section 2.4), the three open targets stated exactly
 (Section 8.0), and a list of what needs a human (Section 8, item 9). A Czech overview with a half-page summary for
@@ -1145,6 +1146,17 @@ $W_{neg}(d)$ is the longest such "negatively sharing" block: an upper bound on $
 exponential in $K_{\max}$ (whether long negative sharing forces large $K$ is open). Unconditionally (relative to AZ2012) such
 blocks exist with length $\gtrsim D^2/504$: relative additivity without a condition on the head length fails.
 
+*Update 25 Dec (T0052, R-0385, R-0386).* A polynomial upper bound would imply a statement about primes. Composing T0040 Věta 1
+with T0048 Důsledek 3: every prime $a\equiv-1\pmod{3^h}$ with $s((a+1)/3^h)\ge\lfloor\delta(a)\rfloor+3$ has
+$h\le K_{\max}(\delta(a)+2)\le F(\delta(a)+2)$, $F(d)=(d/e)\max(W_{neg}(d)+O(d),2.34d+8)$. Hence a bound
+$W_{neg}(d)$ (or $K_{\max}(d)$) $\le2^{\beta d}\mathrm{poly}(d)$ with $\beta<1/2$, in particular any polynomial bound, would make
+$a_m$ composite for all large $m$ (the contrapositive of R-0366 and T0048); with $\beta<1$ every large prime $a_m$ would need
+$\mathrm{popcount}(m-1)\ge(1/\beta-1)\log_2m-O(\log\log m)$. A Cramér-type heuristic with local factors ($\kappa\approx2.62$)
+expects $\approx0.60\ln M$ prime $a_m$ up to $M$ (3.4 expected, 5 found, for $m\le1400$), so any bound with base below $2^{2/3}$
+contradicts the standard heuristic; bases in $[2^{2/3},2)$ are not affected by this family. A pre-registered table test of
+negative sharing ($729\le H<6561$) found no node in the side regime (weak form with $t=-0.93$, `COMPUTATIONALLY VERIFIED`), but
+blocks up to $W=7$ at $d\approx5.2$; it cannot separate polynomial from exponential growth.
+
 H-0008 ($K(n)\le2\delta_{st}(n)-2$) is proven for $\delta_{st}<4.61$ (R-0344); in general only $K(n)\le2^{\delta_{st}+O(\log\delta_{st})}$ is
 known (R-0358), and the base 2 there is what the weight bound gives. A polynomial bound $K\le\mathrm{poly}(\delta_{st})$ would already
 give $K_{\max}(N)\le(\log N)^{O(1)}$. *Analysis (T0036, no claim):* the obstruction is of the same kind as (B) above. Long
@@ -1152,7 +1164,7 @@ stabilization would require an optimal expression for $3^jn$ to keep paying for 
 carry chains do not pay. Dense numbers do have long bridges (the dips of R-0329), so any such lemma must use sparsity or the
 leader structure.
 
-## Appendix A. Index of RESULTS rows R-0300–R-0384
+## Appendix A. Index of RESULTS rows R-0300–R-0386
 
 Short form of the status; the full text is quoted in the section given.
 
@@ -1243,6 +1255,8 @@ Short form of the status; the full text is quoted in the section given.
 | R-0382 | 8.2 | `PROVEN` relative to T0047 Věta 1 and `LITERATURE` (AZ2012 Thm 1.6) |
 | R-0383 | 8.1, 8.0 | `PROVEN` (relative to Věta W, Věta 6′, T0039 Věta 1, `l1star_count_sub`; Lemma 3 elementary) |
 | R-0384 | 8.1, 8.0 | counts `COMPUTATIONALLY VERIFIED`; growth of the longest violating block `OBSERVATION` (cannot discriminate) |
+| R-0385 | 8.1 | barrier `PROVEN` relative to T0040 Věta 1 and T0048 Důsledek 3; heuristic counts computation (two implementations), heuristic no label |
+| R-0386 | 8.1 | side-regime statement `COMPUTATIONALLY VERIFIED`; block lengths `OBSERVATION` |
 
 Hypotheses: H-0005 `OBSERVATION`; H-0006 `OBSERVATION`; H-0007 `OBSERVATION`; H-0008 `REFUTED` (T0040; again unconditionally and `FORMALLY VERIFIED`, T0044); H-0009
 `CONJECTURE`; H-0010 `CONJECTURE` (proven for $\delta<4.61$, and up to a polynomial factor for all $n$, R-0356); H-0011 `REFUTED`; H-0012 `REFUTED`; H-0013 `CONJECTURE`; H-0014 `CONJECTURE`.

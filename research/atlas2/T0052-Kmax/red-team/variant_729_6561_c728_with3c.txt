@@ -1,0 +1,55 @@
+heads 729 <= H < 6561, cmax 728, with3c True
+points (3 not | c): 14779260, side-regime points: 16412, points with W >= 6: 3441852
+min |margin| over all tested points: 6.629e-02
+[3 not | c] candidates 8305, heads 1360, side 0, stable 8305, W>=6 8, P3' viol 0, P3 viol 0
+   W histogram {0: 5698, 1: 1801, 2: 530, 3: 165, 4: 86, 5: 17, 6: 7, 7: 1}
+   gap g = C(Z)-Lstar-3K {-3: 1, -2: 101, -1: 8203}
+   max W - 3(delta(Z)+0.93): -6.173422457310913
+   d=2: W_neg^obs=- (0)
+   d=2.5: W_neg^obs=0 (7)
+   d=3: W_neg^obs=2 (138)
+   d=3.5: W_neg^obs=3 (779)
+   d=4: W_neg^obs=4 (2567)
+   d=4.5: W_neg^obs=6 (5725)
+   d=5: W_neg^obs=6 (7434)
+   d=6: W_neg^obs=7 (8305)
+      6029 9 7 7 4.231 5.231 - stable
+      2087 8 7 6 3.128 4.128 - stable
+      3023 7 1 6 4.116 5.116 - stable
+      4703 8 8 6 3.909 4.909 - stable
+      4703 10 80 6 3.909 4.909 - stable
+      5939 7 1 6 4.272 5.272 - stable
+      6299 9 17 6 4.111 5.111 - stable
+      6463 10 29 6 4.041 5.041 - stable
+      3551 7 5 5 3.676 4.676 - stable
+      3839 9 29 5 3.463 4.463 - stable
+      4174 8 14 5 3.235 4.235 - stable
+      4703 7 5 5 3.909 4.909 - stable
+[3 | c (extra)] candidates 19821, heads 1351, side 0, stable 19821, W>=6 28, P3' viol 0, P3 viol 0
+   W histogram {0: 13110, 1: 4448, 2: 1511, 3: 449, 4: 228, 5: 47, 6: 25, 7: 3}
+   gap g = C(Z)-Lstar-3K {-3: 2, -2: 290, -1: 19529}
+   max W - 3(delta(Z)+0.93): -6.173422457310913
+   d=2: W_neg^obs=- (0)
+   d=2.5: W_neg^obs=0 (34)
+   d=3: W_neg^obs=2 (586)
+   d=3.5: W_neg^obs=3 (2907)
+   d=4: W_neg^obs=4 (8120)
+   d=4.5: W_neg^obs=6 (15601)
+   d=5: W_neg^obs=6 (18502)
+   d=6: W_neg^obs=7 (19821)
+      6029 10 21 7 4.231 5.231 - stable
+      6029 11 63 7 4.231 5.231 - stable
+      6029 12 189 7 4.231 5.231 - stable
+      2087 9 21 6 3.128 4.128 - stable
+      2087 10 63 6 3.128 4.128 - stable
+      2087 11 189 6 3.128 4.128 - stable
+      2087 12 567 6 3.128 4.128 - stable
+      3023 8 3 6 4.116 5.116 - stable
+      3023 9 9 6 4.116 5.116 - stable
+      3023 10 27 6 4.116 5.116 - stable
+      3023 11 81 6 4.116 5.116 - stable
+      3023 12 243 6 4.116 5.116 - stable
+
+real	0m11.038s
+user	0m10.940s
+sys	0m0.057s

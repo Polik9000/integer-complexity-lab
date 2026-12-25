@@ -1,0 +1,1 @@
+checked q <= 6, L <= 4, D < 20000; violations: 0

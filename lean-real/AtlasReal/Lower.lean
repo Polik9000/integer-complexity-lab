@@ -52,4 +52,49 @@ theorem R0399 (D : ℝ) (hD : 9 ≤ D) :
   have hi : (K n : ℝ) ∈ indices D := ⟨n, by omega, hd, rfl⟩
   exact le_trans (by exact_mod_cast hk) (le_csSup (indices_bounded D) hi)
 
+/-- The non-rounded estimate also holds for nonintegral D. -/
+theorem continuous_lower (D : ℝ) (hD : 9 ≤ D) :
+    (2 : ℝ) ^ ((D/3-2) * Real.logb 2 3) ≤ Kmax D := by
+  apply le_trans _ (R0399 D hD)
+  have hk : 3 ≤ ⌊D / 3⌋₊ := Nat.le_floor (by norm_num; linarith)
+  rw [mul_comm _ (Real.logb 2 3),Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2),
+    Real.rpow_logb (by norm_num) (by norm_num) (by norm_num),← Real.rpow_natCast,
+    Nat.cast_sub (by omega : 1 ≤ ⌊D / 3⌋₊),Nat.cast_one]
+  exact Real.rpow_le_rpow_of_exponent_le (by norm_num) (by linarith [Nat.lt_floor_add_one (D/3)])
+
+/-- The supremum is attained by a positive integer different from one.
+Thus including or omitting n = 1 gives the same answer on this range. -/
+theorem attained_max (D : ℝ) (hD : 9 ≤ D) :
+    ∃ n : ℕ, 1 < n ∧ stableDefect n ≤ D ∧ Kmax D = (K n : ℝ) := by
+  classical
+  let P (k : ℕ) := ∃ n, 0 < n ∧ stableDefect n ≤ D ∧ k = K n
+  let B : ℕ := (3^(⌈D⌉₊+2))^13
+  have bound : ∀ k, P k → k ≤ B := by
+    rintro k ⟨n,hn,hd,rfl⟩
+    obtain ⟨h1,h2⟩ := pow_conv ((defect_iff hn).1 (le_trans hd (Nat.le_ceil D))) hn
+    exact uniform_star h1 (by omega)
+  obtain ⟨m,_,hm,hd,hk⟩ := real_witnesses D hD 0
+  have hp : P (K m) := ⟨m,by omega,hd,rfl⟩
+  obtain ⟨n,hn,he,en⟩ := Nat.findGreatest_spec (bound _ hp) hp
+  have top : ∀ k, P k → k ≤ K n := by
+    intro k h
+    rw [← en]
+    exact Nat.le_findGreatest (bound k h) h
+  have hg : IsGreatest (indices D) (K n : ℝ) := by
+    refine ⟨⟨n,hn,he,rfl⟩,?_⟩
+    rintro _ ⟨i,hi,hi',rfl⟩
+    exact_mod_cast top (K i) ⟨i,hi,hi',rfl⟩
+  refine ⟨n,?_,he,hg.csSup_eq⟩
+  have hn' := top _ hp
+  have hf : 3 ≤ ⌊D / 3⌋₊ := Nat.le_floor (by norm_num; linarith)
+  have huge := pm (show 2 ≤ ⌊D / 3⌋₊ - 1 by omega)
+  have h1 : K 1 ≤ 1 := first (by
+    rw [star_one,L,Nat.mul_one,Nat.pow_one]
+    exact Nat.sub_eq_zero_of_le (cu (by decide)))
+  by_cases ne : n = 1
+  · rw [ne] at hn'
+    change 9 ≤ _ at huge
+    omega
+  omega
+
 end IntegerComplexity.Atlas.Exponential

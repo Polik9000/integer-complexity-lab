@@ -34,3 +34,4 @@ import IntegerComplexity.Atlas2.Horner
 import IntegerComplexity.Atlas2.DefectMono
 import IntegerComplexity.Atlas2.Exponential.Family
 import IntegerComplexity.Atlas2.Exponential.Packing
+import IntegerComplexity.Atlas2.Exponential.Regression

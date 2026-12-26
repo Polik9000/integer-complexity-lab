@@ -31,3 +31,13 @@ Už C(12)≥6 stačí. Důkaz obou implikací je korektní logika. Původní hyp
 | R-0394–396 | PlusCost 41,104,138,163 omezuje cesty a specializuje r=1,2. | Nedává stabilitu všech hlav ani úplnost expsolve. |
 
 Nezaměňovat symbol „FORMALLY VERIFIED“ u pomocné věty s důkazem celého textového řádku. Další mosty, podmíněné redukce a jejich vstupy rozlišuje CLAIMS.md. Příkazy uvádí README.md.
+## Rozšíření nad rámec kontrolované revize
+
+`AllHeads.lean` generalizuje R-0394. Pro $a=27t+11,\ t>0$ je $b=9t+4$, takže $b-1$ je větší než 6 a má valuaci přesně 1. Nemůže to být $3^r u$ pro $u\le2$. Vlastní `Audit.residue` tím z `Path.plus_three` odvozuje $C_*(a)+3\le F(a,(a+1)/3)$. `Audit.allHeads` převádí výsledek na libovolný seznam rodiny při $\ell\ge3$, bez dalších mezer. `Audit.dichotomy` má v závěru přímo $C(3N)<C(N)+3$ pro všechna dost velká $k$, pokud není nestabilní už hlava. Všechny tři uzávěry mají jen výše popsané axiomy. Jde o výsledek auditu nad importovaným projektem, do počtu 243 ho nezahrnuji. Nezaměnit délku seznamu v této rodině za počet semínek v R-0399.
+
+## Co dále ověřovat
+
+1. Převzít opravenou doménu R-0359 a vyloučit slepé případy filtrů. Místo hypotézy pro všechny seznamy lze přímo kvantifikovat výstup konstrukce seznamů.
+2. Pro T0049 nejprve definovat rozdělení indexů s povinným koncovým krokem a ověřit příklad s prázdným zbytkem. Potom lemmata o podepsaných koeficientech, přenosech, zarovnání a skládání. Nakonec současná indukce o ceně a rozkladech, rozšířená cesta a výběr konečného maxima prahů. Klíčový cíl má kvantifikovat každé $r\ge2$ i pořadí rozkladu.
+3. Pro W oddělit obecné věty o pokrytí od konečného generátoru. Začít důkazem indukční meze pro $f(\mathbf1)$ a valuace. Pak zapsat ověřovač konečného stromu specializací pro $c_4$ a $c_5$. Za předpokladu úplnosti pokrytí lze ověřovat numerické listy jen celočíselnými nerovnostmi.
+

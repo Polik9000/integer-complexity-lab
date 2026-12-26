@@ -98,12 +98,13 @@ def check(k,poly,c,start=0,depth=0):
     check(k,tuple(x+poly[m+bit] for m,x in enumerate(poly) if not m&bit),c,i,depth+1)
     check(k,tuple(3*x if m&bit else x for m,x in enumerate(poly)),c+3,i+1,depth+1)
 
-todo=list(map(int,sys.argv[2:])) or [2,3,4]
-for k in range(2,max(todo)+1):
-    S[k]=build(k)
-    if k not in todo:continue
-    nodes=0;hit=set()
-    a,co=nk(k)
-    assert a>minimum(k,co) and s(a)==2**(k+2)
-    for f,c in S[k].items():check(k,f,c)
-    print('bound PASS',k,nodes,'explicit witness',a,co,'s',s(a),flush=True)
+if __name__=="__main__":
+    todo=list(map(int,sys.argv[2:])) or [2,3,4]
+    for k in range(2,max(todo)+1):
+        S[k]=build(k)
+        if k not in todo:continue
+        nodes=0;hit=set()
+        a,co=nk(k)
+        assert a>minimum(k,co) and s(a)==2**(k+2)
+        for f,c in S[k].items():check(k,f,c)
+        print('bound PASS',k,nodes,'explicit witness',a,co,'s',s(a),flush=True)

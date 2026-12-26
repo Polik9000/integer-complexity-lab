@@ -1,5 +1,5 @@
 """Rebuild inputs with the original generator, output sparse monomial arrays
-for our own, recursive test of stable tails. Run from this directory."""
+for our own recursive test of stable tails. Run from this directory."""
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path('../atlas2/T0015-alg8-certificate').resolve()))

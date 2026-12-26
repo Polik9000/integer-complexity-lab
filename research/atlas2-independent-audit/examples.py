@@ -86,3 +86,8 @@ print('T36',N,C[N],'e*',k+l-1,'k',k)
 for L in (4,10,20):
     y=3**(3*L)+1;z=3**L+2
     assert s(z*y+1)==5 and s(12)==2
+a=123707;n=a*3**4
+assert n==10020267 and C[n]==50 and C[n-1]==49 and C[3*n]-15==37
+print('T14 tight sum before stabilization',a,C[n],C[n-1],C[3*n]-15)
+assert (C[299],C[897],C[598],C[856],C[107])==(19,21,20,21,16)
+assert 3**4*(107**3)<598**3 and 3**5*107**3<856**3

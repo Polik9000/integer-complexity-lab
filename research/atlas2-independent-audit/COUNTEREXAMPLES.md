@@ -25,3 +25,7 @@ Strom `ec0eee3bde8c74fedc80d0083dd1f6bcdc47b1b4`. Zkratky T jsou adresáře v `r
 
 H-0012 a H-0013 vyžadují konkrétní dolní odhad ceny. Jejich selhání samo o sobě neukazuje stabilitu dotčených čísel. Malá empirická četnost a období bez viditelného poklesu v konečné tabulce nevylučují budoucí pokles. V R-0334 je z ceny výrazu nad tabulkou známa **dolní** mez pro $\log_2 s-\delta$. Neúspěšné hledání protipříkladu tak není kladný test H-0010 na všech těchto vstupech.
 
+## Ještě jedna chybějící podmínka u těsného součtu
+
+T0014 README 11, 52–55 a RESULTS.md 80. Vlastní lemma správně vyžaduje současně $L_k(a)=C_*(a)$ a těsnost. Stručná formulace vypouští první podmínku. Při $a=123707,k=4,c=1$ je $a3^k=10020267$ a $C(a3^k)=50=C(a3^k-1)+1$. Ale $L_5(a)=37<38=L_4(a)$. Tedy $\sigma\ge49-12-37=0>R^*(1)=-1$. Toto je protipříklad k obecné ekvivalenci založené jen na těsnosti. Leží pod navrženým prahem a nevyvrací H-0009. Ani nad prahem nelze vynechání stabilizace odvodit citovaným argumentem.
+

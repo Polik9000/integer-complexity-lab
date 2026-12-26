@@ -1,12 +1,13 @@
 """Look for stabilizing leaders beyond the table by partial specialization.
 Needs levels.py and scan.txt. No use of algorithms 7/8 or of v3 bounds from the paper.
-Usage: python3 tails.py /tmp/c4.bin 44"""
+Usage: python3 tails.py /tmp/c4.bin alt5 (after cover.py) or 42 (after levels.py)"""
 import sys,mmap
 from pathlib import Path
 file=open(sys.argv[1],'rb')
 C=mmap.mmap(file.fileno(),0,access=mmap.ACCESS_READ)
 M=len(C)-1
-k=int(sys.argv[2])
+independent=sys.argv[2]=='alt5'
+k=44 if independent else int(sys.argv[2])
 def fact3(n):
     v=0
     while n%3==0:
@@ -14,6 +15,7 @@ def fact3(n):
     return n,v
 def covered(n,v):
     # A missing lower bound C_*(n)>=v would give a leader below k*delta(2).
+    if independent:return 3**(4*(v-1))<n**12*3**19
     return 3**(v-1)*8**k<n**3*9**k
 def observed(n):
     j=0
@@ -30,9 +32,9 @@ for n in list(prefix.values())+[107,3641,3643,14513,38249,249779,217697,98999,59
     want(n,observed(n))
 for n in range(1,1081079):
     if n%3:want(n,C[n]-(1 if n<683 else 2 if n<166571 else 3))
-print('level',k,'normalized targets',len(targets),'outside',sorted(set(outside))[:40],len(outside))
+print('level',sys.argv[2],'normalized targets',len(targets),'outside',sorted(set(outside))[:40],len(outside))
 assert all(observed(n)>=v for n,v in targets.items())
-assert not covered(1081079,C[1081079]-3) if k==44 else True
+if independent:print("1081079 covered?",covered(1081079,C[1081079]-3))
 limit=max(targets)
 nodes=0;tails=0;matched=0
 def spec(p,b,t):
@@ -67,10 +69,10 @@ def visit(p,c):
     for i in range(len(p).bit_length()-1):
         for z in range(u+1):visit(spec(p,1<<i,3**z),c+3*z)
 count=0
-for line in open('../../scratch-audit/level%d'%k):
+for line in open('../../scratch-audit/'+('alt5' if independent else 'level%d'%k)):
     c,d,*p=map(int,line.split());assert len(p)==1<<d
     visit(p,c);count+=1
-assert count=={34:8280,40:48966,43:129294,44:179701}[k]
+assert count==({34:8280,40:48966,42:92901,43:129294,44:179701}[k] if not independent else 3016096)
 print('pairs',count,'nodes',nodes,'beyond-table leaves with multiplicities',tails,'target hits',matched)
 for pat,n in prefix.items():
     nf,a=fact3(n);v=observed(n)

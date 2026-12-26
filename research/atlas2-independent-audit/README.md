@@ -71,8 +71,9 @@ Následující příkazy předpokládají stejné `R,A,B,ICL_COST_BIN` jako prvn
 
 ```bash
 cd "$A"
-python3 levels.py 43
-for k in 40 42 43; do
+python3 levels.py 44 > "$B/levels.txt"
+cmp "$B/levels.txt" levels.txt
+for k in 40 42 43 44; do
   python3 tails.py "$ICL_COST_BIN" "$k" > "$B/tails$k.txt"
   cmp "$B/tails$k.txt" "tails$k.txt"
 done

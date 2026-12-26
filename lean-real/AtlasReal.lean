@@ -1,55 +1,47 @@
-import IntegerComplexity.Atlas2.Exponential.Family
-import AtlasReal.Imports
+import AtlasReal.Lower
+import IntegerComplexity.Atlas2.Exponential.Packing
 
-/-! Exact real-valued statement of Atlas II, R-0399. -/
+/-! A direct upper estimate. The lower-bound module uses only its own
+coarse boundedness proof and can be checked independently. -/
 namespace IntegerComplexity.Atlas.Exponential
 
-noncomputable def stableDefect (n : ℕ) : ℝ :=
-  (star n : ℝ) - 3 * Real.logb 3 (n : ℝ)
-
-def indices (D : ℝ) : Set ℝ :=
-  {z | ∃ n : ℕ, 0 < n ∧ stableDefect n ≤ D ∧ z = (K n : ℝ)}
-
-noncomputable def Kmax (D : ℝ) : ℝ := sSup (indices D)
-
-theorem defect_iff {n E : ℕ} (hn : 0 < n) :
-    stableDefect n ≤ (E : ℝ) ↔ 3 ^ star n ≤ 3 ^ E * n ^ 3 := by
-  have hn' : 0 < (n : ℝ) := by exact_mod_cast hn
-  have h3 : (1 : ℝ) < 3 := by norm_num
-  have eq := Real.logb_le_logb h3 (show (0 : ℝ) < 3 ^ star n by positivity)
-    (show (0 : ℝ) < 3 ^ E * (n : ℝ) ^ 3 by positivity)
-  rw [Real.logb_mul (by positivity) (by positivity), Real.logb_pow, Real.logb_pow,
-    Real.logb_pow, Real.logb_self_eq_one h3] at eq
-  norm_num at eq
-  unfold stableDefect
-  rw [sub_le_iff_le_add]
-  exact eq.trans (by norm_cast)
-
-theorem real_witnesses (D : ℝ) (hD : 9 ≤ D) (X : ℕ) :
-    ∃ n : ℕ, X ≤ n ∧ 1 < n ∧ stableDefect n ≤ D ∧ 3 ^ (⌊D / 3⌋₊ - 1) ≤ K n := by
-  have hk : 3 ≤ ⌊D / 3⌋₊ := Nat.le_floor (by norm_num; linarith)
-  obtain ⟨n,hX,hn,hK,he⟩ := exponential_family (⌊D / 3⌋₊ - 1) X (by omega)
-  refine ⟨n,hX,hn,le_trans ((defect_iff (by omega)).2 he) ?_,hK⟩
-  have hf := Nat.floor_le (show 0 ≤ D / 3 by linarith)
-  rw [show 3*(⌊D / 3⌋₊-1)+3 = 3*⌊D / 3⌋₊ by omega]
-  push_cast
-  linarith
-
-/-- Boundedness has an independent proof using just the pre-existing
-coarse integer estimate. The real supremum is not used if unbounded. -/
-theorem indices_bounded (D : ℝ) : BddAbove (indices D) := by
-  refine ⟨(((3^(⌈D⌉₊+2))^13 : ℕ) : ℝ), ?_⟩
-  rintro z ⟨n,hn,hd,rfl⟩
-  have h := (defect_iff hn).1 (le_trans hd (Nat.le_ceil D))
-  obtain ⟨h1,h2⟩ := pow_conv h hn
-  exact_mod_cast uniform_star (D := ⌈D⌉₊+2) h1 (by omega)
-
-/-- R-0399. The base, logarithm, parameter and supremum are real.
-Only the exponent uses the natural floor (D / 3 ≥ 3). -/
-theorem R0399 (D : ℝ) (hD : 9 ≤ D) :
-    (3 : ℝ) ^ (⌊D / 3⌋₊ - 1) ≤ Kmax D := by
-  obtain ⟨n,_,hn,hd,hk⟩ := real_witnesses D hD 0
+theorem upper_ceil (D : ℝ) (hD : 9 ≤ D) : Kmax D ≤ (envelope ⌈D⌉₊ : ℝ) := by
+  obtain ⟨n,_,hn,hd,_⟩ := real_witnesses D hD 0
   have hi : (K n : ℝ) ∈ indices D := ⟨n, by omega, hd, rfl⟩
-  exact le_trans (by exact_mod_cast hk) (le_csSup (indices_bounded D) hi)
+  apply csSup_le ⟨_,hi⟩
+  rintro z ⟨m,hm,h,rfl⟩
+  exact_mod_cast upper_integer hm ((defect_iff hm).1 (le_trans h (Nat.le_ceil D)))
+
+theorem envelope_bound (D : ℝ) (hD : 0 ≤ D) :
+    (envelope ⌈D⌉₊ : ℝ) ≤ (2 : ℝ)^D * (4096 * (D + 2)^2) := by
+  have hc := Nat.ceil_lt_add_one hD
+  have hp : (2 : ℝ)^(⌈D⌉₊ + 1) ≤ (2 : ℝ)^D * 4 := by
+    rw [← Real.rpow_natCast, show (4 : ℝ) = 2^(2 : ℝ) by norm_num,
+      ← Real.rpow_add (by norm_num : (0 : ℝ) < 2)]
+    apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
+    push_cast
+    linarith
+  have ht : (⌈D⌉₊ : ℝ)*(⌈D⌉₊ + 2 : ℝ) ≤ (D+1)*(D+3) :=
+    mul_le_mul hc.le (by linarith) (by positivity) (by linarith)
+  unfold envelope unitWidth
+  push_cast
+  apply le_trans (mul_le_mul_of_nonneg_right hp (by positivity))
+  rw [mul_assoc]
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  nlinarith [sq_nonneg D]
+
+/-- An explicit instance of the base-two asymptotic upper bound.
+No external number-theoretic theorem is needed. -/
+theorem upper_real (D : ℝ) (hD : 9 ≤ D) :
+    Kmax D ≤ (2 : ℝ) ^ (D + 2 * Real.logb 2 (D + 2) + 12) := by
+  apply le_trans (upper_ceil D hD)
+  apply le_trans (envelope_bound D (by linarith))
+  have h2 : (0 : ℝ) < 2 := by norm_num
+  have hl := Real.rpow_logb h2 (by norm_num) (show 0 < D+2 by linarith)
+  rw [Real.rpow_add h2,Real.rpow_add h2,
+      show 2 * Real.logb 2 (D + 2) = Real.logb 2 (D + 2) * (2 : ℕ) by norm_num [mul_comm],
+      Real.rpow_mul_natCast h2.le,hl]
+  norm_num
+  exact le_of_eq (by ring)
 
 end IntegerComplexity.Atlas.Exponential

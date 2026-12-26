@@ -260,7 +260,7 @@ theorem len3_le_of_lt {n k : Nat} (h : n < 3^k) : len3 n ≤ k := by
   apply Nat.le_of_not_gt
   intro hk
   rcases Nat.eq_zero_or_pos n with h0 | h0
-  · subst h0; simp [len3] at hk
+  · subst h0; simp at hk
   · have h1 := len3_lower h0
     have h2 : 3^k ≤ 3^(len3 n - 1) := pm (by omega)
     omega

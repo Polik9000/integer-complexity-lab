@@ -33,3 +33,7 @@ T0014 README 11, 52–55 a RESULTS.md 80. Vlastní lemma správně vyžaduje sou
 ## H-0006 obsahuje i vyvratitelnou konečnou větu
 
 `hypotheses/H-0006-least-witnesses-single-exponential.md` 5–9. Tvrzení, že minima prefixů **všech** vzorů s $K,\Delta\le4$ jsou pod 150 miliony, je FALSE. T0004 README 53–67 vypisuje pouze nalezené prefixy. Pro vzor $(0,0,4)$ chybí pouze posledních 50 milionů cen k úplnému testu této hranice. Proto jsem v `extend.cpp` dopočítal $C$ až po 4 050 000 000, aniž bych měnil soubor do čtyř miliard. Pro každý nový součin leží oba faktory ve staré tabulce. U součtů platí totéž zdůvodnění zkrácení jako v `table.cpp`. Kontrola všech $n\le150\,000\,000$ včetně $27n$ nedala ani jeden prefix 004. Totéž platí pro dalších osm tříčlenných vzorů s nulou ve druhém sloupci `extend.txt`. To vyvrací konečnou formulaci, nikoli odhad $\log_3 w(d)=O(K+\Delta)$ ani existenci libovolného vzoru.
+
+## R-0384 má chybnou desetinnou obálku
+
+RESULTS.md 136 a T0050 README 165–170. V znovu spočteném `explore_small.txt` má $a=19$ cenu 9, záporné maximum 4 a hranici 16, takže je podle zadaného pravidla necenzurované. Už $19\cdot3^5-1=4616=2\cdot2308$ má cenu součinu $2+23=25<3\cdot5+9+2$. Oba činitelé splňují omezení a $W=4$. Přitom $4-4\delta(19)=0{,}16172631095\ldots>0{,}16$, přesně $19^{1200}>3^{3216}$. Proto je doslovná nerovnost FALSE. `longblocks.py` ověřuje bezpečné horní konstanty 0,17 a 5,58 na celé původní necenzurované množině. Jde o selhání zaokrouhlení samostatného datového tvrzení.

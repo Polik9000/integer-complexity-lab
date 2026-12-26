@@ -2,7 +2,7 @@
 
 Čtěte [REPORT](REPORT.md), [CLAIMS](CLAIMS.md), [PROOF-CHECK](PROOF-CHECK.md), [DEPENDENCIES](DEPENDENCIES.md), [COUNTEREXAMPLES](COUNTEREXAMPLES.md), [LEAN-AUDIT](LEAN-AUDIT.md), [COMPUTATION](COMPUTATION.md), [ORIGINALITY](ORIGINALITY.md), [CORRECTIONS](CORRECTIONS.md) a [PUBLICATION-ASSESSMENT](PUBLICATION-ASSESSMENT.md).
 
-Základ je [PR 32 v revizi ec0eee3](https://github.com/Polik9000/integer-complexity-lab/tree/ec0eee3bde8c74fedc80d0083dd1f6bcdc47b1b4). Spouštět na větvi auditu v čistém checkoutu obsahujícím i tyto soubory. V následujících blocích je počáteční adresář kořen projektu. Linux 64 bitů, Bash, GCC s GMP, Python 3 bez volby `-O`, Lean podle `lean/lean-toolchain`. Kontroly používají assert, nepřidávat `-DNDEBUG`. Potřeba několika GB místa na tabulku a dočasná data, největší pokrytí v paměti vyžaduje několik GB navíc. Velké mezivýsledky jsou lokální. Při dalším pokusu použít nový adresář, generátor tabulky odmítá přepsat starý soubor.
+Základ je [PR 32 v revizi ec0eee3](https://github.com/Polik9000/integer-complexity-lab/tree/ec0eee3bde8c74fedc80d0083dd1f6bcdc47b1b4). Spouštět na větvi auditu v čistém checkoutu obsahujícím i tyto soubory. V následujících blocích je počáteční adresář kořen projektu. Linux 64 bitů, Bash, GCC s GMP, Python 3 s NumPy bez volby `-O`, Lean podle `lean/lean-toolchain`. Kontroly používají assert, nepřidávat `-DNDEBUG`. Potřeba několika GB místa na tabulku a dočasná data, největší pokrytí v paměti vyžaduje několik GB navíc. Velké mezivýsledky jsou lokální. Při dalším pokusu použít nový adresář, generátor tabulky odmítá přepsat starý soubor.
 
 ## Nové kontroly
 
@@ -46,7 +46,7 @@ cmp "$B/two.txt" two.txt
 cd "$R"
 ```
 
-Vlastní programy importují pouze standardní knihovny a další soubory auditu s výjimkou `two.py` (řešič T0056) a `levels.py` (T0015). `tails.py` čte právě ověřený `scan.txt`. V `extend.txt` značí nula nenalezený prefix, v `scan.txt` nenalezený pokles. Otisk `939a78d3…bc6f` v T0056 README 246 odpovídá jen 400 milionům, `3e0f0db5…7284` celým čtyřem miliardám, viz EXP-0011 README 35 a 76.
+Vlastní programy importují pouze standardní knihovny a další soubory auditu s výjimkou `two.py` (řešič T0056), `longblocks.py` (T0050) a `levels.py` (T0015). `tails.py` čte právě ověřený `scan.txt`. V `extend.txt` značí nula nenalezený prefix, v `scan.txt` nenalezený pokles. Otisk `939a78d3…bc6f` v T0056 README 246 odpovídá jen 400 milionům, `3e0f0db5…7284` celým čtyřem miliardám, viz EXP-0011 README 35 a 76.
 
 ## Lean
 
@@ -108,6 +108,8 @@ gcc -O3 T0033-*/runsq.c -o "$B/runsq"
 "$B/runsq" > "$B/runsq.txt"
 cmp "$B/runsq.txt" T0033-*/runsq.txt
 for f in T0041-*/t41.py T0041-*/t41b.py T0047-*/t47.py; do python3 "$f" "$ICL_COST_BIN"; done
+(cd T0050-* && python3 explore_small.py "$ICL_COST_BIN" 2 2187 > "$B/explore.txt" && cmp "$B/explore.txt" explore_small.txt)
+(cd "$A" && python3 longblocks.py "$ICL_COST_BIN" > "$B/longblocks.txt" && cmp "$B/longblocks.txt" longblocks.txt)
 python3 T0050-*/side.py "$ICL_COST_BIN" 2 2187
 python3 T0050-*/side.py "$ICL_COST_BIN" 2187 6561
 (cd T0050-* && head -78 test.py | python3 - "$ICL_COST_BIN")

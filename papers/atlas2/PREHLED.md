@@ -73,7 +73,8 @@ Tady se za dva dny změnilo nejvíc.
 - **Horní mez:** $K\le2^{\delta_{st}+O(\log\delta_{st})}$ (R-0358). T0048 ji znovu dokazuje kratší cestou s menší konstantou
   (R-0381). Části jsou v Leanu (`min_split`, `leader_no_three`).
 - **Velké $K$ vynucuje „záporné sdílení“** (R-0382): v optimálním zápisu se objeví dlouhý blok dvojek, který je levnější než
-  jeho vlastní hlava. Opačný směr je otevřený.
+  jeho vlastní hlava. T0048 a T0052 značí maximum s vyloučením $n=1$ jako $K_{>1}^{st}$.
+  Opačný směr je otevřený.
 - **Prvočíselná cesta** (R-0366, R-0385, R-0391). Pro $2\le m\le1400$ jsou v rodině $a_m$
   prvočísla právě pro $m=5,7,18,155,295$. Navíc $a_1=17$. Pro $m=295$ vychází $K\ge884$
   při $\delta_{st}<16{,}1073$. Nekonečnost těchto prvočísel (H-0014a) je otevřená.

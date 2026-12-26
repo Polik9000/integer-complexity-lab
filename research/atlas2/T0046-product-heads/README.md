@@ -25,8 +25,8 @@ Superpolynomiální cíl splněn není.** (Po oponentuře zeslabena podmínka na
    Žádné prvočíslo ani numerický certifikát se nepoužívá.
 2. **Důsledek 2 (`FORMALLY VERIFIED`, `not_quadratic`, `not_quadratic_large`).** Pro každé $c$, $X$ a $Y$ existují $N\ge X$ a
    $D\ge Y$ s $\delta_{st}(N)\le D$ a $K(N)>c\,D^2$. Žádná mez $K\le c\cdot\delta_{st}^2$ tedy neplatí. Pro
-   $K_{\max}(D):=\sup\{K(n):\delta_{st}(n)\le D\}$ to dává $K_{\max}(6t+2)\ge4t^3+2t^2$ (okamžitý důsledek `cubic_t2`). Při
-   optimálním poměru ($2q_1\approx q_2\approx n\approx D/3$, AG nerovnost) vychází asymptoticky $K_{\max}(D)\gtrsim\tfrac{1}{54}D^3$
+   $K_{\max}^{st}(D):=\sup\{K(n):\delta_{st}(n)\le D\}$ to dává $K_{\max}^{st}(6t+2)\ge4t^3+2t^2$ (okamžitý důsledek `cubic_t2`). Při
+   optimálním poměru ($2q_1\approx q_2\approx n\approx D/3$, AG nerovnost) vychází asymptoticky $K_{\max}^{st}(D)\gtrsim\tfrac{1}{54}D^3$
    (rozbor; pro $K=q_1q_2n$ proti $2q_1+q_2+n$ je to optimum; konstantu Lean nezapisuje).
 3. **Proč to obchází Tvrzení 3 z T0044 (rozbor).** R-0374 omezuje jedno-obalové schéma na $K\lesssim\delta_{st}^2/8$ za
    předpokladu (ii) $\delta_{st}(a)\ge s(a\bmod3^h)-o(1)$. Součinová hlava $a=a_1a_2$ ho porušuje. Defekt je nejvýš součet
@@ -152,7 +152,7 @@ pravděpodobné, ale nedokázané, je podstatný právě (ii). Zároveň rodina 
 předpoklad (stabilní hlava s okrajem $\ge s(b)$): rozklad $a_1\cdot a_2$ stojí nejvýš $C_*(a)+q_2$ (`prod_head`, část 2), kdežto
 $s(b)=1+n+2q_1n+q_2n>q_2$. (Mimochodem $s(a)=1+2q_1+q_2+2q_1q_2$ přesně, takže $s(a)-\delta_{st}(a)\ge1+2q_1q_2$.)
 
-Horní mez: podle R-0373/R-0358 je $K_{\max}(D)\le2^{D+O(\log D)}$ (`PROVEN` relativně k `LITERATURE`). Mezi
+Horní mez: podle R-0373/R-0358 je $K_{\max}^{st}(D)\le2^{D+O(\log D)}$ (`PROVEN` relativně k `LITERATURE`). Mezi
 $\tfrac1{54}D^3$ a $2^D$ zůstává mezera (T0048 a návrh níže).
 
 ## Data a kontroly
@@ -186,7 +186,7 @@ v `experiments/` k tomu není (kontrola pod 1 s na úrovni poznámky, stejně ja
 
 `lake build` projde (42 jobů, asi 9 s). `#print axioms` všech 24 nových deklarací: jen `propext`, `Classical.choice`,
 `Quot.sound`, některé jen podmnožina. Bez `sorry` a bez `native_decide`. Řádky jsou v `lean/scripts/CheckAxioms.lean`.
-Nerovnost s $\tfrac1{54}$ (resp. $\tfrac9{512}$) a řádky pro $K_{\max}$ jsou okamžité důsledky, ne samostatné věty v Leanu.
+Nerovnost s $\tfrac1{54}$ (resp. $\tfrac9{512}$) a řádky pro $K_{\max}^{st}$ jsou okamžité důsledky, ne samostatné věty v Leanu.
 
 ## Jak reprodukovat
 

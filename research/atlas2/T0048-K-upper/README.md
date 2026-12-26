@@ -8,7 +8,7 @@ Značení:
 - $L_j(n)=C(3^jn)-3j$ je nerostoucí v $j$; $C_*(n)=\min_jL_j(n)$; $K(n)$ je první index minima;
 - $\delta_{st}(n)=C_*(n)-3\log_3n$; $3^{K(n)}n$ je *vůdce*; $e=\delta(2)=2-3\log_32\approx0{,}10721$;
 - $P(D)=(D+2)^2(14{,}5+2{,}53\log_2(D+2))$; Věta W (R-0356): $s(n)\le2^{\delta(n)+1}P(\delta(n))$;
-- $K_{\max}(D)=\sup\{K(n):n\ne1,\ \delta_{st}(n)\le D\}$.
+- $K_{>1}^{st}(D)=\sup\{K(n):n\ne1,\ \delta_{st}(n)\le D\}$.
 
 ## Verdikt
 
@@ -25,8 +25,8 @@ Odhad v defektu potřebuje jen $\delta_{st}(n)$ pro $n>1$. Tady ho přepisujeme 
 2. **Důsledek 3 (velké $K$ vynucuje záporné sdílení; `PROVEN` vůči `LITERATURE`).** Délka bloku je
    $W(Z)=K'-\mathrm{len}_3c$. Nechť $W_{\mathrm{neg}}(d)$ je největší délka bloku dvojek v čísle $Z=H3^{K'}-c$
    s $\delta(Z)<\min(\delta_{st}(H),d)-0{,}93$. Pak
-   $$K_{\max}(d)\ \le\ \frac de\max\bigl(W_{\mathrm{neg}}(d)+1{,}06d+2{,}64,\ 2{,}34d+8\bigr).$$
-   Každá horní mez pro $W_{\mathrm{neg}}$ tedy dává horní mez pro $K_{\max}$, a každá dolní mez $K_{\max}(d)\ge(d/e)(2{,}34d+8)$
+   $$K_{>1}^{st}(d)\ \le\ \frac de\max\bigl(W_{\mathrm{neg}}(d)+1{,}06d+2{,}64,\ 2{,}34d+8\bigr).$$
+   Každá horní mez pro $W_{\mathrm{neg}}$ tedy dává horní mez pro $K_{>1}^{st}$, a každá dolní mez $K_{>1}^{st}(d)\ge(d/e)(2{,}34d+8)$
    dává dolní mez pro $W_{\mathrm{neg}}$. Opačný směr (vynutí dlouhý blok se záporným sdílením velké $K$?) je otevřený.
    (Opraveno po oponentuře: původní text tvrdil polynomiální ekvivalenci, dokázaný je jen tento směr.)
 3. **Důsledek 4 (záporné sdílení existuje; `PROVEN` vůči `LITERATURE` (AZ2012 Thm 1.6), opírá se o `FORMALLY VERIFIED`
@@ -38,8 +38,8 @@ Odhad v defektu potřebuje jen $\delta_{st}(n)$ pro $n>1$. Tady ho přepisujeme 
    - `leader_no_three`: vůdce s $K\ge1$ nemá těsný činitel 3.
 
 **Srovnání s dolními mezemi (bod 2):**
-- nepodmíněně $D^3/54\lesssim K_{\max}(D)\le0{,}525\cdot2^{D}P(D)(1+o(1))$;
-- za H-0014 $K_{\max}(D)\ge2^{D/2-O(1)}$ podél posloupnosti $D\to\infty$.
+- nepodmíněně $D^3/54\lesssim K_{>1}^{st}(D)\le0{,}525\cdot2^{D}P(D)(1+o(1))$;
+- za H-0014 $K_{>1}^{st}(D)\ge2^{D/2-O(1)}$ podél posloupnosti $D\to\infty$.
 
 Otevřená zůstává báze exponenciály (mezi polynomem a 2). Podle Důsledku 3 by horní mez zlepšila horní mez pro součinové mosty
 nad blokem dvojek, tedy pro objekt T0047 (Q⁻) bez podmínky na délku hlavy. Konvexní zpřesnění ani strukturní věta bázi nemění. Báze 2
@@ -135,26 +135,26 @@ $v_i\le2{,}34d_i+8+0{,}525\cdot2^{d_i}P(d_i)$. Konvexita pak dává $K(n)\le0{,}
 ## Důsledek 3 (velké $K$ vynucuje dlouhý blok v záporném sdílení; `PROVEN` vůči `LITERATURE`)
 
 Definujme $W_{\mathrm{neg}}(d)=\sup\{K'-\mathrm{len}_3c:\ H\ge2,\ 1\le c<3^{K'},\ \delta(H3^{K'}-c)<\min(\delta_{st}(H),d)-0{,}93\}$, s $\sup\emptyset=0$. Pak pro $d\ge e$:
-- (a) $K_{\max}(d)\le(d/e)\bigl(W_{\mathrm{neg}}(d)+2{,}34d+8\bigr)$;
-- (b) $W_{\mathrm{neg}}(d)\ge e\,K_{\max}(d)/d-1{,}06d-2{,}64$, pokud $K_{\max}(d)\ge(d/e)(2{,}34d+8)$;
-- (b') obecně $K_{\max}(d)\le(d/e)\max\bigl(W_{\mathrm{neg}}(d)+1{,}06d+2{,}64,\ 2{,}34d+8\bigr)$;
+- (a) $K_{>1}^{st}(d)\le(d/e)\bigl(W_{\mathrm{neg}}(d)+2{,}34d+8\bigr)$;
+- (b) $W_{\mathrm{neg}}(d)\ge e\,K_{>1}^{st}(d)/d-1{,}06d-2{,}64$, pokud $K_{>1}^{st}(d)\ge(d/e)(2{,}34d+8)$;
+- (b') obecně $K_{>1}^{st}(d)\le(d/e)\max\bigl(W_{\mathrm{neg}}(d)+1{,}06d+2{,}64,\ 2{,}34d+8\bigr)$;
 - (c) $W_{\mathrm{neg}}(d)<2^{d-0{,}93}P(d)$ (Věta W, protože $s(Z)\ge2W(Z)$).
 
 *Důkaz.*
 - (a), (b): podle Lemmatu 1 (d) je $K\le\sum v_i$ a $t\le d/e$. Každé $v_i$ je buď $<2{,}34d_i+8\le2{,}34d+8$, nebo podle Věty 2 (ii)
   $v_i\le W(Z)+1{,}06d_i+2{,}64$ pro uzel $Z$ s $\delta(Z)<\min(\delta_{st}(H),d_i)-0{,}93$, tedy započtený ve $W_{\mathrm{neg}}(d)$.
-  Odtud $K\le t\cdot\max(\dots)$. To je (b'); (a) z něj plyne a (b) je jeho přepis pro $K_{\max}(d)\ge(d/e)(2{,}34d+8)$.
+  Odtud $K\le t\cdot\max(\dots)$. To je (b'); (a) z něj plyne a (b) je jeho přepis pro $K_{>1}^{st}(d)\ge(d/e)(2{,}34d+8)$.
 - (c): Věta W. ∎
 
-*Oprava po oponentuře.* Původní (b) neměla předpoklad $K_{\max}(d)\ge(d/e)(2{,}34d+8)$ a důkaz tvrdil, že pro $v_i<2{,}34d+8$ je
+*Oprava po oponentuře.* Původní (b) neměla předpoklad $K_{>1}^{st}(d)\ge(d/e)(2{,}34d+8)$ a důkaz tvrdil, že pro $v_i<2{,}34d+8$ je
 pravá strana záporná. To neplatí, je kladná až do $1{,}28d+5{,}36$. Platná je sjednocená mez (b').
 
 **Co z toho plyne.**
-- $K_{\max}(d)\le(d/e)\bigl(W_{\mathrm{neg}}(d)+O(d)\bigr)$: velké $K$ vynucuje dlouhý blok se záporným sdílením.
-- Horní mez $K_{\max}\le2^{d+O(\log d)}$ vychází z odhadu (c) pro $W_{\mathrm{neg}}$. Kdo ukáže, že záporné sdílení nesnese blok delší
+- $K_{>1}^{st}(d)\le(d/e)\bigl(W_{\mathrm{neg}}(d)+O(d)\bigr)$: velké $K$ vynucuje dlouhý blok se záporným sdílením.
+- Horní mez $K_{>1}^{st}\le2^{d+O(\log d)}$ vychází z odhadu (c) pro $W_{\mathrm{neg}}$. Kdo ukáže, že záporné sdílení nesnese blok delší
   než $2^{cd}$ pro nějaké $c<1$, zlepší bázi 2 v horní mezi pro $K$. Opačná implikace dokázaná není.
 - Exponenciální dolní mez pro $K$ by dala exponenciálně dlouhé bloky se záporným sdílením.
-- Otevřená otázka: vynutí dlouhý blok se záporným sdílením velké $K$? (Tedy $W_{\mathrm{neg}}(d)\le f(K_{\max}(d),d)$ s polynomiálním $f$.)
+- Otevřená otázka: vynutí dlouhý blok se záporným sdílením velké $K$? (Tedy $W_{\mathrm{neg}}(d)\le f(K_{>1}^{st}(d),d)$ s polynomiálním $f$.)
 - Názor (ne tvrzení): dolní meze pro $W_{\mathrm{neg}}$ přímo nepůjdou ukázat bez dolní meze pro $\delta_{st}(H)$, tedy bez téže
   obtíže, která brzdí dolní meze pro $K$.
 
@@ -169,7 +169,7 @@ Pro každé $M$ existují $H\ge2$, $K'$ a $1\le c<3^{K'}$ s $K'-\mathrm{len}_3c\
 - `not_quadratic_large` (Lean, R-0377) s konstantou $c=100$ dává $N$ a $D'\ge Y$ s $\delta_{st}(N)\le D'$ a $K(N)>100D'^2$.
 - $K(N)>100D'^2\ge2$ (volíme $Y\ge1$), takže $N\ne1$ ($K(1)=1$) a $N$ není mocnina 3 ($K(3^j)=0$). Lemma 1 dává $t\le D'/e$, tedy nějaké $v_i>100eD'\ge10{,}7D'\ge2{,}34D'+8$ (pro $D'\ge1$).
 - Věta 2 dává uzel s blokem $\ge10{,}7D'-1{,}06D'-2{,}64\ge M$ pro $Y$ dost velké.
-- Kvantitativní tvar plyne z Důsledku 3 (b) s `cubic_t2` ($K_{\max}(6t+2)\ge4t^3+2t^2$) a s R-0377 (asymptotika $D^3/54$, analýza)
+- Kvantitativní tvar plyne z Důsledku 3 (b) s `cubic_t2` ($K_{>1}^{st}(6t+2)\ge4t^3+2t^2$) a s R-0377 (asymptotika $D^3/54$, analýza)
   a R-0366. ∎
 
 **Vztah k T0041 a T0047.**
@@ -183,7 +183,7 @@ Pro každé $M$ existují $H\ge2$, $K'$ a $1\le c<3^{K'}$ s $K'-\mathrm{len}_3c\
 
 ## Srovnání s dolními mezemi (bod 2 zadání)
 
-| | $K_{\max}(D)$ | status | zdroj |
+| | $K_{>1}^{st}(D)$ | status | zdroj |
 |---|---|---|---|
 | horní mez | $\le0{,}525P(D)(2^D+10{,}1D)+77{,}1D=2^{D+2\log_2D+O(\log\log D)}$ | `PROVEN` vůči `LITERATURE` | Věta 1, Věta 2 zde; dříve R-0358 |
 | nepodmíněná dolní | $\ge4t^3+2t^2$ pro $D=6t+2$; asymptoticky $\gtrsim D^3/54$ | `FORMALLY VERIFIED` (`cubic_t2`); asymptotika analýza | R-0377 |
@@ -244,7 +244,7 @@ Prostředí: Lean 4.35.0.
 
 ## Návrh dalšího kroku
 
-1. **Vlastní úkol: $r$ činitelů hlavy (rozšíření T0046).** Nepodmíněná dolní mez $K_{\max}(D)\ge D^{r}/c_r$ pro každé $r$, a při
+1. **Vlastní úkol: $r$ činitelů hlavy (rozšíření T0046).** Nepodmíněná dolní mez $K_{>1}^{st}(D)\ge D^{r}/c_r$ pro každé $r$, a při
    $r\asymp\log D$ kvazipolynomiální $\exp(c\log^2D)$. Jde o jediný přímý způsob, jak zvednout nepodmíněnou dolní mez, a podle
    Důsledku 3 by zároveň prodloužil bloky v záporném sdílení.
 2. Hledat přímé (ne přes $K$) příklady záporného sdílení s krátkou hlavou ($\mathrm{len}_3H<W$). Taková hlava by vyvrátila
@@ -261,8 +261,8 @@ a všechny konstanty sedí. Lean `Leader.lean` je věrný a čistý. Fáze 1 na�
 
 | # | nález | oprava |
 |---|---|---|
-| 1 (MAJOR) | „polynomiální ekvivalence“ $K_{\max}$ a $W_{\mathrm{neg}}$ je dokázaná jen jedním směrem | přeformulováno na „velké $K$ vynucuje záporné sdílení“ (Verdikt, Proč nové, Důsledek 3, „Co z toho plyne“); opak je otevřená otázka. Opraveno i v R-0382, RQ-15, článku, logu a PR |
-| 2 (MAJOR) | důkaz Důsledku 3 (b) má chybný krok (pravá strana není záporná) | (b) dostala předpoklad $K_{\max}(d)\ge(d/e)(2{,}34d+8)$, doplněna sjednocená mez (b'); explicitní vzorec Důsledku 4 platí pro $t\ge198$; asymptotika $d^2/504$ beze změny |
+| 1 (MAJOR) | „polynomiální ekvivalence“ $K_{>1}^{st}$ a $W_{\mathrm{neg}}$ je dokázaná jen jedním směrem | přeformulováno na „velké $K$ vynucuje záporné sdílení“ (Verdikt, Proč nové, Důsledek 3, „Co z toho plyne“); opak je otevřená otázka. Opraveno i v R-0382, RQ-15, článku, logu a PR |
+| 2 (MAJOR) | důkaz Důsledku 3 (b) má chybný krok (pravá strana není záporná) | (b) dostala předpoklad $K_{>1}^{st}(d)\ge(d/e)(2{,}34d+8)$, doplněna sjednocená mez (b'); explicitní vzorec Důsledku 4 platí pro $t\ge198$; asymptotika $d^2/504$ beze změny |
 | 3 | tvrzení za H-0014 jen podél posloupnosti | doplněno |
 | 4 | štítky: Důsledek 3 vůči AZ2012, Důsledek 4 bez Věty W, Věta 2 vůči T0047 | opraveno ve Verdiktu a v „Co ověřeno“ |
 | 5 | Lean při recenzovaném commitu 265c8b1 nebyl v buildu | zaregistrováno v da0c686 (44 jobů), axiomy zapsány v „Jak reprodukovat“ |

@@ -1,29 +1,29 @@
-# T0052 · $K_{\max}(D)$: polynomiální, nebo exponenciální? Bariéra pro polynomiální horní mez
+# T0052 · $K_{>1}^{st}(D)$: polynomiální, nebo exponenciální? Bariéra pro polynomiální horní mez
 
 > **Stav po PR #33.** Otázku polynomiální meze později rozhodl R-0399. Exponenciální dolní mez platí bez prvočíselné hypotézy. Existence limity růstové báze zůstává otevřená. Níže zachováváme postup a závěry k datu úkolu.
 
-Zadání `…/loop/tasks/T0052.md` (recenzent): sevřít $D^3/54\lesssim K_{\max}(D)\le2^{D+O(\log D)}$.
-1. Horní mez $W_{\mathrm{neg}}(d)\le\mathrm{poly}(d)$ by dala $K_{\max}=\mathrm{poly}(D)$.
+Zadání `…/loop/tasks/T0052.md` (recenzent): sevřít $D^3/54\lesssim K_{>1}^{st}(D)\le2^{D+O(\log D)}$.
+1. Horní mez $W_{\mathrm{neg}}(d)\le\mathrm{poly}(d)$ by dala $K_{>1}^{st}=\mathrm{poly}(D)$.
 2. Nebo superpolynomiální konstrukce z $r$ seedů.
 3. Předregistrovat odhad růstu $W_{\mathrm{neg}}$ na datech; oponentura v novém kontextu.
 
 **Značení** (T0040, T0048):
 - $L_j(n)=C(3^jn)-3j$, $C_*(n)=\min_jL_j(n)$, $\delta_{st}(n)=C_*(n)-3\log_3n$;
-- $K(n)$ je první index minima, $K_{\max}(D)=\sup\{K(n):n\ne1,\ \delta_{st}(n)\le D\}$;
+- $K(n)$ je první index minima, $K_{>1}^{st}(D)=\sup\{K(n):n\ne1,\ \delta_{st}(n)\le D\}$;
 - $s$ je trojkový ciferný součet a $E(n)=\lfloor\log_2n\rfloor+\mathrm{popcount}(n)-1$;
 - $W_{\mathrm{neg}}(d)=\sup\{K'-\mathrm{len}_3c:\ H\ge2,\ 1\le c<3^{K'},\ \delta(H3^{K'}-c)<\min(\delta_{st}(H),d)-0{,}93\}$;
 - $e=\delta(2)=2-3\log_32\approx0{,}107$;
-- $F(d):=\frac de\max\bigl(W_{\mathrm{neg}}(d)+1{,}06d+2{,}64,\ 2{,}34d+8\bigr)$, takže $K_{\max}(d)\le F(d)$ pro $d\ge e$
+- $F(d):=\frac de\max\bigl(W_{\mathrm{neg}}(d)+1{,}06d+2{,}64,\ 2{,}34d+8\bigr)$, takže $K_{>1}^{st}(d)\le F(d)$ pro $d\ge e$
   (T0048 Důsledek 3 (b′), R-0382).
 
-Funkce $W_{\mathrm{neg}}$, $F$ a $K_{\max}$ jsou neklesající v $d$.
+Funkce $W_{\mathrm{neg}}$, $F$ a $K_{>1}^{st}$ jsou neklesající v $d$.
 
 ## Oprava zadání
 
-- Zadání tvrdí, že $K_{\max}$ je s $W_{\mathrm{neg}}$ „polynomiálně ekvivalentní“. Dokázaný je jen jeden směr, $K_{\max}\le F$. Oponentura
+- Zadání tvrdí, že $K_{>1}^{st}$ je s $W_{\mathrm{neg}}$ „polynomiálně ekvivalentní“. Dokázaný je jen jeden směr, $K_{>1}^{st}\le F$. Oponentura
   T0048 to opravila (R-0382). Implikace v bodě 1 tedy platí tak, jak je napsaná. Otevřené je *dokázat* $W_{\mathrm{neg}}\le\mathrm{poly}$;
-  tomu níže říkáme „cíl 1“. Superpolynomiální $W_{\mathrm{neg}}$ by naopak superpolynomiální $K_{\max}$ nedalo.
-- Bod 2 „podmíněně H-0014“ je už hotový. R-0366 dává $K_{\max}(D)>3\cdot2^{(D-5{,}15)/2}$ a T0048 Důsledek 4 dává
+  tomu níže říkáme „cíl 1“. Superpolynomiální $W_{\mathrm{neg}}$ by naopak superpolynomiální $K_{>1}^{st}$ nedalo.
+- Bod 2 „podmíněně H-0014“ je už hotový. R-0366 dává $K_{>1}^{st}(D)>3\cdot2^{(D-5{,}15)/2}$ a T0048 Důsledek 4 dává
   $W_{\mathrm{neg}}(d)\ge2^{d/2-O(\log d)}$, obojí podél posloupnosti a za H-0014. Smysl má jen nepodmíněná verze, a to je program
   T0049-self (hlavy z $r$ seedů).
 
@@ -32,7 +32,7 @@ Funkce $W_{\mathrm{neg}}$, $F$ a $K_{\max}$ jsou neklesající v $d$.
 **Outcome B.** Ani cíl 1, ani nepodmíněný bod 2 nedokazujeme. Ukazujeme, co by cíl 1 implikoval: větu o prvočíslech, kterou
 standardní heuristika považuje za nepravdivou. Cíl 1 tedy nejspíš neplatí (názor opřený o heuristiku, ne tvrzení).
 1. **Tvrzení 1 (bariéra).** Každé prvočíslo $a\equiv-1\pmod{3^h}$ se $s\bigl((a+1)/3^h\bigr)\ge\lfloor\delta(a)\rfloor+3$ splňuje
-   $h\le K_{\max}(\delta(a)+2)\le F(\delta(a)+2)$.
+   $h\le K_{>1}^{st}(\delta(a)+2)\le F(\delta(a)+2)$.
    - První nerovnost je `PROVEN` relativně k T0040 Větě 1 (kvalitativní afinní rekurence a T0030 Lemma 4).
    - Druhá je T0048 Důsledek 3 (b′) (`PROVEN` relativně k `LITERATURE` AZ2012 Thm 1.6 a k T0047 Větě 1, papírový důkaz).
 
@@ -42,7 +42,7 @@ standardní heuristika považuje za nepravdivou. Cíl 1 tedy nejspíš neplatí 
    - (a′) Platí-li taková mez s $\beta<1$, pak každé prvočíslo $a_m$ s dost velkým $m$ splňuje
      $\mathrm{popcount}(m-1)\ge(1/\beta-1)\log_2m-\frac{k+1}\beta\log_2\log m-O(1)$ (doplněno po oponentuře).
    - (b) Pro $\beta<1$ je jen konečně mnoho prvočísel $a_{2^j+1}$.
-   - Totéž platí s $K_{\max}$ místo $W_{\mathrm{neg}}$. Tyto verze potřebují jen T0040 (bez T0048).
+   - Totéž platí s $K_{>1}^{st}$ místo $W_{\mathrm{neg}}$. Tyto verze potřebují jen T0040 (bez T0048).
 
    (a) je kontrapozice R-0366 a T0048 Důsledku 4 a (b) je slovně v T0048 („Co zůstává otevřené“ 1). Nové jsou explicitní složení,
    Obecný tvar, (a′) a čísla níže.
@@ -96,19 +96,19 @@ konečně mnoho prvočísel. Běžná heuristika přitom čeká nekonečně mnoh
 
 **Tvrzení 1.** Nechť $a\ge2$ je prvočíslo, $h\ge1$, $a\equiv-1\pmod{3^h}$, $A=(a+1)/3^h$ a $s(A)\ge\lfloor\delta(a)\rfloor+3$
 (fakticky tedy $a\ge5$). Pak
-$$h\ \le\ K_{\max}(\delta(a)+2)\ \le\ F(\delta(a)+2).$$
+$$h\ \le\ K_{>1}^{st}(\delta(a)+2)\ \le\ F(\delta(a)+2).$$
 
 *Důkaz.*
 - T0040 Věta 1 s $U=C(a)$: pro prvočíselné $a$ je $\gamma(a)=\infty$. Podmínka $(*)$ zní $\Delta(a)+2<s(A)$ a plyne z
   $\Delta(a)\le C(a)-3\log_3a=\delta(a)$ a z $s(A)\ge\lfloor\delta(a)\rfloor+3>\delta(a)+2$. Pro dost velká $k$ má tedy $N_k=a3^k+A$
   hodnoty $K(N_k)\ge h$ a $\delta_{st}(N_k)<\delta(a)+2$.
-- Z definice je $K_{\max}(\delta(a)+2)\ge K(N_k)\ge h$.
-- Protože $\delta(a)+2\ge2>e$, dává T0048 Důsledek 3 (b′) $K_{\max}(\delta(a)+2)\le F(\delta(a)+2)$. ∎
+- Z definice je $K_{>1}^{st}(\delta(a)+2)\ge K(N_k)\ge h$.
+- Protože $\delta(a)+2\ge2>e$, dává T0048 Důsledek 3 (b′) $K_{>1}^{st}(\delta(a)+2)\le F(\delta(a)+2)$. ∎
 
 **Důsledek (a).** Pro $m\ge5$ je $a_m+1=3^{3m-1}A_m$ s $s(A_m)=2m$ a $\delta(a_m)<3{,}142+E(m-1)$ (T0040 Věta 3, R-0366). Podmínka
 $s(A_m)\ge\lfloor\delta(a_m)\rfloor+3$ platí pro všechna $m\ge5$, protože $\lfloor\delta(a_m)\rfloor\le3+E(m-1)\le2m-3$ (viz též T0040
 Důsledek 4). Pro prvočíselné $a_m$ a $D_m:=5{,}142+E(m-1)$ tedy podle Tvrzení 1 a monotonie
-$$3m-1\ \le\ K_{\max}(D_m)\le F(D_m)=\frac{D_m}e\max\bigl(W_{\mathrm{neg}}(D_m)+1{,}06D_m+2{,}64,\ 2{,}34D_m+8\bigr).$$
+$$3m-1\ \le\ K_{>1}^{st}(D_m)\le F(D_m)=\frac{D_m}e\max\bigl(W_{\mathrm{neg}}(D_m)+1{,}06D_m+2{,}64,\ 2{,}34D_m+8\bigr).$$
 Bez újmy na obecnosti $\beta,k\ge0$. Protože $D_m\to\infty$, lze mez $W_{\mathrm{neg}}(d)\le A2^{\beta d}d^k$ „pro velká $d$“ použít.
 Z $E(m-1)\le2\log_2(m-1)$ plyne $D_m\le5{,}15+2\log_2m$ a $F(D_m)=O\bigl(m^{2\beta}(\log m)^{k+1}+\log^2m\bigr)$. Pro $\beta<1/2$ je to
 $o(m)$, takže nerovnost selže pro všechna velká $m$ a $a_m$ tam musí být složené. ∎
@@ -140,7 +140,7 @@ rodinu $a_m$ zmizela. Obecný tvar by ale zůstal.
      prvočísly menšími než $a_{155}\approx10^{296}$ proto neexistuje;
    - algebraické faktorizace na třídách $m\bmod q$ jsme neověřovali. Prvočísla se vyskytují pro sudé ($m=18$) i lichá $m$, což je
      proti nim jen slabý argument.
-3. *Závislosti.* Verze pro $K_{\max}$ stojí jen na T0040 (afinní rekurence kvalitativně a Lemma 4, obojí s protějškem v Leanu).
+3. *Závislosti.* Verze pro $K_{>1}^{st}$ stojí jen na T0040 (afinní rekurence kvalitativně a Lemma 4, obojí s protějškem v Leanu).
    Verze pro $W_{\mathrm{neg}}$ stojí navíc na T0048 Důsledku 3, tedy na T0047 Větě 1 (papír) a AZ2012 Thm 1.6.
 4. *Jediná rodina.* Bariéra stojí na jediné rodině. Obecný tvar ukazuje, jak ji zesílit heuristikou přes všechna levná čísla
    $a\equiv-1\pmod{3^h}$ s velkým $s(A)$.
@@ -199,12 +199,12 @@ začíná až od $d\ge1190$. Test neodliší polynom od exponenciály.
 
 ## Rozbor: co zbývá z otázky „polynom, nebo exponenciála“
 
-- **Horní strana.** Mez s bází pod $\sqrt2$ (pro $K_{\max}$ i $W_{\mathrm{neg}}$) implikuje konečnost prvočísel v $a_m$ (Tvrzení 1 (a)).
+- **Horní strana.** Mez s bází pod $\sqrt2$ (pro $K_{>1}^{st}$ i $W_{\mathrm{neg}}$) implikuje konečnost prvočísel v $a_m$ (Tvrzení 1 (a)).
   Mez s bází pod $2^{2/3}$ implikuje totéž mimo řídkou množinu $m$ s velkým $\mathrm{popcount}(m-1)$, a podle heuristiky je
   stejně nepravdivá ((a′)). Pro báze v $[2^{2/3},2)$ bariéra z $a_m$ heuristicky nepůsobí. Báze 2 stojí na Větě W, která je ostrá
   (T0031).
 - **Dolní strana.** Nepodmíněně $D^3/54$ (T0046). Jediná známá cesta k nepodmíněné superpolynomiální mezi je program $r$ seedů
-  (T0049-self). Uspěje-li pro všechna $r$ s $K\ge c_rD^{r+1}$, je $K_{\max}$ superpolynomiální bez hypotéz a cíl 1 neplatí.
+  (T0049-self). Uspěje-li pro všechna $r$ s $K\ge c_rD^{r+1}$, je $K_{>1}^{st}$ superpolynomiální bez hypotéz a cíl 1 neplatí.
 - *Názor:* nepodmíněně a bez teorie čísel otázku nejspíš rozhodne spíš dolní strana (T0049-self), a to ve směru „ne polynom“.
 
 ## Jak reprodukovat

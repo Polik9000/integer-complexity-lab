@@ -1,5 +1,8 @@
 # T0013 · Je délka stabilizace lineární v defektu?
 
+> **Stav po PR #33.** R-0320 je ekvivalence na omezené doméně, R-0321 je konečný test.
+> H-0008 později vyvrátily R-0365 a R-0373. Odhad podle velikosti vstupu zpřesnil R-0358.
+
 Atlas II, stopa C, vlastní úkol (`…/loop/tasks/T0013-self.md`). Hypotéza [H-0008](../../../hypotheses/H-0008-stabilization-linear-in-defect.md).
 Data: tabulky $C(1..4\cdot10^8)$ a $C(1..4\cdot10^9)$ z EXP-0011.
 
@@ -12,7 +15,7 @@ ciferný součet, tedy exponenciálně.
 
 ## Tvrzení 1 (PROVEN, elementární)
 
-Nechť $w=3^vw'$, $v\ge1$, $3\nmid w'$, je terminální (nemá těsný součin), $w\ne3$. Pak $w'$ má pokles **přesně v kroku
+Nechť $w=3^vw'$, $v\ge1$, $3\nmid w'$, je terminální (nemá těsný součin), $w>3$. Pak $w'$ má pokles **přesně v kroku
 $v$**: $d_v(w')>0$. Proto $K(w')\ge v$ a $\delta_{st}(w')\le\delta(w)$.
 
 *Důkaz.* Kdyby $C(w)=C(3^{v-1}w')+3$, byl by $w=3\cdot(3^{v-1}w')$ těsný součin; tedy $C(w)<C(3^{v-1}w')+3$, tj.
@@ -49,7 +52,7 @@ $\delta_{st}=3{,}55$), 3643 ($K=5$, $\delta_{st}=3{,}61$, rezerva 0,21: konstant
 ## Verdikt
 
 **Outcome B.** Hypotéza H-0008 (`CONJECTURE`) prošla předregistrovaným testem na 65 milionech čísel; její dvě formy
-jsou ekvivalentní (Důsledek 2, `PROVEN`). Platila by-li, je $K(n)=O(\log n)$ a $K_{\max}(N)=\Theta(\log N)$ nebo menší,
+jsou ekvivalentní (Důsledek 2, `PROVEN`). Platila by-li, je $K(n)=O(\log n)$ a $K_{\le N}=O(\log N)$,
 proti dokázanému $N^{3{,}27}$. Důkaz chybí: překážkou je terminální vůdce $3^Kn$, jehož valuaci je třeba omezit přímo
 z těsného součtu $x+y$ s $y\equiv-x\pmod{3^K}$; čísla jako $3^{2^r}-1$ ukazují, že samotná kongruence a malý defekt $y$
 nestačí (to by dalo jen exponenciální mez), rozhodovat musí terminálnost $w$.

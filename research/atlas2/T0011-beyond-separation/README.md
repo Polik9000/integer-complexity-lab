@@ -78,8 +78,8 @@ má menší sčítanec $\le b$**, a to už od $k\ge\max(\lceil2\delta_{st}(a)\rc
 
 **H-0009, data (OBSERVATION / COMPUTATIONALLY VERIFIED pro konečný rozsah).** $C_*(a)$ odhadujeme shora pozorovaným
 minimem, což může $\sigma$ jen snížit, takže porušení nemohou uniknout. Zkoumáme $c\le\min(250,3^{k/2})$.
-- *Trénink* ($a\le1000$, viděno před registrací): největší onset 6 ($a=59$, $\delta_{st}\approx2{,}87$). Onset je
-  $\le2\delta_{st}(a)+2$ všude.
+- *Trénink* ($a\le1000$, viděno před registrací): největší pozorovaný onset 6 ($a=59$, $\delta_{st}^{obs}\approx2{,}87$).
+  Ve vzorku je onset $\le2\delta_{st}^{obs}(a)+2$.
 - *Test* (registrován v commitu `860fd2e` před během): $a\in[1001,10^5]$, $3\nmid a$, tj. 66 000 čísel. Z nich 10 696 má
   $\lceil2\delta_{st}^{obs}(a)\rceil+4\le k_{\max}$, celkem 20 447 dvojic $(a,k)$ nad prahem. **0 porušení**, sekundární
   předpověď (onset $\le\lceil2\delta_{st}^{obs}\rceil+2$) také 0 porušení, největší onset 10.
@@ -171,8 +171,8 @@ vede k H-0009, a to je nová metoda.
 ## 5. Data ke směrům 1 a 2 (OBSERVATION)
 
 - *Identita (PROVEN, elementární):* $\frac1X\sum_{n\le X}d_1(n)=3+A(X)-A_3(X)$, kde $A$ je průměr $C(n)$ a $A_3$ průměr
-  $C(3n)$ přes $n\le X$. Kladná průměrná ztráta je tedy totéž jako to, že násobky tří jsou v průměru o víc než 3 levnější
-  než $3+C(n)$. Ověřit by to vyžadovalo znát průměry s přesností $O(1)$, což je mimo dosah známých metod: pro skoro
+  $C(3n)$ přes $n\le X$. Kladná průměrná ztráta je tedy ekvivalentní nerovnosti
+  $A_3(X)<3+A(X)$. Ověřit by to vyžadovalo znát průměry s přesností $O(1)$, což je mimo dosah známých metod: pro skoro
   všechna $n$ se ví jen $3{,}06\le C(n)/\log_3n\le3{,}56$ (Konyagin–Oganesyan).
 - *Data* (`tightfrac-u3-4e9.txt`): průměr $d_1$ přes dyadické bloky roste z $0{,}0397$ ($b=22$) na $0{,}0484$ ($b=29$).
   O limitě to nic neříká.

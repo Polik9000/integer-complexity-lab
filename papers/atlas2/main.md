@@ -1245,22 +1245,24 @@ $\delta_{st}(N)\le2q_1+q_2+n+1$, e.g. $K\ge4t^3+2t^2$ with $\delta_{st}\le6t+2$,
 upper bound. The factor $1/54$ follows by substitution. R-0399 below settles the many-seed question by hand.
 
 *Update 25 Dec (T0048, R-0381, R-0382).* The upper bound $K\le2^{\delta_{st}+O(\log\delta_{st})}$ (R-0358) has a short proof
-through the leader $m=3^Kn$: its terminal factors $3^{v_i}u_i$ (a maximal tight product decomposition) are minimizers for their
+for $n>1$ through the leader $m=3^Kn$: its terminal factors $3^{v_i}u_i$ (a maximal tight product decomposition) are minimizers for their
 own 3-free parts (Lean `min_split`), carry the whole defect, none is a power of 3, and $K\le\sum v_i$. Věta W bounds each $v_i$
 and convexity of $2^d$ leaves one expensive factor: $K\le P(D)(2^D+10.1D)+15.7D$. Conversely, if a terminal factor has
 $v\ge2.34d+8$, its large summand contains a node $Z=H3^{K'}-c$, $H\mid u$, $H>1$, with a long block of twos, $C(Z)\le C_*(H)+3K'-1$,
-and $Z$ is a tight product bridge (the (P⁻) end of T0047). So $K_{\max}^{st}(d)\le(d/e)\max(W_{neg}(d)+O(d),\,2.34d+8)$, where
+and $Z$ is a tight product bridge (the (P⁻) end of T0047). Write $K_{>1}^{st}(d)$ for the maximum restricted to $n>1$.
+Since $K(1)=1$ and $\delta_{st}(1)=0$, we have $K_{\max}^{st}(d)=\max(1,K_{>1}^{st}(d))$ for $d\ge0$.
+The restricted bound is $K_{>1}^{st}(d)\le(d/e)\max(W_{neg}(d)+O(d),\,2.34d+8)$, where
 $W_{neg}(d)$ is the longest such "negatively sharing" block: an upper bound on $W_{neg}$ would improve the base of the
-exponential in $K_{\max}^{st}$ (whether long negative sharing forces large $K$ is open). Unconditionally (relative to AZ2012) such
+exponential in $K_{>1}^{st}$ (whether long negative sharing forces large $K$ is open). Unconditionally (relative to AZ2012) such
 blocks exist with length $\gtrsim D^2/504$: relative additivity without a condition on the head length fails.
 
 *Update 25 Dec (T0052, R-0385, R-0386).* A polynomial upper bound would imply a statement about primes. Composing T0040 Věta 1
 with T0048 Důsledek 3: every prime $a\equiv-1\pmod{3^h}$ with $s((a+1)/3^h)\ge\lfloor\delta(a)\rfloor+3$ has
-$h\le K_{\max}^{st}(\delta(a)+2)\le F(\delta(a)+2)$, $F(d)=(d/e)\max(W_{neg}(d)+O(d),2.34d+8)$. Hence a bound
-$W_{neg}(d)$ (or $K_{\max}^{st}(d)$) $\le2^{\beta d}\mathrm{poly}(d)$ with $\beta<1/2$, in particular any polynomial bound, would make
+$h\le K_{>1}^{st}(\delta(a)+2)\le F(\delta(a)+2)$, $F(d)=(d/e)\max(W_{neg}(d)+O(d),2.34d+8)$. Hence a bound
+$W_{neg}(d)$ (or $K_{>1}^{st}(d)$) $\le2^{\beta d}\mathrm{poly}(d)$ with $\beta<1/2$, in particular any polynomial bound, would make
 $a_m$ composite for all large $m$ (the contrapositive of R-0366 and T0048); with $\beta<1$ every large prime $a_m$ would need
 $\mathrm{popcount}(m-1)\ge(1/\beta-1)\log_2m-O(\log\log m)$. A Cramér-type heuristic with local factors ($\kappa\approx2.62$)
-expects $\approx0.60\ln M$ prime $a_m$ up to $M$ (3.4 expected, 5 found in the tested range $2\le m\le1400$), so any bound with base below $2^{2/3}$
+expects $\approx0.60\ln M$ prime $a_m$ up to $M$ (3.4 expected, 5 found in the heuristic range $5\le m\le1400$), so any bound with base below $2^{2/3}$
 contradicts the standard heuristic; bases in $[2^{2/3},2)$ are not affected by this family. A pre-registered table test of
 negative sharing ($729\le H<6561$) found no side-regime candidate at the observed cutoff $t=-0.93$
 (R-0386). Of 6,688 rows, 309 show a drop of the head $H$ (118 distinct heads) and three a drop of
@@ -1268,7 +1270,7 @@ the node $Z$. Examples are $H=887$ and $Z=14564$. All heads have at least three 
 attaining their observed minimum. The flag `shifts_after_observed_min_ge_3` measures follow-up length only. For nonempty tested bins $d\le4$,
 $W^{obs}_{neg}(d)\le4$ with equality at $d=4$. These data do not determine the growth rate.
 The first inequality
-$h\le K_{\max}^{st}(\delta(a)+2)$ is machine-checked in integer form (`barrier_family`, R-0391).
+$h\le K_{>1}^{st}(\delta(a)+2)$ is machine-checked in integer form (`barrier_family`, R-0391).
 
 *Update 25 Dec (T0049-self interim, R-0390).* Take $p$ nonempty peeled groups and the final remainder $R_{p+1}$.
 Set $d(R)=\sigma(R)-\sigma_{\min R}$ for nonempty $R$ only and $d(\varnothing)=0$. In T, C, C′, Z and N\*

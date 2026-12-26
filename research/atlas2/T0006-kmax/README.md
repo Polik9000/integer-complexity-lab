@@ -1,14 +1,14 @@
-# T0006 · Řády $K_{\max}(N)$ a $D_{\max}(N)$
+# T0006 · Řády $K_{\le N}$ a $D_{\max}(N)$
 
 Atlas II, stopa C. Úkol `…/loop/tasks/T0006.md`, výsledek `…/loop/results/T0006.md`.
-$K_{\max}(N)=\max_{n\le N}K(n)$, $D_{\max}(N)=\max_{n\le N}\Delta(n)$, $e=2-3\log_32$, $\lambda=\log_2\log_3N$.
+$K_{\le N}=\max_{n\le N}K(n)$, $D_{\max}(N)=\max_{n\le N}\Delta(n)$, $e=2-3\log_32$, $\lambda=\log_2\log_3N$.
 
 ## Shrnutí
 
 | | dolní mez | horní mez |
 |---|---|---|
 | $D_{\max}(N)$ | $\ge\lfloor\tfrac e2(\lambda-\log_2\lambda-5{,}65)-\tfrac52\rfloor$ (Věta 1) | $\le(0{,}5552+o(1))\log_3N$ (Věta 2; dříve $1{,}7549\log_3N$) |
-| $K_{\max}(N)$ | totéž (Věta 1) | $\le N^{3{,}268+o(1)}$ (Věta 2; dříve $N^{10{,}33}$) |
+| $K_{\le N}$ | totéž (Věta 1) | $\le N^{3{,}268+o(1)}$ (Věta 2; dříve $N^{10{,}33}$) |
 | obojí na témž $n$ | $\min(K,\Delta)\ge\lfloor\tfrac e4(\lambda-\log_2\lambda-5{,}65)-\tfrac34\rfloor$ | |
 
 Mezera v řádu zůstává: $\log\log N$ proti $\log N$ (pro $\Delta$), resp. proti $N^{3{,}27}$ (pro $K$). Pro $\Delta$ ukazujeme
@@ -54,13 +54,13 @@ Rigorózní dolní meze v konečném rozsahu: $d_h(n)>0\Rightarrow K(n)\ge h$ a 
 
 | $i$ | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| nejmenší $n$ s $d_i(n)>0$ ($K_{\max}(N)\ge i$ od $N$) | 3 019 | 1 787 | 10 929 | 3 643 | 38 249 | 249 779 | 217 697 |
+| nejmenší $n$ s $d_i(n)>0$ ($K_{\le N}\ge i$ od $N$) | 3 019 | 1 787 | 10 929 | 3 643 | 38 249 | 249 779 | 217 697 |
 | nejmenší $n$ s $\Delta_{obs}\ge i$ ($D_{\max}(N)\ge i$) | 683 | 166 571 | 4 721 323 | 536 522 243 | – | – | – |
 | nejmenší $n$ s $K_{obs},\Delta_{obs}\ge i$ | 22 643 | 1 150 763 | – | – | – | – | – |
 
 Pro $\Delta$ dávají přesná minima (T0003 R-0312) $\log_3w\approx4{,}1G-2$, tedy empiricky $D_{\max}(N)\gtrsim0{,}24\log_3N$
 pro $N\le4\cdot10^9$, mezi dokázanou dolní ($\log\log$) a horní ($0{,}555\log_3N$) mezí. U $K$ data omezuje horizont:
-$K\ge h$ je vidět jen pro $n\le4\cdot10^9/3^h$, takže $K_{\max}$ pro větší $N$ nevidíme.
+$K\ge h$ je vidět jen pro $n\le4\cdot10^9/3^h$, takže $K_{\le N}$ pro větší $N$ nevidíme.
 
 **H-0007 (OBSERVATION, pracovní hypotéza):** $D_{\max}(N)\asymp\log N$. Proti by mluvilo, kdyby nejmenší $n$ s $d_1\ge6$
 leželo nad $3^{28}$ (při rozšíření tabulky).

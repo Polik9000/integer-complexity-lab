@@ -242,3 +242,14 @@ def test_atlas_review_index():
         assert "H-0013 `REFUTED`" in index["R-0397"]
         assert "H-0015 `CONJECTURE`" in index["R-0397"]
         assert "CONJECTURE" in index["R-0405"] and "PROVEN" in index["R-0405"]
+
+
+def test_unit_exception_in_defect_budget():
+    costs = complexity_table(27)
+    # L_0(1) = 1, L_1(1) = 0. The value 0 is minimal by the cube bound.
+    assert costs[1] == 1
+    assert [costs[3**j] - 3*j for j in range(1, 4)] == [0, 0, 0]
+    # The unrestricted maximum at D=0 cannot satisfy an upper bound with a factor D.
+    register = (ROOT / "RESULTS.md").read_text()
+    row = next(line for line in register.splitlines() if line.startswith("| R-0382 |"))
+    assert "K_{>1}^st(d)" in row

@@ -24,7 +24,7 @@ Počítač zkontroloval dva důkazy, které jsme dřív napsali jen na papír:
    - Předpoklady: `IsPrime a`, `1 ≤ h`, `3^h * A = a + 1` a `3^(C a + 2) < 3^(s A) * a^3`.
    - Poslední předpoklad říká $\delta(a)+2<s(A)$. Protože $s(A)$ je celé, je to totéž co $s(A)\ge\lfloor\delta(a)\rfloor+3$.
    - Závěr: pro každé $X$ existuje $N\ge X$ s $K(N)\ge h$ a $3^{C_*(N)}a^3<3^{C(a)+2}N^3$, tj. $\delta_{st}(N)<\delta(a)+2$.
-     Odtud $h\le K_{\max}(\delta(a)+2)$.
+     Odtud $h\le K_{>1}^{st}(\delta(a)+2)$.
    - Důkaz: `shift_family` (T0040 Věta 1) s $\gamma(a)=\infty$ pro prvočísla (`gap_prime`) a s $\Delta(a)\le\delta(a)$. To poslední
      plyne z $a^3\le3^{C_*(a)}$ (nové pomocné lemma `cube_star`).
 2. **`unstable_of_margin`** (T0053 Lemma E = R-0350): pro $a\ge2$, $a\equiv2\pmod3$ a $C(a3^k+b)\ge3k+C(a)+3$, kde $b=(a+1)/3$,
@@ -48,7 +48,7 @@ Počítač zkontroloval dva důkazy, které jsme dřív napsali jen na papír:
 - `FORMALLY VERIFIED`: všech pět vět výše a pomocné `cube_star`.
 - Neformalizované:
   - T0047 Věta 6′ ((Q) ⇒ (L1*));
-  - druhá nerovnost T0052 Tvrzení 1 ($K_{\max}\le F$, T0048 Důsledek 3 (b′), stojí na `LITERATURE`);
+  - druhá nerovnost T0052 Tvrzení 1 ($K_{>1}^{st}\le F$, T0048 Důsledek 3 (b′), stojí na `LITERATURE`);
   - T0053 Důsledek 2 (počty prvočísel z BMOR2018).
 
 ## Jak reprodukovat

@@ -31,7 +31,7 @@ netriviální rozklad $a=df$ má $C_*(d)+C_*(f)>C_*(a)+H$.
    zaručit. Cesta přes separaci (`seed`/`transfer`) okraj dá, ale ciferný součet se pak propisuje do defektu. Superpolynomiální mez
    by potřebovala hlavy s levnými rozklady pod kontrolou (návrh níže).
 5. **Horní mez.** Bod 2 zadání už splňuje R-0358 (`PROVEN` relativně k `LITERATURE`): $K\le2^{\delta_{st}+O(\log(\delta_{st}+2))}$.
-   Pro $K_{\max}(D):=\sup\{K(n):\delta_{st}(n)\le D\}$ tedy víme $(D-2)^2/8\lesssim K_{\max}(D)\le2^{D+O(\log D)}$. Dolní mez je
+   Pro $K_{\max}^{st}(D):=\sup\{K(n):\delta_{st}(n)\le D\}$ tedy víme $(D-2)^2/8\lesssim K_{\max}^{st}(D)\le2^{D+O(\log D)}$. Dolní mez je
    nepodmíněná (Věta 1), horní je R-0358; exponenciální dolní mez zůstává podmíněná (H-0014).
 6. **Vztah k zadání.** Zadání navrhovalo hlavy $a\equiv-1\pmod{3^h}$. Věta 1 místo toho používá $Ua\equiv-1\pmod{3^h}$
    s násobitelem $U=(3^n-1)/2$; T0040 je případ $U=1$. Ve shodě s R-0344 ($K\le2\delta_{st}-2$ pro $\delta_{st}<4{,}61$): rodina
@@ -208,7 +208,7 @@ Vážné nedostatky žádné, střední dva, drobných deset.
   $\mu\ge\Delta(a)+2-\gamma(a)$; s triviálním $\gamma\ge-\delta_{st}(a)$ to je $\mu\ge\delta(a)+2\to\infty$.
 - m1: doplněn důkaz $\delta_{st}(N)\ge2q+1-o(1)$ (`PROVEN`, neformalizováno); R-0372/R-0373 to rozlišují.
 - m2: Věta W ve tvaru $\omega(\log_2s)$, superaditivita správně; ekvivalence jen pro okrajovou část ($*$).
-- m3, m4: upřesněna formulace novosti, „hodnot $K$“, status R-0358 a definice $K_{\max}(D)$.
+- m3, m4: upřesněna formulace novosti, „hodnot $K$“, status R-0358 a definice $K_{\max}^{st}(D)$.
 - m5: opraven blok „Jak reprodukovat“ a doplněn hash. m6: docstring v `Quadratic.lean` („≥“ místo „>“), krok ve `check_wrap.py`
   přejmenován na (B).
 - m7: u heuristiky poznámka o idealizované konstantě. m8: bod 6 verdiktu (vztah k zadání a k R-0344). m9: dvě implementace.

@@ -1,0 +1,5 @@
+2 729 868564 48332 negative 343 heads 105 gaps Counter({1: 342, 2: 1}) observed unstable heads 9 rows 15 observed unstable nodes 0 {'H': (107, 1, 1, 320, [16, 15, 15, 15, 15])}
+unstable Z 1619 2 7 14564 [30, 30, 29, 29, 29]
+unstable Z 1619 3 1 43712 [33, 32, 32, 32, 32]
+unstable Z 1619 3 17 43696 [33, 32, 32, 32, 32]
+729 6561 5553684 16412 negative 6688 heads 1350 gaps Counter({1: 6599, 2: 88, 3: 1}) observed unstable heads 118 rows 309 observed unstable nodes 3 {'H': (887, 1, 1, 2660, [23, 22, 22, 22, 22]), 'Z': (1619, 2, 7, 14564, [30, 30, 29, 29, 29])}

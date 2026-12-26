@@ -122,3 +122,17 @@ T0025 15–30, T0053. Při pevném kroku $G$ a lineárním $k$ dávají $r=\lflo
 
 T0058 76–119. Každý pokles je první pokles pro některý trojkový posun, tedy $U=\bigcup_{j\ge0}\{n:3^jn\in F_1\}$. Těsný násobek dědí pokles. Z nulové hustoty $U$ by pro pevné nestabilní $x$ plynula nulová hustota $T_x$ ze srovnání s $U(xX)$. KO omezuje výjimky pro každý pevný počet posunů konečným sjednocením množin velikosti $o(X)$. Pro neomezené posuny výměna limity a sjednocení doložena není. Kladná dolní hustota z H-0016 je silnější než pouhé popření $o(X)$. Model relativního defektu v omezeném pásmu není důkaz ani jednoho.
 
+## Další zpřesnění z auditu a kratší důkaz horní meze
+
+Tento odstavec je doplnění recenzenta. Zachovávám $c,\alpha,k$ ze sekce o W. V indukci na velikost polynomů lze odstranit jednu mocninu $k$. Pro $k\ge2$ stačí
+$$\log_3 f(\mathbf 1)\le3c(k-1).$$
+Při $k=2$ pokryje $3c$ součin až tří konstant, dvojici z $T_\alpha$ s případným násobitelem i připojení $v(fx+b)$, neboť $f(\mathbf 1)\le\beta$, $b<2\cdot3^{2/3}\le\beta$, $v\le\beta$ a $2\beta^2\le(\beta t)^3$. Při přechodu z $k\ge2$ na $k+1$ je pro součiny zásadní $(i-1)+(j-1)=k$ a $i,j\ge2$. Pro připojení sčítance použiji
+$$\log_3(v(f(\mathbf 1)+b))\le\log_3(2\beta)+\max\{\log_3 f(\mathbf 1),\log_3 b\}.$$
+Zde $\log_3 b<\log_32+(k+1)/3\le3c(k-1)$ a $\log_3(2\beta)\le c$. To uzavírá indukci bez sčítání všech horních mezí pro velikost $b$.
+
+Součet trojkových délek nenulových koeficientů je tedy nejvýše
+$$B_0(D)=2^{D+1}(1+3c(D+1))=O(2^D(D+2)\log(D+2)).$$
+Platí i pro úroveň 1 přímo z $\beta$. Dostáváme $s(n)\le2B_0(\delta(n))$. Pro $m=3^{K(n)}n$ je při $K>0$ první minimum vůdcem efektivně reprezentovaným bez předřazené mocniny 3. Pro $K=0$ není co dokazovat. Altmanovo lemma 6.1 z [arXiv:1606.03635](https://arxiv.org/pdf/1606.03635) pro bázi 3, nenulový konstantní člen a nezáporné koeficienty dává rovnou
+$$K(n)\le\nu_3(m)\le B_0(\delta_{st}(n))-1.$$
+Výrok o vůdci tu užívám pro $K>0$. Stabilní násobek 3 obecně vůdcem být nemusí. Alternativní kontrola posledního kroku je elementární. V součtu posunutých koeficientů vezmu část od exponentu nula. Jestliže dosud spojené členy mají hodnotu $z$ a další začíná až nad $\nu_3(z)$, valuace se už nezmění. Jinak po přidání $a3^i$ s $i\le\nu_3(z)$ vzroste trojková délka celého součtu nejvýše o délku $a$, protože $z+a3^i<3^{\mathrm{len}_3(z)+\mathrm{len}_3(a)}$. Seřazením členů vznikne tatáž mez. Není zapotřebí W v plné podobě ani rozklad na terminální činitele. Toto zpřesnění neřeší H-0010 ani přesnou exponenciální bázi pro $K$.
+

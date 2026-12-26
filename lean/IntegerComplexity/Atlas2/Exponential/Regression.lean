@@ -1,4 +1,5 @@
 import IntegerComplexity.Atlas2.Exponential.Family
+import IntegerComplexity.Atlas2.Exponential.Recurrence
 
 namespace IntegerComplexity.Atlas.Exponential
 variable {l p q r t : Seeds} {b : Seed} {x y z a w v W k B U : Nat}
@@ -35,6 +36,28 @@ theorem final_step_regression (i j : Nat) (hi : 2 ≤ i) (hj : i+2 ≤ j) :
     s (a+1) < 3+2+1 ∧ s (a+1)+s 12 = 7 ∧ Flow [] 12 2 0
   refine ⟨by omega,hu,by decide,ha,by omega,by omega,?_⟩
   simpa [hb,loss] using Flow.put (x := 12) Part.nil Flow.done
+
+/-- Realize the same example as a full two-step D-recurrence. -/
+theorem final_step_chain (i j : Nat) (hi : 2 ≤ i) (hj : i+2 ≤ j) :
+    ∃ l : Seeds, l.map Seed.c = constants 3 1 [1] ∧ l.map Seed.k = [j,i] ∧
+      DChain l 0 13 7 1 ∧ s (A l+1) < s 13+2+loss l ∧ s 13+2+loss l ≤ 7 := by
+  let a : Seed := ⟨i,2,by omega,by decide,fun t ht => by rw [s2]; exact two_le_s_two_mul ht⟩
+  let b : Seed := ⟨j,1,by omega,by decide,fun t ht => by rw [s1,Nat.one_mul]; exact weight_pos ht⟩
+  let l := [b,a]
+  have hl : loss l = 1 := by simp [l,a,b,loss]
+  have ha : A l = (3^j+1)*(3^i+2) := by simp [l,a,b,A,Seed.a]
+  obtain ⟨_,div,_,hs,_⟩ := final_step_regression i j hi hj
+  rw [← ha] at div hs
+  obtain ⟨T,eq⟩ := div
+  have ht : s T = 5 := by rw [eq] at hs; rwa [triple] at hs
+  have hu : s 13 = 3 := qOnes_s 3
+  have hc : s 4 = 2 := qOnes_s 2
+  refine ⟨l,rfl,rfl,?_,by omega,by omega⟩
+  have fin : DChain [] (1+1) 13 (s 4) (loss []) :=
+    .last (i := 1) (by decide) (by decide) (by decide)
+  have both := DChain.peel (d := 0) (T := T) (i := 1) (Part.all l) (by simp [l])
+    (by decide) (by decide) (by simpa using eq.symm) fin
+  simpa [ht,hc,hl,show loss [] = 0 from rfl] using both
 
 /-- Check the paper's small spacing examples by reduction in the kernel. -/
 theorem spacing_regression :

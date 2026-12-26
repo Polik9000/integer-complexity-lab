@@ -42,3 +42,6 @@ example (D : ℝ) (hd : 0 ≤ D) :
 #print axioms IntegerComplexity.Atlas.Exponential.real_R
 #print axioms IntegerComplexity.Atlas.Exponential.stableDefect_nonneg
 #print axioms IntegerComplexity.Atlas.Exponential.upper_pointwise
+#print axioms IntegerComplexity.Atlas.Exponential.Z_recurrence
+#print axioms IntegerComplexity.Atlas.Exponential.N_recurrence
+#print axioms IntegerComplexity.Atlas.Exponential.final_step_chain

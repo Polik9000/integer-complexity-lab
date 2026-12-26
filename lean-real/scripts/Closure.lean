@@ -29,7 +29,7 @@ def main : IO Unit := do
       unless ci.isUnsafe || ci.isPartial do todo := todo.push ci.name
     IO.println s!"{m}: {count} theorem declarations"
     thms := thms + count
-  if modules < 15 || thms == 0 then throw (IO.userError "incomplete module set")
+  if modules < 16 || thms == 0 then throw (IO.userError "incomplete module set")
   let mut seen : NameSet := {}
   let mut axs : NameSet := {}
   let mut decls : Std.HashMap Name ConstantInfo := {}

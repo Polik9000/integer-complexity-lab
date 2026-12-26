@@ -14,6 +14,6 @@ lake build
 lake env lean scripts/Targets.lean
 lake env lean --run scripts/Closure.lean
 mapfile -t targets < <(awk '$1 == "#print" && $2 == "axioms" {print $3}' scripts/Targets.lean)
-test "${#targets[@]}" -eq 18
+test "${#targets[@]}" -eq 21
 lake env lean --run ../lean-cert/scripts/AxiomCheck.lean AtlasReal -- "${targets[@]}"
 lake env leanchecker -v AtlasReal

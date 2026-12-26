@@ -1,0 +1,61 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Build completed successfully (63 jobs).
+replaying IntegerComplexity.Atlas2.Exponential.Recurrence
+replaying IntegerComplexity.Atlas2.Exponential.Packing
+replaying IntegerComplexity.Atlas2.Exponential.Chain
+replaying IntegerComplexity.Atlas2.Exponential.Paper
+replaying IntegerComplexity.Atlas2.Exponential.Weight
+replaying IntegerComplexity.Atlas2.Exponential.Regression
+replaying IntegerComplexity.Atlas2.Exponential.Core
+replaying IntegerComplexity.Atlas2.Exponential.Constants
+replaying IntegerComplexity.Atlas2.Exponential.Heads
+replaying IntegerComplexity.Atlas2.Exponential.Family
+replaying IntegerComplexity.Atlas2.Exponential.Accounting
+replaying IntegerComplexity.Atlas2.Exponential.Paths
+replaying IntegerComplexity.Atlas2.Exponential.Windows
+Build completed successfully (2115 jobs).
+IntegerComplexity.Atlas2.Exponential.Core: 52 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Heads: 31 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Windows: 52 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Weight: 40 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Chain: 67 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Paper: 24 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Paths: 17 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Constants: 23 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Family: 40 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Accounting: 22 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Packing: 56 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Recurrence: 10 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Regression: 18 theorem declarations
+AtlasReal.Imports: 0 theorem declarations
+AtlasReal.Lower: 24 theorem declarations
+AtlasReal: 6 theorem declarations
+reachable axioms [Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.final_step_chain: exact two-axiom check
+reachable axioms [Quot.sound, Classical.choice, propext]
+16 modules, 482 theorem declarations, 18233 reachable constants
+empty kernel replay: 18233 declarations match
+OK   IntegerComplexity.Atlas.Exponential.lemma_P: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.lemma_F: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.theorem_Z: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.Z_cut: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.theorem_N: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.R_at: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.theorem_R: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.exponential_family: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.real_witnesses: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.R0399: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.attained_max: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.continuous_lower: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.upper_integer: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.upper_real: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.stabilizes_iff: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.real_R: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.stableDefect_nonneg: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.upper_pointwise: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.Z_recurrence: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.N_recurrence: axioms #[Classical.choice, Quot.sound, propext]
+axiom check: 20/20 OK
+replaying AtlasReal.Lower
+replaying AtlasReal.Imports
+replaying AtlasReal

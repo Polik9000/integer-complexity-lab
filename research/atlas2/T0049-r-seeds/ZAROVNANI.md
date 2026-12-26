@@ -15,7 +15,9 @@ Věta C). Tento soubor je samostatný důkaz. Stav je v `README.md` (Verdikt) a 
   - Důkaz: nechť $k$ je nejvyšší index s $m_k\ne m'_k$. Rozdíl je aspoň $\ell_k-2\sum_{j<k}\ell_j\ge\Gamma$.
 - **Uvolněný řetězec** (pro dané pořadí $R_1,\dots,R_p$ a zbytek $R_{p+1}$) jsou celá čísla $D_0=-1$, $D_1,\dots,D_p\ge1$ a
   $D_{p+1}=U$ taková, že $X_t:=A_{R_t}D_t-D_{t-1}\ge0$ a $3\mid X_t$ pro $t=1,\dots,p+1$.
-  - Řetězec D-rekurence ($X_t=3^{i_{t-1}}T_t$, $i_{t-1}\ge1$) je uvolněný řetězec se stejnou cenou $\sum_ts(X_t)=\sum_ts(T_t)$.
+  - Řetězec D-rekurence ($X_t=3^{i_{t-1}}T_t$, $i_{t-1}\ge1$) je uvolněný řetězec se stejnou cenou $\sum_{t=1}^{p+1}s(X_t)=\sum_{t=1}^{p+1}s(T_t)$.
+  - Včetně C′ a N\* je poslední krok povinný i pro $R_{p+1}=\emptyset$. Tehdy $X_{p+1}=U-D_p$,
+    $s(X_{p+1})\ge n-s(D_p)$ a $\mathrm{def}(\emptyset)=0$. Minimum indexu používáme jen pro neprázdné skupiny.
 - **Konstanty.** Pro mez ceny $C\ge1$ položme:
   - $w_0=h+n$, $N_a=2^rC$, $B=2N_a(h+1)$;
   - $\delta_0=\lceil(C+B)/2\rceil+2$, $\lambda_a=h+2+\lceil\log_3N_a\rceil$, $\Lambda=N_a\lambda_a$;
@@ -154,10 +156,10 @@ potřebovala $c_{P_{t-1}}\ge2$, tedy (Q2). Porovnání v okně $P_{t-1}$ (oponen
 pořadí a každý řetězec D-rekurence, včetně řetězců s výpůjčkami.
 
 *Důkaz.*
-- Mez (N) pro dané pořadí je $n+2+\sum_t\mathrm{def}(R_t)\le C_0+1$.
-- Kdyby měl řetězec cenu nejvýš $n+1+\sum_t\mathrm{def}(R_t)\le C_0$, byla by podle Věty Z všechna $D_t$ čistá pro podmnožiny $S_t$ se
+- Mez (N) pro dané pořadí je $n+2+\sum_{t=1}^{p+1}\mathrm{def}(R_t)\le C_0+1$.
+- Kdyby měl řetězec cenu nejvýš $n+1+\sum_{t=1}^{p+1}\mathrm{def}(R_t)\le C_0$, byla by podle Věty Z všechna $D_t$ čistá pro podmnožiny $S_t$ se
   šířkou $w_*$.
-- Podmínky Věty C′ plynou z $\Gamma\ge\Gamma_0$. Věta C′ pak dává cenu aspoň $n+2+\sum_t\mathrm{def}(R_t)$, což je spor. ∎
+- Podmínky Věty C′ plynou z $\Gamma\ge\Gamma_0$. Věta C′ pak dává cenu aspoň $n+2+\sum_{t=1}^{p+1}\mathrm{def}(R_t)$, což je spor. ∎
 
 ## Poznámky
 

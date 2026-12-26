@@ -4,7 +4,8 @@ Construction: a_k = 3^l_k + c_k, c_1 = 2R(q_1; n), c_k = R(q_k; n*Q_{k-1}); U = 
 A path from the head a = prod a_k with offset x (3^i x = U a + 1, 1 <= i <= h) that peels the groups R_1, ..., R_p (and
 stops at the rest R_{p+1}, possibly empty) is equivalent to integers D_0 = -1, D_1..D_p >= 1, D_{p+1} = U with
     3^{i_{t-1}} T_t = A_{R_t} D_t - D_{t-1},   T_t >= 0,  i_0 = i <= i_1 <= ...
-The digit condition to prove is  sum_t s(T_t) >= n + 2 + sum_t def(R_t),  def(R) = sum_{k in R, k != min R} sigma_k.
+The digit condition to prove is  sum_t s(T_t) >= n + 2 + sum_t def(R_t),  both sums run through p+1 even for an empty rest; def(empty)=0.
+For nonempty R, def(R) = sum_{k in R, k != min R} sigma_k.
 
 This script samples 'cheap' chains backwards (each D_{t-1} keeps a random subset of the base-3 windows of A_{R_t} D_t plus
 its low i_{t-1} digits, so T_t is the removed part) and reports the minimum slack per chain type. It also checks the
@@ -69,6 +70,13 @@ def chains(r):
     rec(idx, [])
     return out
 
+def margin(P, chain, terms):
+    """(N) counts y_p even when the last head is 1."""
+    groups, rest = chain
+    if len(terms) != len(groups) + 1:
+        raise ValueError("the final term is mandatory")
+    return sum(map(s, terms)) - P['n'] - 2 - sum(defi(P, g) for g in (*groups, rest))
+
 def sample(P, chain, rng):
     groups, rest = chain
     p = len(groups)
@@ -121,9 +129,7 @@ def sample(P, chain, rng):
         acc += 3**ii[t-1] * A(P, Pset) * T[t]
         Pset += list(allg[t-1])
     assert acc == A(P, Pset) * D[p] + 1
-    cost = sum(s(T[t]) for t in range(1, p+2))
-    need = P['n'] + 2 + sum(defi(P, g) for g in allg)
-    return cost - need
+    return margin(P, chain, T[1:])
 
 def label(chain):
     g, rest = chain

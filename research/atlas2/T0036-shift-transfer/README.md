@@ -13,7 +13,7 @@ $\sigma=\lceil\mu\rceil+d+1$. (Pro dvojice z $S_{K,\alpha}$ je $\sigma\le\sigma_
 **Lemma 1 (posunový přenos; `PROVEN` vůči `LITERATURE`: Altman 2015 Prop. 4.5, Věta A).** Existuje-li proměnná $x_v$ s rozkladem $f=A\,x_v+B$ ($A,B$ bez $x_v$), pro který
 $A(\dots)3^{n_v}=a3^k$ a $B(\dots)=b$, pak $C(N)\ge3k+F(a,b)$. *Bez prahu v $k$.*
 
-**Věta 2 (jediná velká proměnná; `PROVEN` vůči `LITERATURE`).** Nechť $k\ge2\sigma$. Pak existuje nejmenší exponent monomu
+**Věta 2 (jediná velká proměnná; `PROVEN` vůči `LITERATURE`).** Nechť $k\ge\ell+2\sigma$. Pak existuje nejmenší exponent monomu
 $e^*\ge\ell+\sigma$ a $e^*\le k$. (i) Je-li $2(e^*-\ell-\sigma)>C(N)/3$, pak $C(N)\ge3k+F(a,b)$. (ii) Vždy (nejen v opačném případě)
 má $f$ v bodě $n$ monomy s exponenty v každém okně $(p-\sigma,p]$ pro $p\in[e^*+\sigma,k)$. Je-li $e^*<k$, tvoří tak „most“ přes nulový
 úsek číslic $N$ s aspoň $(k-e^*)/\sigma-2$ různými exponenty.
@@ -29,7 +29,7 @@ $\mu\le c_\alpha K^2$ (Lemma W2 z T0031), tedy $\sigma\le\sigma_{\max}=O(\Lambda
 - Porušení (L1\*) nad prahem $3\ell+O(r^2\log r)$ vyžaduje buď „špatné“ $(a,b)$ v limitě $k\to\infty$ (A), nebo dlouhý přenosový
   most (B). Mosty existují: řetězce $(3^x-1)\prod(3^{2^ix}+1)$ (R-0324, R-0329) a dipy z R-0339. Pro (L1\*) je ale nutné, aby
   most ušetřil víc, než stojí.
-- Všechna známá porušení (L1\*) mají $k\le\ell+\ell_{r-1}-1<2\ell$ (R-0347), tedy leží pod prahem Důsledku 3.
+- R-0397 později vyvrátila i práh H-0013. Pět porušení z T0056 leží pod prahem Důsledku 3.
 - Kdyby šlo stejnoměrně vyloučit (A) a mosty s více než $O(1)$ různými exponenty, platila by (L1\*) v bodě $3\ell+Cr^2\log r$.
   Protože $\ell$, $r$ a $m$ jsou ve Větě 1 z T0032 stejného řádu, dalo by to $\#U(X)\ge\exp(c\sqrt{\log X/\log\log X})$, ne
   $\exp(c(\log X)^{1/2})$ (opraveno po oponentuře R). Připustí-li se mosty s $E(r)$ exponenty, roste stupeň na $2+\deg E+\varepsilon$.
@@ -60,18 +60,16 @@ $t\ge\kappa$ rovnost $C(N_{k+t})=3(k+t)+F(a,b)$. Tedy $3(k+t)+F(a,b)\le C(N)+3t$
   monomu lze odebrat jednu proměnnou a zůstat u monomu. Indukcí podle konstrukce: pro $g\otimes x+c$ jsou monomy $\emptyset$ (protože
   $c>0$) a $S\cup\{x\}$ pro monomy $S$ polynomu $g$; z $S\cup\{x\}$ odebereme prvek $S$ (indukce), nebo $x$, je-li $S=\emptyset$. Součiny
   $f\otimes g$ mají monomy $S\cup T$. Konstanta má jen $\emptyset$.
-- (M2) Součet monomů s exponenty $<p$ je $<2^d3^\mu3^{p-1}\le3^{p+\sigma-2}$. Počet monomů je $\le2^d$ a každý koeficient je
-  $\le f(1,\dots,1)$.
+- (M2) Součet členů s exponenty $<p$ je pro celé $p$ nejvýše $3^{p-1}f(1,\dots,1)=3^{p-1+\mu}\le3^{p+\sigma-2}$.
 - (M3) Číslice $N$ jsou nulové na pozicích $[\ell,k)$ a $N\bmod3^p=b$ pro $\ell\le p\le k$.
 
 **Věta 2.**
-0. *Existence $e^*$ a $e^*\le k$.* Kdyby žádný monom neměl exponent $\ge\ell+\sigma$, bylo by $N<3^{\ell+2\sigma-2}$ (M2), ale
-   $N\ge3^{k+\ell}\ge3^{\ell+2\sigma}$. Pro $e^*>k$ viz krok 1. Opraveno po oponentuře R: dřívější verze připouštěla $e^*=\infty$ bez důkazu.
-1. *Rozklad (případ (i)).* Monomy rozdělíme na dolní (exponent $<\ell+\sigma$) a horní ($\ge e^*$). Z podmínky (i) a z
-   $C(N)/3\ge\log_3N\ge k+\ell$ plyne $e^*>\ell+\sigma+(k+\ell)/2$. Spolu s $e^*\le\lfloor\log_3N\rfloor\le k+\ell$ to dává $k>\ell+2\sigma$ a
-   $e^*\ge\ell+2\sigma$. Podle (M2) je pak součet dolních $<3^{\ell+2\sigma-2}<3^{e^*}$, a protože horní monomy jsou dělitelné $3^{e^*}$, je dolní součet
-   $\equiv N\pmod{3^{e^*}}$ a menší než $3^{e^*}$. Kdyby $e^*>k$, bylo by $N\bmod3^{e^*}\ge3^k(a\bmod3)\ge3^k>3^{\ell+2\sigma}$ (protože $3\nmid a$),
-   spor. Tedy $e^*\le k$ a podle (M3) je dolní součet roven $b$, horní $a3^k$.
+0. *Existence $e^*$ a $e^*\le k$.* Kdyby žádný monom neměl exponent $\ge\ell+\sigma$, bylo by $N\le3^{\ell+2\sigma-2}$ (M2), ale
+   $N\ge3^{k+\ell}\ge3^{\ell+2\sigma}$. Označme $B_0$ součet členů s exponenty pod $\ell+\sigma$.
+   Podle (M2) je $B_0\le3^{\ell+2\sigma-2}<3^k$. Zbytek je dělitelný $3^{e^*}$. Kdyby $e^*>k$, bylo by
+   $B_0=N\bmod3^{e^*}\ge3^k$, neboť $3\nmid a$ a $b<3^k$. Tím je $e^*\le k$ dokázáno pro oba případy.
+1. *Rozklad (případ (i)).* Z $C(N)/3\ge k+\ell$ a (i) plyne $e^*>\ell+\sigma+(k+\ell)/2\ge\ell+2\sigma$.
+   Proto $B_0<3^{e^*}$ a (M3) dává $B_0=b$. Horní členy mají součet $a3^k$.
 2. *Velké proměnné.* Každý horní monom $S$ má podle (M1) řetězec monomů $\emptyset=S_0\subset\dots\subset S_m=S$, v němž každý krok
    přidá jednu proměnnou. Exponenty jsou dolní, nebo $\ge e^*$, takže krok z dolního do horního přidá proměnnou s
    $n_v\ge e^*-(\ell+\sigma)$. Takovou proměnnou nazveme velkou.
@@ -79,16 +77,16 @@ $t\ge\kappa$ rovnost $C(N_{k+t})=3(k+t)+F(a,b)$. Tedy $3(k+t)+F(a,b)\le C(N)+3t$
    $\sum n_i\ge2(e^*-\ell-\sigma)>C(N)/3$, spor. Existuje tedy jediná velká proměnná $x_v$. Leží v každém horním monomu a v žádném
    dolním (dolní mají exponent $<\ell+\sigma$, zatímco $n_v\ge e^*-\ell-\sigma>(k+\ell)/2\ge\ell+\sigma$ podle kroku 1). Proto $f=A\,x_v+B$ a v bodě $n$ je $Ax_v=a3^k$ a $B=b$.
 4. Lemma 1 dává $C(N)\ge3k+F(a,b)$.
-5. *Most (ii), bez dalších předpokladů.* Pro $p\in[e^*+\sigma,k)$ je částečný
+5. *Most (ii), bez dalších předpokladů.* Pro celé $p\in[e^*+\sigma,k)$ je částečný
    součet $P_p$ monomů s exponentem $\le p$ kongruentní s $N\equiv b\pmod{3^{p+1}}$ (M3). Navíc $P_p\ge3^{e^*}>b$, tedy $P_p\ge3^{p+1}$.
-   Kdyby v okně $(p-\sigma,p]$ žádný monom nebyl, bylo by podle (M2) $P_p=P_{p-\sigma}<3^{p-1}$, spor. Disjunktních oken je aspoň
+   Kdyby v okně $(p-\sigma,p]$ žádný monom nebyl, bylo by podle (M2) $P_p=P_{p-\sigma}\le3^{p-1}$, spor. Disjunktních oken je aspoň
    $(k-e^*)/\sigma-2$. ∎
 
 **Důsledek 3.**
 - Člen rodiny T0007/T0025 ($a=3^\ell+\sum_{i<r}3^{\ell_i}+11$, $3\le\ell_1$) splňuje $3\nmid a$, $3\nmid N$, $b=(a+1)/3<3^\ell$ a $a<2\cdot3^\ell$.
   Při porušení je $C(N)\le3k+C(a)+2<3k+3\ell+3\log_32+\delta(a)+2$ (užito $a<2\cdot3^\ell$, opraveno po oponentuře R), tedy
   $C(N)/3<k+\ell+1{,}3+\delta(a)/3$. Dále $\delta(a)\le r+2$ (Hornerova cena $3\ell+r+2$).
-- Podmínka Věty 2 platí, kdykoli $e^*>(k+3\ell)/2+\sigma+0{,}65+\delta(a)/6$. Pak $C(N)\ge3k+F(a,b)$, a s porušením
+- Práh důsledku implikuje $k\ge\ell+2\sigma$. Podmínka (i) Věty 2 platí, kdykoli $e^*>(k+3\ell)/2+\sigma+0{,}65+\delta(a)/6$. Pak $C(N)\ge3k+F(a,b)$, a s porušením
   $F(a,b)\le C(a)+2$, tedy (A).
 - Jinak je $e^*\le(k+3\ell)/2+\sigma+1+\delta(a)/6$ a podle Věty 2 (ii) má most aspoň
   $(k-e^*)/\sigma-2\ge(k-3\ell-2-\delta(a)/3)/(2\sigma)-3$ různých exponentů, což je (B). (Opraveno po oponentuře R: dřívější odhad
@@ -100,7 +98,12 @@ $t\ge\kappa$ rovnost $C(N_{k+t})=3(k+t)+F(a,b)$. Tedy $3(k+t)+F(a,b)\le C(N)+3t$
 
 Lemma 1, Věta 2 a Důsledek 3 jsou dokázané vůči Altmanovi 2015 (Prop. 4.2, 4.5, Thm 4.10), Lemmatu W2 (T0031) a Větě A.
 
-**Oponentura R (independent-context AI check, same model; `red-team/`).** Lemma 1 správně; Věta 2 věcně správně (náhodné testy
+**Oprava po PR #33 (R-0361).** Původní mez $k\ge2\sigma$ pro obecné $e^*\le k$ je `REFUTED`.
+Pro $f=(3x+1)y+1$ v $S_{3,0.99}$, $(x,y)=(3^7,3^{10})$ je cena $5+3(7+10)=56=C(387479539)$.
+Přitom $\ell=8,k=10,\sigma=5$ a exponenty $0,10,17$ dávají $e^*=17$. Dřívější krok 1 používal (i).
+Důsledek 3 zůstává v platnosti se svým původním prahem.
+
+**Historická oponentura R (independent-context AI check, same model; `red-team/`).** Lemma 1 správně; Věta 2 věcně správně (náhodné testy
 (M1) na 20 000 polynomech a rozkladu případu (i) na 3 447 případech bez selhání). Opraveno:
 - klauzule $e^*=\infty$ (teď existence $e^*$ pro $k\ge2\sigma$);
 - krok 1 už nepoužívá práh Důsledku 3;

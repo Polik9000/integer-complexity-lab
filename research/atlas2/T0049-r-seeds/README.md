@@ -16,16 +16,24 @@ Oponentura: `red-team/` (nezávislý kontext, stejný model). Verdikt „správn
 - $\ell_k$ jsou superrostoucí: $\ell_k\ge2\sum_{j<k}\ell_j+2h+2n+g$, kde $g\ge0$ (pro $k=1$ to dává $\ell_1\ge2h+2n+g$).
 - Pro $J\subseteq[r]$ je $\ell(J)=\sum_{k\in J}\ell_k$, $c_J=\prod_{k\in J}c_k$, $A_J=\prod_{k\in J}a_k$ a $\sigma(J)=\sum_{k\in J}\sigma_k$.
 
-**D-rekurence** (`NOTES.md`, `drec.py`). Cesta z hlavy $a=A_{[r]}$ odloupne skupiny $R_1,\dots,R_p$ ($p\ge1$) a skončí u zbytku
+**D-rekurence** (`NOTES.md`, `drec.py`). Cesta z hlavy $a=A_{[r]}$ odloupne disjunktní neprázdné skupiny $R_1,\dots,R_p$ ($p\ge1$) a skončí u zbytku
 $R_{p+1}$, který může být prázdný. Taková cesta odpovídá celým číslům $D_0=-1$, $D_1,\dots,D_p\ge1$ a $D_{p+1}=U$, pro která platí
 $$3^{i_{t-1}}T_t=A_{R_t}D_t-D_{t-1}\qquad(t=1,\dots,p+1),\qquad T_t\ge0,\quad1\le i_0\le i_1\le\dots .$$
 Dále značíme:
 - $P_t=R_1\cup\dots\cup R_t$ (odloupnuté seedy);
 - $S_t=[r]\setminus P_t$ (zbývající seedy); z rovnic $t+1,\dots$ plyne $D_t\le A_{S_t}U$.
 
-Potřebná ciferná nerovnost (zobecnění šesti případů T0046) je
-$$\textstyle\sum_ts(T_t)\ \ge\ n+2+\sum_t\mathrm{def}(R_t),\qquad\mathrm{def}(R)=\sum_{k\in R,\ k\ne\min R}\sigma_k .\tag{N}$$
-Součet $\sum_t$ jde přes neprázdná $R_t$. Pořadí je **shora dolů**, když je každé $P_t$ horní úsek $[r]$. Jinak má
+Potřebná ciferná nerovnost (zobecnění šesti případů T0046) pro $r\ge2$ je
+$$\sum_{t=1}^{p+1}s(T_t)\ \ge\ n+2+\sum_{t=1}^{p+1}\mathrm{def}(R_t),\qquad\mathrm{def}(\emptyset)=0.\tag{N}$$
+Pro $R\ne\emptyset$ je $\mathrm{def}(R)=\sigma(R)-\sigma_{\min R}$. Ve všech součtech přes kroky (T, C, C′, Z, N\*)
+je zahrnut i $t=p+1$, tedy $T_{p+1}=y_p$ z cesty v `HLAVY.md`. Je-li $R_{p+1}=\emptyset$,
+pak $A_\emptyset=1$, $\sigma(\emptyset)=0$ a $3^{i_p}T_{p+1}=U-D_p$. Cena tohoto kroku může být kladná.
+
+**Oprava po PR #33.** Původní vynechání prázdného zbytku je `REFUTED`. Pro $n=3$, $q=(1,1)$, $R_1=\{1,2\}$,
+$D=(-1,1,13)$ a $i_0=i_1=1$ jsou $3T_1=(3^{\ell_1}+2)(3^{\ell_2}+1)+1$ a $3T_2=12$.
+Tedy $5<6=n+2+\mathrm{def}(R_1)$, ale $s(T_1)+s(T_2)=5+2=7$. `drec.py` i podmínka CC konec již počítaly.
+
+Pořadí je **shora dolů**, když je každé $P_t$ horní úsek $[r]$. Jinak má
 **vnitřní běh**: skupina se odloupne dřív, než jsou pryč všechny větší seedy.
 
 ## Verdikt
@@ -41,16 +49,16 @@ včetně výpůjček, a bez podmínek na $q_k$. Z toho plyne exponenciální dol
 3. **Věta R** (`HLAVY.md`, `PROVEN` relativně k N\*): pro $r\ge2$ a libovolná $n,q_k\ge1$ existují libovolně velká $N$ s
    $K(N)\ge n\prod_kq_k$ a $\delta_{st}(N)\le2q_1+\sum_{k\ge2}q_k+n+1$.
    - Lemma P zobecňuje `prod_head` (relativní okraj součinu), Lemma F zobecňuje `two_aux`/`F_two_lower` (cesty přes $r$ úrovní).
-4. **Důsledek E** (`HLAVY.md`): $K_{\max}(D)\ge3^{\lfloor D/3\rfloor-1}$ pro $D\ge9$ ($n=3$, $q_1=1$, $q_k=3$: $K\ge3^r$, $\delta_{st}\le3r+3$).
-   - Spolu s R-0358 tedy $3^{D/3-O(1)}\le K_{\max}(D)\le2^{D+O(\log D)}$.
-   - Pro $D=9,10,11$ ($r=2$) je to `FORMALLY VERIFIED` přes `cubic_family`.
+4. **Důsledek E** (`HLAVY.md`): $K_{\max}^{st}(D)\ge3^{\lfloor D/3\rfloor-1}$ pro $D\ge9$ ($n=3$, $q_1=1$, $q_k=3$: $K\ge3^r$, $\delta_{st}\le3r+3$).
+   - Spolu s R-0358 tedy $3^{D/3-O(1)}\le K_{\max}^{st}(D)\le2^{D+O(\log D)}$.
+   - Pro $9\le D<12$ při $(n,q_1,q_2)=(3,1,3)$ je to `FORMALLY VERIFIED` přes `cubic_family`.
 
 Oponentury (nezávislý kontext, stejný model): Věta Z, C′, N\* `red-team/Z-phase1.md`, `Z-phase2.md`; Lemma P, F, Věta R,
 Důsledek E `red-team/R-phase1.md`, `R-phase2.md`. Obě dopadly „správně s opravami“ a obě opravy jsou zapracované. První
 oponentura navíc odstranila podmínku (Q2) $q_k\ge2$.
 
 Starší části zůstávají v platnosti:
-- **Věta T** (`PROVEN`): pořadí shora dolů, libovolné $r$, bez podmínek na $q_k$ a bez rozprostření.
+- **Věta T** (`PROVEN`): pořadí shora dolů, $r\ge2$, bez podmínek na $q_k$ a bez rozprostření.
 - **Věta C** (`PROVEN`, zúžená formulace): čisté řetězce, libovolné pořadí.
 - **Lemma O** (`PROVEN`; Kummerova identita).
 - (P) **neplatí**. Věta Z ji obchází: výpůjčky se nesledují krok po kroku, ale vylučují se najednou přes identitu (krok 8).
@@ -81,7 +89,7 @@ Pro středoškoláka:
 
 K tomu je potřeba ukázat, že každý pokus „utéct z pasti“ brzy je drahý. Pokusy se liší pořadím, v jakém se semínka
 oddělují. Teď to umíme pro všechna pořadí, pokud jsou semínka dost daleko od sebe (Věta Z). Vyšlo to: $K$ roste
-exponenciálně v $\delta_{st}$, se základem aspoň $3^{1/3}\approx1{,}44$ (horní mez má základ 2).
+exponenciálně v $\delta_{st}$, s dolní limitou $K_{\max}^{st}(D)^{1/D}$ aspoň $3^{1/3}\approx1{,}44$ (horní mez má základ 2).
 
 Novost netvrdíme: v přečtených zdrojích jsme takovou mez nenašli. Lemma O je známá identita (Kummer) v jiném tvaru.
 
@@ -98,11 +106,13 @@ platí $s(x)\ge2q$. Speciálně $s(c_kD)\ge\sigma_k$ pro každé $D\ge1$.
 - *Případ $c=2R$.* Je $F=R\cdot2D''$ s $2D''<3^L$, tedy $s(F)=q\,s(2D'')\ge2q$, protože $s(2D'')$ je sudé a kladné. ∎
 
 **Věta T** (`PROVEN`). Nechť je každé $P_t$ horní úsek $[r]$. Pak:
-- (i) pro start $D_0\ge1$ platí $\sum_ts(T_t)\ge n-s(D_0)+\sum_{t=1}^{p+1}\sigma(R_t)$;
-- (ii) pro $D_0=-1$ a $r\ge2$ platí $\sum_ts(T_t)\ge n+1+\sum_t\mathrm{def}(R_t)+\sum_{t:\,R_t\ne\emptyset,\,(t,|R_t|)\ne(1,1)}\sigma_{\min R_t}\ge n+2+\sum_t\mathrm{def}(R_t)$.
+- (i) pro start $D_0\ge1$ platí $\sum_{t=1}^{p+1}s(T_t)\ge n-s(D_0)+\sum_{t=1}^{p+1}\sigma(R_t)$;
+- (ii) pro $D_0=-1$ a $r\ge2$ platí $\sum_{t=1}^{p+1}s(T_t)\ge n+1+\sum_{t=1}^{p+1}\mathrm{def}(R_t)+\sum_{t:\,R_t\ne\emptyset,\,(t,|R_t|)\ne(1,1)}\sigma_{\min R_t}\ge n+2+\sum_{t=1}^{p+1}\mathrm{def}(R_t)$.
 
 *Důkaz.*
-- *Krátkost.* Je $D_t\le A_{S_t}U$ a $S_t$ je dolní úsek pod $\min R_t$. Díky superrůstu je proto
+- *Prázdný konec.* Při $R_{p+1}=\emptyset$ plyne přímo $s(T_{p+1})\ge s(U)-s(D_p)$.
+  Tento člen uzavírá teleskopický součet.
+- *Krátkost pro $R_t\ne\emptyset$.* Je $D_t\le A_{S_t}U$ a $S_t$ je dolní úsek pod $\min R_t$. Díky superrůstu je proto
   $c_JD_t<3^{\ell_{\min R_t}-1}$ pro všechna $J\subseteq R_t$, s velkou rezervou.
   - Úrovně $\ell(I)$, $I\subseteq R_t$, se liší aspoň o $\ell_{\min R_t}$, takže bloky $3^{\ell(I)}c_{R_t\setminus I}D_t$ se
     nepřekrývají.
@@ -116,10 +126,10 @@ platí $s(x)\ge2q$. Speciálně $s(c_kD)\ge\sigma_k$ pro každé $D\ge1$.
 - *Teleskop.* Členy $J=\emptyset$ dávají $\sum_t(s(D_t)-s(D_{t-1}))=s(U)-s(D_0)=n-s(D_0)$; v (ii) dává člen $s(D_1)$ krok $t=1$.
   Zbylé členy jsou $\sum_t\sum_{\emptyset\ne J\subseteq R_t}s(c_JD_t)$, v (ii) bez $J=R_1$ v $t=1$. Jednoprvková $J=\{k\}$ dávají
   podle Lemmatu R aspoň $\sigma_k$.
-- *Závěr (ii).* Platí $\sigma(R)=\mathrm{def}(R)+\sigma_{\min R}$.
+- *Závěr (ii).* Pro $R\ne\emptyset$ platí $\sigma(R)=\mathrm{def}(R)+\sigma_{\min R}$.
   - V $t=1$ s $|R_1|=1$ je $\mathrm{def}=0$ a příspěvek $\sigma_{\min}$ chybí.
-  - Pro $r\ge2$ existuje další neprázdná skupina (další $R_t$ nebo neprázdný zbytek) a dává $\ge\sigma_{\min}\ge1$.
-  - Prázdný zbytek nepřispívá a $\sigma_{\min\emptyset}$ se nepočítá. ∎
+  - Je-li $|R_1|=1$, pro $r\ge2$ existuje další neprázdná skupina. Jinak stačí příspěvek první skupiny. V obou případech zbývá aspoň jedna jednotka.
+  - Prázdný zbytek nemá příspěvek na pravé straně. Na levé straně zůstává $s(T_{p+1})$. ∎
 
 ## Lemma O: odčítání po oknech
 
@@ -151,8 +161,8 @@ Položme $\lambda=h+2n+g-1$.
 - Úroveň $K$ je **uzel** $D_t$, když $D_t^{(K)}\ne0$. Počet uzlů je $N(D_t)$.
 
 **Věta C** (`PROVEN`). Je-li každé $D_1,\dots,D_p$ čisté, pak pro libovolné pořadí platí
-$$\sum_ts(T_t)\ \ge\ 1+n\prod_{k\in R_{p+1}}(1+\sigma_k)+\sum_{t=2}^p\sigma(R_t)N(D_t)+\sigma(R_1)\bigl(N(D_1)-1\bigr)+[\,|R_1|\ge2\,]\,\sigma(R_1).$$
-Speciálně platí silná forma $\sum_ts(T_t)\ge n+1+\sum_{t=1}^{p+1}\sigma(R_t)-[\,|R_1|=1\,]\sigma(R_1)$ a pro $r\ge2$ i (N).
+$$\sum_{t=1}^{p+1}s(T_t)\ \ge\ 1+n\prod_{k\in R_{p+1}}(1+\sigma_k)+\sum_{t=2}^p\sigma(R_t)N(D_t)+\sigma(R_1)\bigl(N(D_1)-1\bigr)+[\,|R_1|\ge2\,]\,\sigma(R_1).$$
+Speciálně platí silná forma $\sum_{t=1}^{p+1}s(T_t)\ge n+1+\sum_{t=1}^{p+1}\sigma(R_t)-[\,|R_1|=1\,]\sigma(R_1)$ a pro $r\ge2$ i (N).
 Mez je podle numeriky ostrá: oponentura našla rezervu 0 například u pořadí `1|2`, `1|2|3` a `1/23`.
 
 *Důkaz.*
@@ -179,7 +189,7 @@ Mez je podle numeriky ostrá: oponentura našla rezervu 0 například u pořadí
   - Ostatní kusy dávají $s(D_1)$ (členy $J=R_1$), dále $\sigma(R_1)$ za každý uzel $K\ne\emptyset$, a pro $|R_1|\ge2$ ještě
     $\sigma(R_1)$ za uzel $\emptyset$ (jednoprvkové vlastní podmnožiny $R_1$).
 - *Součet.* Sečtením vyjde vzorec. Silná forma plyne z $N(D_t)\ge1$ a $n\prod(1+\sigma_k)\ge n+\sigma(R_{p+1})$.
-- *(N).* Plyne ze silné formy, protože $\sigma(R)=\mathrm{def}(R)+\sigma_{\min R}$ a pro $r\ge2$ jsou neprázdné skupiny aspoň dvě
+- *(N).* Plyne ze silné formy, protože pro $R\ne\emptyset$ je $\sigma(R)=\mathrm{def}(R)+\sigma_{\min R}$ a pro $r\ge2$ jsou neprázdné skupiny aspoň dvě
   (nebo $|R_1|\ge2$). ∎
 
 **Proč zúžení.** Necháme-li uzly $K$ probíhat všechny podmnožiny $[r]$, padnou kusy $(J=\{k\},K_0)$ a $(J=\emptyset,K_0\cup\{k\})$
@@ -189,7 +199,7 @@ pro $k\in R_t$ na stejnou úroveň a sečtou se s přenosem.
   dlouhou mezeru.
 - Širší verze je tedy pravděpodobně pravdivá, ale není dokázaná.
 
-**Spojení s Větou T.** Krok $s(E_t)\ge s(D_t)+\sigma(R_t)$ platí, je-li $D_t$ buď čisté, nebo krátké vůči $R_t$, tj.
+**Spojení s Větou T.** Pro $R_t\ne\emptyset$ krok $s(E_t)\ge s(D_t)+\sigma(R_t)$ platí, je-li $D_t$ buď čisté, nebo krátké vůči $R_t$, tj.
 $c_{R_t}D_t<3^{\ell_{\min R_t}}$. V $t=1$ je navíc potřeba ostrá nerovnost $c_{R_1}D_1+1<3^{\ell_{\min R_1}}$.
 - Bez ní selže krok: pro $n=1$, $q=(1,1,1)$, $R_1=\{2\}$ a $D_1=3^{30}-1$ vychází $s(T_1)=1$ (oponentura, nález 2).
 - Se smíšenými předpoklady proto (N) platí pro každý řetězec, ve kterém je každé $D_t$ čisté nebo krátké.
@@ -232,7 +242,7 @@ globálně: všechny kroky sečte do identity $\sum_tA_{P_{t-1}}X_t=AU+1$ a výp
 
 ## Co z (N) plyne
 
-Viz `HLAVY.md` (Věta R, Důsledek E). Dřívější rozbor („kdyby (N) platila bez podmínek, stačí $q_k=2$, $K_{\max}(D)\ge2^{D/2-2}$“) je
+Viz `HLAVY.md` (Věta R, Důsledek E). Dřívější rozbor („kdyby (N) platila bez podmínek, stačí $q_k=2$, $K_{\max}^{st}(D)\ge2^{D/2-2}$“) je
 teď dokázaný, a to v lepší podobě: $q_k=3$, $n=3$ dává základ $3^{1/3}\approx1{,}442>2^{1/2}$.
 
 ## Jak reprodukovat
@@ -266,7 +276,7 @@ Oponentura Věty Z a Věty R: příkazy jsou v `red-team/Z-phase1.md`, `Z-phase2
 - Věta Z, Věta C′, Důsledek N\* (`ZAROVNANI.md`) a Lemma P, Lemma F, Věta R, Důsledek E (`HLAVY.md`): ruční důkazy. Každou část
   prošla jedna nezávislá oponentura (stejný model) s numerickou kontrolou dílčích lemmat na malých instancích. Konstanty
   $\Gamma_0$ jsou velké, takže numerika testuje jen jev, ne konstanty.
-- **Lean:** pro $r=2$ formálně ověřené `prod_head`, `two_aux`, `cubic_family` (T0046), a tím Důsledek E pro $D=9,10,11$. Pro $r\ge3$
+- **Lean:** pro omezené parametry $r=2$ formálně ověřené `prod_head`, `two_aux`, `cubic_family` (T0046), a tím Důsledek E pro $9\le D<12$ (volba $(3,1,3)$). Platí $2q_1+1\le q_2\le2q_1n-1$. Pro $r\ge3$
   nic, Věta Z ani Lemma F/P formalizované nejsou.
 - Prahy pro $\ell_k$ z Lemmatu P a $k$ jsou neexplicitní (z `Ev`), stejně jako v T0046. $\Gamma_0$ je explicitní.
 

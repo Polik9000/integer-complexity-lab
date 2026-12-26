@@ -1,4 +1,4 @@
-# T0049-self, 25. 12. 2026: Věta R (r semínek: z (N) mez na K) a Důsledek E (exponenciální dolní mez pro $K_{\max}$)
+# T0049-self, 25. 12. 2026: Věta R (r semínek: z (N) mez na K) a Důsledek E (exponenciální dolní mez pro $K_{\max}^{st}$)
 
 Značení je stejné jako v `README.md` a `ZAROVNANI.md`. Parametr $g$ z `README.md` (volnost superrůstu) zde nepoužíváme;
 $g$ níže je cíl v Lemmatu F. Rozdíly typu $g+\Delta-\Sigma$ čteme v $\mathbb Z$.
@@ -7,7 +7,7 @@ $g$ níže je cíl v Lemmatu F. Rozdíly typu $g+\Delta-\Sigma$ čteme v $\mathb
 - Lemma P a Lemma F jsou `PROVEN` (ruční důkaz pro obecné $r$). Pro $r=2$ jim odpovídají formálně ověřené `prod_head` a `two_aux`/`F_two_lower`.
 - Věta R a Důsledek E jsou `PROVEN` relativně k Důsledku N\* (`ZAROVNANI.md`, oponentura správně s opravami). Pro $r\ge3$ na N\*
   stojí celé.
-- Pro $r=2$ (Důsledek E s $D\in\{9,10,11\}$) je výsledek už `FORMALLY VERIFIED`: `cubic_family` s $n=3$, $q_1=1$, $q_2=3$ dává
+- Lean vyžaduje $n,q_1\ge1$ a $2q_1+1\le q_2\le2q_1n-1$. Specializace pro $9\le D<12$ je `FORMALLY VERIFIED`: `cubic_family` s $n=3$, $q_1=1$, $q_2=3$ dává
   $K\ge9$ a $\delta_{st}\le9$.
 
 Lean pojmy z T0044/T0046 (`Atlas/Affine.lean`, `Atlas/Factors.lean`, `Atlas2/Quadratic.lean`, `Atlas2/Cubic.lean`):
@@ -140,14 +140,16 @@ $$K(N)\ \ge\ h=n\textstyle\prod_kq_k,\qquad 3^{C_*(N)}\le3^{\sigma([r])+n+1}N^3,
 ## Důsledek E (exponenciální dolní mez)
 
 **Důsledek E.** Pro každé $r\ge2$ existují libovolně velká $N$ s $K(N)\ge3^r$ a $\delta_{st}(N)\le3r+3$. Tedy
-$$K_{\max}(D):=\sup\{K(m):\delta_{st}(m)\le D\}\ \ge\ 3^{\lfloor D/3\rfloor-1}\qquad(D\ge9).$$
+$$K_{\max}^{st}(D):=\sup\{K(m):\delta_{st}(m)\le D\}\ \ge\ 3^{\lfloor D/3\rfloor-1}\qquad(D\ge9).$$
 Spolu s R-0358 ($K\le2^{\delta_{st}+O(\log\delta_{st})}$) platí
-$$3^{D/3-O(1)}\le K_{\max}(D)\le2^{D+O(\log D)} .$$
-Základ exponenciály tedy leží mezi $3^{1/3}\approx1{,}442$ a $2$.
+$$3^{D/3-O(1)}\le K_{\max}^{st}(D)\le2^{D+O(\log D)} .$$
+Pro reálné $D\ge9$ je $3^{\lfloor D/3\rfloor-1}\ge 2^{D\log_2(3)/3-2\log_2(3)}$.
+Tedy $3^{1/3}\le\liminf_{D\to\infty}K_{\max}^{st}(D)^{1/D}\le\limsup_{D\to\infty}K_{\max}^{st}(D)^{1/D}\le2$.
+Existence limity zůstává otevřená.
 
 *Důkaz.* Ve Větě R zvolíme $n=3$, $q_1=1$ a $q_k=3$ ($k\ge2$). Pak $h=3\cdot3^{r-1}=3^r$. Dále
-$\sigma([r])+n+1=2+3(r-1)+4=3r+3$. Funkce $K_{\max}$ je neklesající, takže pro $D\ge9$ a $r=\lfloor D/3\rfloor-1\ge2$ platí
-$K_{\max}(D)\ge K_{\max}(3r+3)\ge3^r$. ∎
+$\sigma([r])+n+1=2+3(r-1)+4=3r+3$. Funkce $K_{\max}^{st}$ je neklesající, takže pro $D\ge9$ a $r=\lfloor D/3\rfloor-1\ge2$ platí
+$K_{\max}^{st}(D)\ge K_{\max}^{st}(3r+3)\ge3^r$. ∎
 
 *Poznámka k volbě.* Činitel $q$ stojí $q$ jednotek defektu. Nejlepší poměr $q^{1/q}$ mezi celými čísly dává $q=3$, protože
 $3^{1/3}>2^{1/2}=4^{1/4}$. Činitel $n$ stojí totéž, kdežto $q_1$ stojí $2q_1$. Proto $q_1=1$, $n=3$ a $q_k=3$. Pro tuto konstrukci a

@@ -1,0 +1,46 @@
+own DP C(n), n <= 40000, agrees with the EXP-0011 table: True
+A 6803 minus W=18 (revsearch): a=6803 prime=True a%3=2 ell=8 side=minus K=19 c=1 W=18 x=3280 y=2410629500
+   C(a)=29 (DP check yes), bound: cost <= 87;  C(x)<=24 [table], C(y)<=62 [table]
+   parser: value==Z True, ones=86, violation certified True; tf ok True; side regime True; tampered copy rejected True
+   stability: C_*obs(a)=28 over j<13, Delta_obs=1 (UNSTABLE (certified)); s(b)=2; delta(a)=4.90
+B 10859 minus W=16 (revsearch): a=10859 prime=True a%3=2 ell=8 side=minus K=17 c=1 W=16 x=2188 y=640920032
+   C(a)=31 (DP check yes), bound: cost <= 83;  C(x)<=22 [table], C(y)<=60 [table]
+   parser: value==Z True, ones=82, violation certified True; tf ok True; side regime True; tampered copy rejected True
+   stability: C_*obs(a)=30 over j<12, Delta_obs=1 (UNSTABLE (certified)); s(b)=10; delta(a)=5.62
+C 13121 plus W=17 (revsearch): a=13121 prime=True a%3=2 ell=8 side=plus K=19 c=5 W=17 x=19684 y=774742568
+   C(a)=29 (DP check yes), bound: cost <= 88;  C(x)<=28 [table], C(y)<=60 [table]
+   parser: value==Z True, ones=88, violation certified True; tf ok True; side regime False; tampered copy rejected True
+   stability: C_*obs(a)=29 over j<12, Delta_obs=0 (no drop found); s(b)=2; delta(a)=3.11
+D 24077 plus W=18 (revsearch): a=24077 prime=True a%3=2 ell=9 side=plus K=19 c=1 W=18 x=8752 y=3197414230
+   C(a)=33 (DP check yes), bound: cost <= 92;  C(x)<=26 [table], C(y)<=66 [table]
+   parser: value==Z True, ones=92, violation certified True; tf ok True; side regime False; tampered copy rejected True
+   stability: C_*obs(a)=33 over j<11, Delta_obs=0 (no drop found); s(b)=6; delta(a)=5.45
+E 570107 minus W=20 (revsearch, ell=12 max): a=570107 prime=True a%3=2 ell=12 side=minus K=21 c=1 W=20 x=1574720 y=3787035526
+   C(a)=42 (DP check n/a), bound: cost <= 106;  C(x)<=41 [table], C(y)<=65 [table]
+   parser: value==Z True, ones=106, violation certified True; tf ok True; side regime True; tampered copy rejected True
+   stability: C_*obs(a)=41 over j<9, Delta_obs=1 (UNSTABLE (certified)); s(b)=10; delta(a)=5.81
+F 42515441 minus W=19 (revsearch, ell=15 max): a=42515441 prime=True a%3=2 ell=15 side=minus K=20 c=1 W=19 x=42515360 y=3486791044
+   C(a)=52 (DP check n/a), bound: cost <= 113;  C(x)<=50 [table], C(y)<=63 [table]
+   parser: value==Z True, ones=113, violation certified True; tf ok True; side regime True; tampered copy rejected True
+   stability: C_*obs(a)=52 over j<5, Delta_obs=0 (no drop found); s(b)=10; delta(a)=4.03
+G 38263031 plus W=21 (revsearch, M > LIM): a=38263031 prime=True a%3=2 ell=15 side=plus K=22 c=1 W=21 x=76514384 y=15692924570
+   C(a)=54 (DP check n/a), bound: cost <= 122;  C(x)<=54 [table], C(y)<=68 [ub.py]
+   parser: value==Z True, ones=122, violation certified True; tf ok True; side regime False; tampered copy rejected True
+   stability: C_*obs(a)=54 over j<5, Delta_obs=0 (no drop found); s(b)=20; delta(a)=6.32
+H 10859 plus W=23 (T0050, Tvrzeni 3 example): a=10859 prime=True a%3=2 ell=8 side=plus K=24 c=1 W=23 x=2188 y=1401692109985
+   C(a)=31 (DP check yes), bound: cost <= 105;  C(x)<=22 [table], C(y)<=82 [ub.py]
+   parser: value==Z True, ones=104, violation certified True; tf ok True; side regime False; tampered copy rejected True
+   stability: C_*obs(a)=30 over j<12, Delta_obs=1 (UNSTABLE (certified)); s(b)=10; delta(a)=5.62
+I 10859 minus W=18 (T0050, x=2): a=10859 prime=True a%3=2 ell=8 side=minus K=19 c=1 W=18 x=2 y=6310498635076
+   C(a)=31 (DP check yes), bound: cost <= 89;  C(x)<=2 [table], C(y)<=87 [ub.py]
+   parser: value==Z True, ones=89, violation certified True; tf ok True; side regime True; tampered copy rejected True
+   stability: C_*obs(a)=30 over j<12, Delta_obs=1 (UNSTABLE (certified)); s(b)=10; delta(a)=5.62
+# Věta 2 on case A: M=3280=(3^8-1)/2, e=8, c=1, d=2
+   K0=3 y0=56 t=2 (K0+te=19); Horner B_t=88 vs (Q-) bound-1=87; Delta_K0=1; t*C(d)=4 <= Delta_K0+C(c)+1=3? False
+   actual cost of the revsearch certificate: C(M)+C(r)=86
+# Tvrzení 3 example: a=10859, j=3, p=7, k=134
+   a*3^j == k(q+1)+1: True
+   t=0 K_t=10 identity True ; Horner B_t=60 vs (Q+) bound-1=63; Delta_j=1; t*C(q-1)=0
+   t=1 K_t=24 identity True ; Horner B_t=126 vs (Q+) bound-1=105; Delta_j=1; t*C(q-1)=24
+   t=2 K_t=38 identity True ; Horner B_t=192 vs (Q+) bound-1=147; Delta_j=1; t*C(q-1)=48
+   y_1 == 134*3^21+3^14-3^7+1: True

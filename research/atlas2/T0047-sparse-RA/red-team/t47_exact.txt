@@ -1,0 +1,3 @@
+F1 case: C(Y)=66, Lmin(H)=52, integer part -3, D = -3 + 6.962E-10  -> D >= -3: True
+F3 case: Z=3874764040, C(u)=4, C(Z/u)=61, Lmin(H)=48, integer part -3, E = -3 + (-4.933E-9)  -> E >= -3: False
+heads 2582; RA triples with Y <= limit skipped by the loop bound: 0

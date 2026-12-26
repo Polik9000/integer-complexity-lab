@@ -1,0 +1,16 @@
+{
+  "id": "ATLAS2-T0001-3P6x38249",
+  "n": "27883521",
+  "n_form": "3^6*38249",
+  "claim": "||3^6*38249|| <= 51",
+  "ones": 51,
+  "evidence_status": "COMPUTATIONALLY VERIFIED (upper bound only)",
+  "provenance": {
+    "source": "loop task T0001 / EXP-0011, optimal_expression() on the verified table C(1..4e9)",
+    "repository": "Polik9000/integer-complexity-lab, branch research/loop",
+    "date": "2026-12-23"
+  },
+  "method": "backtracking a tight root in the exact table (algorithms/exact_table.py optimal_expression)",
+  "notes": "With C(38249) = 34 (exact table to 4e8, two implementations) this gives L_6(38249) <= C(38249) - 1, i.e. a drop by step 6. That the drop is exactly at step 6 (so K >= 6) also needs C(3^5*38249) = 49 from the table.",
+  "expression": "1+(1+1)*((1+1)*((1+1)*((1+1)*((1+1)*((1+1)*((1+1)*((1+1)*((1+1)*((1+1)*((1+1)*((1+(1+1)*(1+1+1))*(1+(1+1)*((1+1)*((1+1)*((1+1+1)*((1+1+1)*((1+1+1)*((1+1+1)*(1+1+1)))))))))))))))))))"
+}

@@ -1,0 +1,32 @@
+T1: 520 prime heads in [2187, 6561), 78437 certified violations (exact)
+T1 violations of P1/P2/P3: 0
+T1 minus: max(W - 4 delta) = -1.01
+T1 plus: max(W - 4 delta) = 4.15
+
+T2: 24 heads (largest delta in [2187, 19683)): [15287, 11807, 12527, 4283, 6299, 18899, 19079, 19259, 19379, 14207, 10079, 7103, 14957, 10463, 15299, 10799, 15647, 10859, 7559, 15767, 15791, 15803, 7643, 7727]
+T2 CPU total 1527 s
+a=15287 delta=6.69 K_hi=34 evaluated=73 skipped=19 cert.viol=8 W*_minus>=14 W*_plus>=18 cpu=64s
+a=11807 delta=6.40 K_hi=34 evaluated=73 skipped=19 cert.viol=13 W*_minus>=12 W*_plus>=18 cpu=63s
+a=12527 delta=6.23 K_hi=34 evaluated=70 skipped=22 cert.viol=6 W*_minus>=12 W*_plus>=13 cpu=66s
+a=4283 delta=6.16 K_hi=34 evaluated=72 skipped=16 cert.viol=5 W*_minus>=12 W*_plus>=15 cpu=61s
+a=6299 delta=6.11 K_hi=34 evaluated=69 skipped=19 cert.viol=9 W*_minus>=12 W*_plus>=19 cpu=63s
+a=18899 delta=6.11 K_hi=34 evaluated=72 skipped=20 cert.viol=8 W*_minus>=13 W*_plus>=19 cpu=65s
+a=19079 delta=6.09 K_hi=34 evaluated=70 skipped=22 cert.viol=8 W*_minus>=13 W*_plus>=15 cpu=63s
+a=19259 delta=6.06 K_hi=34 evaluated=69 skipped=23 cert.viol=6 W*_minus>=12 W*_plus>=15 cpu=63s
+a=19379 delta=6.04 K_hi=34 evaluated=71 skipped=21 cert.viol=2 W*_minus>=-1 W*_plus>=13 cpu=64s
+a=14207 delta=5.89 K_hi=34 evaluated=71 skipped=21 cert.viol=6 W*_minus>=11 W*_plus>=15 cpu=63s
+a=10079 delta=5.83 K_hi=34 evaluated=74 skipped=18 cert.viol=5 W*_minus>=-1 W*_plus>=18 cpu=66s
+a=7103 delta=5.78 K_hi=34 evaluated=69 skipped=19 cert.viol=4 W*_minus>=-1 W*_plus>=17 cpu=64s
+a=14957 delta=5.75 K_hi=34 evaluated=71 skipped=21 cert.viol=2 W*_minus>=-1 W*_plus>=14 cpu=64s
+a=10463 delta=5.73 K_hi=34 evaluated=75 skipped=17 cert.viol=6 W*_minus>=11 W*_plus>=15 cpu=66s
+a=15299 delta=5.69 K_hi=34 evaluated=70 skipped=22 cert.viol=2 W*_minus>=-1 W*_plus>=13 cpu=64s
+a=10799 delta=5.64 K_hi=34 evaluated=74 skipped=18 cert.viol=2 W*_minus>=-1 W*_plus>=11 cpu=64s
+a=15647 delta=5.63 K_hi=34 evaluated=70 skipped=22 cert.viol=3 W*_minus>=-1 W*_plus>=13 cpu=65s
+a=10859 delta=5.62 K_hi=34 evaluated=70 skipped=22 cert.viol=17 W*_minus>=18 W*_plus>=23 cpu=64s
+a=7559 delta=5.61 K_hi=34 evaluated=72 skipped=20 cert.viol=6 W*_minus>=-1 W*_plus>=14 cpu=62s
+a=15767 delta=5.61 K_hi=34 evaluated=72 skipped=20 cert.viol=4 W*_minus>=-1 W*_plus>=13 cpu=64s
+a=15791 delta=5.60 K_hi=34 evaluated=71 skipped=21 cert.viol=4 W*_minus>=-1 W*_plus>=14 cpu=63s
+a=15803 delta=5.60 K_hi=34 evaluated=72 skipped=20 cert.viol=6 W*_minus>=12 W*_plus>=13 cpu=64s
+a=7643 delta=5.58 K_hi=34 evaluated=73 skipped=19 cert.viol=6 W*_minus>=12 W*_plus>=13 cpu=65s
+a=7727 delta=5.55 K_hi=34 evaluated=72 skipped=20 cert.viol=3 W*_minus>=-1 W*_plus>=14 cpu=58s
+T2 violations of P1/P2/P3: 0

@@ -1,0 +1,16 @@
+{
+  "id": "ATLAS2-T0003-3x536522243",
+  "n": "1609566729",
+  "n_form": "3*536522243",
+  "claim": "||3*536522243|| <= 62",
+  "ones": 62,
+  "evidence_status": "COMPUTATIONALLY VERIFIED (upper bound only)",
+  "provenance": {
+    "source": "loop task T0003 / EXP-0011 table C(1..4e9), optimal_expression()",
+    "repository": "Polik9000/integer-complexity-lab, branch research/loop",
+    "date": "2026-12-23"
+  },
+  "method": "backtracking a tight root in the exact table (algorithms/exact_table.py optimal_expression)",
+  "notes": "With C(536522243) = 64 (table to 4e9 checked by verify_table.c, and independently algorithms/exact_single.py over the 4e8 table) this gives d_1(536522243) = 64 + 3 - 62 = 5; 536522243 is the least n with d_1(n) >= 5.",
+  "expression": "1+(1+1)*((1+(1+1)*(1+1+1))*((1+(1+1)*((1+1)*((1+1)*((1+1+1)*((1+1+1)*((1+1+1)*(1+1+1)))))))*(1+(1+1+1)*((1+1+1)*((1+1+1)*((1+1+1)*((1+1+1)*((1+1+1)*((1+1+1)*((1+1+1)*((1+1+1)*((1+1+1)*(1+1+1)))))))))))))"
+}

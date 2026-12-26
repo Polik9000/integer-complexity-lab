@@ -1,0 +1,18 @@
+RA sparse dst_obs in (0, 1): n=  1040 min slack = -0.9069 at (1, 16, 1, 15, 0.0, 20)
+RA sparse dst_obs in (1, 2): n=   356 min slack = -0.7004 at (91, 16, 19, 13, 1.682, 16)
+RA other  dst_obs in (0, 1): n=  3286 min slack = -1.1699 at (19, 12, 19, 9, 0.96, 17)
+RA other  dst_obs in (1, 2): n= 15188 min slack = -1.7004 at (11, 16, 11, 13, 1.452, 17)
+RA other  dst_obs in (2, 3): n= 21026 min slack = -2.3219 at (1555, 11, 1, 10, 2.931, 13)
+RA other  dst_obs in (3, 4): n=  7678 min slack = -2.7004 at (809, 14, 1, 13, 3.716, 14)
+RA other  dst_obs in (4, 99): n=   878 min slack = -2.5850 at (2012, 13, 1, 12, 4.228, 13)
+RP sparse dst_obs in (0, 1): n=  8033 min slack = -0.4594 at (1, 12, 1, 1, 82, 11, 0.0, 20)
+RP sparse dst_obs in (1, 2): n=  3591 min slack = -0.7004 at (811, 14, 1, 1, 82, 13, 1.709, 14)
+RP other  dst_obs in (0, 1): n= 25521 min slack = -1.0001 at (5, 11, 25, 3, 128, 8, 0.605, 18)
+RP other  dst_obs in (1, 2): n=137480 min slack = -1.3219 at (169, 13, 13, 3, 550, 10, 1.992, 15)
+RP other  dst_obs in (2, 3): n=201728 min slack = -2.8074 at (59, 8, 1, 1, 28, 7, 2.865, 16)
+RP other  dst_obs in (3, 4): n= 77213 min slack = -2.7004 at (622, 14, 2, 1, 14, 13, 3.433, 14)
+RP other  dst_obs in (4, 99): n=  8285 min slack = -2.5850 at (1913, 13, 1, 1, 109, 12, 4.366, 13)
+
+real	0m6.162s
+user	0m3.931s
+sys	0m0.238s

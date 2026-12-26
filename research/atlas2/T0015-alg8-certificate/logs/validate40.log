@@ -1,0 +1,9 @@
+K=40: |S_K| = 48966 (built in 229.7s), degrees {0: 1374, 1: 15738, 2: 19583, 3: 12120, 4: 151}
+  leaders n < 4000000001 with delta < K*delta(2): 3561584
+  covered by S_K: 3561584, MISSING 0 []  (enum 16.6s)
+  efficiently represented numbers < table bound not in B_{K alpha}: 69440 (non-leaders 69440, leaders with larger defect 0)
+  pairs of S_K that cover no element of B below the table bound: 170 ['4524743125 : 65', '4524744460 : 65', '4524753344 : 65', '4524756775 : 65', '4524760880 : 65', '4524782500 : 65', '4524785510 : 65', '4524795470 : 65', '4524800000 : 65', '4524807820 : 65', '4524813976 : 65', '4524826250 : 65']
+
+real	4m16.185s
+user	4m5.853s
+sys	0m1.380s

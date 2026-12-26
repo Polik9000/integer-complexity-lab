@@ -1,0 +1,75 @@
+Relies on: (A1) level k of build.Builder (build.py sha256 f3c8264a1f5dcc60, ldp.py sha256 f9f7ee775b0bb91b) is a covering of B_{k delta(2)} (Altman arXiv:1310.2894 Thm 4.10 + pruning rules of build.py; validated on the table below 4e9, not formally proven); (A2) the exact table cost.bin; (A3) Lemma 6.1 of arXiv:1606.03635, re-proved in alg7.py; trivial items use only ||m|| >= 3 log3 m.
+items: 4; levels used: [40, 41, 42, 43]; policy min; kmax 43
+k= 2  |S_k|=     2  {'cand': 10, 'after_single': 2, 'kept': 2}  0.0s
+k= 3  |S_k|=     3  {'cand': 13, 'after_single': 3, 'kept': 3}  0.0s
+k= 4  |S_k|=     4  {'cand': 18, 'after_single': 4, 'kept': 4}  0.0s
+k= 5  |S_k|=     5  {'cand': 28, 'after_single': 5, 'kept': 5}  0.0s
+k= 6  |S_k|=     7  {'cand': 38, 'after_single': 7, 'kept': 7}  0.0s
+k= 7  |S_k|=    10  {'cand': 59, 'after_single': 10, 'kept': 10}  0.0s
+k= 8  |S_k|=    13  {'cand': 87, 'after_single': 13, 'kept': 13}  0.0s
+k= 9  |S_k|=    17  {'cand': 131, 'after_single': 17, 'kept': 17}  0.0s
+k=10  |S_k|=    22  {'cand': 188, 'after_single': 25, 'kept': 22}  0.0s
+k=11  |S_k|=    24  {'cand': 275, 'after_single': 31, 'kept': 24}  0.0s
+k=12  |S_k|=    28  {'cand': 371, 'after_single': 41, 'kept': 28}  0.0s
+k=13  |S_k|=    35  {'cand': 509, 'after_single': 56, 'kept': 35}  0.0s
+k=14  |S_k|=    42  {'cand': 685, 'after_single': 73, 'kept': 42}  0.0s
+k=15  |S_k|=    51  {'cand': 926, 'after_single': 96, 'kept': 51}  0.0s
+k=16  |S_k|=    59  {'cand': 1225, 'after_single': 126, 'kept': 59}  0.0s
+k=17  |S_k|=    79  {'cand': 1613, 'after_single': 166, 'kept': 79}  0.0s
+k=18  |S_k|=   104  {'cand': 2124, 'after_single': 216, 'kept': 104}  0.0s
+k=19  |S_k|=   134  {'cand': 2819, 'after_single': 283, 'kept': 134}  0.0s
+k=20  |S_k|=   168  {'cand': 3701, 'after_single': 365, 'kept': 168}  0.0s
+k=21  |S_k|=   214  {'cand': 4871, 'after_single': 470, 'kept': 214}  0.0s
+k=22  |S_k|=   279  {'cand': 6384, 'after_single': 607, 'kept': 279}  0.0s
+k=23  |S_k|=   364  {'cand': 8428, 'after_single': 789, 'kept': 364}  0.1s
+k=24  |S_k|=   477  {'cand': 11113, 'after_single': 1031, 'kept': 477}  0.1s
+k=25  |S_k|=   637  {'cand': 14731, 'after_single': 1375, 'kept': 637}  0.1s
+k=26  |S_k|=   863  {'cand': 19576, 'after_single': 1868, 'kept': 863}  0.2s
+k=27  |S_k|=  1181  {'cand': 26176, 'after_single': 2564, 'kept': 1181}  0.2s
+k=28  |S_k|=  1583  {'cand': 35091, 'after_single': 3501, 'kept': 1583}  0.3s
+k=29  |S_k|=  2105  {'cand': 47157, 'after_single': 4735, 'kept': 2105}  0.5s
+k=30  |S_k|=  2749  {'cand': 63383, 'after_single': 6401, 'kept': 2749}  0.8s
+k=31  |S_k|=  3569  {'cand': 85201, 'after_single': 8604, 'kept': 3569}  1.2s
+k=32  |S_k|=  4689  {'cand': 114338, 'after_single': 11622, 'kept': 4689}  1.9s
+k=33  |S_k|=  6191  {'cand': 153671, 'after_single': 15672, 'kept': 6191}  3.1s
+k=34  |S_k|=  8280  {'cand': 206574, 'after_single': 21338, 'kept': 8280}  4.9s
+k=35  |S_k|= 11022  {'cand': 278253, 'after_single': 29166, 'kept': 11022}  7.1s
+k=36  |S_k|= 14766  {'cand': 374532, 'after_single': 39880, 'kept': 14766}  11.3s
+k=37  |S_k|= 19722  {'cand': 504447, 'after_single': 54827, 'kept': 19722}  23.2s
+k=38  |S_k|= 26634  {'cand': 679102, 'after_single': 75357, 'kept': 26634}  39.1s
+k=39  |S_k|= 35984  {'cand': 915729, 'after_single': 104225, 'kept': 35984}  62.2s
+k=40  |S_k|= 48966  {'cand': 1235846, 'after_single': 144805, 'kept': 48966}  138.9s
+k=41  |S_k|= 67281  {'cand': 1671410, 'after_single': 202461, 'kept': 67281}  204.3s
+k=42  |S_k|= 92901  {'cand': 2266212, 'after_single': 285122, 'kept': 92901}  436.3s
+k=43  |S_k|=129294  {'cand': 3081465, 'after_single': 403981, 'kept': 129294}  625.4s
+built S_2..S_43 in one Builder run: 1562.7s; |S_43| = 129294
+  canonical sha256(S_34) = ea030a66cdfc1b921d1a39f57849178d6f15dd7605198b95a93449bfda8ed2cd  matches T0015
+  canonical sha256(S_40) = bc26e1f5839d07ad695e1738604a4ce9b94aa3eeba99b71b78b81e5e7db12e16  matches T0015
+  S_40: canonical text parses back to the same 48966 pairs
+  S_41: canonical text parses back to the same 67281 pairs
+  S_42: canonical text parses back to the same 92901 pairs
+  S_43: canonical text parses back to the same 129294 pairs
+  level 40: 48966 pairs, canonical sha256 bc26e1f5839d07ad695e1738604a4ce9b94aa3eeba99b71b78b81e5e7db12e16
+  level 41: 67281 pairs, canonical sha256 fb9dee437028b8c4df2c6faf3b6d392bc2038b270c6a79efdcd4129e12e01367
+  level 42: 92901 pairs, canonical sha256 12441f7c460fbdec8e7b111c7935b73905fb2d5056b9997065fce3a7b184a1a6
+  level 43: 129294 pairs, canonical sha256 569376ad6354da3a1347b04b7fc47ea639e2170e22fc1e06e9cf168230804ab8
+==============================================================================
+STATEMENT: For n = 110516: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 37, where ||m|| is the integer complexity of m (OEIS A005245).
+n=110516 v=37 C(n)=36 v_obs=36 K=40 -> REJECT [alg7 min 36 over 48966 pairs, 1 with solutions, 0 disagreements, 186.6s] (INCONSISTENT: table gives C_*(n) <= 36 < v)
+    attained by 110516 : 36 at e=(), j=0, value 36
+==============================================================================
+STATEMENT: For n = 106261: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 37, where ||m|| is the integer complexity of m (OEIS A005245).
+n=106261 v=37 C(n)=36 v_obs=36 K=41 -> REJECT [alg7 min 36 over 67281 pairs, 1 with solutions, 0 disagreements, 313.9s] (INCONSISTENT: table gives C_*(n) <= 36 < v)
+    attained by 106261 : 36 at e=(), j=0, value 36
+==============================================================================
+STATEMENT: For n = 102173: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 37, where ||m|| is the integer complexity of m (OEIS A005245).
+n=102173 v=37 C(n)=36 v_obs=36 K=42 -> REJECT [alg7 min 36 over 92901 pairs, 1 with solutions, 0 disagreements, 506.9s] (INCONSISTENT: table gives C_*(n) <= 36 < v)
+    attained by (102172)3^_+1 : 36 at e=(0,), j=0, value 36
+==============================================================================
+STATEMENT: For n = 100001: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 37, where ||m|| is the integer complexity of m (OEIS A005245).
+n=100001 v=37 C(n)=36 v_obs=36 K=43 -> REJECT [alg7 min 36 over 129294 pairs, 7 with solutions, 0 disagreements, 847.3s] (INCONSISTENT: table gives C_*(n) <= 36 < v)
+    attained by 11((2((56)3^_+1))3^_+1) : 24 at e=(2, 2), j=0, value 36
+    attained by (100((37)3^_+1))3^_+1 : 27 at e=(3, 0), j=0, value 36
+==============================================================================
+SUMMARY: 0 ACCEPT, 4 REJECT, 0 INFEASIBLE; build 1571.5s, checks 847.5s wall (4 workers)
+rc=1 wall=2420s

@@ -1,0 +1,16 @@
+{
+  "id": "ATLAS2-T0040-482x3P14m1",
+  "n": "2305391057",
+  "n_form": "482*3^14-1",
+  "claim": "||482*3^14-1|| <= 64",
+  "ones": 64,
+  "evidence_status": "COMPUTATIONALLY VERIFIED (upper bound only)",
+  "provenance": {
+    "source": "loop task T0040 / EXP-0011, tight-root backtracking on the verified table C(1..4e9) (research/atlas2/T0040-K-general/expr_from_table.py)",
+    "repository": "Polik9000/integer-complexity-lab, branch research/loop",
+    "date": "2026-12-24"
+  },
+  "method": "backtracking a tight root in the exact table",
+  "notes": "a = 482*3^14 - 1 is prime and s(482) = 10. With this bound Delta(a) <= 64 - 3 log_3 a < 5.13, so T0040 Věta 1 gives K(N) >= 14 and delta_st(N) < 7.13 for N = a*3^k + 482 with k large, contradicting H-0008 (K <= 2 delta_st - 2 < 12.26). Structure: a = 1 + 4*(3^5+1)*(1 + 120*(3^9+1)).",
+  "expression": "1+(1+1)*((1+1)*((1+(1+1+1)*((1+1+1)*((1+1+1)*((1+1+1)*(1+1+1)))))*(1+(1+1)*((1+1)*((1+1)*((1+1+1)*((1+(1+1)*(1+1))*(1+(1+1+1)*((1+1+1)*((1+1+1)*((1+1+1)*((1+1+1)*((1+1+1)*((1+1+1)*((1+1+1)*(1+1+1))))))))))))))))"
+}

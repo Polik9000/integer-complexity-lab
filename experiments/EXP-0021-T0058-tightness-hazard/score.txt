@@ -1,0 +1,5 @@
+P1 PASS {2: True, 4: True, 5: True, 7: True, 8: True, 10: True, 11: True}
+P2 PASS {24: True, 28: True}
+P3 FAIL {3: False, 4: False, 5: False, 6: False}
+P4 PASS [0.2091, 0.2067, 0.2046, 0.2031, 0.2012, 0.1998, 0.1985, 0.197, 0.1958]
+P5 FAIL {'wsum/f1': 0.495, 'w1/f1': 0.495}

@@ -1,0 +1,15 @@
+{"src": "t2", "n": 54208439, "v": 54, "u_table": 54, "K": 41, "verdict": "ACCEPT", "info": null, "solved": 411597, "secs": 4.6}
+{"src": "t2", "n": 36727331, "v": 53, "u_table": 53, "K": 42, "verdict": "ACCEPT", "info": null, "solved": 581511, "secs": 7.6}
+{"src": "t2", "n": 2671367, "v": 46, "u_table": 46, "K": 43, "verdict": "ACCEPT", "info": null, "solved": 894720, "secs": 10.6}
+{"src": "t2", "n": 1902899, "v": 45, "u_table": 45, "K": 43, "verdict": "ACCEPT", "info": null, "solved": 833764, "secs": 11.7}
+{"src": "delta3", "n": 98999, "v": 37, "u_table": 37, "K": 43, "verdict": "ACCEPT", "info": null, "solved": 893388, "secs": 9.4}
+{"src": "delta3", "n": 103319, "v": 37, "u_table": 38, "K": 42, "verdict": "ACCEPT", "info": null, "solved": 601686, "secs": 7.9}
+{"src": "T0015 stronger", "n": 217697, "v": 39, "u_table": 39, "K": 42, "verdict": "ACCEPT", "info": null, "solved": 583192, "secs": 5.8}
+{"src": "neg", "n": 670739, "v": 42, "u_table": 41, "K": 41, "verdict": "REJECT", "info": [41, ["((512*((2)x+1)*((8)x+1))x+1)", 29, [3, 7]]], "solved": 50127, "secs": 1.1}
+{"src": "neg", "n": 11553779, "v": 50, "u_table": 49, "K": 43, "verdict": "REJECT", "info": [49, ["((8*((3)x+1)*((220)x+1))x+1)", 28, [3, 10]]], "solved": 326226, "secs": 5.3}
+{"src": "neg", "n": 229553, "v": 39, "u_table": 38, "K": 41, "verdict": "REJECT", "info": [38, ["((512*((3)x+1)*((16)x+1))x+1)", 32, [4, 6]]], "solved": 122136, "secs": 1.5}
+{"src": "neg", "n": 153071, "v": 38, "u_table": 37, "K": 42, "verdict": "REJECT", "info": [37, ["((26*((2)x+1)*((4)x+1))x+1)", 19, [4, 10]]], "solved": 33652, "secs": 0.9}
+{"src": "neg", "n": 1377359, "v": 44, "u_table": 43, "K": 42, "verdict": "REJECT", "info": [43, ["((26*((2)x+1)*((4)x+1))x+1)", 19, [4, 12]]], "solved": 33652, "secs": 0.7}
+{"src": "neg", "n": 54208439, "v": 55, "u_table": 54, "K": 51, "verdict": "kmin>43", "info": null, "solved": null, "secs": 0.0}
+{"src": "neg", "n": 98999, "v": 38, "u_table": 37, "K": 53, "verdict": "kmin>43", "info": null, "solved": null, "secs": 0.0}
+{"src": "neg", "n": 103319, "v": 39, "u_table": 38, "K": 61, "verdict": "kmin>43", "info": null, "solved": null, "secs": 0.0}

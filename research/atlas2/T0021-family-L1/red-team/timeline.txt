@@ -1,0 +1,37 @@
+2026-12-24T08:35:34Z Bash: mkdir -p scratch/redteam/I/ && ls -la scratch/redteam/I/ scratch/redteam/ 2>&1 | head -50
+2026-12-24T08:35:37Z Bash: cd research-loop/lean/IntegerComplexity/Atlas/ && ls && wc -l Stable.lean Affine.lean Digits.lean
+2026-12-24T08:35:38Z Bash: cd research-loop/lean/IntegerComplexity/Atlas/ && grep -n "def \|inductive\|theorem\|lemma\|structure\|^  |" Affine.lean | head -80
+2026-12-24T08:35:40Z Bash: cd research-loop/lean/IntegerComplexity/Atlas/ && sed -n 1,60p Affine.lean && sed -n 95,184p Affine.lean
+2026-12-24T08:35:43Z Bash: cd research-loop/lean/IntegerComplexity/Atlas/ && grep -n "def \|theorem star_mul\|theorem star_le\|theorem price\|theorem cu\|theorem tail\|theorem attains" -A3 Stable.lean | head -80; grep -n "def s\b\|def s \|the
+2026-12-24T08:38:07Z Bash: python3 -c "import sympy; print(sympy.__version__)"; python3 -c "import gmpy2; print(gmpy2.version())"; which gp pari ecpp primo 2>&1 | head; sed -n 1,60p ~/integer-complexity-lab/algorithms/expression.py
+2026-12-24T08:38:18Z Bash: mkdir -p scratch/redteam/I/ && cat > scratch/redteam/I/basic.py <<'EOF' ⏎ from fractions import Fraction ⏎ import math ⏎ def tern(n): ⏎     d=[] ⏎     while
+2026-12-24T08:38:29Z Bash: cat > scratch/redteam/I/fact.py <<'EOF' ⏎ import math, random, sys ⏎ def is_sprp(n,a): ⏎     d=n-1; s=0 ⏎     while d%2==0: d//=2; s+=1 ⏎     x=pow(a,d,n) ⏎     if x==1 or x==n-1: return T
+2026-12-24T08:38:40Z Bash: cat > scratch/redteam/I/mypock.py <<'EOF' ⏎ # Independent recursive Pocklington prover (red team, own code). ⏎ import math, sys, random ⏎ sys.setrecursionlimit(10000) ⏎ exec(open('scratch/…
+2026-12-24T08:39:37Z Bash: cat > scratch/redteam/I/obstr.py <<'EOF' ⏎ # Brute force for claim (E). Own code. ⏎ import itertools, sys ⏎ LMAX=int(sys.argv[1]) if len(sys.argv)>1 else 14 ⏎ def reps(N): ⏎     """all (y,
+2026-12-24T08:39:53Z Bash: cat > scratch/redteam/I/obstr2.py <<'EOF' ⏎ # Enumerate periodic N = B*R_t(y) (t>=3, 1<=B<3^y) of ternary length <= LEN and solve 3N-1 = a(3^{j+1}+1). ⏎ import sys ⏎ LEN=int(sys.argv[1]) ⏎
+2026-12-24T08:40:02Z Bash: cd scratch/redteam/I/ && cat > obstr2_test.py <<'EOF' ⏎ exec(open('obstr2.py').read().split("found=[]")[0].replace("LEN=int(sys.argv[1])","LEN=0")) ⏎ m=24;E=(81**m-1)//80;a=999*E+11 ⏎ prin
+2026-12-24T08:42:24Z Bash: cd scratch/redteam/I/ && cat > exprs.py <<'EOF' ⏎ # Own expression construction; verified with the repo's strict parser (evaluate). ⏎ import sys ⏎ sys.path.insert(0,'~/integer-com
+2026-12-24T08:42:59Z Write: scratch/redteam/I/phase1.md
+2026-12-24T08:43:03Z Bash: cd ~/wt/loop && ls research/atlas2/T0021-family-L1/ && wc -l lean/IntegerComplexity/Atlas2/DipsPrime.lean && cat lean/IntegerComplexity/Atlas2/DipsPrime.lean
+2026-12-24T08:43:09Z Bash: cd research-loop/lean/IntegerComplexity/Atlas2 && grep -n "dipR\b\|def dipR\|theorem dipR_geom\|theorem dipR_cost\|theorem dipR_pos\|theorem sC\|theorem sa\b\|theorem sa " -A6 DipsA.lean | head -60; grep -rn "theore
+2026-12-24T08:43:12Z Bash: cd research-loop/lean/IntegerComplexity && grep -rn "def dipR\|theorem dipR_cost\|theorem dipR_geom\|theorem dipR_pos" -A8 Atlas2/ | head -50; sed -n 110,151p Atlas/Digits.lean
+2026-12-24T08:43:20Z Bash: cd research-loop/lean && (cat IntegerComplexity/Atlas2/DipsPrime.lean; printf '\n#print axioms IntegerComplexity.Atlas.dipG\n#print axioms IntegerComplexity.Atlas.F_prime\n#print axioms IntegerComplexity.Atlas.dipG_
+2026-12-24T08:43:27Z Bash: cd research-loop/lean && PATH=~/toolchains/lean-4.35.0-linux/bin:$PATH timeout 300 lake build --no-build IntegerComplexity.Atlas2.DipsPrime 2>&1 | tail -5; echo EXIT=$?; git -C ~/wt/loop status --s
+2026-12-24T08:43:30Z Bash: cd research-loop/research/atlas2/T0021-family-L1 && wc -l README.md && cat README.md
+2026-12-24T08:44:09Z Bash: cd research-loop/research/atlas2/T0021-family-L1 && cat instance24.py; echo ----; cat hitmargin.py | head -80
+2026-12-24T08:44:17Z Bash: cd research-loop/research/atlas2/T0021-family-L1 && cat pock_check.py; echo ----; head -c 1500 cert_a24.json; echo; python3 -c "import json;d=json.load(open('cert_a24.json'));print(type(d), (list(d.keys()) if isinst
+2026-12-24T08:44:28Z Bash: cd research-loop/research/atlas2/T0021-family-L1 && cat oddident.py | head -60
+2026-12-24T08:44:35Z Bash: cd scratch/redteam/I/ && cat > hits_classify.py <<'EOF' ⏎ # replicate hitmargin enumeration (no cost table); classify B<3^y vs B>=3^y ⏎ exec(open('research-loop/research/atlas2/T0021-
+2026-12-24T08:44:53Z Bash: cd ~/wt/loop && cat research/atlas2/T0021-family-L1/check_prop3.py; echo ----; grep -n "R-0338\|R-0339\|R-0340" RESULTS.md | head; 
+2026-12-24T08:45:01Z Bash: cd ~/wt/loop && timeout 600 python3 research/atlas2/T0021-family-L1/check_prop3.py | tail -3; ls hypotheses/ | grep -i "0011"; 
+2026-12-24T08:45:04Z Bash: cd ~/wt/loop && cat hypotheses/H-0011-family-onset-linear.md
+2026-12-24T08:45:18Z Bash: cd ~/wt/loop && ls research/atlas2/ | head -40; grep -n "Věta 7" -r research/atlas2/T0011*/README.md | head
+2026-12-24T08:45:21Z Bash: cd ~/wt/loop && sed -n 85,160p research/atlas2/T0011-beyond-separation/README.md
+2026-12-24T08:45:34Z Bash: cd ~/wt/loop && sed -n 186,206p research/atlas2/T0011-beyond-separation/README.md; git log --oneline -3 -- research/atlas2/T0011-beyond-separation/README.md
+2026-12-24T08:45:43Z Bash: cd research-loop/research/atlas2/T0021-family-L1 && timeout 600 python3 instance24.py
+2026-12-24T08:46:17Z Bash: cd scratch/redteam/I/ && cat > mscan.py <<'EOF' ⏎ exec(open('fact.py').read().split("def rho")[0]) ⏎ ps=[] ⏎ for m in range(1,70): ⏎     E=(81**m-1)//80; a=999*E+11 ⏎     if probprime(a): 
+2026-12-24T08:46:54Z Bash: cd ~/wt/loop && ls certificates/ | head -30; grep -rln "999\*\|a24\|T0021" certificates/ 2>/dev/null | head; git show --stat HEAD | head -40
+2026-12-24T08:47:01Z Bash: cd ~/wt/loop && ls experiments/ | grep -i 0014; ls experiments/EXP-0014*/ 2>/dev/null; grep -n "Result\|Výsled\|T1" experiments/EXP-0014*/README.md 2>/dev/null | head -20; tail -5 RESEARCH_LOG.md | cut -c1-300
+2026-12-24T08:47:04Z Bash: cd ~/wt/loop && sed -n 10,40p experiments/EXP-0014-family-onset-scan/README.md
+2026-12-24T08:47:25Z Write: scratch/redteam/I/phase2.md
+2026-12-24T08:47:46Z SubagentHandback: {"message": "## Red-team I verdict on T0021\n\nClaims A, B, C and D hold. Claim E holds, but on all the data it is vacuous. I found no mathematical er

@@ -1,0 +1,5 @@
+s(T1)=117 s(T2)=14 s(T3)=1 total=132  (N) needs 3
+t=1 analogue of (P): s(T1)=117 vs s_W(D1)+1=150  -> deficit -33
+s(D1)=149, s(E2)=163, s(a2*D1)=118
+r=4: s(T1..T4) = 415, 0, 14, 1; total 430, (N) needs 3
+r=4: (P) at t=2: s(a_2 D_2) = 478 vs s_W(D_2) + sigma_2 = 510  -> deficit -32

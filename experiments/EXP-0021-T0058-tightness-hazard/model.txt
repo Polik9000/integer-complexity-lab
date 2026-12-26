@@ -1,0 +1,27 @@
+(a) mean and sd of delta (3 does not divide n):
+  b=14 mean=3.849 sd=0.728
+  b=15 mean=4.074 sd=0.739
+  b=16 mean=4.297 sd=0.749
+  b=17 mean=4.518 sd=0.754
+  b=18 mean=4.734 sd=0.765
+  b=19 mean=4.949 sd=0.760
+  b=20 mean=5.160 sd=0.762
+  b=21 mean=5.369 sd=0.765
+  b=22 mean=5.575 sd=0.764
+  b=23 mean=5.780 sd=0.771
+  b=24 mean=5.983 sd=0.777
+  b=25 mean=6.184 sd=0.778
+  b=26 mean=6.384 sd=0.784
+  b=27 mean=6.583 sd=0.788
+  b=28 mean=6.780 sd=0.785
+  b=29 mean=6.975 sd=0.784
+  b=30 mean=7.089 sd=0.801
+(b) model vs observed p_H(b) (observed from T0001 README, %):
+  b=22 s=0.326 H=1 model=4.965% observed=5.271
+  b=22 s=0.326 H=2 model=7.321% observed=6.402
+  b=22 s=0.326 H=3 model=8.253% observed=6.881
+  b=22 s=0.326 H=40 model=8.894% observed=-
+  b=26 s=0.316 H=1 model=5.280% observed=5.837
+  b=26 s=0.316 H=2 model=7.876% observed=7.256
+  b=26 s=0.316 H=3 model=9.067% observed=7.867
+  b=26 s=0.316 H=40 model=9.859% observed=-

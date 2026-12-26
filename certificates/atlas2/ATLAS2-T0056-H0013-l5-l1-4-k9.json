@@ -1,0 +1,16 @@
+{
+ "id": "ATLAS2-T0056-H0013-l5-l1-4-k9",
+ "n": "6593917",
+ "n_form": "a*3^9 + (a+1)/3, a = 3^5 + 3^4 + 11 = 335",
+ "claim": "||n|| <= 48 = 3k + C(a) + 2 with k = 9, C(a) = 19; k >= l + l_(r-1) = 9",
+ "ones": 48,
+ "evidence_status": "COMPUTATIONALLY VERIFIED (upper bound only); with the exact value C(a) it refutes H-0013 (requires >= 3k + C(a) + 3 for k >= l + l_(r-1))",
+ "provenance": {
+  "source": "T0056 red team (finding F1), research/atlas2/T0056-H0013-r2/h0013_refute.py",
+  "repository": "Polik9000/integer-complexity-lab, branch research/loop",
+  "date": "2026-12-25"
+ },
+ "method": "expression assembled from table-optimal splits of the exact table (EXP-0011); C(n) of the table equals the ones count",
+ "notes": "C(a) = C(335) = 19 from the exact table and from a separate plain DP over [1, 767].",
+ "expression": "((1)+(((1)+(1))*(((1)+((1)+(1)))*((1)+((1)+((1)+((1)+(1))))))))*((1)+(((1)+(1))*(((1)+((1)+(1)))*(((1)+((1)+(1)))*(((1)+((1)+(1)))*(((1)+((1)+(1)))*((1)+(((1)+(1))*(((1)+(1))*(((1)+(1))*(((1)+(1))*((1)+(((1)+((1)+(1)))*(((1)+((1)+(1)))*(((1)+((1)+(1)))*((1)+((1)+(1))))))))))))))))))"
+}

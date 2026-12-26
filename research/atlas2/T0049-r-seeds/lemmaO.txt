@@ -1,0 +1,1 @@
+trials 200000: min slack 0, tight cases 49416, violations 0

@@ -1,0 +1,118 @@
+d = 4; first table candidate X = 1081079: C(X) = 47, v_obs = 44, Delta_obs = 3, L = [47, 46, 44, 44, 44, 44, 44, 44]
+Relies on: (A1) level k of build.Builder (build.py sha256 f3c8264a1f5dcc60, ldp.py sha256 f9f7ee775b0bb91b) is a covering of B_{k delta(2)} (Altman arXiv:1310.2894 Thm 4.10 + pruning rules of build.py; validated on the table below 4e9, not formally proven); (A2) the exact table cost.bin; (A3) Lemma 6.1 of arXiv:1606.03635, re-proved in alg7.py; trivial items use only ||m|| >= 3 log3 m.
+Per-n statement: for n: C_*(n) >= C(n) - 3, i.e. Delta(n) <= 3
+classification of n < 1081079: {'trivial': 266722, 'need': 594763, 'derived': 219593}
+need by level: [(2, 55582), (3, 33309), (4, 34795), (5, 35726), (6, 36559), (7, 35860), (8, 34838), (9, 33116), (10, 31926), (11, 42363), (12, 37905), (13, 33145), (14, 28328), (15, 24109), (16, 19663), (17, 15412), (18, 12058), (19, 9239), (20, 10821), (21, 9550), (22, 6602), (23, 4526), (24, 3321), (25, 2027), (26, 1267), (27, 827), (28, 524), (29, 440), (30, 379), (31, 226), (32, 152), (33, 76), (34, 50), (35, 17), (36, 8), (37, 8), (38, 4), (39, 2), (40, 1), (43, 1), (44, 1)]
+infeasible (K > 44): []
+k= 2  |S_k|=     2  {'cand': 10, 'after_single': 2, 'kept': 2}  0.0s
+k= 3  |S_k|=     3  {'cand': 13, 'after_single': 3, 'kept': 3}  0.0s
+k= 4  |S_k|=     4  {'cand': 18, 'after_single': 4, 'kept': 4}  0.0s
+k= 5  |S_k|=     5  {'cand': 28, 'after_single': 5, 'kept': 5}  0.0s
+k= 6  |S_k|=     7  {'cand': 38, 'after_single': 7, 'kept': 7}  0.0s
+k= 7  |S_k|=    10  {'cand': 59, 'after_single': 10, 'kept': 10}  0.0s
+k= 8  |S_k|=    13  {'cand': 87, 'after_single': 13, 'kept': 13}  0.0s
+k= 9  |S_k|=    17  {'cand': 131, 'after_single': 17, 'kept': 17}  0.0s
+k=10  |S_k|=    22  {'cand': 188, 'after_single': 25, 'kept': 22}  0.0s
+k=11  |S_k|=    24  {'cand': 275, 'after_single': 31, 'kept': 24}  0.0s
+k=12  |S_k|=    28  {'cand': 371, 'after_single': 41, 'kept': 28}  0.0s
+k=13  |S_k|=    35  {'cand': 509, 'after_single': 56, 'kept': 35}  0.0s
+k=14  |S_k|=    42  {'cand': 685, 'after_single': 73, 'kept': 42}  0.0s
+k=15  |S_k|=    51  {'cand': 926, 'after_single': 96, 'kept': 51}  0.0s
+k=16  |S_k|=    59  {'cand': 1225, 'after_single': 126, 'kept': 59}  0.0s
+k=17  |S_k|=    79  {'cand': 1613, 'after_single': 166, 'kept': 79}  0.0s
+k=18  |S_k|=   104  {'cand': 2124, 'after_single': 216, 'kept': 104}  0.0s
+k=19  |S_k|=   134  {'cand': 2819, 'after_single': 283, 'kept': 134}  0.0s
+k=20  |S_k|=   168  {'cand': 3701, 'after_single': 365, 'kept': 168}  0.0s
+k=21  |S_k|=   214  {'cand': 4871, 'after_single': 470, 'kept': 214}  0.1s
+k=22  |S_k|=   279  {'cand': 6384, 'after_single': 607, 'kept': 279}  0.0s
+k=23  |S_k|=   364  {'cand': 8428, 'after_single': 789, 'kept': 364}  0.1s
+k=24  |S_k|=   477  {'cand': 11113, 'after_single': 1031, 'kept': 477}  0.1s
+k=25  |S_k|=   637  {'cand': 14731, 'after_single': 1375, 'kept': 637}  0.1s
+k=26  |S_k|=   863  {'cand': 19576, 'after_single': 1868, 'kept': 863}  0.2s
+k=27  |S_k|=  1181  {'cand': 26176, 'after_single': 2564, 'kept': 1181}  0.3s
+k=28  |S_k|=  1583  {'cand': 35091, 'after_single': 3501, 'kept': 1583}  0.3s
+k=29  |S_k|=  2105  {'cand': 47157, 'after_single': 4735, 'kept': 2105}  0.5s
+k=30  |S_k|=  2749  {'cand': 63383, 'after_single': 6401, 'kept': 2749}  0.8s
+k=31  |S_k|=  3569  {'cand': 85201, 'after_single': 8604, 'kept': 3569}  1.2s
+k=32  |S_k|=  4689  {'cand': 114338, 'after_single': 11622, 'kept': 4689}  1.9s
+k=33  |S_k|=  6191  {'cand': 153671, 'after_single': 15672, 'kept': 6191}  2.8s
+k=34  |S_k|=  8280  {'cand': 206574, 'after_single': 21338, 'kept': 8280}  4.3s
+k=35  |S_k|= 11022  {'cand': 278253, 'after_single': 29166, 'kept': 11022}  6.8s
+k=36  |S_k|= 14766  {'cand': 374532, 'after_single': 39880, 'kept': 14766}  10.7s
+k=37  |S_k|= 19722  {'cand': 504447, 'after_single': 54827, 'kept': 19722}  16.2s
+k=38  |S_k|= 26634  {'cand': 679102, 'after_single': 75357, 'kept': 26634}  25.6s
+k=39  |S_k|= 35984  {'cand': 915729, 'after_single': 104225, 'kept': 35984}  41.6s
+k=40  |S_k|= 48966  {'cand': 1235846, 'after_single': 144805, 'kept': 48966}  94.0s
+k=41  |S_k|= 67281  {'cand': 1671410, 'after_single': 202461, 'kept': 67281}  198.6s
+k=42  |S_k|= 92901  {'cand': 2266212, 'after_single': 285122, 'kept': 92901}  363.6s
+k=43  |S_k|=129294  {'cand': 3081465, 'after_single': 403981, 'kept': 129294}  545.8s
+k=44  |S_k|=179701  {'cand': 4203425, 'after_single': 572522, 'kept': 179701}  988.6s
+built S_2..S_44 in one Builder run: 2306.1s; |S_44| = 179701
+  canonical sha256(S_34) = ea030a66cdfc1b921d1a39f57849178d6f15dd7605198b95a93449bfda8ed2cd  matches T0015
+  canonical sha256(S_40) = bc26e1f5839d07ad695e1738604a4ce9b94aa3eeba99b71b78b81e5e7db12e16  matches T0015
+  level 2: 2 pairs, canonical sha256 e9ad2c8788168703ac74f07edb5c3edfd23d7e9f187986be6280034f0de4ad3f
+  level 3: 3 pairs, canonical sha256 373eceb8b2ab106fee1f47e6b3b2a0ecff1adb63c8b7c415a21caf056cb0df47
+  level 4: 4 pairs, canonical sha256 44ef0dfe595a3f38b74cbaab82217140fb72ce38b6839514b3b675e0c263881d
+  level 5: 5 pairs, canonical sha256 413d7c9d7cc1f34a5409cf82ce70a10a8ee34d6c49b2846adb563a04ee0bf099
+  level 6: 7 pairs, canonical sha256 fd36b947996c198e249075f583f93dd38771a0eeedda446f655eb52ee8ddedb1
+  level 7: 10 pairs, canonical sha256 a0aced217f49018213ec9fa8f6cc5bd56b26c77ca5f648db877be16609dfa5a0
+  level 8: 13 pairs, canonical sha256 ce6a02aff5230ace6f968fca1f06311fe7ef5740c89b05508b4328c876403c78
+  level 9: 17 pairs, canonical sha256 5097646008df953f528f78c2fd1e7fb7e1fe41e148b058129162212326134cb3
+  level 10: 22 pairs, canonical sha256 12b7413dc49ddceb7d06d0aebd30bb9ddedf408b93c8576735ac6f0a65e0f94a
+  level 11: 24 pairs, canonical sha256 706660edc69b2247d538165d6d039a56e28c02273c8d0eed70bc20b8f21b33b7
+  level 12: 28 pairs, canonical sha256 eae16bf7c6ef00d290a8ebd1b2eb029255adb56a6b39b69806944bdd82d1147c
+  level 13: 35 pairs, canonical sha256 178eca48aebc88839ffecaf6b28c0e347d58f0bfcb054d7436ab7f59f7a62bea
+  level 14: 42 pairs, canonical sha256 cffbb5970ec7c35daff1895b512112438425942181d53ce8e64e4be70cd948c9
+  level 15: 51 pairs, canonical sha256 f71dbbf8431b6a30b0ee441351b06b4bc691e943c863f25b259fa24848b7e022
+  level 16: 59 pairs, canonical sha256 382e3c1fdecd2ff7580603c8112591993cdb7ee63e76113fc7a6e9e063e31c2a
+  level 17: 79 pairs, canonical sha256 4453b2c289cffca85eca5e6b75d5cff83fa2bcf5db1f64790edc9af547337f72
+  level 18: 104 pairs, canonical sha256 2673fecf93c53b41cfe3807a26816fba59e1a3c8afa20b621b532243df5fde50
+  level 19: 134 pairs, canonical sha256 76a94990305af6a56c7541d6a766dd2342e15e56c3d2184d2763a99b1852355c
+  level 20: 168 pairs, canonical sha256 f6b57a59552efff963a6e08c7efab645aa61ed076da0e39a2ea5b1a4974cc48b
+  level 21: 214 pairs, canonical sha256 f28225af3fa56b7d4845fbed6a72ee266f830a232062984afe8c773ea0f1ec91
+  level 22: 279 pairs, canonical sha256 73df7c2cd5ebbfb3dcda054c7951d600098d8377db9574bca54409e9931a9903
+  level 23: 364 pairs, canonical sha256 e5da4ae3955052a3ca73e4a30fa74807f6732794061e6680dd7887e7dee2cc47
+  level 24: 477 pairs, canonical sha256 79fb24baf3542cce43b5b9533df6b4658a968137374181b0b67f5bcb7580db94
+  level 25: 637 pairs, canonical sha256 596d869d7dad398d10a0c327aaaef48f1bd60fb95b71ab35e993ff4f3250f6c1
+  level 26: 863 pairs, canonical sha256 d6a5f849c01d274ac6a22b3e09b8241292ec17dc3cc6da760851e4ee8b2761ac
+  level 27: 1181 pairs, canonical sha256 571929d2a09c478842828b0d9d5f718c10bd4b7db82d280482fdff2b7f74af2f
+  level 28: 1583 pairs, canonical sha256 836cbf1dfcd0e982606b4ef1b4d54c9edfd93641869014dc3ffa3f25bbf92482
+  level 29: 2105 pairs, canonical sha256 b1bc271fcfa86c9215e3fe3947f344454233086e3e2e997dce53fdbbfa509758
+  level 30: 2749 pairs, canonical sha256 2d76cb86347b4519e0fb402e0844984c3c421edbf2d25bfa509e8a830078dab0
+  level 31: 3569 pairs, canonical sha256 b8785650cf564d8dbea79695c2ed84b4a256a70625a16e9eab2eedfe3988cc14
+  level 32: 4689 pairs, canonical sha256 1a43b755a00874dd55c9f6f9a639ec6c020a81d8a7c0560d1937b40809291dc5
+  level 33: 6191 pairs, canonical sha256 5d99c2f7de7e2096a804bcb15e89a69a293a4a95afcd50349c892c66a20df882
+  level 34: 8280 pairs, canonical sha256 ea030a66cdfc1b921d1a39f57849178d6f15dd7605198b95a93449bfda8ed2cd
+  level 35: 11022 pairs, canonical sha256 35803613a2b12971d3aedd16653e4a90bfc2e920a7ff5a7520fcade185924535
+  level 36: 14766 pairs, canonical sha256 230b3ba651a29ae6e3d6f6600725b303f0d128a6ff1ec97e06a8f469404d3f73
+  level 37: 19722 pairs, canonical sha256 42d0ebc4839ac40e215638b2d316747b575b565b5180983e90888df425e6057d
+  level 38: 26634 pairs, canonical sha256 392de4c5da688c85851b1131c58c6ab6b866060b7163023341f7a1889df524c4
+  level 39: 35984 pairs, canonical sha256 c0b3c32b88bf99bcb780294a9c06b30b82dec6acea82ff61c8f13f3c7e346dbe
+  level 40: 48966 pairs, canonical sha256 bc26e1f5839d07ad695e1738604a4ce9b94aa3eeba99b71b78b81e5e7db12e16
+  level 43: 129294 pairs, canonical sha256 569376ad6354da3a1347b04b7fc47ea639e2170e22fc1e06e9cf168230804ab8
+  level 44: 179701 pairs, canonical sha256 2dab70db55ea939f1e7adc43898dfc7c0ab1068adac4f624af499efccb6d7f19
+  validate shared brute at level 20: 120 targets x 168 pairs, 100 solutions, 0 mismatches with per-n solve_brute (shared 0.0s, per-n 0.5s)
+  validate shared brute at level 24: 120 targets x 477 pairs, 160 solutions, 0 mismatches with per-n solve_brute (shared 0.0s, per-n 3.7s)
+  validate shared brute at level 28: 120 targets x 1583 pairs, 220 solutions, 0 mismatches with per-n solve_brute (shared 0.2s, per-n 23.4s)
+per-n batch mode: 594443 items in 604.0s wall
+  level 32: 152 n (shared brute 1010048 tuples, 0.7s; structural 1.1s wall), 0 direct
+  level 33: 76 n (shared brute 1769405 tuples, 1.3s; structural 0.7s wall), 0 direct
+  level 34: 50 n (shared brute 2992853 tuples, 1.8s; structural 0.8s wall), 0 direct
+  level 35: 17 n (shared brute 5208099 tuples, 3.8s; structural 0.4s wall), 0 direct
+  level 36: 8 n (shared brute 8877586 tuples, 6.6s; structural 0.3s wall), 0 direct
+  level 37: 8 n (shared brute 14987096 tuples, 13.6s; structural 0.5s wall), 0 direct
+  level 38: 4 n (shared brute 26227593 tuples, 24.5s; structural 0.4s wall), 0 direct
+  level 39: 2 n (shared brute 44090576 tuples, 38.5s; structural 0.5s wall), 0 direct
+  level 40: 1 n (shared brute 76332685 tuples, 76.1s; structural 0.4s wall), 0 direct
+  level 43: 1 n (shared brute 430156852 tuples, 704.5s; structural 1.0s wall), 0 direct
+  level 44: 1 n (shared brute 758003085 tuples, 1352.8s; structural 2.1s wall), 0 direct
+spot check of 500 derived multiples of 3 (direct certificates): 0 not ACCEPT
+STATEMENT: For n = 1081079: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 44, where ||m|| is the integer complexity of m (OEIS A005245).
+n=1081079 v=44 C(n)=47 v_obs=44 K=48 -> INFEASIBLE (needs K >= 48)
+  negative control: claim C_*(X) >= v_obs + 1 = 45 -> INFEASIBLE (alg7 min None; needs K >= 57; INCONSISTENT: table gives C_*(n) <= 44 < v)
+==============================================================================
+SUMMARY d=4 X=1081079: n<X: 266722 trivial, 219593 derived, 594763 certified ACCEPT (per-n 594443, shared 320), 0 REJECT [], 0 infeasible [], 0 derived-unresolved; disagreements 0
+unresolved n < X: 0, least: []
+X = 1081079: INFEASIBLE, Delta(X) = ?
+times: build 2306.5s; per-n 604.0s wall (2361 CPU-s); shared 2232.4s wall (~8914 CPU-s); total 5174.1s wall
+rc=0 wall=5176s

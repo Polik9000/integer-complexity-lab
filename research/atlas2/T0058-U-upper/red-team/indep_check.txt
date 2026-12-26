@@ -1,0 +1,63 @@
+sanity C(1,2,6,107,299,897) = [1, 2, 5, 16, 19, 21]
+own DP vs table, n <= 20000: mismatches = 0
+C(107*3^k) - 3k, k=0..8: [16, 15, 15, 15, 15, 15, 15, 15, 15]
+b=21 cnt=1398101 (ref 1398101) mean=5.368719 (ref 5.368719) F1=5.0994% (ref 5.0994%) t2=90.468% (ref 90.468%) unit-bins differing: 0
+   d=4 t=381420 h=0.254% centre z=-0.869, true within-bin mean z=-0.743
+   d=5 t=681396 h=2.609% centre z=0.131, true within-bin mean z=0.135
+   d=6 t=258119 h=16.631% centre z=1.131, true within-bin mean z=1.005
+b=25 cnt=22369621 (ref 22369621) mean=6.184309 (ref 6.184309) F1=5.7053% (ref 5.7053%) t2=90.040% (ref 90.040%) unit-bins differing: 0
+   d=4 t=1368925 h=0.065% centre z=-1.684, true within-bin mean z=-1.512
+   d=5 t=7309629 h=0.547% centre z=-0.684, true within-bin mean z=-0.594
+   d=6 t=10306223 h=4.421% centre z=0.316, true within-bin mean z=0.272
+   d=7 t=3113430 h=21.706% centre z=1.316, true within-bin mean z=1.127
+   d=8 t=170555 h=59.971% centre z=2.316, true within-bin mean z=2.024
+b=28 cnt=178956971 (ref 178956971) mean=6.779588 (ref 6.779588) F1=6.0872% (ref 6.0872%) t2=89.799% (ref 89.799%) unit-bins differing: 0
+   d=3 t=151075 h=0.011% centre z=-3.280, true within-bin mean z=-3.040
+   d=4 t=2795574 h=0.049% centre z=-2.280, true within-bin mean z=-2.074
+   d=5 t=25379656 h=0.239% centre z=-1.280, true within-bin mean z=-1.133
+   d=6 t=79491739 h=1.622% centre z=-0.280, true within-bin mean z=-0.236
+   d=7 t=61577148 h=9.648% centre z=0.720, true within-bin mean z=0.633
+   d=8 t=9325433 h=36.667% centre z=1.720, true within-bin mean z=1.521
+   d=9 t=230508 h=78.333% centre z=2.720, true within-bin mean z=2.453
+b=29 cnt=357913941 (ref 357913941) mean=6.975382 (ref 6.975382) F1=6.2023% (ref 6.2023%) t2=89.716% (ref 89.716%) unit-bins differing: 0
+   d=3 t=167270 h=0.009% centre z=-3.475, true within-bin mean z=-3.231
+   d=4 t=3405443 h=0.040% centre z=-2.475, true within-bin mean z=-2.258
+   d=5 t=35857504 h=0.187% centre z=-1.475, true within-bin mean z=-1.309
+   d=6 t=141725801 h=1.171% centre z=-0.475, true within-bin mean z=-0.401
+   d=7 t=145656711 h=7.291% centre z=0.525, true within-bin mean z=0.473
+   d=8 t=30069739 h=30.299% centre z=1.525, true within-bin mean z=1.353
+   d=9 t=1020619 h=71.835% centre z=2.525, true within-bin mean z=2.270
+b=30 cnt=173061007 (ref 173061007) mean=7.089118 (ref 7.089118) F1=6.2959% (ref 6.2959%) t2=89.699% (ref 89.664%) unit-bins differing: 0
+   d=4 t=1407061 h=0.038% centre z=-2.589, true within-bin mean z=-2.303
+   d=5 t=15936020 h=0.164% centre z=-1.589, true within-bin mean z=-1.336
+   d=6 t=65993506 h=1.103% centre z=-0.589, true within-bin mean z=-0.416
+   d=7 t=71207132 h=7.076% centre z=0.411, true within-bin mean z=0.412
+   d=8 t=17608769 h=25.902% centre z=1.411, true within-bin mean z=1.197
+   d=9 t=835708 h=64.000% centre z=2.411, true within-bin mean z=2.067
+fine-grid collapse: hazard (%) at relative defect z = delta - mean(b), z-bins of width 0.2, cells >= 1e5
+   z     b=21      b=25      b=28      b=29      b=30      author-phi
+ -2.0     -       0.026    0.076    0.067    0.095   -
+ -1.8     -       0.041    0.086    0.084     -      -
+ -1.6     -       0.067    0.104    0.108    0.081   -
+ -1.4     -       0.090    0.150    0.180    0.218   -
+ -1.2     -       0.187    0.209    0.278    0.217   -
+ -1.0     -       0.244    0.388    0.372    0.444   -
+ -0.8     -       0.394    0.490    0.495     -      -
+ -0.6    0.361    0.623    0.752    0.811    0.824   -
+ -0.4    0.697    0.873    1.177    1.279    1.329   -
+ -0.2    1.113    1.630    1.941    2.196    1.918   -
+ -0.0    1.548    2.620    3.240    3.174    3.161   -
+  0.2    3.069    4.266    4.507    4.425     -      -
+  0.4    5.062    6.541    6.678    7.000    7.641   6.016
+  0.6     -       8.857   10.153   10.616   10.312   9.256
+  0.8     -      13.917   15.314   16.049   14.951   12.268
+  1.0     -      20.308   21.967   21.693   20.716   16.018
+  1.2     -      28.281   28.121   27.155     -      20.914
+  1.4     -      36.596   35.520   36.226   38.910   27.357
+  1.6     -      43.160   45.438   46.272   45.358   35.707
+  1.8     -      54.083   56.146   57.029   55.599   42.286
+  2.0     -        -      66.338   66.104   64.730   49.541
+  2.2     -        -      73.977   72.833     -      58.041
+  2.4     -        -        -      81.007     -      67.999
+  2.6     -        -        -        -        -      77.349
+  2.8     -        -        -        -        -      -

@@ -1,0 +1,4 @@
+{"n": 590399, "v": 42, "C": 45, "u_table": 42, "K": 44, "verdict": "ACCEPT", "info": null, "secs": 25.9}
+{"n": 907199, "v": 43, "C": 46, "u_table": 44, "K": 43, "verdict": "ACCEPT", "info": null, "secs": 15.7}
+{"n": 590399, "v": 43, "C": 45, "u_table": 42, "K": 54, "verdict": "kmin>44", "info": null, "secs": 0.0}
+{"n": 907199, "v": 45, "C": 46, "u_table": 44, "K": 61, "verdict": "kmin>44", "info": null, "secs": 0.0}

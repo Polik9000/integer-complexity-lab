@@ -1,0 +1,150 @@
+{
+ "d": 3,
+ "X": 166571,
+ "counts": {
+  "trivial": 22151,
+  "need": 102196,
+  "derived": 42221,
+  "infeasible": 2
+ },
+ "accept": 102196,
+ "reject": [],
+ "infeasible": [
+  [
+   98999,
+   43
+  ],
+  [
+   103319,
+   42
+  ]
+ ],
+ "unresolved": [
+  98999,
+  103319
+ ],
+ "X_result": {
+  "n": 166571,
+  "v": 36,
+  "C": 39,
+  "v_obs": 36,
+  "L": [
+   39,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36
+  ],
+  "statement": "For n = 166571: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 36, where ||m|| is the integer complexity of m (OEIS A005245).",
+  "K": 21,
+  "alg7_min": null,
+  "hits": 0,
+  "pairs": 214,
+  "disagree": 0,
+  "solutions": 0,
+  "minimisers": [],
+  "verdict": "ACCEPT",
+  "exact": true,
+  "K_n": 1,
+  "drops": "3",
+  "time": 0.008
+ },
+ "X_result_K34": {
+  "n": 166571,
+  "v": 36,
+  "C": 39,
+  "v_obs": 36,
+  "L": [
+   39,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36
+  ],
+  "statement": "For n = 166571: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 36, where ||m|| is the integer complexity of m (OEIS A005245).",
+  "K": 34,
+  "alg7_min": 36,
+  "hits": 1,
+  "pairs": 8280,
+  "disagree": 0,
+  "solutions": 1,
+  "minimisers": [
+   [
+    "(2048((3)3^_+1))3^_+1",
+    27,
+    [
+     4,
+     0
+    ],
+    1,
+    36
+   ]
+  ],
+  "verdict": "ACCEPT",
+  "exact": true,
+  "K_n": 1,
+  "drops": "3",
+  "time": 3.859
+ },
+ "X_negative_control": {
+  "n": 166571,
+  "v": 37,
+  "C": 39,
+  "v_obs": 36,
+  "L": [
+   39,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36,
+   36
+  ],
+  "statement": "For n = 166571: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 37, where ||m|| is the integer complexity of m (OEIS A005245).",
+  "K": 30,
+  "alg7_min": 36,
+  "hits": 1,
+  "pairs": 2749,
+  "disagree": 0,
+  "solutions": 1,
+  "minimisers": [
+   [
+    "(2048((3)3^_+1))3^_+1",
+    27,
+    [
+     4,
+     0
+    ],
+    1,
+    36
+   ]
+  ],
+  "verdict": "REJECT",
+  "note": "INCONSISTENT: table gives C_*(n) <= 36 < v",
+  "time": 0.402
+ },
+ "spot3": [
+  500,
+  0
+ ],
+ "times": {
+  "build": 243.9298014640808,
+  "per_n_wall": 230.91441440582275,
+  "per_n_cpu": 915.629,
+  "shared_wall": 116.8793740272522,
+  "total_wall": 613.9984004497528
+ }
+}

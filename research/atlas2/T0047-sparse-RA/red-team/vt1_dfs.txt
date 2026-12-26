@@ -1,0 +1,16 @@
+root filter W_c >= 2.0*delta(Y) + 6.0
+grid H<= 1500, c<= 81: 219 roots passing the filter; random larger heads: 0 roots (seed 470047)
+max D over roots = 5.322
+stats: {'roots': 219, 'nodes': 708, 'sum_steps': 32, 'prod_steps': 900, 'big_factor_inherits': 0, 'ends_F': 117, 'ends_P': 11687, 'trunc_nodes': 591, 'ux_not_but_uy_div': 0, 'multi_inherit': 0}
+(c) min margin over all paths = 0.000000  (telescoped; 0 means a path with no sum step)
+min per-sum-step defect drop C(x) - 3log3(Z/y) = 1.0000  (claim uses 0.93)
+max x / (2*3^(delta(Z)/3)) over tight sums = 0.1156
+(a) min slack W_i - (W_c - 0.72D - 1) = 2.880;  max (W_c - W_i - 1)/D = 0.000
+(b) min slack (len3 c + 0.72D + 1) - len3 c_i = 2.880;  max (len3 c_i - len3 c - 1)/D = 0.000
+(e) min s(u)s(y) - (W_m - len3H_m - len3c_m - 2) = 21;  sharper '-1' version slack = 20
+violations: 0
+time 3.4 s
+
+real	0m3.530s
+user	0m3.788s
+sys	0m0.074s

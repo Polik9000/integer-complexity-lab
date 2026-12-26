@@ -1,0 +1,9 @@
+head a=7727 delta=5.553 len3=9 K_hi=34 points=92 cpu=64s
+  P1 window: minus W_c > 24.21;  P2 window: plus W > 30.21;  P3 window: plus W >= 24
+  minus (W/c_or_L:status): 11/1:ok 11/2:ok 12/1:unk 12/2:ok 13/1:unk 13/2:ok 14/1:unk 14/2:ok 15/1:unk 15/2:unk 16/1:unk 16/2:unk 17/1:unk 17/2:ok 18/1:unk 18/2:unk 19/1:unk 19/2:unk 20/1:unk 20/2:ok 21/1:unk 21/2:unk 22/1:unk 22/2:unk 23/1:unk 23/2:unk 24/1:unk 24/2:unk 25/1:unk 25/2:unk 26/1:unk 26/2:unk 27/1:unk 27/2:unk 28/1:abort 28/2:unk 29/1:abort 29/2:unk 30/1:abort 30/2:abort 31/1:abort 31/2:abort 32/1:abort 32/2:abort 33/1:abort 33/2:abort
+  plus (W/c_or_L:status): 11/1:viol 11/2:ok 12/1:unk 12/2:viol 13/1:unk 13/2:unk 14/1:viol 14/2:ok 15/1:unk 15/2:ok 16/1:unk 16/2:unk 17/1:unk 17/2:unk 18/1:unk 18/2:unk 19/1:unk 19/2:unk 20/1:unk 20/2:unk 21/1:unk 21/2:unk 22/1:unk 22/2:unk 23/1:unk 23/2:unk 24/1:unk 24/2:unk 25/1:unk 25/2:unk 26/1:unk 26/2:unk 27/1:unk 27/2:unk 28/1:abort 28/2:unk 29/1:abort 29/2:abort 30/1:abort 30/2:unk 31/1:abort 31/2:abort 32/1:abort 32/2:abort 33/1:abort 33/2:abort
+  evaluated points in window P1: 8, P2: 0, P3: 10; max evaluated W: minus 29, plus 30
+  status counts: {'viol': 3, 'ok': 10, 'unk': 59, 'abort': 20, 'skip': 0}
+  VIOL plus W=11 L=1 K/beta=12 x=2 y_len3=20 cost=67 bound=69 exprlen=236 recheck=OK
+  VIOL plus W=12 L=2 K/beta=13 x=733 y_len3=16 cost=71 bound=72 exprlen=238 recheck=OK
+  VIOL plus W=14 L=1 K/beta=15 x=7426 y_len3=16 cost=77 bound=78 exprlen=270 recheck=OK

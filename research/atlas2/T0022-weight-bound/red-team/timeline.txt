@@ -1,0 +1,39 @@
+2026-12-24T09:13:25Z Bash: mkdir -p scratch/redteam/J/ && ls -la scratch/redteam/J/ scratch/redteam/ 2>&1 | head -50
+2026-12-24T09:13:28Z Bash: cd ~/lit/altman-wo && grep -n "Definition 4.1\|Definition 4.6\|Theorem 4.10\|Proposition 4.\|Definition 4.\|Theorem 4\.\|Lemma 4\." w.txt | head -60; wc -l w.txt
+2026-12-24T09:13:29Z Bash: ls -la research-loop/research/atlas2/T0015-alg8-certificate/ research-loop/research/atlas2/T0022-weight-bound/ research-loop/research/atlas2/T0003-witness-size/ 2>&1
+2026-12-24T09:13:33Z Bash: cd ~/lit/altman-wo && sed -n 420,720p w.txt
+2026-12-24T09:13:58Z Bash: cd ~/lit/altman-wo && grep -n "leader\b\|leaders\|B_r\|Br \|A_r\|Definition 2\.\|Proposition 2\.6\|Theorem 2\.7\|Theorem 2\.9" w.txt | head -40
+2026-12-24T09:14:00Z Bash: cd ~/lit/altman-wo && sed -n 280,360p w.txt
+2026-12-24T09:14:03Z Bash: cd ~/lit/altman-tcs && wc -l a.txt; grep -n "Proposition 2\.1[0-9]\|Theorem 2\.\|Definition 2\.\|Theorem 3\.\|Algorithm\b\|Algorithm [0-9]\|Theorem 4\.\|Proposition 3\.\|covering" a.txt | head -80
+2026-12-24T09:14:04Z Bash: cd ~/lit/altman-tcs && sed -n 400,530p a.txt
+2026-12-24T09:14:06Z Bash: cd ~/lit/altman-tcs && grep -n "covering set" a.txt | head; sed -n 1440,1500p a.txt
+2026-12-24T09:14:09Z Bash: cat research-loop/research/atlas2/T0015-alg8-certificate/README.md; head -30 research-loop/research/atlas2/T0015-alg8-certificate/covering_S34.txt; wc -l research-loop/research/atlas2/T0015-alg8-certificat
+2026-12-24T09:14:28Z Bash: sed -n 200,440p ~/wt/structure-atlas-f2-manuscript/papers/integer-complexity-drop-patterns/manuscript/main.tex
+2026-12-24T09:14:30Z Bash: sed -n 1,140p research-loop/research/atlas2/T0003-witness-size/README.md
+2026-12-24T09:15:43Z Bash: cd research-loop/research/atlas2/T0015-alg8-certificate/ && grep -n "def \|^\"\"\"\|^#" ldp.py | head -50; awk -F' : ' '{print $1}' covering_S34.txt | grep -o '[^0-9()+_^]' | sort | uniq -c
+2026-12-24T09:15:45Z Bash: cd research-loop/research/atlas2/T0015-alg8-certificate/ && sed -n 146,246p ldp.py
+2026-12-24T09:16:11Z Bash: mkdir -p scratch/redteam/J/code && cat > scratch/redteam/J/code/myweight.py <<'EOF' ⏎ """Independent recomputation of sup log2 s(n) - delta(n) bound over a 
+2026-12-24T09:16:17Z Bash: cd scratch/redteam/J/code && F=research-loop/research/atlas2/T0015-alg8-certificate/covering_S34.txt; for E in 2 4 6; do time python3 myweight.py $F 34 $E; done 2>&1
+2026-12-24T09:16:29Z Bash: cd scratch/redteam/J/code && F=research-loop/research/atlas2/T0015-alg8-certificate/covering_S34.txt; for E in 0 1 3; do python3 myweight.py $F 34 $E | head -4; done; for E in 2 6; do
+2026-12-24T09:17:02Z Bash: echo "ICL_COST_BIN=$ICL_COST_BIN"; ls -la ~/ 2>/dev/null; find / -name "cost*.bin" -size +1M 2>/dev/null | head
+2026-12-24T09:17:06Z Bash: ls -la ~/data/exp0011/; ls ~/data/exp0011/* | head; free -g; nproc
+2026-12-24T09:17:10Z Bash: cat ~/data/exp0011/build.txt ~/data/exp0011/cost.sha256; od -An -tu1 -N 30 ~/data/exp0011/cost.bin
+2026-12-24T09:17:27Z Bash: cat > scratch/redteam/J/code/scan.c <<'EOF' ⏎ // scan cost.bin: max of log2 s(n) - delta(n) by defect band (bands of width delta(2) multiples) ⏎ #include <stdio.h> ⏎ #include <stdlib.h> ⏎ 
+2026-12-24T09:17:30Z Bash: cd scratch/redteam/J/code && time ./scan ~/data/exp0011/cost.bin 4000000000 > scan4e9.txt; cat scan4e9.txt | cut -c1-200
+2026-12-24T09:18:54Z Bash: cd scratch/redteam/J/code && F=research-loop/research/atlas2/T0015-alg8-certificate/covering_S34.txt; time python3 myweight.py $F 34 10 | head -3; python3 -c " ⏎ import math ⏎ e=2-3*m
+2026-12-24T09:19:34Z Write: scratch/redteam/J/phase1.md
+2026-12-24T09:19:37Z Bash: cd research-loop/research/atlas2/T0022-weight-bound/ && cat README.md
+2026-12-24T09:19:38Z Bash: cd research-loop/research/atlas2/T0022-weight-bound/ && for f in cover_weight.py cover_weight2.py conv_t0020.py dump_cover.py test_bound.py; do echo "=== $f"; cat $f; done
+2026-12-24T09:20:25Z Bash: ls research-loop/research/atlas2/ ; ls -la research-loop/research/atlas2/T0020* 2>/dev/null | head -40
+2026-12-24T09:20:27Z Bash: cat research-loop/research/atlas2/T0020-second-implementation/README.md; ls -la research-loop/research/atlas2/T0020-second-implementation/logs | head
+2026-12-24T09:20:36Z Bash: find / \( -name "S43*.txt" -o -name "S_upto_43*" -o -name "covering_S43*" \) -size +1M 2>/dev/null | grep -v '^/proc' | head; grep -rn "Lambda+2}\|Λ+2}" ~/wt/loop --include=*.md 2>/dev/null | grep -v -i review |
+2026-12-24T09:20:45Z Bash: cd scratch/ && ls -la S43_t0020_alt.txt t0020/S43.txt && sha256sum t0020/S43.txt S43_t0020_alt.txt && head -3 t0020/S43.txt && head -3 S43_t0020_alt.txt && wc -l t0020/S43.txt S43_t0020_al
+2026-12-24T09:20:48Z Bash: cd scratch/ && grep -m5 'x' t0020/S43.txt; awk -F' : ' '{print $1}' t0020/S43.txt | grep -o '[^0-9()x+*]' | sort | uniq -c | head
+2026-12-24T09:21:08Z Bash: cat > scratch/redteam/J/code/myweight43.py <<'EOF' ⏎ """Own branch-and-bound for sup log2 s - delta over a covering in T0020 text format (or Altman format with --altman). ⏎ Per pair: crude
+2026-12-24T09:21:19Z Bash: cd scratch/redteam/J/code && python3 - <<'EOF' ⏎ import re ⏎ s=open('myweight43.py').read() ⏎ s=s.replace("TARGET = 2.40","import os\nTARGET = float(os.environ.get('TARGET','2.40'))\nES = 
+2026-12-24T09:21:37Z Bash: cd scratch/redteam/J/code && (time TARGET=2.6 ES=1 python3 myweight43.py scratch/t0020/S43.txt) 2>&1 | head -6 | cut -c1-200; (TARGET=2.393 python3 myweight
+2026-12-24T09:22:21Z Bash: cd scratch/redteam/J/code && TARGET=2.393 python3 myweight43.py research-loop/research/atlas2/T0015-alg8-certificate/covering_S34.txt --altman 2>&1 | head -4 | cut -c1-160; python3 - 
+2026-12-24T09:22:50Z Bash: cd ~/wt/loop && grep -rn --include=*.md -F 'Lambda+2}' . 2>/dev/null | grep -v -i review | head; grep -rln --include=*.md "T0022" . 2>/dev/null | grep -v -i review | head; git -C ~/wt/loop log --oneline
+2026-12-24T09:22:56Z Bash: cat research-loop/experiments/EXP-0015-weight-bound-covering/README.md | head -60
+2026-12-24T09:23:21Z Write: scratch/redteam/J/phase2.md
+2026-12-24T09:23:41Z SubagentHandback: {"message": "## Red team J: T0022 weight bound (H-0010) and conditional Theorem A\n\nI didn't modify, commit or publish any repository file and used n

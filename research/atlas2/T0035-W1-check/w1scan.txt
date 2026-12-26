@@ -1,0 +1,1 @@
+N=4000000000 leaders with delta<1 (n>=2): 36, unlisted: 0

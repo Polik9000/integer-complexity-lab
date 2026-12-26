@@ -1,0 +1,52 @@
+=== n=1 q=(1, 1, 1) G=6 l=[6, 18, 54] c=[2, 1, 1] h=1 sigma=[2, 1, 1] (Q2 FAILS) window w=2 tol=0
+  1/23     need=4 B=13 nodes=43392 chains=92 mincost=5 unclean=84 min-cost-unclean=9
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 5:1/0 7:3/0 9:9/1 11:22/2 13:57/3
+  2/13     need=4 B=13 nodes=81890 chains=68 mincost=7 unclean=56 min-cost-unclean=10
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 7:1/0 8:3/0 9:4/0 10:6/1 11:11/1 12:17/2 13:26/2
+  3/12     need=4 B=13 nodes=51522 chains=68 mincost=7 unclean=56 min-cost-unclean=10
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 7:1/0 8:3/0 9:4/0 10:6/1 11:11/1 12:17/2 13:26/2
+  12/3     need=4 B=13 nodes=31045 chains=3 mincost=6 unclean=1 min-cost-unclean=13
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 6:1/0 11:1/0 13:1/1
+  1|2/3    need=3 B=12 nodes=1022184 chains=107 mincost=4 unclean=97 min-cost-unclean=7
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 4:1/0 5:1/0 6:1/0 7:4/1 8:3/1 9:13/2 10:10/2 11:37/3 12:37/3
+  2|1/3    need=3 B=12 nodes=1359101 chains=103 mincost=5 unclean=89 min-cost-unclean=8
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 5:1/0 6:1/0 7:1/0 8:4/1 9:7/1 10:14/2 11:27/2 12:48/2
+  13/2     need=4 B=13 nodes=15859 chains=3 mincost=6 unclean=1 min-cost-unclean=13
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 6:1/0 11:1/0 13:1/1
+  1|3/2    need=3 B=12 nodes=676020 chains=107 mincost=4 unclean=97 min-cost-unclean=7
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 4:1/0 5:1/0 6:1/0 7:4/1 8:3/1 9:13/2 10:10/2 11:37/3 12:37/3
+  3|1/2    need=3 B=12 nodes=807498 chains=103 mincost=5 unclean=89 min-cost-unclean=8
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 5:1/0 6:1/0 7:1/0 8:4/1 9:7/1 10:14/2 11:27/2 12:48/2
+  23/1     need=4 B=13 nodes=609 chains=3 mincost=8 unclean=1 min-cost-unclean=13
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 8:1/0 11:1/0 13:1/1
+  2|3/1    need=3 B=12 nodes=397921 chains=83 mincost=6 unclean=68 min-cost-unclean=9
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 6:1/0 7:2/0 8:4/0 9:6/1 10:12/1 11:21/2 12:37/2
+  3|2/1    need=3 B=12 nodes=346664 chains=83 mincost=6 unclean=68 min-cost-unclean=9
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 6:1/0 7:2/0 8:4/0 9:6/1 10:12/1 11:21/2 12:37/2
+  123/     need=5 B=14 nodes=1 chains=1 mincost=11 unclean=0 min-cost-unclean=None
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 11:1/0
+  1|23/    need=4 B=13 nodes=43392 chains=92 mincost=5 unclean=84 min-cost-unclean=9
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 5:1/0 7:3/0 9:9/1 11:22/2 13:57/3
+  23|1/    need=4 B=13 nodes=609 chains=3 mincost=8 unclean=1 min-cost-unclean=13
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 8:1/0 11:1/0 13:1/1
+  12|3/    need=4 B=13 nodes=31045 chains=3 mincost=6 unclean=1 min-cost-unclean=13
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 6:1/0 11:1/0 13:1/1
+  2|13/    need=4 B=13 nodes=81890 chains=68 mincost=7 unclean=56 min-cost-unclean=10
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 7:1/0 8:3/0 9:4/0 10:6/1 11:11/1 12:17/2 13:26/2
+  1|2|3/   need=3 B=12 nodes=1022184 chains=107 mincost=4 unclean=97 min-cost-unclean=7
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 4:1/0 5:1/0 6:1/0 7:4/1 8:3/1 9:13/2 10:10/2 11:37/3 12:37/3
+  2|1|3/   need=3 B=12 nodes=1359101 chains=103 mincost=5 unclean=89 min-cost-unclean=8
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 5:1/0 6:1/0 7:1/0 8:4/1 9:7/1 10:14/2 11:27/2 12:48/2
+  2|3|1/   need=3 B=12 nodes=397921 chains=83 mincost=6 unclean=68 min-cost-unclean=9
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 6:1/0 7:2/0 8:4/0 9:6/1 10:12/1 11:21/2 12:37/2
+  13|2/    need=4 B=13 nodes=15859 chains=3 mincost=6 unclean=1 min-cost-unclean=13
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 6:1/0 11:1/0 13:1/1
+  3|12/    need=4 B=13 nodes=51522 chains=68 mincost=7 unclean=56 min-cost-unclean=10
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 7:1/0 8:3/0 9:4/0 10:6/1 11:11/1 12:17/2 13:26/2
+  1|3|2/   need=3 B=12 nodes=676020 chains=107 mincost=4 unclean=97 min-cost-unclean=7
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 4:1/0 5:1/0 6:1/0 7:4/1 8:3/1 9:13/2 10:10/2 11:37/3 12:37/3
+  3|1|2/   need=3 B=12 nodes=807498 chains=103 mincost=5 unclean=89 min-cost-unclean=8
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 5:1/0 6:1/0 7:1/0 8:4/1 9:7/1 10:14/2 11:27/2 12:48/2
+  3|2|1/   need=3 B=12 nodes=346664 chains=83 mincost=6 unclean=68 min-cost-unclean=9
+      profile cost:#chains/maxexc(*=trit near a window K not in S_t): 6:1/0 7:2/0 8:4/0 9:6/1 10:12/1 11:21/2 12:37/2
+  time 9.1s

@@ -1,0 +1,6 @@
+# minus: heads exceeding W <= 4 delta + 0.16: 4 (side regime only)
+   a=42515441 ell=15 delta=4.03 W=19 excess=2.70 s(b)=10 M=42515360 K=20 c=1 a-M=81
+   a=13121 ell=8 delta=3.11 W=15 excess=2.41 s(b)=2 M=164 K=16 c=1 a-M=12957
+   a=6569 ell=8 delta=4.00 W=17 excess=0.85 s(b)=2 M=730 K=18 c=1 a-M=5839
+   a=32801 ell=9 delta=3.61 W=15 excess=0.42 s(b)=16 M=1640 K=16 c=1 a-M=31161
+# plus: heads exceeding W <= 4 delta + 5.58: 0 (none in side regime)

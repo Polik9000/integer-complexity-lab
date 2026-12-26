@@ -1,0 +1,6 @@
+24 distinct exact violations (side regime, a < 2187), cofactor y from 643309326 to 1934710960
+s= 0 trits beyond (LIM'=4000000000): certified 24/24, aborted 0, UB(y)-C(y) over non-aborted: min 0 max 0 mean 0.00   (cpu so far 0s)
+s= 3 trits beyond (LIM'=148148148): certified 20/24, aborted 0, UB(y)-C(y) over non-aborted: min 0 max 2 mean 0.21   (cpu so far 0s)
+s= 6 trits beyond (LIM'=5486968): certified 15/24, aborted 0, UB(y)-C(y) over non-aborted: min 0 max 2 mean 0.42   (cpu so far 0s)
+s= 9 trits beyond (LIM'=203221): certified 15/24, aborted 0, UB(y)-C(y) over non-aborted: min 0 max 2 mean 0.54   (cpu so far 1s)
+s=12 trits beyond (LIM'=7526): certified 15/24, aborted 0, UB(y)-C(y) over non-aborted: min 0 max 2 mean 0.54   (cpu so far 2s)

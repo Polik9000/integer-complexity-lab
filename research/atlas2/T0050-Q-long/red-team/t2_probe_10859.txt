@@ -1,0 +1,23 @@
+head a=10859 delta=5.624 len3=9 K_hi=34 points=92 cpu=63s
+  P1 window: minus W_c > 24.50;  P2 window: plus W > 30.50;  P3 window: plus W >= 24
+  minus (W/c_or_L:status): 11/1:viol 11/2:viol 12/1:viol 12/2:ok 13/1:unk 13/2:viol 14/1:unk 14/2:unk 15/1:unk 15/2:unk 16/1:viol 16/2:unk 17/1:viol 17/2:unk 18/1:viol 18/2:unk 19/1:unk 19/2:unk 20/1:unk 20/2:unk 21/1:unk 21/2:unk 22/1:unk 22/2:unk 23/1:unk 23/2:unk 24/1:unk 24/2:unk 25/1:unk 25/2:unk 26/1:unk 26/2:unk 27/1:abort 27/2:unk 28/1:abort 28/2:unk 29/1:abort 29/2:abort 30/1:abort 30/2:unk 31/1:abort 31/2:abort 32/1:abort 32/2:abort 33/1:abort 33/2:skip
+  plus (W/c_or_L:status): 11/1:viol 11/2:ok 12/1:viol 12/2:ok 13/1:viol 13/2:ok 14/1:unk 14/2:viol 15/1:viol 15/2:ok 16/1:viol 16/2:unk 17/1:viol 17/2:unk 18/1:viol 18/2:unk 19/1:viol 19/2:unk 20/1:unk 20/2:unk 21/1:unk 21/2:unk 22/1:unk 22/2:unk 23/1:viol 23/2:unk 24/1:unk 24/2:unk 25/1:unk 25/2:unk 26/1:unk 26/2:unk 27/1:abort 27/2:unk 28/1:abort 28/2:unk 29/1:abort 29/2:unk 30/1:abort 30/2:abort 31/1:abort 31/2:abort 32/1:abort 32/2:abort 33/1:skip 33/2:skip
+  evaluated points in window P1: 7, P2: 0, P3: 9; max evaluated W: minus 30, plus 29
+  status counts: {'viol': 17, 'ok': 5, 'unk': 48, 'abort': 19, 'skip': 3}
+  VIOL minus W=11 c=1 K/beta=12 x=2 y_len3=20 cost=68 bound=69 exprlen=234 recheck=OK
+  VIOL minus W=11 c=2 K/beta=12 x=7 y_len3=19 cost=68 bound=69 exprlen=234 recheck=OK
+  VIOL plus W=11 L=1 K/beta=12 x=2 y_len3=20 cost=68 bound=70 exprlen=234 recheck=OK
+  VIOL minus W=12 c=1 K/beta=13 x=2 y_len3=21 cost=71 bound=72 exprlen=244 recheck=OK
+  VIOL plus W=12 L=1 K/beta=13 x=2 y_len3=21 cost=72 bound=73 exprlen=250 recheck=OK
+  VIOL minus W=13 c=2 K/beta=14 x=19 y_len3=20 cost=74 bound=75 exprlen=256 recheck=OK
+  VIOL plus W=13 L=1 K/beta=14 x=2 y_len3=22 cost=75 bound=76 exprlen=258 recheck=OK
+  VIOL plus W=14 L=2 K/beta=15 x=5 y_len3=22 cost=78 bound=79 exprlen=280 recheck=OK
+  VIOL plus W=15 L=1 K/beta=16 x=2 y_len3=24 cost=81 bound=82 exprlen=288 recheck=OK
+  VIOL minus W=16 c=1 K/beta=17 x=2 y_len3=25 cost=82 bound=84 exprlen=280 recheck=OK
+  VIOL plus W=16 L=1 K/beta=17 x=2 y_len3=25 cost=83 bound=85 exprlen=284 recheck=OK
+  VIOL minus W=17 c=1 K/beta=18 x=2 y_len3=26 cost=86 bound=87 exprlen=294 recheck=OK
+  VIOL plus W=17 L=1 K/beta=18 x=2 y_len3=26 cost=86 bound=88 exprlen=294 recheck=OK
+  VIOL minus W=18 c=1 K/beta=19 x=2 y_len3=27 cost=89 bound=90 exprlen=304 recheck=OK
+  VIOL plus W=18 L=1 K/beta=19 x=2 y_len3=27 cost=90 bound=91 exprlen=308 recheck=OK
+  VIOL plus W=19 L=1 K/beta=20 x=2 y_len3=28 cost=93 bound=94 exprlen=318 recheck=OK
+  VIOL plus W=23 L=1 K/beta=24 x=2188 y_len3=26 cost=104 bound=106 exprlen=354 recheck=OK

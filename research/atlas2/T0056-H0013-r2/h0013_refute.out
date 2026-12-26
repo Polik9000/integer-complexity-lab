@@ -1,0 +1,40 @@
+members/k scanned: all r <= 7, N <= 400000000; violations C(N) <= 3k+C(a)+2: 36591, of which at k >= threshold: 5
+histogram of k - threshold over all violations: [(-33, 2351), (-32, 1566), (-31, 2563), (-30, 3155), (-29, 2999), (-28, 2822), (-27, 3176), (-26, 2518), (-25, 2360), (-24, 2254), (-23, 2001), (-22, 1636), (-21, 1453), (-20, 1182), (-19, 945), (-18, 802), (-17, 651), (-16, 491), (-15, 399), (-14, 305), (-13, 237), (-12, 178), (-11, 144), (-10, 106), (-9, 79), (-8, 62), (-7, 44), (-6, 36), (-5, 23), (-4, 22), (-3, 15), (-2, 4), (-1, 7), (0, 4), (2, 1)]
+violations with k >= threshold - 3:
+  r=1 l=3 low=[] a=38 C(a)=11 k=2 thr=5 N=355 C(N)=19 
+  r=1 l=3 low=[] a=38 C(a)=11 k=5 thr=5 N=9247 C(N)=28 <-- AT/ABOVE THRESHOLD
+  r=1 l=4 low=[] a=92 C(a)=14 k=3 thr=6 N=2515 C(N)=25 
+  r=1 l=4 low=[] a=92 C(a)=14 k=5 thr=6 N=22387 C(N)=31 
+  r=1 l=5 low=[] a=254 C(a)=17 k=4 thr=7 N=20659 C(N)=31 
+  r=1 l=5 low=[] a=254 C(a)=17 k=5 thr=7 N=61807 C(N)=34 
+  r=1 l=5 low=[] a=254 C(a)=17 k=6 thr=7 N=185251 C(N)=37 
+  r=1 l=5 low=[] a=254 C(a)=17 k=7 thr=7 N=555583 C(N)=40 <-- AT/ABOVE THRESHOLD
+  r=1 l=6 low=[] a=740 C(a)=20 k=5 thr=8 N=180067 C(N)=37 
+  r=1 l=7 low=[] a=2198 C(a)=24 k=6 thr=9 N=1603075 C(N)=43 
+  r=1 l=7 low=[] a=2198 C(a)=24 k=8 thr=9 N=14421811 C(N)=50 
+  r=1 l=8 low=[] a=6572 C(a)=27 k=7 thr=10 N=14375155 C(N)=49 
+  r=1 l=9 low=[] a=19694 C(a)=30 k=8 thr=11 N=129218899 C(N)=55 
+  r=2 l=4 low=[3] a=119 C(a)=15 k=5 thr=7 N=28957 C(N)=32 
+  r=2 l=4 low=[3] a=119 C(a)=15 k=6 thr=7 N=86791 C(N)=35 
+  r=2 l=5 low=[3] a=281 C(a)=18 k=5 thr=8 N=68377 C(N)=35 
+  r=2 l=5 low=[3] a=281 C(a)=18 k=7 thr=8 N=614641 C(N)=41 
+  r=2 l=5 low=[4] a=335 C(a)=19 k=9 thr=9 N=6593917 C(N)=48 <-- AT/ABOVE THRESHOLD
+  r=2 l=6 low=[3] a=767 C(a)=22 k=6 thr=9 N=559399 C(N)=41 
+  r=2 l=6 low=[3] a=767 C(a)=22 k=7 thr=9 N=1677685 C(N)=45 
+  r=2 l=6 low=[3] a=767 C(a)=22 k=8 thr=9 N=5032543 C(N)=48 
+  r=2 l=6 low=[3] a=767 C(a)=22 k=9 thr=9 N=15097117 C(N)=51 <-- AT/ABOVE THRESHOLD
+  r=2 l=6 low=[3] a=767 C(a)=22 k=11 thr=9 N=135872005 C(N)=57 <-- AT/ABOVE THRESHOLD
+  r=2 l=6 low=[4] a=821 C(a)=21 k=7 thr=10 N=1795801 C(N)=43 
+  r=2 l=7 low=[3] a=2225 C(a)=24 k=7 thr=10 N=4866817 C(N)=47 
+  r=2 l=7 low=[4] a=2279 C(a)=25 k=8 thr=11 N=14953279 C(N)=51 
+  r=2 l=7 low=[4] a=2279 C(a)=25 k=10 thr=11 N=134573431 C(N)=57 
+  r=2 l=7 low=[5] a=2441 C(a)=24 k=9 thr=12 N=48047017 C(N)=53 
+  r=2 l=8 low=[3] a=6599 C(a)=28 k=9 thr=11 N=129890317 C(N)=56 
+  r=2 l=8 low=[4] a=6653 C(a)=28 k=9 thr=12 N=130953217 C(N)=56 
+  r=2 l=9 low=[3] a=19721 C(a)=31 k=9 thr=12 N=388175017 C(N)=60 
+C(a) re-derived by a plain DP for all violating members at/above threshold: agree
+  cert ATLAS2-T0056-H0013-l3-r1-k5: n=9247 ones=28 (budget 28)
+  cert ATLAS2-T0056-H0013-l5-r1-k7: n=555583 ones=40 (budget 40)
+  cert ATLAS2-T0056-H0013-l5-l1-4-k9: n=6593917 ones=48 (budget 48)
+  cert ATLAS2-T0056-H0013-l6-l1-3-k9: n=15097117 ones=51 (budget 51)
+  cert ATLAS2-T0056-H0013-l6-l1-3-k11: n=135872005 ones=57 (budget 57)

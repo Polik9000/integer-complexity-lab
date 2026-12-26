@@ -1,0 +1,16 @@
+Z-r2-irreg wall 1.547847763 s
+Z-r2 wall 7.313034578 s
+Z-r3-111-G12 wall 21.571711146 s
+Z-r3-111-G6 wall 9.177146850 s
+Z-r3-111-irreg wall 7.205751359 s
+Z-r3-112-G8-G16 wall 27.316484398 s
+Z-r3-121-G8-G16 wall 26.833806984 s
+
+Z-r3-122-G16 wall 32.763 s
+Z-r3-122-G24 wall 64.850186422 s
+Z-r3-122-G8 wall 15.498602918 s
+Z-r3-122-irreg wall 6.933149289 s
+Z-r3-n2-111-G8-G16 wall 38.608035660 s
+Z-r3-n2-122-G12 wall 2.344135782 s
+Z-lemmas wall 12 s
+Z-q2fix wall 41 s

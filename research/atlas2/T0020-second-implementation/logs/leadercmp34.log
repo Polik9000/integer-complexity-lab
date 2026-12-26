@@ -1,0 +1,6 @@
+rep mine 545767 rep theirs 530262 4.2
+L_34 524523 mine covers 524523 theirs covers 524523 mine-missing 0 theirs-missing 0
+represented outside A_K: mine 0 theirs 0
+non-leaders represented: mine 21244 theirs 5739
+my pairs not poly-covered by theirs: 4961  representing nothing efficiently <4e9: 0  leaders (delta<K a) they represent: 195306  of which not covered by theirs: 0
+degree distribution of those pairs Counter({1: 2326, 2: 2244, 3: 391})

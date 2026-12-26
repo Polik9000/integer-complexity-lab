@@ -1,0 +1,17 @@
+heads: 4181, max dst_obs = 6.987
+== RA: 148046 triples; min D = -2.0000 at H=145142713 K=3 c=1 W=2 C(Y)=65 dst_obs(H)=5.6810
+  dst in (0, 1): n=  4218 min D = -0.9069 (H=1,K=16,c=1,W=15) | 3<=W<=8: n=  2106 min D = -0.8069 (H=1,K=8,c=1,W=7)
+  dst in (1, 2): n= 19486 min D = -1.0000 (H=253,K=10,c=5,W=8) | 3<=W<=8: n= 10710 min D = -1.0000 (H=253,K=10,c=5,W=8)
+  dst in (2, 3): n= 46726 min D = -1.5850 (H=2278,K=10,c=30,W=6) | 3<=W<=8: n= 21054 min D = -1.5850 (H=2278,K=10,c=30,W=6)
+  dst in (3, 4): n= 49020 min D = -1.5850 (H=184519,K=9,c=21,W=6) | 3<=W<=8: n= 15236 min D = -1.5850 (H=184519,K=9,c=21,W=6)
+  dst in (4, 99): n= 28596 min D = -2.0000 (H=145142713,K=3,c=1,W=2) | 3<=W<=8: n=  4302 min D = -2.0000 (H=4981996,K=5,c=2,W=4)
+== RP: 20000 samples, 44247 non-inheriting factorizations; min E = -3.5850 at H=16122655 beta=4 L=1 alpha=1 u=2 W=3 dst_obs(H)=5.6817
+  dst in (0, 1): n=   894 min E = -1.0022 (H=10,beta=5,L=2,u=32)
+  dst in (1, 2): n=  5688 min E = -1.3219 (H=19711,beta=6,L=1,u=73)
+  dst in (2, 3): n= 13365 min E = -2.0000 (H=21898,beta=5,L=2,u=76)
+  dst in (3, 4): n= 17557 min E = -1.8074 (H=66349,beta=8,L=1,u=730)
+  dst in (4, 99): n=  6743 min E = -3.5850 (H=16122655,beta=4,L=1,u=2)
+
+real	0m2.094s
+user	0m1.981s
+sys	0m0.052s

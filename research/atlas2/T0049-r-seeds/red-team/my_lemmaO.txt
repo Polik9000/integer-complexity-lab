@@ -1,0 +1,2 @@
+exhaustive x < 3^6: 8017627 (x, z, W) triples, min slack 0, tight 1537437, violations 0
+random adversarial: 200000 trials, min slack 0, tight 82668, violations 0

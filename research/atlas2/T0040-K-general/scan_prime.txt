@@ -1,0 +1,11 @@
+h= 6: 240831 instances; least delta(a)=3.784 at A=1138 (s(A)=6), a=829601; K>=6, delta_st<5.784, ratio K/delta_st>1.037
+h= 7: 75821 instances; least delta(a)=4.712 at A=65606 (s(A)=16), a=143480321; K>=7, delta_st<6.712, ratio K/delta_st>1.043
+h= 8: 22796 instances; least delta(a)=4.141 at A=12962 (s(A)=10), a=85043681; K>=8, delta_st<6.141, ratio K/delta_st>1.303
+h= 9: 6578 instances; least delta(a)=4.347 at A=214 (s(A)=8), a=4212161; K>=9, delta_st<6.347, ratio K/delta_st>1.418
+h=10: 1782 instances; least delta(a)=5.141 at A=38882 (s(A)=10), a=2295943217; K>=10, delta_st<7.141, ratio K/delta_st>1.400
+h=11: 435 instances; least delta(a)=5.323 at A=5830 (s(A)=14), a=1032767009; K>=11, delta_st<7.323, ratio K/delta_st>1.502
+h=12: 74 instances; least delta(a)=5.461 at A=3842 (s(A)=10), a=2041796321; K>=12, delta_st<7.461, ratio K/delta_st>1.608
+h=13: 8 instances; least delta(a)=6.350 at A=1924 (s(A)=10), a=3067477451; K>=13, delta_st<8.350, ratio K/delta_st>1.557
+h=14: 3 instances; least delta(a)=5.130 at A=482 (s(A)=10), a=2305391057; K>=14, delta_st<7.130, ratio K/delta_st>1.964
+H-0008 violations (margin h-2delta-2, h, A, a, delta(a), C(a)):
+  1.740 14 482 2305391057 5.130 64

@@ -1,0 +1,83 @@
+--covering covering_S34.txt: 8280 pairs, canonical sha256 ea030a66cdfc1b921d1a39f57849178d6f15dd7605198b95a93449bfda8ed2cd
+==============================================================================
+certificate cert_1787.json
+  STATEMENT: For n = 1787: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 24, where ||m|| is the integer complexity of m (OEIS A005245).
+  claim field: 'C_*(n) >= v' (pinned 'C_*(n) >= v') -- ok
+  Relies on: (A1) the output of build.py for K = 34 (build.py sha256 f3c8264a1f5dcc60, ldp.py sha256 9bc1c5a0320902ea) is a covering of B_{K delta(2)} -- construction of Altman arXiv:1310.2894 Thm 4.10 with the pruning rules documented in build.py; validated against the exact table below 4e9, not formally proven; (A2) the exact table cost.bin used by build.py for labels; (A3) Lemma 6.1 of arXiv:1606.03635 (bound on v3), re-proved in alg7.py.
+  rebuilt S_34 with build.py: 8280 pairs in 13.4s
+  (a) ok: sha256(rebuilt S_34) = ea030a66cdfc1b921d1a39f57849178d6f15dd7605198b95a93449bfda8ed2cd matches certificate
+  (a) ok: --covering file equals the rebuilt S_34 (8280 pairs)
+  (b) ok: 3^(v-1) 2^(3K) < n^3 3^(2K), i.e. (v-1) - 3log3(n) < 34 delta(2)
+  (c) ok: min over all pairs/solutions of C + 3 sum(e) + 3i - 3k = 24 >= 24 (1 of 8280 pairs have solutions; both implementations agree; 2.1s)
+        attained by (8((4)3^_+1)((6)3^_+1))3^_+1 : 18 at e = (2, 3, 0) with 3^3 n = 3^0 f(3^e), value 24
+  table: L_j(n) = ||3^j n|| - 3j for j = 0..13: [25, 25, 25, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24]
+VERDICT: ACCEPT  [For n = 1787: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 24, where ||m|| is the integer complexity of m (OEIS A005245).]
+RESULT: C_*(1787) = 24 (lower bound certified, upper bound from table at j = 3); K(1787) = 3; ||n|| = 25; drop pattern [(3, 1)]
+==============================================================================
+certificate cert_3643.json
+  STATEMENT: For n = 3643: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 26, where ||m|| is the integer complexity of m (OEIS A005245).
+  claim field: 'C_*(n) >= v' (pinned 'C_*(n) >= v') -- ok
+  Relies on: (A1) the output of build.py for K = 34 (build.py sha256 f3c8264a1f5dcc60, ldp.py sha256 9bc1c5a0320902ea) is a covering of B_{K delta(2)} -- construction of Altman arXiv:1310.2894 Thm 4.10 with the pruning rules documented in build.py; validated against the exact table below 4e9, not formally proven; (A2) the exact table cost.bin used by build.py for labels; (A3) Lemma 6.1 of arXiv:1606.03635 (bound on v3), re-proved in alg7.py.
+  (a) ok: sha256(rebuilt S_34) = ea030a66cdfc1b921d1a39f57849178d6f15dd7605198b95a93449bfda8ed2cd matches certificate
+  (a) ok: --covering file equals the rebuilt S_34 (8280 pairs)
+  (b) ok: 3^(v-1) 2^(3K) < n^3 3^(2K), i.e. (v-1) - 3log3(n) < 34 delta(2)
+  (c) ok: min over all pairs/solutions of C + 3 sum(e) + 3i - 3k = 26 >= 26 (1 of 8280 pairs have solutions; both implementations agree; 2.3s)
+        attained by (512((64)3^_+1))3^_+1 : 32 at e = (3, 0) with 3^5 n = 3^0 f(3^e), value 26
+  table: L_j(n) = ||3^j n|| - 3j for j = 0..12: [27, 27, 27, 27, 27, 26, 26, 26, 26, 26, 26, 26, 26]
+VERDICT: ACCEPT  [For n = 3643: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 26, where ||m|| is the integer complexity of m (OEIS A005245).]
+RESULT: C_*(3643) = 26 (lower bound certified, upper bound from table at j = 5); K(3643) = 5; ||n|| = 27; drop pattern [(5, 1)]
+==============================================================================
+certificate cert_10929.json
+  STATEMENT: For n = 10929: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 29, where ||m|| is the integer complexity of m (OEIS A005245).
+  claim field: 'C_*(n) >= v' (pinned 'C_*(n) >= v') -- ok
+  Relies on: (A1) the output of build.py for K = 34 (build.py sha256 f3c8264a1f5dcc60, ldp.py sha256 9bc1c5a0320902ea) is a covering of B_{K delta(2)} -- construction of Altman arXiv:1310.2894 Thm 4.10 with the pruning rules documented in build.py; validated against the exact table below 4e9, not formally proven; (A2) the exact table cost.bin used by build.py for labels; (A3) Lemma 6.1 of arXiv:1606.03635 (bound on v3), re-proved in alg7.py.
+  (a) ok: sha256(rebuilt S_34) = ea030a66cdfc1b921d1a39f57849178d6f15dd7605198b95a93449bfda8ed2cd matches certificate
+  (a) ok: --covering file equals the rebuilt S_34 (8280 pairs)
+  (b) ok: 3^(v-1) 2^(3K) < n^3 3^(2K), i.e. (v-1) - 3log3(n) < 34 delta(2)
+  (c) ok: min over all pairs/solutions of C + 3 sum(e) + 3i - 3k = 29 >= 29 (1 of 8280 pairs have solutions; both implementations agree; 2.3s)
+        attained by (512((64)3^_+1))3^_+1 : 32 at e = (3, 0) with 3^4 n = 3^0 f(3^e), value 29
+  table: L_j(n) = ||3^j n|| - 3j for j = 0..11: [30, 30, 30, 30, 29, 29, 29, 29, 29, 29, 29, 29]
+VERDICT: ACCEPT  [For n = 10929: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 29, where ||m|| is the integer complexity of m (OEIS A005245).]
+RESULT: C_*(10929) = 29 (lower bound certified, upper bound from table at j = 4); K(10929) = 4; ||n|| = 30; drop pattern [(4, 1)]
+==============================================================================
+certificate cert_3019.json
+  STATEMENT: For n = 3019: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 26, where ||m|| is the integer complexity of m (OEIS A005245).
+  claim field: 'C_*(n) >= v' (pinned 'C_*(n) >= v') -- ok
+  Relies on: (A1) the output of build.py for K = 34 (build.py sha256 f3c8264a1f5dcc60, ldp.py sha256 9bc1c5a0320902ea) is a covering of B_{K delta(2)} -- construction of Altman arXiv:1310.2894 Thm 4.10 with the pruning rules documented in build.py; validated against the exact table below 4e9, not formally proven; (A2) the exact table cost.bin used by build.py for labels; (A3) Lemma 6.1 of arXiv:1606.03635 (bound on v3), re-proved in alg7.py.
+  (a) ok: sha256(rebuilt S_34) = ea030a66cdfc1b921d1a39f57849178d6f15dd7605198b95a93449bfda8ed2cd matches certificate
+  (a) ok: --covering file equals the rebuilt S_34 (8280 pairs)
+  (b) ok: 3^(v-1) 2^(3K) < n^3 3^(2K), i.e. (v-1) - 3log3(n) < 34 delta(2)
+  (c) ok: min over all pairs/solutions of C + 3 sum(e) + 3i - 3k = +inf (no solutions) >= 26 (0 of 8280 pairs have solutions; both implementations agree; 2.2s)
+  table: L_j(n) = ||3^j n|| - 3j for j = 0..12: [27, 27, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26]
+VERDICT: ACCEPT  [For n = 3019: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 26, where ||m|| is the integer complexity of m (OEIS A005245).]
+RESULT: C_*(3019) = 26 (lower bound certified, upper bound from table at j = 2); K(3019) = 2; ||n|| = 27; drop pattern [(2, 1)]
+==============================================================================
+certificate cert_14513.json
+  STATEMENT: For n = 14513: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 30, where ||m|| is the integer complexity of m (OEIS A005245).
+  claim field: 'C_*(n) >= v' (pinned 'C_*(n) >= v') -- ok
+  Relies on: (A1) the output of build.py for K = 34 (build.py sha256 f3c8264a1f5dcc60, ldp.py sha256 9bc1c5a0320902ea) is a covering of B_{K delta(2)} -- construction of Altman arXiv:1310.2894 Thm 4.10 with the pruning rules documented in build.py; validated against the exact table below 4e9, not formally proven; (A2) the exact table cost.bin used by build.py for labels; (A3) Lemma 6.1 of arXiv:1606.03635 (bound on v3), re-proved in alg7.py.
+  (a) ok: sha256(rebuilt S_34) = ea030a66cdfc1b921d1a39f57849178d6f15dd7605198b95a93449bfda8ed2cd matches certificate
+  (a) ok: --covering file equals the rebuilt S_34 (8280 pairs)
+  (b) ok: 3^(v-1) 2^(3K) < n^3 3^(2K), i.e. (v-1) - 3log3(n) < 34 delta(2)
+  (c) ok: min over all pairs/solutions of C + 3 sum(e) + 3i - 3k = +inf (no solutions) >= 30 (0 of 8280 pairs have solutions; both implementations agree; 2.6s)
+  table: L_j(n) = ||3^j n|| - 3j for j = 0..11: [31, 31, 31, 31, 30, 30, 30, 30, 30, 30, 30, 30]
+VERDICT: ACCEPT  [For n = 14513: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 30, where ||m|| is the integer complexity of m (OEIS A005245).]
+RESULT: C_*(14513) = 30 (lower bound certified, upper bound from table at j = 4); K(14513) = 4; ||n|| = 31; drop pattern [(4, 1)]
+==============================================================================
+certificate cert_38249.json
+  STATEMENT: For n = 38249: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 33, where ||m|| is the integer complexity of m (OEIS A005245).
+  claim field: 'C_*(n) >= v' (pinned 'C_*(n) >= v') -- ok
+  Relies on: (A1) the output of build.py for K = 34 (build.py sha256 f3c8264a1f5dcc60, ldp.py sha256 9bc1c5a0320902ea) is a covering of B_{K delta(2)} -- construction of Altman arXiv:1310.2894 Thm 4.10 with the pruning rules documented in build.py; validated against the exact table below 4e9, not formally proven; (A2) the exact table cost.bin used by build.py for labels; (A3) Lemma 6.1 of arXiv:1606.03635 (bound on v3), re-proved in alg7.py.
+  (a) ok: sha256(rebuilt S_34) = ea030a66cdfc1b921d1a39f57849178d6f15dd7605198b95a93449bfda8ed2cd matches certificate
+  (a) ok: --covering file equals the rebuilt S_34 (8280 pairs)
+  (b) ok: 3^(v-1) 2^(3K) < n^3 3^(2K), i.e. (v-1) - 3log3(n) < 34 delta(2)
+  (c) ok: min over all pairs/solutions of C + 3 sum(e) + 3i - 3k = +inf (no solutions) >= 33 (0 of 8280 pairs have solutions; both implementations agree; 2.9s)
+  table: L_j(n) = ||3^j n|| - 3j for j = 0..10: [34, 34, 34, 34, 34, 34, 33, 33, 33, 33, 33]
+VERDICT: ACCEPT  [For n = 38249: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 33, where ||m|| is the integer complexity of m (OEIS A005245).]
+RESULT: C_*(38249) = 33 (lower bound certified, upper bound from table at j = 6); K(38249) = 6; ||n|| = 34; drop pattern [(6, 1)]
+==============================================================================
+SUMMARY: 6 ACCEPT, 0 REJECT
+
+real	0m28.001s
+user	0m27.451s
+sys	0m0.122s

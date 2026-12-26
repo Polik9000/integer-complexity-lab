@@ -1,0 +1,16 @@
+{
+  "id": "ATLAS2-T0004-3P2x3641",
+  "n": "32769",
+  "n_form": "3^2*3641",
+  "claim": "||3^2*3641|| <= 31",
+  "ones": 31,
+  "evidence_status": "COMPUTATIONALLY VERIFIED (upper bound only)",
+  "provenance": {
+    "source": "loop task T0004, optimal_expression() on the exact table C(1..4e8) (Atlas A / EXP-0001 hash)",
+    "repository": "Polik9000/integer-complexity-lab, branch research/loop",
+    "date": "2026-12-23"
+  },
+  "method": "backtracking a tight root in the exact table",
+  "notes": "With C(3641) = 26 this certifies the drop of the least witness; stability of 3^2*3641 follows from Altman, Integers 18 (2018) A45, Thm 9(2), since delta(3^2*3641) < delta(107).",
+  "expression": "1+(1+1)*((1+1)*((1+1)*((1+1)*((1+1)*((1+1)*((1+1)*((1+1)*((1+1)*((1+1)*((1+1)*((1+1)*((1+1)*(1+1+1+1)))))))))))))"
+}

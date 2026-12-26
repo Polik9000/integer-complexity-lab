@@ -1,0 +1,16 @@
+{
+ "id": "ATLAS2-T0056-H0013-l6-l1-3-k11",
+ "n": "135872005",
+ "n_form": "a*3^11 + (a+1)/3, a = 3^6 + 3^3 + 11 = 767",
+ "claim": "||n|| <= 57 = 3k + C(a) + 2 with k = 11, C(a) = 22; k >= l + l_(r-1) = 9",
+ "ones": 57,
+ "evidence_status": "COMPUTATIONALLY VERIFIED (upper bound only); with the exact value C(a) it refutes H-0013 (requires >= 3k + C(a) + 3 for k >= l + l_(r-1))",
+ "provenance": {
+  "source": "T0056 red team (finding F1), research/atlas2/T0056-H0013-r2/h0013_refute.py",
+  "repository": "Polik9000/integer-complexity-lab, branch research/loop",
+  "date": "2026-12-25"
+ },
+ "method": "expression assembled from table-optimal splits of the exact table (EXP-0011); C(n) of the table equals the ones count",
+ "notes": "C(a) = C(767) = 22 from the exact table and from a separate plain DP over [1, 767].",
+ "expression": "((1)+((1)+((1)+((1)+(1)))))*((1)+(((1)+(1))*(((1)+(1))*(((1)+(1))*(((1)+(1))*(((1)+(1))*(((1)+(1))*(((1)+(1))*(((1)+(1))*(((1)+(1))*(((1)+((1)+((1)+((1)+(1)))))*(((1)+(((1)+(1))*(((1)+((1)+(1)))*(((1)+((1)+(1)))*((1)+((1)+(1)))))))*((1)+(((1)+(1))*(((1)+(1))*(((1)+(1))*(((1)+(1))*(((1)+(1))*(((1)+(1))*((1)+((1)+(1))))))))))))))))))))))"
+}

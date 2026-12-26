@@ -1,0 +1,8 @@
+(a) s(c_J U) = n prod sigma_k etc.: 2048 cases, failures 0
+(b) n=2 qs=(1, 1): valid broad chains 4415, with a node meeting R_t 873 (min Theorem C slack 52), with a collision pair 873 (min slack 52)
+(b) n=2 qs=(1, 3): valid broad chains 4471, with a node meeting R_t 927 (min Theorem C slack 82), with a collision pair 927 (min slack 82)
+(b) n=1 qs=(1, 1, 1): valid broad chains 5864, with a node meeting R_t 2414 (min Theorem C slack 36), with a collision pair 2363 (min slack 36)
+(b) n=1 qs=(1, 2, 2): valid broad chains 5811, with a node meeting R_t 2381 (min Theorem C slack 62), with a collision pair 2330 (min slack 62)
+(c) n=1 qs=(1, 1, 1): {(1, 'P-viol'): 71, (1, 'tested'): 27000, (2, 'tested'): 27000, (3, 'tested'): 9000}; worst per t (P, P', order, (N) slack) {1: (-59, -59, '2|1|3', 87)}
+(c) n=1 qs=(1, 2, 2): {(1, 'P-viol'): 102, (1, 'tested'): 27000, (2, 'tested'): 27000, (3, 'tested'): 9000}; worst per t (P, P', order, (N) slack) {1: (-86, -86, '2|1/3', 119)}
+(c) n=2 qs=(1, 3, 7): {(1, 'P-viol'): 122, (1, 'tested'): 27000, (2, 'tested'): 27000, (3, 'tested'): 9000}; worst per t (P, P', order, (N) slack) {1: (-546, -546, '2|1/3', 821)}

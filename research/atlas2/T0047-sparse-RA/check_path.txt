@@ -1,0 +1,7 @@
+Y sampled (W_c >= 2 delta + 6): 950, paths: 2850, ends: {'F': 1314, 'P-': 1536}, max steps: 5
+min over paths of delta(Y) - [delta(Z_m) + sum delta(x_i) + 0.93 #(+)] = -0.0000
+violations: 0
+
+real	0m5.346s
+user	0m3.546s
+sys	0m0.123s

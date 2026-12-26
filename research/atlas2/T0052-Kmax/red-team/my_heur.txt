@@ -1,0 +1,14 @@
+L = 1000, M = 200000
+  kappa_prod (marginals, as heur.py) = 2.6917
+  kappa_emp  (joint sieve over 5 <= m <= M) = 2.6524
+  5 <= m <= 300: E_sieve = 3.07, E_kappa_prod = 2.58
+  5 <= m <= 1400: E_sieve = 4.01, E_kappa_prod = 3.53
+  5 <= m <= 200000: E_sieve = 7.00, E_kappa_prod = 6.57
+  known primes m = [5, 7, 18, 155, 295]: all survive the sieve: True
+  m = 2^j+1, 2 <= j < 60: E_sieve = 0.573; survivors j=2:s j=3:x j=4:x j=5:x j=6:x j=7:x j=8:x j=9:x j=10:x j=11:x j=12:x
+  m = 2^j+1, j >= 11 (beyond the searched m <= 1400), upper bound with weight 1: 0.00274
+  f = 2x^4-4x^3-3 irreducible mod p for p in [7, 31, 37, 47, 53, 59, 79, 97] -> irreducible over Q: True
+
+real	0m0.784s
+user	0m0.775s
+sys	0m0.004s

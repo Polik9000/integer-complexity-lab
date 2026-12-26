@@ -1,0 +1,49 @@
+heads 2 <= H < 729 (3 does not divide H), c <= 242 (3 does not divide c)
+points: 868564, side-regime points: 48332
+negative-sharing nodes (observed delta_st): 343, heads with one: 105
+negative-sharing nodes in the side regime: 0
+W_neg^obs(d) = max W over nodes with delta(Z) < min(delta_st^obs(H), d) - 0.93:
+  d =    1: W_neg^obs = -   (nodes: 0)
+  d =  1.5: W_neg^obs = -   (nodes: 0)
+  d =    2: W_neg^obs = 0   (nodes: 3)
+  d =  2.5: W_neg^obs = 1   (nodes: 20)
+  d =    3: W_neg^obs = 4   (nodes: 77)
+  d =  3.5: W_neg^obs = 4   (nodes: 193)
+  d =    4: W_neg^obs = 4   (nodes: 333)
+  d =  4.5: W_neg^obs = 4   (nodes: 343)
+  d =    5: W_neg^obs = 4   (nodes: 343)
+  d =    6: W_neg^obs = 4   (nodes: 343)
+  d =    7: W_neg^obs = 4   (nodes: 343)
+longest negative-sharing blocks (H, K, c, W, delta(Z), delta_st^obs(H), side):
+   59 5 1 4 1.866 2.865 False
+   607 6 7 4 2.500 3.500 False
+   179 4 2 3 2.835 3.835 False
+   413 5 7 3 2.552 3.552 False
+   607 8 191 3 2.500 3.500 False
+   689 4 1 3 2.154 3.154 False
+   179 3 1 2 2.835 3.835 False
+   263 5 13 2 2.785 3.784 False
+   359 6 79 2 2.935 3.934 False
+   479 3 1 2 3.147 4.147 False
+   479 4 5 2 3.147 4.147 False
+   503 3 1 2 3.014 4.013 False
+   557 6 37 2 2.735 3.735 False
+   563 3 1 2 2.706 3.706 False
+   599 4 7 2 2.537 3.536 False
+   607 3 1 2 2.500 3.500 False
+   607 4 7 2 2.501 3.500 False
+   607 5 13 2 2.500 3.500 False
+   607 6 71 2 2.501 3.500 False
+   607 7 149 2 2.500 3.500 False
+   643 3 1 2 2.343 3.343 False
+   713 3 1 2 3.061 4.061 False
+   718 5 14 2 3.042 4.042 False
+   89 2 1 1 1.746 2.743 False
+   173 5 55 1 1.931 2.928 False
+P1 (side regime): candidates 0, of which stable 0
+P2 (W >= 6): candidates 0, of which stable 0
+P3 (W > 3d - 5), withdrawn: candidates 1, of which stable 1
+      59 5 1 4 1.866 2.865 stable
+P3' (W > 3d - 4): candidates 0, of which stable 0
+stable candidates overall: 343 of 343
+heads with a node whose W is within 1 of the c = 1 edge: 0

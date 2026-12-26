@@ -1,0 +1,69 @@
+# sieve to 43046721 done 0.4s
+# blocks 191  moduli 35040  setup 10.5s
+# ell=8 done 6.1s
+# ell=9 done 6.1s
+# ell=10 done 5.7s
+# ell=11 done 5.5s
+# ell=12 done 5.1s
+# ell=13 done 4.6s
+# ell=14 done 4.2s
+# ell=15 done 3.8s
+# candidates checked 13187769  time 51.6s
+# ell side  heads   maxW  maxW/ell  share(W>=ell+1) share(W>=1.5ell) share(W>=2ell) share(W>=2.5ell) share(W>=3ell) n_side_regime
+    8 minus     690    18     2.25  0.32029        0.07681          0.01014        0.000000         0.000000      52
+    8 plus      690    17     2.12  0.72464        0.23478          0.00435        0.000000         0.000000      0
+    9 minus    1879    17     1.89  0.20170        0.00798          0.00000        0.000000         0.000000      34
+    9 plus     1879    18     2.00  0.57531        0.03246          0.00053        0.000000         0.000000      0
+   10 minus    5082    18     1.80  0.07871        0.00275          0.00000        0.000000         0.000000      41
+   10 plus     5082    18     1.80  0.29969        0.00846          0.00000        0.000000         0.000000      0
+   11 minus   13908    18     1.64  0.02869        0.00014          0.00000        0.000000         0.000000      17
+   11 plus    13908    18     1.64  0.08297        0.00043          0.00000        0.000000         0.000000      0
+   12 minus   38449    20     1.67  0.00505        0.00008          0.00000        0.000000         0.000000      14
+   12 plus    38449    19     1.58  0.01940        0.00005          0.00000        0.000000         0.000000      0
+   13 minus  106819    19     1.46  0.00091        0.00000          0.00000        0.000000         0.000000      3
+   13 plus   106819    21     1.62  0.00338        0.00002          0.00000        0.000000         0.000000      0
+   14 minus  298507    19     1.36  0.00014        0.00000          0.00000        0.000000         0.000000      1
+   14 plus   298507    20     1.43  0.00075        0.00000          0.00000        0.000000         0.000000      0
+   15 minus  838056    19     1.27  0.00004        0.00000          0.00000        0.000000         0.000000      1
+   15 plus   838056    21     1.40  0.00012        0.00000          0.00000        0.000000         0.000000      0
+# top violations (one per head and side, largest W/ell first)
+  minus a=6803 ell=8 C(a)=29 K=19 c=1 W=18 W/ell=2.25 M=3280 r=2410629500 cost=86 bound=88 side_regime=True
+  minus a=6569 ell=8 C(a)=28 K=18 c=1 W=17 W/ell=2.12 M=730 r=3486253688 cost=83 bound=84 side_regime=True
+  plus  a=13121 ell=8 C(a)=29 K=19 c=5 W=17 W/ell=2.12 M=19684 r=774742568 cost=88 bound=89 side_regime=False
+  plus  a=24077 ell=9 C(a)=33 K=19 c=1 W=18 W/ell=2.00 M=8752 r=3197414230 cost=92 bound=93 side_regime=False
+  minus a=7283 ell=8 C(a)=29 K=17 c=1 W=16 W/ell=2.00 M=364 r=2583867602 cost=81 bound=82 side_regime=True
+  minus a=9467 ell=8 C(a)=30 K=17 c=1 W=16 W/ell=2.00 M=364 r=3358708580 cost=82 bound=83 side_regime=True
+  plus  a=10709 ell=8 C(a)=30 K=17 c=1 W=16 W/ell=2.00 M=488 r=2833938536 cost=83 bound=84 side_regime=False
+  minus a=8747 ell=8 C(a)=30 K=17 c=1 W=16 W/ell=2.00 M=1640 r=688773784 cost=80 bound=83 side_regime=True
+  minus a=10859 ell=8 C(a)=31 K=17 c=1 W=16 W/ell=2.00 M=2188 r=640920032 cost=82 bound=84 side_regime=True
+  plus  a=9173 ell=8 C(a)=30 K=17 c=1 W=16 W/ell=2.00 M=320 r=3701883485 cost=83 bound=84 side_regime=False
+  minus a=16619 ell=8 C(a)=32 K=17 c=1 W=16 W/ell=2.00 M=656 r=3271616416 cost=84 bound=85 side_regime=True
+  minus a=46649 ell=9 C(a)=34 K=18 c=1 W=17 W/ell=1.89 M=6560 r=2754996706 cost=88 bound=90 side_regime=True
+  minus a=45989 ell=9 C(a)=36 K=18 c=1 W=17 W/ell=1.89 M=88330 r=201710414 cost=91 bound=92 side_regime=True
+  plus  a=56999 ell=9 C(a)=36 K=18 c=1 W=17 W/ell=1.89 M=6232 r=3543417916 cost=92 bound=93 side_regime=False
+  plus  a=6719 ell=8 C(a)=29 K=16 c=1 W=15 W/ell=1.88 M=80 r=3615386480 cost=78 bound=80 side_regime=False
+  plus  a=10079 ell=8 C(a)=31 K=16 c=1 W=15 W/ell=1.88 M=160 r=2711674381 cost=81 bound=82 side_regime=False
+  minus a=13121 ell=8 C(a)=29 K=16 c=1 W=15 W/ell=1.88 M=164 r=3444000160 cost=78 bound=79 side_regime=True
+  plus  a=11807 ell=8 C(a)=32 K=16 c=1 W=15 W/ell=1.88 M=164 r=3099101432 cost=81 bound=83 side_regime=False
+  plus  a=14759 ell=8 C(a)=31 K=16 c=1 W=15 W/ell=1.88 M=164 r=3873942410 cost=81 bound=82 side_regime=False
+  minus a=11657 ell=8 C(a)=30 K=16 c=1 W=15 W/ell=1.88 M=182 r=2757118828 cost=79 bound=80 side_regime=True
+  minus a=11939 ell=8 C(a)=31 K=16 c=1 W=15 W/ell=1.88 M=242 r=2123697529 cost=80 bound=81 side_regime=True
+  minus a=17747 ell=8 C(a)=32 K=16 c=1 W=15 W/ell=1.88 M=242 r=3156818833 cost=81 bound=82 side_regime=True
+  plus  a=17747 ell=8 C(a)=32 K=16 c=1 W=15 W/ell=1.88 M=2188 r=349154551 cost=81 bound=83 side_regime=False
+  plus  a=7103 ell=8 C(a)=30 K=16 c=1 W=15 W/ell=1.88 M=112 r=2730007672 cost=80 bound=81 side_regime=False
+  plus  a=10859 ell=8 C(a)=31 K=16 c=1 W=15 W/ell=1.88 M=169 r=2765942860 cost=81 bound=82 side_regime=False
+  plus  a=18269 ell=8 C(a)=32 K=16 c=1 W=15 W/ell=1.88 M=325 r=2419755526 cost=82 bound=83 side_regime=False
+  minus a=133103 ell=10 C(a)=38 K=19 c=1 W=18 W/ell=1.80 M=132860 r=1164387235 cost=96 bound=97 side_regime=True
+  plus  a=116141 ell=10 C(a)=38 K=19 c=1 W=18 W/ell=1.80 M=59536 r=2267303968 cost=97 bound=98 side_regime=False
+  plus  a=133709 ell=10 C(a)=38 K=19 c=1 W=18 W/ell=1.80 M=64904 r=2394379676 cost=97 bound=98 side_regime=False
+  minus a=43067 ell=9 C(a)=34 K=17 c=1 W=16 W/ell=1.78 M=1460 r=3809369452 cost=85 bound=87 side_regime=True
+  minus a=28499 ell=9 C(a)=34 K=17 c=1 W=16 W/ell=1.78 M=2186 r=1683607276 cost=86 bound=87 side_regime=True
+  plus  a=30713 ell=9 C(a)=34 K=17 c=1 W=16 W/ell=1.78 M=2188 r=1812743065 cost=87 bound=88 side_regime=False
+  plus  a=37277 ell=9 C(a)=34 K=17 c=1 W=16 W/ell=1.78 M=2188 r=2200163554 cost=87 bound=88 side_regime=False
+  plus  a=26153 ell=9 C(a)=33 K=17 c=1 W=16 W/ell=1.78 M=845 r=3996926252 cost=86 bound=87 side_regime=False
+  plus  a=50459 ell=9 C(a)=35 K=18 c=5 W=16 W/ell=1.78 M=41572 r=470240798 cost=91 bound=92 side_regime=False
+  plus  a=12713 ell=8 C(a)=31 K=15 c=1 W=14 W/ell=1.75 M=52 r=3508031821 cost=78 bound=79 side_regime=False
+  minus a=13523 ell=8 C(a)=31 K=15 c=1 W=14 W/ell=1.75 M=80 r=2425503367 cost=77 bound=78 side_regime=True
+  plus  a=6803 ell=8 C(a)=29 K=15 c=1 W=14 W/ell=1.75 M=82 r=1190434321 cost=74 bound=77 side_regime=False
+  plus  a=10739 ell=8 C(a)=30 K=15 c=1 W=14 W/ell=1.75 M=82 r=1879181857 cost=77 bound=78 side_regime=False
+  plus  a=12953 ell=8 C(a)=31 K=15 c=1 W=14 W/ell=1.75 M=82 r=2266602346 cost=78 bound=79 side_regime=False

@@ -1,5 +1,6 @@
 level alt5 normalized targets 720735 outside [1081079, 21336179, 95661719, 142990559] 4
 1081079 covered? False
+extra late-drop checks 194250 total distinct targets 720735
 pairs 3016096 nodes 19520485 beyond-table leaves with multiplicities 52556 target hits 240
 1 1 0 EXACT
 2 683 20 EXACT

@@ -40,4 +40,3 @@ for exp in (14,17,18,20):
             cnt[g,'expressions']+=1
         if exp==14:cnt[g,'persistent flag']+=o['persistent']
     print(exp,sorted(cnt.items()))
-

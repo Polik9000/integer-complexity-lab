@@ -29,3 +29,7 @@ H-0012 a H-0013 vyžadují konkrétní dolní odhad ceny. Jejich selhání samo 
 
 T0014 README 11, 52–55 a RESULTS.md 80. Vlastní lemma správně vyžaduje současně $L_k(a)=C_*(a)$ a těsnost. Stručná formulace vypouští první podmínku. Při $a=123707,k=4,c=1$ je $a3^k=10020267$ a $C(a3^k)=50=C(a3^k-1)+1$. Ale $L_5(a)=37<38=L_4(a)$. Tedy $\sigma\ge49-12-37=0>R^*(1)=-1$. Toto je protipříklad k obecné ekvivalenci založené jen na těsnosti. Leží pod navrženým prahem a nevyvrací H-0009. Ani nad prahem nelze vynechání stabilizace odvodit citovaným argumentem.
 
+
+## H-0006 obsahuje i vyvratitelnou konečnou větu
+
+`hypotheses/H-0006-least-witnesses-single-exponential.md` 5–9. Tvrzení, že minima prefixů **všech** vzorů s $K,\Delta\le4$ jsou pod 150 miliony, je FALSE. T0004 README 53–67 vypisuje pouze nalezené prefixy. Pro vzor $(0,0,4)$ chybí pouze posledních 50 milionů cen k úplnému testu této hranice. Proto jsem v `extend.cpp` dopočítal $C$ až po 4 050 000 000, aniž bych měnil soubor do čtyř miliard. Pro každý nový součin leží oba faktory ve staré tabulce. U součtů platí totéž zdůvodnění zkrácení jako v `table.cpp`. Kontrola všech $n\le150\,000\,000$ včetně $27n$ nedala ani jeden prefix 004. Totéž platí pro dalších osm tříčlenných vzorů s nulou ve druhém sloupci `extend.txt`. To vyvrací konečnou formulaci, nikoli odhad $\log_3 w(d)=O(K+\Delta)$ ani existenci libovolného vzoru.

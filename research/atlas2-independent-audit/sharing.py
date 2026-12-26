@@ -44,4 +44,3 @@ for lo,hi in [(2,729),(729,6561)]:
                     print('unstable Z',H,k,c,z,R[:5])
     print(lo,hi,pts,side,'negative',sum(hist.values()),'heads',len(heads),'gaps',hist,
           'observed unstable heads',len(badH),'rows',nh,'observed unstable nodes',nz,ex)
-

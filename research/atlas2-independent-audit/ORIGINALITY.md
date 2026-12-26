@@ -33,4 +33,3 @@ Použil jsem celotextové vyhledávání na arXivu, webové vyhledávání, auto
 | Kandidáti s dobrou oporou | R-0350 a libovolně dlouhé intervaly s poklesem již při prvním násobení třemi. Nejsilnější je kombinace kvantitativního počtu a lokální struktury. Stabilní strana je snadná po obecné afinní větě. |
 | Kandidát s užší novostí | W kvantifikuje konstrukci z roku 2015. Při známé mezi hmoty koeficientů je vyslovení horní meze pro $K$ krátkým důsledkem lemmatu 6.1. Samostatnou prioritu každého z těchto kroků nepředpokládám. Ostrá báze, přesná maxima a dolní konstrukce zvyšují hodnotu souboru. |
 | Nedostatečně rozhodnuté | Priorita tabulkových rekordů, všech minim, explicitních konstant u horních prahů a dílčích kritérií (Q). Nový výpočet nebo zápis v Leanu sám neprokazuje nový matematický obsah. |
-

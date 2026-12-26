@@ -40,4 +40,3 @@ Nezaměňovat symbol „FORMALLY VERIFIED“ u pomocné věty s důkazem celého
 1. Převzít opravenou doménu R-0359 a vyloučit slepé případy filtrů. Místo hypotézy pro všechny seznamy lze přímo kvantifikovat výstup konstrukce seznamů.
 2. Pro T0049 nejprve definovat rozdělení indexů s povinným koncovým krokem a ověřit příklad s prázdným zbytkem. Potom lemmata o podepsaných koeficientech, přenosech, zarovnání a skládání. Nakonec současná indukce o ceně a rozkladech, rozšířená cesta a výběr konečného maxima prahů. Klíčový cíl má kvantifikovat každé $r\ge2$ i pořadí rozkladu.
 3. Pro W oddělit obecné věty o pokrytí od konečného generátoru. Začít důkazem indukční meze pro $f(\mathbf1)$ a valuace. Pak zapsat ověřovač konečného stromu specializací pro $c_4$ a $c_5$. Za předpokladu úplnosti pokrytí lze ověřovat numerické listy jen celočíselnými nerovnostmi.
-

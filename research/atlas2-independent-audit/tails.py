@@ -35,6 +35,13 @@ for n in range(1,1081079):
 print('level',sys.argv[2],'normalized targets',len(targets),'outside',sorted(set(outside))[:40],len(outside))
 assert all(observed(n)>=v for n,v in targets.items())
 if independent:print("1081079 covered?",covered(1081079,C[1081079]-3))
+if independent:
+    countlate=0
+    for n in range(1,1+M//3**9):
+        if covered(n,C[n]) and observed(n)==C[n]:
+            want(n,C[n]);countlate+=1
+    print('extra late-drop checks',countlate,'total distinct targets',len(targets))
+    assert countlate==194250
 limit=max(targets)
 nodes=0;tails=0;matched=0
 def spec(p,b,t):

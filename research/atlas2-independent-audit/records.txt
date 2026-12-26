@@ -1,0 +1,4 @@
+14 [(('all', 'expressions'), 93), (('all', 'members'), 797), (('all', 'persistent flag'), 31), (('all', 'rows with expression'), 31), (('all', 'trials'), 0)]
+17 [(('all', 'expressions'), 16), (('all', 'members'), 1305), (('all', 'rows with expression'), 16), (('all', 'trials'), 0)]
+18 [(('all', 'members'), 448), (('all', 'rows with expression'), 0), (('all', 'trials'), 896)]
+20 [(('P', 'expressions'), 4), (('P', 'members'), 4), (('P', 'rows with expression'), 4), (('P', 'trials'), 16), (('R1', 'members'), 80), (('R1', 'rows with expression'), 0), (('R1', 'trials'), 150), (('R2', 'members'), 37), (('R2', 'rows with expression'), 0), (('R2', 'trials'), 185)]

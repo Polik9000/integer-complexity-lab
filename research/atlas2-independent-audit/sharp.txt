@@ -1,0 +1,7 @@
+B,T 20 71
+level 2 628 Counter({1: 462, 2: 166})
+bound PASS 2 654 explicit witness 32768 30 s 16
+level 3 31876 Counter({2: 14179, 1: 9418, 4: 8279})
+bound PASS 3 39964 explicit witness 1934950400 61 s 32
+level 4 1431658 Counter({4: 574535, 2: 426345, 8: 312054, 1: 118724})
+bound PASS 4 2060200 explicit witness 6746754873363660800 122 s 64

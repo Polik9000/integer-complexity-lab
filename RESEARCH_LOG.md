@@ -1212,3 +1212,28 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   - Reports are in `red-team/reports/`.
 - Process slips in the loop records: two progress timestamps were written a few minutes off the `date -u` output and were
   corrected in the coordinator.
+
+## 2026-12-26 — Atlas II response to PR #33 (Codex)
+
+- Applied the [review](https://github.com/Polik9000/integer-complexity-lab/pull/33) at
+  `63331d2f24ba3cf1ea1ab878d28ee5cf726a2a35` to PR #32 on `research/loop`. The audited
+  `ec0eee3bde8c74fedc80d0083dd1f6bcdc47b1b4` stays in the ancestry. The [response](REVIEW-RESPONSE.md)
+  maps the 23 correction items, all 107 result verdicts and the separate hypothesis verdicts to pinned sources.
+- R-0359, R-0364 and R-0389 now require ℓ ≥ 3. The old premise fails for every point at ℓ = 0.
+  Lean checks the corrected implications and the negative control. The one-point margin remains open.
+  R-0361 needs the longer interval k ≥ ℓ + 2σ for the intermediate exponent assertion.
+- R-0390 and R-0398 include the final term for an empty remainder. R-0399 remains a hand proof for arbitrary
+  seed counts. Its lower bound uses the floor for real D. The constrained Lean specialization (3,1,3)
+  suffices for 9 ≤ D < 12. No claim is made about a limiting base.
+- The stability inference in R-0386 and the universal finite part of H-0006 are REFUTED.
+  The original data, experimental windows, logs and pre-registrations remain available. Five failures of
+  H-0013 were already documented in T0056. H-0015 was formulated after those failures and remains open.
+  R-0405 follows from R-0404 and the expression. Its standalone exact-value status still awaits a lower
+  certificate under B-6. See RESULTS.md for the precise evidence levels and dependencies.
+- Rebuilt the four-billion table and checked its digest, extended the prefix search to 4.05 billion and
+  repeated the targeted computations listed in the response. The extra exploratory r = 4 sampler did
+  not finish before environment renewal. The completed archived cases match. The separate exact enumerations
+  reproduced 150 and 298 orders for r = 3 and r = 4. A resource-limited local Lean replay was repeated
+  successfully after freeing the temporary table. All 241 Python tests, certificate checks, Lean core
+  replay, the 243-theorem axiom inventory and [CI for the corrected tree](https://github.com/Polik9000/integer-complexity-lab/actions/runs/51966489181)
+  passed. The reviewer's [extensions](research/atlas2/REVIEW-EXTENSIONS.md) are UNVERIFIED pending separate review.

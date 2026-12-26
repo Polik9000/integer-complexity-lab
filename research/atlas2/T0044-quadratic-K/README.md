@@ -1,5 +1,7 @@
 # T0044 · K vs δ_st bez prvočísel: nepodmíněná kvadratická rodina
 
+> **Stav po PR #33.** Otázku polynomiální meze později rozhodl R-0399. Exponenciální dolní mez platí bez prvočíselné hypotézy. Existence limity růstové báze zůstává otevřená. Níže zachováváme postup a závěry k datu úkolu.
+
 Zadání `…/loop/tasks/T0044.md` (recenzent): najít nekonečnou rodinu $a\equiv-1\pmod{3^h}$ s $h\to\infty$, malým $\delta(a)$
 a dokazatelně velkým okrajem $\gamma(a)$ (nebo μ-variantou). Výsledkem má být nepodmíněně $K\ge f(\delta_{st})$
 se superpolynomiálním $f$, nebo aspoň $K/\delta_{st}\to\infty$. Případně sevřít horní mez $K\le g(\delta_{st})$.

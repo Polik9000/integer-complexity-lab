@@ -202,8 +202,8 @@ pro $k\in R_t$ na stejnou úroveň a sečtou se s přenosem.
 **Spojení s Větou T.** Pro $R_t\ne\emptyset$ krok $s(E_t)\ge s(D_t)+\sigma(R_t)$ platí, je-li $D_t$ buď čisté, nebo krátké vůči $R_t$, tj.
 $c_{R_t}D_t<3^{\ell_{\min R_t}}$. V $t=1$ je navíc potřeba ostrá nerovnost $c_{R_1}D_1+1<3^{\ell_{\min R_1}}$.
 - Bez ní selže krok: pro $n=1$, $q=(1,1,1)$, $R_1=\{2\}$ a $D_1=3^{30}-1$ vychází $s(T_1)=1$ (oponentura, nález 2).
-- Se smíšenými předpoklady proto (N) platí pro každý řetězec, ve kterém je každé $D_t$ čisté nebo krátké.
-- U pořadí shora dolů jsou všechna $D_t$ krátká.
+- Se smíšenými předpoklady proto (N) platí pro každý řetězec, ve kterém je pro každé $R_t\ne\emptyset$ příslušné $D_t$ čisté nebo krátké.
+- U pořadí shora dolů jsou všechna $D_t$ pro $R_t\ne\emptyset$ krátká.
 
 ## Co zbývá
 

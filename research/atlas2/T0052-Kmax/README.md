@@ -1,5 +1,7 @@
 # T0052 · $K_{\max}(D)$: polynomiální, nebo exponenciální? Bariéra pro polynomiální horní mez
 
+> **Stav po PR #33.** Otázku polynomiální meze později rozhodl R-0399. Exponenciální dolní mez platí bez prvočíselné hypotézy. Existence limity růstové báze zůstává otevřená. Níže zachováváme postup a závěry k datu úkolu.
+
 Zadání `…/loop/tasks/T0052.md` (recenzent): sevřít $D^3/54\lesssim K_{\max}(D)\le2^{D+O(\log D)}$.
 1. Horní mez $W_{\mathrm{neg}}(d)\le\mathrm{poly}(d)$ by dala $K_{\max}=\mathrm{poly}(D)$.
 2. Nebo superpolynomiální konstrukce z $r$ seedů.

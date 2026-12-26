@@ -1,5 +1,7 @@
 # T0040 · Délka stabilizace a stabilní defekt: H-0008 neplatí
 
+> **Stav po PR #33.** Otázku polynomiální meze později rozhodl R-0399. Exponenciální dolní mez platí bez prvočíselné hypotézy. Existence limity růstové báze zůstává otevřená. Níže zachováváme postup a závěry k datu úkolu.
+
 Zadání `…/loop/tasks/T0040.md` (recenzent): zjistit, zda Věta W a Věta A s prahem $2^{\Lambda+O(\log\Lambda)}$ dávají
 $K(n)\le2^{O(\delta_{st})}$ nebo $\mathrm{poly}(\delta_{st})$, a případně snížit odhad na lineární tvar H-0008 ($K\le2\delta_{st}-2$).
 

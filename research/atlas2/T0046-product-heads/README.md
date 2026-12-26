@@ -1,5 +1,7 @@
 # T0046-self · Hlavy ze součinu dvou seedů: nepodmíněná kubická rodina pro K vs δ_st
 
+> **Stav po PR #33.** Otázku polynomiální meze později rozhodl R-0399. Exponenciální dolní mez platí bez prvočíselné hypotézy. Existence limity růstové báze zůstává otevřená. Níže zachováváme postup a závěry k datu úkolu.
+
 Zadání `…/loop/tasks/T0046-self.md` (vlastní úkol z „Návrhu dalšího kroku“ T0044). Cíl: obejít kvadratickou bariéru
 T0044 (Tvrzení 3, R-0374) hlavou, která je součinem seedů. Konkrétně dokázat nepodmíněně $K\ge c\,\delta_{st}^3$ na nekonečné
 rodině, nebo popsat, proč to nejde.

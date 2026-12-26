@@ -9,7 +9,7 @@ For nonempty R, def(R) = sum_{k in R, k != min R} sigma_k.
 
 This script samples 'cheap' chains backwards (each D_{t-1} keeps a random subset of the base-3 windows of A_{R_t} D_t plus
 its low i_{t-1} digits, so T_t is the removed part) and reports the minimum slack per chain type. It also checks the
-automatic integrality of T_1 and the identity sum_t 3^{i_{t-1}} A_{P_{t-1}} T_t = A_{P_p} D_p + 1.
+automatic integrality of T_1 and the identity sum_{t=1}^{p+1} 3^{i_{t-1}} A_{P_{t-1}} T_t = A U + 1.
 Usage: python3 drec.py [trials] [seed]
 """
 import sys, random, itertools
@@ -129,6 +129,9 @@ def sample(P, chain, rng):
         acc += 3**ii[t-1] * A(P, Pset) * T[t]
         Pset += list(allg[t-1])
     assert acc == A(P, Pset) * D[p] + 1
+    # Closing the identity uses the last term even for an empty remainder.
+    acc += 3**ii[p] * A(P, Pset) * T[p+1]
+    assert acc == A(P, range(P['r'])) * P['U'] + 1
     return margin(P, chain, T[1:])
 
 def label(chain):

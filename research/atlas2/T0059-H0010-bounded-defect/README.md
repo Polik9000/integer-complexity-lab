@@ -67,7 +67,9 @@ $c_\infty=c_2-3\log_3(1-3^{-10})=2{,}3918851560508589910\ldots$, zatímco $\delt
 $c<c_\infty$ proto nesplňuje $s(n)\le2^{\delta(n)+c}$ pro všechna $n$. $c_\infty$ převyšuje $c_4$ jen o $2{,}2\cdot10^{-19}$.
 *Důkaz.* $\prod_{i<k-2}(1+3^{10\cdot2^i})=\sum_{m<2^{k-2}}3^{10m}$ a $2^{15}<3^{10}$, takže se posunuté kopie $2^{15}$ ve trojkovém
 zápisu nepřekrývají a $s=16\cdot2^{k-2}$. Výraz $2^{15}$ má 30 jedniček a $3^{10\cdot2^i}+1$ má $30\cdot2^i+1$. Zbytek je
-součet geometrické řady. ∎
+součet geometrické řady. Z původní ciferné meze $s(n)\le2^{\delta(n)/\delta(2)}$ pak
+$\delta(N_k)\ge(k+2)\delta(2)\to\infty$. Roste odvozená dolní mez. Rovnost pro všechna $k$
+ani monotonii skutečných hodnot $\log_2s(N_k)-\delta(N_k)$ zde nepotřebujeme. ∎
 
 ## Důkaz Věty 1
 

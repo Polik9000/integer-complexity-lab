@@ -184,3 +184,61 @@ def test_prime_family_rounding():
                 assert ratio*161073 < 884*1000000 < ratio*161080
             else:
                 assert 100000*(3*m-1) > ratio*(bound+2000)
+
+
+def test_chain_identity_and_terminal_margin():
+    import random
+
+    rng = random.Random(4949)
+    for r in range(2, 5):
+        # U=13 leaves room for a positive last term even with no seeds left.
+        p = drec["setup"](3, (1,)*r, gap=0)
+        seen = set()
+        for groups, rest in drec["chains"](r):
+            if not groups:
+                continue
+            for _ in range(8):
+                slack = drec["sample"](p, (groups, rest), rng)
+                if slack is not None:
+                    assert slack >= 0
+                    seen.add(bool(rest))
+        assert seen == {True, False}
+
+
+def test_n4_upper_and_lower_implication():
+    import json
+    from algorithms.expression import evaluate
+
+    file = ROOT / "certificates/atlas2/ATLAS2-T0059-N4-122.json"
+    n3 = 2**15 * (3**10+1)
+    n4 = n3 * (3**20+1)
+    expr = evaluate(json.loads(file.read_text())["expression"])
+    assert (expr.value, expr.ones) == (n4, 122)
+    assert drec["s"](n4) == 64
+    # Assuming C(N4) <= 121 gives delta < 2.61, within the k=3 cover.
+    assert 3**(12100-261) < n4**300
+    # The implied lower bound 6-121+3 log_3 N4 strictly exceeds c3.
+    assert n4**3 > 3**59 * n3**3
+
+
+def test_atlas_review_index():
+    import re
+
+    def rows(path, columns):
+        result = {}
+        for line in path.read_text().splitlines():
+            if not re.match(r"^\| R-0(3\d\d|40[0-6]) \|", line):
+                continue
+            cells = re.split(r"(?<!\\)\|", line)[1:-1]
+            assert len(cells) == columns, line
+            code = cells[0].strip()
+            assert code not in result
+            result[code] = cells[2]
+        assert list(result) == [f"R-{i:04d}" for i in range(300, 407)]
+        return result
+
+    for index in (rows(ROOT / "RESULTS.md", 4), rows(ROOT / "papers/atlas2/main.md", 3)):
+        assert "REFUTED" in index["R-0321"]
+        assert "H-0013 `REFUTED`" in index["R-0397"]
+        assert "H-0015 `CONJECTURE`" in index["R-0397"]
+        assert "CONJECTURE" in index["R-0405"] and "PROVEN" in index["R-0405"]

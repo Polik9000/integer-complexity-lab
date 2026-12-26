@@ -1,5 +1,7 @@
 # T0047 · Relativní aditivita pro řídké hlavy: všechny mosty jsou součinové
 
+> **Stav po PR #33.** H-0013 byla vyvrácena (R-0397). Pozdější H-0015 vyžaduje $\ell\ge7$. Níže zachováváme postup a závěry k datu úkolu.
+
 Zadání: `…/loop/tasks/T0047.md` (priorita vysoká). Cíl: dokázat (RA)/(RP) z T0041 aspoň pro hlavy z blokové rodiny
 (`fama es l` $=3^l+11+\sum_{e\in es}3^e$), nebo pro omezené $r$, nebo přesně popsat, proč to nejde. Před dokazováním
 předregistrovat test na nových datech.

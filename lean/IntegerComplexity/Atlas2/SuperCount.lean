@@ -43,8 +43,7 @@ theorem super_unstable : SuperUnstable := by
     apply Nat.lt_of_not_ge
     intro h
     have h2 := len3_le_iff.mp (hV ▸ h)
-    have h3 : 3^V ≤ 3^400 := pm h
-    rw [hE] at h3
+    rw [hE] at h2
     omega
   have hWlo : 3^(V-1) ≤ W := hV ▸ len3_lower hW0
   have hWhi : W < 3^V := hV ▸ lt_len3 W

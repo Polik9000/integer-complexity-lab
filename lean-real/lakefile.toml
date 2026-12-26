@@ -1,0 +1,15 @@
+name = "AtlasReal"
+version = "0.1.0"
+defaultTargets = ["AtlasReal"]
+
+[[require]]
+name = "IntegerComplexity"
+path = "../lean"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "AtlasReal"

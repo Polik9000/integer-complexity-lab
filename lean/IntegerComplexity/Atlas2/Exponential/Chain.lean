@@ -34,28 +34,62 @@ theorem Flow.slack (h : Flow l x c f) : f ≤ sig l ∧ (l ≠ [] → f < sig l)
       have := ih.2 hq; omega
     have := loss_lt h; omega
 
-theorem Clean.weight (hx : Clean w l x) : s x ≤ 2^l.length*(2*w) := by
-  induction l generalizing x with
-  | nil =>
-    simp only [Clean,List.length_nil,Nat.pow_zero,Nat.one_mul] at *
-    exact sl (len3_le_iff.mp hx)
-  | cons b l ih =>
-    obtain ⟨i,j,rfl,hi,hj⟩ := hx
-    have h := sa (3^b.k*i) j
-    rw [sp] at h
-    have := ih hi; have := ih hj
-    rw [List.length_cons,Nat.pow_succ,Nat.mul_right_comm]
-    omega
+def coeff (l : Seeds) := (l.map Seed.c).prod
 
-def factor (l : Seeds) := 2^l.length*(2*(mass l+1))
+theorem coeff_cons (b : Seed) (l : Seeds) : coeff (b::l) = b.c*coeff l := rfl
+
+theorem coeff_pos (l : Seeds) : 0 < coeff l := by
+  induction l with
+  | nil => exact Nat.zero_lt_one
+  | cons b l ih => exact Nat.mul_pos b.cp ih
+
+theorem Part.coeffs (d : Part l p q) : coeff l = coeff p * coeff q := by
+  induction d with
+  | nil => rfl
+  | left b _ ih => rw [coeff_cons,coeff_cons,ih,Nat.mul_assoc]
+  | right b _ ih => rw [coeff_cons,coeff_cons,ih,Nat.mul_left_comm]
+
+theorem term_weight (hx : coeff p*x < 3^k) : s (A p*x) ≤ 2^p.length*(2*k) := by
+  induction p generalizing x with
+  | nil => simpa [A] using sl (k := k) (x := x) (by simpa [coeff] using hx)
+  | cons b p ih =>
+    rw [coeff_cons,Nat.mul_assoc] at hx
+    have h1 := ih (Nat.lt_of_le_of_lt (Nat.le_mul_of_pos_left _ b.cp) hx)
+    rw [Nat.mul_left_comm] at hx
+    have h2 := ih hx
+    rw [A,Nat.mul_assoc,Seed.a,Nat.add_mul,Nat.mul_left_comm b.c,List.length_cons,
+      Nat.pow_succ,Nat.mul_right_comm]
+    have h := sa (3^b.k*(A p*x)) (A p*(b.c*x))
+    rw [sp] at h; omega
+
+def factor (l : Seeds) := 2^l.length*(2*len3 (coeff l))
 
 theorem prefix_bound (d : Part l p q) : s (A p) ≤ factor l := by
-  have ha := lift_prod (Part.all p) (x := 1) (w := 1) (by
-    rw [Clean]; exact len3_le_iff.mpr (by decide))
-  rw [Nat.mul_one] at ha
-  have := d.stats
-  exact Nat.le_trans ha.weight (Nat.mul_le_mul (Nat.pow_le_pow_right (by decide) (by omega))
-    (by omega))
+  have hd : coeff p ≤ coeff l := by rw [d.coeffs]; exact Nat.le_mul_of_pos_right _ (coeff_pos q)
+  have he := term_weight (p := p) (x := 1) (k := len3 (coeff l))
+    (by rw [Nat.mul_one]; exact Nat.lt_of_le_of_lt hd (lt_len3 _))
+  rw [Nat.mul_one] at he
+  exact Nat.le_trans he (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide)
+    d.sub.length_le))
+
+theorem factor_pos (l : Seeds) : 0 < factor l := by
+  unfold factor
+  rw [len3_pos (coeff_pos l)]
+  exact Nat.mul_pos (Nat.pow_pos (by decide)) (by omega)
+
+theorem Part.losses (d : Part l p q) : loss p + loss q ≤ loss l := by
+  induction d with
+  | nil => simp [loss]
+  | @left l p q b e ih | @right l p q b e ih =>
+    by_cases hz : l = []
+    · subst l; cases e; simp [loss]
+    rw [loss,loss,ite_eq_right hz]
+    split <;> omega
+
+theorem Flow.losses (h : Flow l x c f) : f ≤ loss l := by
+  induction h with
+  | done => exact Nat.zero_le _
+  | put d _ ih => exact Nat.le_trans (Nat.add_le_add_left ih _) d.losses
 
 theorem prefix_sub (d : Part l p q) : s (A p - 1) + 1 ≤ factor l := by
   have h := Aunit p
@@ -187,25 +221,14 @@ theorem theorem_Z (h : Layout l U v w W) (flow : Flow q y c f)
     have := sa x D; omega
 
 
-/-- The budget used to enlarge windows. It depends only on the constants,
-the number of seeds and the cost budget, never on a chosen level. -/
-def pad (l : Seeds) (g : Nat) := factor l*(g+sig l)+1
-def width (l : Seeds) (U : Nat) := mass l+len3 U+1
-def spacing (l : Seeds) (U g : Nat) := mass l+(pad l g+width l U)+3
-
-theorem layout_of (hu : 0 < U) (hs : Spread (spacing l U (s U+2)) l) :
-    Layout l U (pad l (s U+2)) (width l U) (spacing l U (s U+2)) :=
-  ⟨hu,hs,Nat.le_refl _,Nat.le_refl _⟩
-
 /-- (N) for all relaxed chains. Even divisibility by three is needed
 only for the first summand. The residual group can be empty. -/
-theorem theorem_N (hu : 0 < U) (hl : 2 ≤ l.length)
-    (hs : Spread (spacing l U (s U+2)) l)
+theorem theorem_N_at (h : Layout l U v w W) (hl : 2 ≤ l.length)
+    (budget : factor l*(s U+1+loss l) < 2*v)
     (d : Part l p q) (hn : p ≠ []) (flow : Flow q y c f)
     (eq : x+A p*y = A l*U+1) (hx : 3 ∣ x) :
     s U+2+(loss p+f) ≤ s x+c := by
-  let v := pad l (s U+2)
-  have h := layout_of hu hs
+  have hs := h.wide
   have hp := Abig hn
   have hh := d.stats
   rw [d.prod,Nat.mul_assoc] at eq
@@ -227,22 +250,22 @@ theorem theorem_N (hu : 0 < U) (hl : 2 ≤ l.length)
   apply Nat.le_of_not_gt
   intro hbad
   have hb : s (A p*D+1)+factor l*c < 2*v := by
-    have := Nat.mul_le_mul_left (factor l) (show s x+c ≤ s U+2+sig l by omega)
-    have hpos : 0 < factor l := by
-      unfold factor; exact Nat.mul_pos (Nat.pow_pos (by decide)) (by omega)
-    have := Nat.le_mul_of_pos_left (s x) hpos
-    rw [Nat.mul_add (factor l) (s x) c] at *
-    rw [← ex]; unfold v pad; omega
+    have := flow.losses
+    have := d.losses
+    have hm := Nat.mul_le_mul_left (factor l) (show s x+c ≤ s U+1+loss l by omega)
+    have := Nat.le_mul_of_pos_left (s x) (factor_pos l)
+    rw [Nat.mul_add (factor l) (s x) c] at hm
+    rw [← ex]; omega
   obtain ⟨hc,ht⟩ := theorem_Z h flow d hn hd hD.symm hb
   have room := h.room
   have hv := h.width
   have e : A p*(3^v*D)+3^v = 3^v*x := by rw [ex,Nat.mul_add,Nat.mul_one,Nat.mul_left_comm]
   by_cases hm : 2 ≤ p.length
-  · have hg := gain_many (v := v) d hs hc (by omega) (by unfold v; omega) hm (pos hd _)
+  · have hg := gain_many (v := v) d hs hc (by omega) (by omega) hm (pos hd _)
     rw [e,sp,sp] at hg
     have := loss_lt hn
     omega
-  have hg := gain_one (v := v) d hs hc (by omega) (by unfold v; omega) hn
+  have hg := gain_one (v := v) d hs hc (by omega) (by omega) hn
   rw [e,sp,sp] at hg
   have hq : q ≠ [] := by intro he; simp [he] at hh; omega
   have hp1 : loss p = 0 := by

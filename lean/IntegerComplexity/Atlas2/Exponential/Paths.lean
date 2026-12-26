@@ -1,5 +1,5 @@
 import IntegerComplexity.Atlas2.Exponential.Heads
-import IntegerComplexity.Atlas2.Exponential.Chain
+import IntegerComplexity.Atlas2.Exponential.Paper
 
 namespace IntegerComplexity.Atlas.Exponential
 variable {l p q r t : Seeds} {b : Seed} {x y z a w v W k B U : Nat}
@@ -23,21 +23,22 @@ theorem Route.flow (h : Route l x c f) : Flow l x c f := by
 
 def CC (l : Seeds) (x g : Nat) := ∀ c f, Route l x c f → g+f ≤ c
 
-theorem below_wrap (hu : 0 < U) (hl : 2 ≤ l.length)
-    (hs : Spread (spacing l U (s U+2)) l)
+theorem below_wrap {n h : Nat} (hu : 0 < U) (hU : U < 3^n) (hp : 0 < h)
+    (hc : coeff l < 3^h) (hl : 2 ≤ l.length)
+    (hs : Separated (gamma l.length h n (s U+1+loss l)) l)
     (h : 3^k*x = A l*U+1) (hk : 0 < k) : CC l x (s U+2) := by
   have hd : 3 ∣ 3^k := by simpa using Nat.pow_dvd_pow 3 hk
   intro c f route
   cases route with
   | last =>
     have hn : l ≠ [] := by intro he; simp [he] at hl
-    have hh := theorem_N hu hl hs (Part.all l) hn Flow.done
+    have hh := theorem_N hu hU hp hc hl hs (Part.all l) hn Flow.done
       (x := 3^k*x) (by simpa using h) (Nat.dvd_mul_right_of_dvd hd x)
     simpa using hh
   | @peel _ p q T y v c f d hn _ r =>
     rw [Nat.mul_add,← Nat.mul_assoc,← Nat.pow_add,
       Nat.mul_left_comm (3^(k+v)) (A p)] at h
-    have hh := theorem_N hu hl hs d hn (r.flow.scale (k+v)) h
+    have hh := theorem_N hu hU hp hc hl hs d hn (r.flow.scale (k+v)) h
       (Nat.dvd_mul_right_of_dvd hd T)
     rwa [sp] at hh
 

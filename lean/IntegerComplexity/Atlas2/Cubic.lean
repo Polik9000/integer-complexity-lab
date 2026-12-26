@@ -3,7 +3,7 @@ import IntegerComplexity.Atlas2.Quadratic
 /-!
 # T0046-self: heads that are products of two seeds — a cubic family
 
-For `n, q₁, q₂` with `q₂ ≥ 3q₁+1` and `2q₁n ≥ q₂+1`, take the seeds `a₁ = 3^ℓ₁ + c₁`, `a₂ = 3^ℓ₂ + c₂` with
+For `n, q₁, q₂` with `q₂ ≥ 2q₁+1` and `2q₁n ≥ q₂+1`, take the seeds `a₁ = 3^ℓ₁ + c₁`, `a₂ = 3^ℓ₂ + c₂` with
 `c₁ = qTail n q₁` (`= 2(1+3^n+…)`, weight `2q₁`) and `c₂ = rep (q₁n) q₂` (weight `q₂`), so that `c₁c₂ = qTail n (q₁q₂)` and
 `U·c₁c₂ + 1 = 3^h`, `h = q₁q₂n`, `U = (3^n−1)/2`. The head `a = a₁a₂` costs only `C(a₁)+C(a₂)` (defect `≈ 2q₁+q₂`), while
 the wrap `3^h b = U a + 1` sees the tail `c₁c₂` of weight `2q₁q₂`. Result (`cubic_family`): arbitrarily large `N` with
@@ -618,7 +618,7 @@ theorem cubic_lower {n q1 q2 ℓ1 ℓ2 j c1 c2 b H1 H2 : Nat} (hn : 1 ≤ n) (hq
 
 /-! ### The family -/
 
-/-- T0046 (integer form): for `n, q₁ ≥ 1`, `q₂ ≥ 3q₁+1`, `2q₁n ≥ q₂+1` and every `X` there is `N ≥ X` with
+/-- T0046 (integer form): for `n, q₁ ≥ 1`, `q₂ ≥ 2q₁+1`, `2q₁n ≥ q₂+1` and every `X` there is `N ≥ X` with
 `K N ≥ q₁q₂n` and `3^(star N) ≤ 3^(2q₁+q₂+n+1) N^3`, i.e. `δ_st(N) ≤ 2q₁+q₂+n+1`. -/
 theorem cubic_family (n q1 q2 X : Nat) (hn : 1 ≤ n) (hq1 : 1 ≤ q1) (hq2 : 2*q1 + 1 ≤ q2)
     (hq2' : q2 + 1 ≤ 2*q1*n) :

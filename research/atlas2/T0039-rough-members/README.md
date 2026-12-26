@@ -136,7 +136,7 @@ z (a) nic nedává, protože $n\approx\ell/(2G)$ bloků je málo.
 ## Věta 5 (krok 3; podmíněná; Lean část `FORMALLY VERIFIED`)
 
 **Lean** (`lean/IntegerComplexity/Atlas2/SubCount.lean`, axiomy propext, Classical.choice, Quot.sound):
-- `L1StarOn G P good` je (L1\*) v bodě $k=P(\ell,r)$ jen pro členy, které projdou testem `good`.
+- `L1StarOn G P good` je (L1\*) v bodě $k=P(\ell,r)$ jen pro členy s $\ell\ge3$, které projdou testem `good`. Totéž omezení má dichotomie T0053. Prázdný výběr dává nulovou mez, pro růst je třeba dolní odhad počtu vybraných hlav.
 - `l1star_count_sub`: z `L1StarOn` a předpokladů na $P$ jako u `l1star_count` plyne, že pro $A((5G+2)(n+1))^d<\mathrm{len3}\,X$ existuje
   `(goodBlk G n good).length` různých nestabilních čísel $\le X$ (počet vybraných členů blokové rodiny).
 - `goodBlk_all`: bez výběru je to $2^n$.

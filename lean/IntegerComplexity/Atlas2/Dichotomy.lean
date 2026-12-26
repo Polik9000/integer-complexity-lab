@@ -33,7 +33,7 @@ open Classical in
 (L1*) at the polynomial point, then at least half as many distinct unstable numbers `≤ X` exist as there are selected
 members. -/
 theorem dichotomy_count_sub {G A d : Nat} {P : Nat → Nat → Nat} {good : List Nat → Nat → Bool} (hG : 1 ≤ G)
-    (hL : ∀ (es : List Nat) (l : Nat), Asc 3 es → (∀ e ∈ es, e < l) → GapsGe G (es ++ [l]) → good es l = true →
+    (hL : ∀ (es : List Nat) (l : Nat), 3 ≤ l → Asc 3 es → (∀ e ∈ es, e < l) → GapsGe G (es ++ [l]) → good es l = true →
       Unstable (fama es l) ∨ 3 * P l (famr es) + C (fama es l) + 3 ≤ C (famN es l (P l (famr es))))
     (hP1 : ∀ l r, l + 1 ≤ P l r) (hP2 : ∀ l r, 1 ≤ r → P l r + l + 1 ≤ A * (l + r)^d) :
     ∀ X n, A * ((5*G+2)*(n+1))^d < len3 X →
@@ -44,10 +44,10 @@ theorem dichotomy_count_sub {G A d : Nat} {P : Nat → Nat → Nat} {good : List
   let goodS : List Nat → Nat → Bool := fun es l => good es l && !(decide (Unstable (fama es l)))
   let goodU : List Nat → Nat → Bool := fun es l => good es l && decide (Unstable (fama es l))
   have hLS : L1StarOn G P goodS := by
-    intro es l ha hlt hgap hg
+    intro es l hl ha hlt hgap hg
     have hg' : good es l = true ∧ ¬ Unstable (fama es l) := by
       simpa [goodS] using hg
-    rcases hL es l ha hlt hgap hg'.1 with h | h
+    rcases hL es l hl ha hlt hgap hg'.1 with h | h
     · exact absurd h hg'.2
     · exact h
   obtain ⟨lS, hSnd, hSlen, hSmem⟩ := l1star_count_sub hG hLS hP1 hP2 X n hX

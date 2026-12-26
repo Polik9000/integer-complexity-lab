@@ -12,7 +12,7 @@ def GapsGe (G : Nat) : List Nat → Prop
   | x :: y :: t => x + G ≤ y ∧ GapsGe G (y :: t)
 
 def L1StarAt (G : Nat) (P : Nat → Nat → Nat) : Prop :=
-  ∀ (es : List Nat) (l : Nat), Asc 3 es → (∀ e ∈ es, e < l) → GapsGe G (es ++ [l]) →
+  ∀ (es : List Nat) (l : Nat), 3 ≤ l → Asc 3 es → (∀ e ∈ es, e < l) → GapsGe G (es ++ [l]) →
     3 * P l (famr es) + C (fama es l) + 3 ≤ C (famN es l (P l (famr es)))
 
 theorem triple_cost (hes : Asc 3 es) (hM : 3 ≤ M) (hlt : ∀ e ∈ es, e < M) (hl : M < l) (k : Nat) :
@@ -34,7 +34,7 @@ Význam pojmů:
 - `famr es` $=$ počet exponentů $+1=r$ (počet mocnin 3 v $a$), `len3` je počet trojkových číslic.
 - `Unstable n := 0 < n ∧ star n < C n` (Target.lean).
 - `L1StarAt G P` je přesně (L1\*) z T0025 v jediném bodě $k=P(\ell,r)$ pro všechny členy, jejichž exponenty včetně horního $\ell$
-  mají mezery $\ge G$.
+  mají mezery $\ge G$ a $\ell\ge3$, i pro prázdný seznam dolních exponentů.
 
 `lake build` projde, bez `sorry` a `native_decide`. `#print axioms` dává pro `triple_cost`, `l1star_count` a `l1star_power`
 propext, Classical.choice, Quot.sound.
@@ -57,5 +57,7 @@ Konstanty jsou horší, ale to zadání dovoluje.
 
 ## Co ověřeno a co ne
 
-Implikace jsou ověřené Leanem. Nerovnost (L1\*) samotná dokázaná není (H-0013 je otevřená, T0032). Lean tím fixuje přesné znění
+Oprava po PR #33. Stará premisa byla nesplnitelná pro každý práh (prázdný seznam, $\ell=0$, $a=12$, $b=4$,
+viz `Audit.impossible` v `lean/scripts/CheckAxioms.lean`). Konstrukce používá $\ell=G(3+2n)+1\ge4$.
+Lean ověřuje opravené implikace. Existence vhodného prahu je otevřená. Konkrétní H-0013 je vyvrácena (T0056, R-0397). Lean tím fixuje přesné znění
 cíle: kdokoli dokáže `L1StarAt G P` pro lineární nebo polynomiální `P`, dostane strojově ověřený řádový skok.

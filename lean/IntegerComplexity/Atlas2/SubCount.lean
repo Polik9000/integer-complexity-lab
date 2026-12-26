@@ -11,9 +11,9 @@ block family of `redList`: each gives a distinct unstable number `≤ X`.
 
 namespace IntegerComplexity.Atlas
 
-/-- (L1*) of T0025 at `k = P ℓ r`, only for members passing the test `good`. -/
+/-- (L1*) of T0025 at `k = P ℓ r`, only for ℓ ≥ 3 and members passing the test `good`. -/
 def L1StarOn (G : Nat) (P : Nat → Nat → Nat) (good : List Nat → Nat → Bool) : Prop :=
-  ∀ (es : List Nat) (l : Nat), Asc 3 es → (∀ e ∈ es, e < l) → GapsGe G (es ++ [l]) → good es l = true →
+  ∀ (es : List Nat) (l : Nat), 3 ≤ l → Asc 3 es → (∀ e ∈ es, e < l) → GapsGe G (es ++ [l]) → good es l = true →
     3 * P l (famr es) + C (fama es l) + 3 ≤ C (famN es l (P l (famr es)))
 
 /-- The selected exponent lists of the block family (`es = G·u`, `u ∈ blk 2 3 n`). -/
@@ -58,7 +58,7 @@ theorem l1star_count_sub {G A d : Nat} {P : Nat → Nat → Nat} {good : List Na
   rw [hes] at hsz ⊢
   rw [← hl] at hgap hsz ⊢
   have hM : 3 ≤ G*(3+2*n) := by have := Nat.mul_le_mul_left G (show 3 ≤ 3+2*n by omega); omega
-  have hL' := hL es l hA (fun e he => by have := hlt e he; omega) hgap hgood
+  have hL' := hL es l (by omega) hA (fun e he => by have := hlt e he; omega) hgap hgood
   rw [hr, ← hk] at hL'
   refine ⟨l1star_unstable hA hM hlt (by omega) hL', ?_⟩
   have h1 := hP2 l (n+1) (by omega)

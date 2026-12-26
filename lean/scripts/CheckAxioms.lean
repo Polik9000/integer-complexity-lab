@@ -168,3 +168,44 @@ import IntegerComplexity
 -- T0059: monotonicity of the defect function and the two-part digit bound (Atlas2/DefectMono.lean)
 #print axioms IntegerComplexity.Atlas.lin_pow_mono
 #print axioms IntegerComplexity.Atlas.s_two_terms
+
+-- PR #33 (63331d2), R-0359. Keep the old premise here solely as a negative control.
+namespace Audit
+open IntegerComplexity.Atlas
+
+def OldMargin (G : Nat) (P : Nat → Nat → Nat) : Prop :=
+  ∀ (es : List Nat) (l : Nat), Asc 3 es → (∀ e ∈ es, e < l) → GapsGe G (es ++ [l]) →
+    3 * P l (famr es) + C (fama es l) + 3 ≤ C (famN es l (P l (famr es)))
+
+-- R-0359. The original domain permits l = 0, es = [].
+theorem impossible (G : Nat) (P : Nat → Nat → Nat) : ¬ OldMargin G P := by
+  intro h
+  have bad := h [] 0 (by trivial) (by simp) (by trivial)
+  change 3 * P 0 1 + C 12 + 3 ≤ C (3^(P 0 1)*12 + 4) at bad
+  generalize P 0 1 = k at bad
+  have hc : 6 ≤ C 12 := by
+    have e := cube (n := 12) (by decide)
+    apply Nat.le_of_not_gt
+    intro hlow
+    have h5 := pm (show C 12 ≤ 5 by omega)
+    omega
+  have eq : 3^k * 12 + 4 = 4 * (3^(k+1)+1) := by
+    rw [Nat.pow_succ, Nat.mul_add, Nat.mul_comm 4 (3^k * 3)]
+    omega
+  rw [eq] at bad
+  have := cm (a := 4) (b := 3^(k+1)+1) (by decide) (by omega)
+  have := cu (n := 4) (by decide)
+  have := pow_add_one_cost k
+  omega
+
+-- Pin the corrected domain in both directions. In particular ℓ = 3 is included.
+def Margin (G : Nat) (P : Nat → Nat → Nat) : Prop :=
+  ∀ (es : List Nat) (l : Nat), 3 ≤ l → Asc 3 es → (∀ e ∈ es, e < l) → GapsGe G (es ++ [l]) →
+    3 * P l (famr es) + C (fama es l) + 3 ≤ C (famN es l (P l (famr es)))
+
+example (G P) : L1StarAt G P = Margin G P := rfl
+example (G P) : L1StarOn G P (fun _ _ => true) ↔ Margin G P :=
+  ⟨fun h es l hl ha he hg => h es l hl ha he hg rfl, fun h es l hl ha he hg _ => h es l hl ha he hg⟩
+
+end Audit
+#print axioms Audit.impossible

@@ -5,7 +5,7 @@ import IntegerComplexity.Atlas.Results
 
 * `L1StarAt G P`: the one-point margin (L1*) of T0025, `C (a*3^k + b) ≥ 3k + C a + 3` at the single point `k = P ℓ r`,
   for every member `a = 3^ℓ + Σ 3^ℓᵢ + 11`, `b = (a+1)/3` of the T0007 family whose exponents (with the top one `ℓ`) have
-  consecutive gaps `≥ G`; here `r = famr es` is the number of powers of 3 in `a`.
+  top exponent `ℓ ≥ 3` and consecutive gaps `≥ G`; here `r = famr es` is the number of powers of 3 in `a`.
 * `triple_cost` (T0025 Lemma 1): `C (3 N) ≤ 3k + C a + 5`, from `3N = a(3^(k+1)+1) + 1`.
 * `l1star_count`: if `ℓ + 1 ≤ P ℓ r` and `P ℓ r + ℓ + 1 ≤ A (ℓ+r)^d`, then for every `X` and `r'` with
   `A ((5G+2)(r'+1))^d < len3 X` there are `2^r'` distinct unstable numbers `≤ X`
@@ -20,9 +20,9 @@ def GapsGe (G : Nat) : List Nat → Prop
   | [_] => True
   | x :: y :: t => x + G ≤ y ∧ GapsGe G (y :: t)
 
-/-- (L1*) of T0025 at the point `k = P ℓ r`, for all family members with gaps `≥ G`. -/
+/-- (L1*) of T0025 at the point `k = P ℓ r`, for ℓ ≥ 3 and gaps ≥ G. For es = [] the lower bound on ℓ is essential. -/
 def L1StarAt (G : Nat) (P : Nat → Nat → Nat) : Prop :=
-  ∀ (es : List Nat) (l : Nat), Asc 3 es → (∀ e ∈ es, e < l) → GapsGe G (es ++ [l]) →
+  ∀ (es : List Nat) (l : Nat), 3 ≤ l → Asc 3 es → (∀ e ∈ es, e < l) → GapsGe G (es ++ [l]) →
     3 * P l (famr es) + C (fama es l) + 3 ≤ C (famN es l (P l (famr es)))
 
 /-! ### T0025 Lemma 1 -/
@@ -178,7 +178,7 @@ theorem l1star_count {G A d : Nat} {P : Nat → Nat → Nat} (hG : 1 ≤ G) (hL 
   obtain ⟨es, rfl, hA, hlt, hgap, hr, hsz⟩ := redList_mem G n k hG (by omega) N hN
   rw [← hl] at hgap hsz ⊢
   have hM : 3 ≤ G*(3+2*n) := by have := Nat.mul_le_mul_left G (show 3 ≤ 3+2*n by omega); omega
-  have hL' := hL es l hA (fun e he => by have := hlt e he; omega) hgap
+  have hL' := hL es l (by omega) hA (fun e he => by have := hlt e he; omega) hgap
   rw [hr, ← hk] at hL'
   refine ⟨l1star_unstable hA hM hlt (by omega) hL', ?_⟩
   -- size: k + l + 1 ≤ A (l + n + 1)^d ≤ A ((5G+2)(n+1))^d ≤ len3 X - 1
@@ -198,7 +198,7 @@ theorem l1star_count {G A d : Nat} {P : Nat → Nat → Nat} (hG : 1 ≤ G) (hL 
   have h5 : 3^(k + l + 1) ≤ 3^(len3 X - 1) := pm (by omega)
   omega
 
-/-- The linear point of T0025: `#U(X) ≥ (X/B)^(1/A)`. -/
+/-- Conditional on the margin at the linear point of T0025: `#U(X) ≥ (X/B)^(1/A)`. -/
 theorem l1star_power {G c₀ c₁ : Nat} (hG : 1 ≤ G) (hc : 1 ≤ c₀)
     (hL : L1StarAt G (fun l r => c₁*(r+1) + c₀*(l+1))) :
     ∃ A B X₀ : Nat, 0 < A ∧ ∀ X, X₀ ≤ X →

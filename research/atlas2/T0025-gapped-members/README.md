@@ -42,7 +42,7 @@ porušení z EXP-0017 (horní mezera 2–5). Pro členy Věty 7 (s velkou horní
 
 Protipříklad k (L1) z T0021 (R-0339) se (L1\*) netýká: tam máme jen $C(N)-3k\le322+q$, zatímco (L1\*) žádá
 $\ge C(a)+3\le307$. Pro $(G,c_0,c_1)=(1,1,1)$ (L1\*) neplatí: $a=335$ ($\ell_1=4$, $\ell=5$), $k=9$, $C(N)=48<49$ (tabulka;
-`OBSERVATION`). Potřebné je tedy $c_0$ větší, v souladu s H-0013.
+`OBSERVATION`). Potřebné je tedy $c_0$ větší, než v tomto pokusu. I práh H-0013 padl (T0056).
 
 ## 2. Data k (L1\*) (`lstar.py`, tabulka do $4\cdot10^9$, `OBSERVATION`)
 
@@ -61,16 +61,16 @@ $$\frac{N-1}{3}=(3^{\ell_1}+1)\bigl(3^{2\ell_1}+3^{2\ell_1-2}+3^{\ell_1-2}+1\big
 (ověřeno algebraicky, protože $11\cdot3^{2\ell_1-2}=3^{2\ell_1}+2\cdot3^{2\ell_1-2}$). Je to „křížící“ činitel $3^{\ell_1}+1$, který
 potřebuje $k\approx\ell+\ell_1$.
 
-**H-0013** (práh $k\ge\ell+\ell_{r-1}$, formulovaná po datech T1, test T2 předregistrovaný, EXP-0018): **prošla.** U 448
-čerstvých členů s $\ell\in\{17,18,19\}$ není žádné porušení pro $k\in[\ell+\ell_{r-1},\ \ell+\ell_{r-1}+8]$. Prohledávání přitom ve
+**H-0013** (práh $k\ge\ell+\ell_{r-1}$, formulovaná po datech T1, test T2 předregistrovaný, EXP-0018): **test T2 prošel, výrok vyvrátila T0056 (R-0397).** U 448
+čerstvých členů s $\ell\in\{17,18,19\}$ hledání nenašlo porušení pro $k\in[\ell+\ell_{r-1},\ \ell+\ell_{r-1}+8]$. Prohledávání přitom ve
 stejné velikosti najde očekávaná porušení těsně pod prahem.
 
 ## 4. Verdikt a co zbývá
 
 **Outcome B.** Cesta k $\#U(X)\ge X^c$ teď vede přes jedinou jednostrannou mez (L1\*) v jednom bodě na člena (R-0346),
-bez (L2$_G$). Naivní práh $\ell+6$ je vyvrácený (R-0347). Data a předregistrovaný test podporují práh $\ell+\ell_{r-1}$ (H-0013).
+bez (L2$_G$). Naivní práh $\ell+6$ je vyvrácený (R-0347). Práh $\ell+\ell_{r-1}$ selže již při $a=38$, $k=5$. H-0015 jej zachovává jen pro $\ell\ge7$ a je otevřená.
 Pro členy s mezerou $\ell\ge c\,\ell_{r-1}$ je to nejvýš $(1+1/c)\ell$, což by s Větou 2 dalo $X^c$ (stačí $c_0=2$).
 
-Zbývá dokázat (L1\*), tedy $\delta(N)\ge\delta(a)+3$ pro $k\ge\ell+\ell_{r-1}$. To je dolní mez složitosti s defektem kolem $r+5$,
+Pro H-0015 zbývá dokázat $C(N)\ge3k+C(a)+3$ pro $\ell\ge7$ a $k\ge\ell+\ell_{r-1}$. To je dolní mez složitosti s defektem kolem $r+5$,
 rostoucím s $r$. Altmanovy metody pokrytí zvládají jen omezený defekt (R-0341, R-0344 do 4,61) a ciferné argumenty dávají jen
 logaritmické meze ($\delta\ge\log_2s-3$). Potřebná je nová dolní mez pro řídká čísla se strukturou $N=(a(3^{k+1}+1)+1)/3$.

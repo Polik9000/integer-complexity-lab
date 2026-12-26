@@ -60,13 +60,13 @@ standardní heuristika považuje za nepravdivou. Cíl 1 tedy nejspíš neplatí 
    - **P1 platí (`COMPUTATIONALLY VERIFIED`, dvě implementace nad jednou tabulkou):** ve vedlejším režimu
      ($W\ge\mathrm{len}_3H+\mathrm{len}_3c+2$, 16 412 bodů) není žádný uzel s $\delta(Z)<\delta_{st}(H)-0{,}93$. Platí to vůči skutečnému
      $\delta_{st}$, protože $\delta_{st}\le\delta^{obs}_{st}$. Ani pro $c\le728$ včetně $3\mid c$ tam žádný není (oponent).
-   - **P2 neplatí (`OBSERVATION`):** 8 stabilních kandidátů má $W\ge6$, nejdelší $W=7$ ($H=6029$, $K=9$, $c=7$, $\delta(Z)=4{,}23$).
+   - **P2 neplatí (`OBSERVATION`):** 8 kandidátů má $W\ge6$, nejdelší $W=7$ ($H=6029$, $K=9$, $c=7$, $\delta(Z)=4{,}23$).
    - **P3′ platí (`OBSERVATION`):** $W\le3(\delta(Z)+0{,}93)-4$ u všech 6 688 kandidátů.
      - Původní P3 porušoval už trénink, a proto byl nahrazen dodatkem před testem. V testu by ale platil i původní P3 (maximum
        $W-3(\delta(Z)+0{,}93)$ je $-6{,}17<-5$), takže úprava výsledek neovlivnila.
      - P3′ je nastavená přesně na tréninkové maximum, je to tedy slabá předpověď.
 
-   $W^{obs}_{\mathrm{neg}}(d)$ (trénink ∪ test) je 4 pro $d\le4$, 6 pro $d=4{,}5$ a 7 pro $d=6$. Nové délky se objevují až s větším $d$,
+   $W^{obs}_{\mathrm{neg}}(d)$ (trénink ∪ test) je nejvýše 4 pro testovaná $d\le4$ s neprázdným výběrem, přesně 4 při $d=4$, 6 pro $d=4{,}5$ a 7 pro $d=6$. Nové délky se objevují až s větším $d$,
    protože hlavy v testu mají větší $\delta^{obs}_{st}$. Polynom od exponenciály test neodliší, jak předregistrace předem uvedla.
 4. **Struktura kandidátů (`OBSERVATION`, `gaps.txt`).** U všech 7 031 kandidátů ($H<6561$) je
    $g=C(Z)-C^{obs}_*(H)-3K\in\{-1,-2,-3\}$:
@@ -166,7 +166,11 @@ Závěry se tím nemění.
 
 `negshare.py` počítá kandidáty $Z=H3^K-c$ s $\delta(Z)<\delta^{obs}_{st}(H)-0{,}93$, kde $\delta^{obs}_{st}$ je pozorované minimum
 v tabulce EXP-0011 (indexy $\le4\cdot10^9$). Protože $\delta^{obs}_{st}\ge\delta_{st}$, je kandidát jen kandidát.
-- Kontrola stability (minimum aspoň 3 posuny před hranou) prošla u všech 6 688 testovacích kandidátů.
+- U všech 6 688 řádků po prvním dosažení pozorovaného minima **hlavy $H$** zbývají aspoň tři posuny.
+  Tak je definován `shifts_after_observed_min_ge_3`. Původní výpis `stable` v archivních protokolech znamená jen tento příznak.
+  Závěr o stabilitě je `REFUTED`. V 309 řádcích (118 různých hlav) má $H$ viditelný pokles, např. $L_0(887)=23>L_1(887)=22$.
+  Ve třech řádcích klesá i posloupnost pro uzel $Z$. Pro $(H,K,c)=(1619,2,7)$ je $Z=14564$ a první ceny $L_j$ jsou 30, 30, 29.
+  Absence poklesu do konce tabulky nedokazuje stabilitu. P1 zůstává v platnosti díky směru nerovnosti pro $\delta^{obs}_{st}$.
 - Oponentova nezávislá implementace (`red-team/my_negshare.py`: stdlib `mmap`, celočíselné $\mathrm{len}_3$) dává totožnou množinu
   kandidátů.
 
@@ -220,7 +224,7 @@ SHA-256 (řádky s `time` se mezi běhy liší, ostatní obsah ne):
 Oponentovy příkazy jsou v `red-team/phase2.md`.
 
 Pořadí commitů: PREREG 97ffc2b (03:02:12 UTC), dodatek 1218020 (03:02:58), výsledky 67b7001 (03:14:09). Pořadí commitů dokládá, kdy
-byly výsledky zapsány, ne kdy byl test spuštěn. Dodatek změnil v `negshare.py` jen výpis předpovědí a příznak stability, výběr
+byly výsledky zapsány, ne kdy byl test spuštěn. Dodatek změnil v `negshare.py` jen výpis předpovědí a příznak počtu pozorovaných posunů hlavy, výběr
 kandidátů ne.
 
 Prostředí: Linux x86-64, Python 3, numpy, jedno jádro. Celkem pod 1 CPU-min (oponent také pod 1 min).

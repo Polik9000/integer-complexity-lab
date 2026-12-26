@@ -50,7 +50,30 @@ Certifikáty horních mezí: `certificates/atlas2/ATLAS2-T0004-3P1x683.json`, `�
 $j$; kdyby bylo $K(3019)=2$, bylo by $w((0,1))=3019$. Dolní mez 1 439 u $\Delta=3$ je číslo s velkým defektem, které
 nejde vyloučit, ne pozorovaný svědek.
 
-**Dolní meze pro vzory s $K\le4$, $\Delta\le4$** (minimum prefixu; ve všech případech se rovná pozorované realizaci):
+<a id="coverage"></a>
+
+**Nalezená minima prefixů pro $1\le K,\Delta\le4$.** Pro délku $k$ a kladný poslední pokles je po odečtení jedničky
+od poslední položky a přidání rezervy do součtu 3 celkem $\binom{k+3}{3}$ možností. Tabulka končí na $4\cdot10^9$.
+Při délce $k$ tedy prohledáváme jen $n\le\lfloor4\cdot10^9/3^k\rfloor$.
+
+| Délka | Možností | Nalezená minima prefixů | Bez prefixu v tabulce |
+|---|---:|---:|---:|
+| 1 | 4 | 4 | 0 |
+| 2 | 10 | 10 | 0 |
+| 3 | 20 | 11 | 9 |
+| 4 | 35 | 9 | 26 |
+| Celkem | 69 | 34 | 35 |
+
+Následuje původních 31 nálezů vedle jednoprvkových 1, 2, 3 s minimy 1, 683, 166 571.
+Shoda s pozorovaným koncem nedokazuje stabilní konec. Po T0018 zůstávají z těchto 34 jen prefixy 12, 22, 31 a 111 bez uzavřeného konce.
+
+**H-0006, konečná část `REFUTED`.** Pro 004 je třeba prohlédnout i posledních 50 milionů cen do $27\cdot150\,000\,000$.
+[Program extend.cpp](https://github.com/Polik9000/integer-complexity-lab/blob/63331d2f24ba3cf1ea1ab878d28ee5cf726a2a35/research/atlas2-independent-audit/extend.cpp)
+doplňuje tuto část a u všech $n\le150\,000\,000$ kontroluje rozdíly ze čtyř cen $C(n),C(3n),C(9n),C(27n)$.
+[Výstup 004 0](https://github.com/Polik9000/integer-complexity-lab/blob/63331d2f24ba3cf1ea1ab878d28ee5cf726a2a35/research/atlas2-independent-audit/extend.txt#L4)
+znamená absenci prefixu v tomto rozsahu. Při opakování v PR #32 shodný výstup. Z toho plyne $w((0,0,4))>150\,000\,000$.
+
+**Původní tabulka nalezených prefixů**
 
 | vzor | dolní mez | vzor | dolní mez | vzor | dolní mez |
 |---|---:|---|---:|---|---:|
@@ -81,10 +104,10 @@ Certifikát stability (Thm 9(2)) potřebuje $\delta(3^rn)<3{,}24$; do $4\cdot10^
 Algoritmus 8 (výpočet $K(n)$) pro jednotlivé kandidáty; jeho cena roste s defektem a pro $\delta\approx4$–6 ji neumíme
 odhadnout bez pilotu (kód `hjaltman/lowdefect`, nečteno). Návrh na samostatný úkol.
 
-## Hypotéza H-0006 (OBSERVATION)
+## Otevřená asymptotika H-0006 (OBSERVATION)
 
 [`hypotheses/H-0006-least-witnesses-single-exponential.md`](../../../hypotheses/H-0006-least-witnesses-single-exponential.md):
-minima rostou jednoexponenciálně, $\log_3(\text{nejmenší }n\text{ s }d_1\ge G)\approx4{,}1G-2$ ($G\le5$) a
+pracovní odhad je jednoexponenciální růst. V datech $\log_3(\text{nejmenší }n\text{ s }d_1\ge G)\approx4{,}1G-2$ ($G\le5$) a
 $\log_3(\text{nejmenší }n\text{ s prvním poklesem v }h)\le h+5{,}3$ ($h\le8$), zatímco dokázané horní meze (T0003) jsou
 dvojitě a trojitě exponenciální.
 

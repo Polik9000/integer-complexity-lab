@@ -6,6 +6,9 @@ $\ell_{i+1}-\ell_i\ge G$, $e=\delta(2)$.
 
 ## Verdikt
 
+**Aktualizace po T0056 (R-0397).** H-0013 je `REFUTED`. Pro $a=38,k=5$ je $C(9247)=28<29$.
+H-0015 omezená na $\ell\ge7$ i existence jiného vhodného prahu jsou otevřené. Následuje původní stav průzkumu.
+
 **Outcome B.** H-0013 ani (L1\*) s lineárním prahem jsme nedokázali. Výsledky:
 1. **Věta 1:** k řádovému skoku stačí i *polynomiální* práh. Práh stupně $d$ dává $\#U(X)\ge\exp(c(\log X)^{1/d})$. Exponenciální
    práh (jediný, který umíme dokázat) dává jen $\exp(O((\ln\ln X)^2))$.

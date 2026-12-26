@@ -243,7 +243,10 @@ Druhá implementace finálního kroku je v `red-team/reimpl/`.
 ## Reprodukce
 
 ```
-export ICL_COST_BIN=/path/to/cost.bin          # tabulka EXP-0011 (SHA-256 939a78d3…bc6f)
+export ICL_COST_BIN=/path/to/cost.bin          # prefix EXP-0011 do 400 000 000 včetně indexu 0
+# 400 000 001 bajtů, SHA-256 939a78d3ddf819c042cbbb386b7f46f1dd4177639947d5708e9f41e42ef7bc6f
+# Plný soubor má 4 000 000 001 bajtů, SHA-256 3e0f0db5b2445b1fcbb583f04d367bf02a378c47ab745464f1b711fa78c37284.
+# Pro reprodukci h0013_refute.out použijte první variantu (5/66, v celé tabulce 5/123 nad prahem).
 python3 check_lemmaP.py 150 300                 # Lemma P numericky, ~27 s
 python3 stab_r2.py ../T0015-alg8-certificate/covering_S34.txt --mode a    --brute 7     # 14 s
 python3 stab_r2.py ../T0015-alg8-certificate/covering_S34.txt --mode lead --brute 7     # 9 s

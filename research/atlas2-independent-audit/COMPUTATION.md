@@ -76,3 +76,11 @@ Původní programy jsem navíc spustil na vlastní tabulce pro T0011, T0014, T00
 Dodatečný test původního T0054 pro $\ell=8,\dots,15$ znovu našel 176 porušení v bočním režimu a přijal všech 176 v původním parseru. Argument o nemožnosti libovolné budoucí konstrukce z těchto dat neplyne. `extend.cpp` navíc přepočítá potřebné pokračování tabulky pro H-0006, viz závěr COUNTEREXAMPLES.
 
 U testu prvočísel je pro každý prvočíselný dělitel $p$ kandidáta $a_m$ diskriminant nenulový a oba kořeny příslušného kvadratického polynomu jsou nenulové. Řád jejich poměru dělí $p-1$ nebo $p+1$ podle rozkladu. Z testů $U_{a_m+1}=0$ a $\gcd(a_m,U_{(a_m+1)/3})=1$ plyne, že řád je násobkem $3^{3m-1}$, tedy $p\ge3^{3m-1}-1>\sqrt{a_m}$. Tím je průkaznost kladného testu nezávislá na původním seznamu.
+
+## Samostatný pokus vyvrátit (N) i při menších mezerách
+
+`chains.py` prochází všechna uspořádaná rozdělení indexů včetně možnosti prázdného zbytku. Pro daný předchozí člen $D$ a skupinu $R$ leží následující člen mezi 1 a $U$ krát součin zbývajících semínek. Buď jej zkouším přímo, nebo generuji trojkové násobky $X$ s malým součtem cifer a zkouším celočíselnost $(X+D)/A_R$. Generátor je rekurze po rostoucích řádech, každé místo s násobností 1 nebo 2. Začínám s rozpočtem o jedna menším než pravá strana (N). Utratí-li se vše najednou, další $X$ musí být nuly. Tím je tento člen vynucen a testuje se přímo jako `last`. Tato eliminace není založena na zarovnání ani na zákazu výpůjček.
+
+Celkem 48 voleb s $r=2,3,4$, nepravidelnými i pravidelnými úrovněmi, 728 uspořádaných rozdělení, 64 784 rekurzivních uzlů, 66 816 688 průchodů větví s generovaným $X$. Žádný protipříklad po započtení posledního členu. Výsledek platí pro testované instance. Otevřený případ malé mezery to neřeší. Naproti tomu původní `p_counterexample.py` dává pro krokovou (P) deficity 33 a 32 při celkových cenách 132 a 430. Také proto používám v důkazu Z globální součet.
+
+T0050 má i ve druhém pásmu 25 záporných bočních porušení, v celém T1 78 437 porušení původní podmínky na 520 hlavách, žádné z dodatečných předpovědí P1 až P3. Neopakoval jsem úplný časově omezený výběr T2. Původní Haskellový balík z T0009 5–26 není součástí tohoto stromu. Výstupy pro 107, 683, 1787, 3643 a 10929 jsem potvrdil vlastním způsobem bez něj.

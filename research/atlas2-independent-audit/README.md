@@ -32,6 +32,8 @@ for p in examples horizon records sharing sharp; do
   python3 "$p.py" "$ICL_COST_BIN" > "$B/$p.txt"
   cmp "$B/$p.txt" "$p.txt"
 done
+python3 chains.py > "$B/chains.txt"
+cmp "$B/chains.txt" chains.txt
 python3 cover.py "$ICL_COST_BIN" "$R/scratch-audit"
 python3 tails.py "$ICL_COST_BIN" alt5 > "$B/tails5.txt"
 cmp "$B/tails5.txt" tails5.txt
@@ -107,6 +109,9 @@ gcc -O3 T0033-*/runsq.c -o "$B/runsq"
 cmp "$B/runsq.txt" T0033-*/runsq.txt
 for f in T0041-*/t41.py T0041-*/t41b.py T0047-*/t47.py; do python3 "$f" "$ICL_COST_BIN"; done
 python3 T0050-*/side.py "$ICL_COST_BIN" 2 2187
+python3 T0050-*/side.py "$ICL_COST_BIN" 2187 6561
+(cd T0050-* && head -78 test.py | python3 - "$ICL_COST_BIN")
+(cd T0049-* && python3 red-team/p_counterexample.py)
 python3 T0052-*/negshare.py "$ICL_COST_BIN" 2 729
 python3 T0052-*/negshare.py "$ICL_COST_BIN" 729 6561
 for l in 18 19; do python3 T0053-*/newmembers.py "$ICL_COST_BIN" fama "$l"; done

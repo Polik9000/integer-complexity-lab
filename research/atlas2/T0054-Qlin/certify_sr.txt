@@ -1,0 +1,9 @@
+ell=8: side-regime violations 64, parser-certified 64
+ell=9: side-regime violations 35, parser-certified 35
+ell=10: side-regime violations 41, parser-certified 41
+ell=11: side-regime violations 17, parser-certified 17
+ell=12: side-regime violations 14, parser-certified 14
+ell=13: side-regime violations 3, parser-certified 3
+ell=14: side-regime violations 1, parser-certified 1
+ell=15: side-regime violations 1, parser-certified 1
+total 176, certified 176, 0.6s

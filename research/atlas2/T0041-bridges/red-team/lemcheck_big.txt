@@ -1,0 +1,7 @@
+Lemma 2: a<=5 W<=7 H<=100: tested 678519, case (a) 109164, failures 0
+  min slack of s(u)s(Y) - (2W-2ceil(log3 u)): (1, 1, 2, 5, 2, 7)
+  min slack of my bound s(u)s(y) - s(Z) - 2(W-len3 u+2): (0, 1, 1, 2, 1, 2)
+
+real	0m2.058s
+user	0m2.014s
+sys	0m0.004s

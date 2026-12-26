@@ -1,0 +1,32 @@
+pairs 628  D0 = 198/100  stop 2.000  Emax 24
+max upper bound U = 2.391838910716   max attained value A = 2.391838910716   U - A = 0.000e+00
+U comes from a single point (no big variable): True
+pairs with bound > 2.39: 2   > 3: 0
+histogram of bounds (floor to 0.1; None = no region below D0): [(-1.0, 6), (-0.8, 1), (-0.4, 11), (-0.3, 5), (-0.2, 2), (-0.1, 3), (0.0, 34), (0.1, 25), (0.2, 11), (0.3, 16), (0.4, 26), (0.5, 21), (0.6, 32), (0.7, 38), (0.8, 36), (0.9, 42), (1.0, 52), (1.1, 57), (1.2, 43), (1.3, 26), (1.4, 26), (1.5, 18), (1.6, 36), (1.7, 15), (1.8, 18), (1.9, 16), (2.0, 7), (2.1, 3), (2.3, 2)]
+decimal re-check of 2 pairs within 1e-6 of A (cut E+4): max bound 2.3918389107155846694787201454242384434814
+  numbers N where per-pair maxima are attained at single points: [32768, 98304]  non-point maxima: 0
+2.391839 att 2.391839 | 98304 : 33 | d=0 E=0 region (0, ()) att-point ()
+2.391839 att 2.391839 | 32768 : 30 | d=0 E=0 region (0, ()) att-point ()
+2.142610 att 2.142610 | 2048 : 22 | d=0 E=0 region (0, ()) att-point ()
+2.142610 att 2.142610 | 512((3)3^_+1) : 22 | d=1 E=1 region (0, (0,)) att-point (0,)
+2.142610 att 2.142610 | 6144 : 25 | d=0 E=0 region (0, ()) att-point ()
+2.035399 att 2.035399 | 12288 : 27 | d=0 E=0 region (0, ()) att-point ()
+2.035399 att 2.035399 | 4096 : 24 | d=0 E=0 region (0, ()) att-point ()
+2.035103 att 2.035103 | 128((3)3^_+1) : 18 | d=1 E=1 region (0, (0,)) att-point (0,)
+2.035103 att 2.035103 | 1536 : 21 | d=0 E=0 region (0, ()) att-point ()
+2.035103 att 2.035103 | 4608 : 24 | d=0 E=0 region (0, ()) att-point ()
+2.035103 att 2.035103 | 512 : 18 | d=0 E=0 region (0, ()) att-point ()
+2.035103 att 2.035103 | 512((2)3^_+1) : 21 | d=1 E=2 region (0, (0,)) att-point (0,)
+1.992395 att 1.356736 | 64((2)3^_+1) : 15 | d=1 E=0 region (1, (1,)) att-point (0,)
+1.992099 att 1.678368 | 8((2)3^_+1) : 9 | d=1 E=0 region (1, (1,)) att-point (0,)
+1.984772 att 1.984772 | 131072 : 34 | d=0 E=0 region (0, ()) att-point ()
+1.984772 att 1.984772 | 393216 : 37 | d=0 E=0 region (0, ()) att-point ()
+1.971982 att 1.073288 | 40((2)3^_+1) : 14 | d=1 E=0 region (1, (1,)) att-point (0,)
+1.966078 att 1.463946 | 8((3)3^_+1) : 10 | d=1 E=0 region (1, (1,)) att-point (0,)
+1.966078 att 1.966078 | 16((4)3^_+1) : 13 | d=1 E=0 region (0, (0,)) att-point (0,)
+1.966078 att 1.966078 | 20((3)3^_+1) : 13 | d=1 E=0 region (0, (0,)) att-point (0,)
+1.966078 att 1.966078 | 240 : 16 | d=0 E=0 region (0, ()) att-point ()
+1.966078 att 1.966078 | 80 : 13 | d=0 E=0 region (0, ()) att-point ()
+1.941768 att 1.941768 | 43008 : 31 | d=0 E=0 region (0, ()) att-point ()
+1.941768 att 1.941768 | 14336 : 28 | d=0 E=0 region (0, ()) att-point ()
+1.927893 att 1.927893 | 1024 : 20 | d=0 E=0 region (0, ()) att-point ()

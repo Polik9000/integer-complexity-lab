@@ -1,0 +1,173 @@
+Relies on: (A1) level k of build.Builder (build.py sha256 f3c8264a1f5dcc60, ldp.py sha256 f9f7ee775b0bb91b) is a covering of B_{k delta(2)} (Altman arXiv:1310.2894 Thm 4.10 + pruning rules of build.py; validated on the table below 4e9, not formally proven); (A2) the exact table cost.bin; (A3) Lemma 6.1 of arXiv:1606.03635, re-proved in alg7.py; trivial items use only ||m|| >= 3 log3 m.
+items: 31; levels used: [34, 40]; policy fixed; kmax 40
+k= 2  |S_k|=     2  {'cand': 10, 'after_single': 2, 'kept': 2}  0.0s
+k= 3  |S_k|=     3  {'cand': 13, 'after_single': 3, 'kept': 3}  0.0s
+k= 4  |S_k|=     4  {'cand': 18, 'after_single': 4, 'kept': 4}  0.0s
+k= 5  |S_k|=     5  {'cand': 28, 'after_single': 5, 'kept': 5}  0.0s
+k= 6  |S_k|=     7  {'cand': 38, 'after_single': 7, 'kept': 7}  0.0s
+k= 7  |S_k|=    10  {'cand': 59, 'after_single': 10, 'kept': 10}  0.0s
+k= 8  |S_k|=    13  {'cand': 87, 'after_single': 13, 'kept': 13}  0.0s
+k= 9  |S_k|=    17  {'cand': 131, 'after_single': 17, 'kept': 17}  0.0s
+k=10  |S_k|=    22  {'cand': 188, 'after_single': 25, 'kept': 22}  0.0s
+k=11  |S_k|=    24  {'cand': 275, 'after_single': 31, 'kept': 24}  0.0s
+k=12  |S_k|=    28  {'cand': 371, 'after_single': 41, 'kept': 28}  0.0s
+k=13  |S_k|=    35  {'cand': 509, 'after_single': 56, 'kept': 35}  0.0s
+k=14  |S_k|=    42  {'cand': 685, 'after_single': 73, 'kept': 42}  0.0s
+k=15  |S_k|=    51  {'cand': 926, 'after_single': 96, 'kept': 51}  0.0s
+k=16  |S_k|=    59  {'cand': 1225, 'after_single': 126, 'kept': 59}  0.0s
+k=17  |S_k|=    79  {'cand': 1613, 'after_single': 166, 'kept': 79}  0.0s
+k=18  |S_k|=   104  {'cand': 2124, 'after_single': 216, 'kept': 104}  0.0s
+k=19  |S_k|=   134  {'cand': 2819, 'after_single': 283, 'kept': 134}  0.0s
+k=20  |S_k|=   168  {'cand': 3701, 'after_single': 365, 'kept': 168}  0.0s
+k=21  |S_k|=   214  {'cand': 4871, 'after_single': 470, 'kept': 214}  0.0s
+k=22  |S_k|=   279  {'cand': 6384, 'after_single': 607, 'kept': 279}  0.0s
+k=23  |S_k|=   364  {'cand': 8428, 'after_single': 789, 'kept': 364}  0.1s
+k=24  |S_k|=   477  {'cand': 11113, 'after_single': 1031, 'kept': 477}  0.1s
+k=25  |S_k|=   637  {'cand': 14731, 'after_single': 1375, 'kept': 637}  0.1s
+k=26  |S_k|=   863  {'cand': 19576, 'after_single': 1868, 'kept': 863}  0.2s
+k=27  |S_k|=  1181  {'cand': 26176, 'after_single': 2564, 'kept': 1181}  0.2s
+k=28  |S_k|=  1583  {'cand': 35091, 'after_single': 3501, 'kept': 1583}  0.3s
+k=29  |S_k|=  2105  {'cand': 47157, 'after_single': 4735, 'kept': 2105}  0.5s
+k=30  |S_k|=  2749  {'cand': 63383, 'after_single': 6401, 'kept': 2749}  0.8s
+k=31  |S_k|=  3569  {'cand': 85201, 'after_single': 8604, 'kept': 3569}  1.2s
+k=32  |S_k|=  4689  {'cand': 114338, 'after_single': 11622, 'kept': 4689}  2.0s
+k=33  |S_k|=  6191  {'cand': 153671, 'after_single': 15672, 'kept': 6191}  2.8s
+k=34  |S_k|=  8280  {'cand': 206574, 'after_single': 21338, 'kept': 8280}  4.5s
+k=35  |S_k|= 11022  {'cand': 278253, 'after_single': 29166, 'kept': 11022}  7.7s
+k=36  |S_k|= 14766  {'cand': 374532, 'after_single': 39880, 'kept': 14766}  10.7s
+k=37  |S_k|= 19722  {'cand': 504447, 'after_single': 54827, 'kept': 19722}  20.6s
+k=38  |S_k|= 26634  {'cand': 679102, 'after_single': 75357, 'kept': 26634}  33.8s
+k=39  |S_k|= 35984  {'cand': 915729, 'after_single': 104225, 'kept': 35984}  46.0s
+k=40  |S_k|= 48966  {'cand': 1235846, 'after_single': 144805, 'kept': 48966}  113.8s
+built S_2..S_40 in one Builder run: 246.1s; |S_40| = 48966
+  canonical sha256(S_34) = ea030a66cdfc1b921d1a39f57849178d6f15dd7605198b95a93449bfda8ed2cd  matches T0015
+  canonical sha256(S_40) = bc26e1f5839d07ad695e1738604a4ce9b94aa3eeba99b71b78b81e5e7db12e16  matches T0015
+  S_34: canonical text parses back to the same 8280 pairs
+  S_40: canonical text parses back to the same 48966 pairs
+  level 34: 8280 pairs, canonical sha256 ea030a66cdfc1b921d1a39f57849178d6f15dd7605198b95a93449bfda8ed2cd
+  level 40: 48966 pairs, canonical sha256 bc26e1f5839d07ad695e1738604a4ce9b94aa3eeba99b71b78b81e5e7db12e16
+==============================================================================
+STATEMENT: For n = 3019: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 26, where ||m|| is the integer complexity of m (OEIS A005245).
+n=3019 v=26 C(n)=27 v_obs=26 K=34 -> ACCEPT [alg7 min +inf over 8280 pairs, 0 with solutions, 0 disagreements, 5.3s]
+RESULT: C_*(3019) = 26; K(n) = 2; drops d_1..d_K = 01; L = [27, 27, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26]
+==============================================================================
+STATEMENT: For n = 55997: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 34, where ||m|| is the integer complexity of m (OEIS A005245).
+n=55997 v=34 C(n)=36 v_obs=34 K=34 -> ACCEPT [alg7 min +inf over 8280 pairs, 0 with solutions, 0 disagreements, 8.1s]
+RESULT: C_*(55997) = 34; K(n) = 2; drops d_1..d_K = 02; L = [36, 36, 34, 34, 34, 34, 34, 34, 34, 34, 34]
+==============================================================================
+STATEMENT: For n = 2657849: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 44, where ||m|| is the integer complexity of m (OEIS A005245).
+n=2657849 v=44 C(n)=47 v_obs=44 K=34 -> ACCEPT [alg7 min 44 over 8280 pairs, 1 with solutions, 0 disagreements, 10.1s]
+    attained by (32768((3)3^_+1))3^_+1 : 35 at e=(5, 0), j=2, value 44
+RESULT: C_*(2657849) = 44; K(n) = 2; drops d_1..d_K = 03; L = [47, 47, 44, 44, 44, 44, 44]
+==============================================================================
+STATEMENT: For n = 40324589: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 52, where ||m|| is the integer complexity of m (OEIS A005245).
+n=40324589 v=52 C(n)=56 v_obs=52 K=34 -> ACCEPT [alg7 min +inf over 8280 pairs, 0 with solutions, 0 disagreements, 11.9s]
+RESULT: C_*(40324589) = 52; K(n) = 2; drops d_1..d_K = 04; L = [56, 56, 52, 52, 52]
+==============================================================================
+STATEMENT: For n = 22643: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 32, where ||m|| is the integer complexity of m (OEIS A005245).
+n=22643 v=32 C(n)=34 v_obs=32 K=34 -> ACCEPT [alg7 min +inf over 8280 pairs, 0 with solutions, 0 disagreements, 5.8s]
+RESULT: C_*(22643) = 32; K(n) = 2; drops d_1..d_K = 11; L = [34, 33, 32, 32, 32, 32, 32, 32, 32, 32, 32]
+==============================================================================
+STATEMENT: For n = 1081079: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 44, where ||m|| is the integer complexity of m (OEIS A005245).
+n=1081079 v=44 C(n)=47 v_obs=44 K=48 -> INFEASIBLE (needs K >= 48)
+==============================================================================
+STATEMENT: For n = 93019847: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 55, where ||m|| is the integer complexity of m (OEIS A005245).
+n=93019847 v=55 C(n)=59 v_obs=55 K=40 -> ACCEPT [alg7 min +inf over 48966 pairs, 0 with solutions, 0 disagreements, 356.6s]
+RESULT: C_*(93019847) = 55; K(n) = 2; drops d_1..d_K = 13; L = [59, 58, 55, 55]
+==============================================================================
+STATEMENT: For n = 203999: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 38, where ||m|| is the integer complexity of m (OEIS A005245).
+n=203999 v=38 C(n)=41 v_obs=38 K=34 -> ACCEPT [alg7 min +inf over 8280 pairs, 0 with solutions, 0 disagreements, 8.2s]
+RESULT: C_*(203999) = 38; K(n) = 2; drops d_1..d_K = 21; L = [41, 39, 38, 38, 38, 38, 38, 38, 38]
+==============================================================================
+STATEMENT: For n = 95661719: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 56, where ||m|| is the integer complexity of m (OEIS A005245).
+n=95661719 v=56 C(n)=60 v_obs=56 K=45 -> INFEASIBLE (needs K >= 45)
+==============================================================================
+STATEMENT: For n = 142990559: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 58, where ||m|| is the integer complexity of m (OEIS A005245).
+n=142990559 v=58 C(n)=62 v_obs=58 K=54 -> INFEASIBLE (needs K >= 54)
+==============================================================================
+STATEMENT: For n = 1787: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 24, where ||m|| is the integer complexity of m (OEIS A005245).
+n=1787 v=24 C(n)=25 v_obs=24 K=34 -> ACCEPT [alg7 min 24 over 8280 pairs, 1 with solutions, 0 disagreements, 4.8s]
+    attained by (8((4)3^_+1)((6)3^_+1))3^_+1 : 18 at e=(2, 3, 0), j=3, value 24
+RESULT: C_*(1787) = 24; K(n) = 3; drops d_1..d_K = 001; L = [25, 25, 25, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24]
+==============================================================================
+STATEMENT: For n = 85523: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 35, where ||m|| is the integer complexity of m (OEIS A005245).
+n=85523 v=35 C(n)=37 v_obs=35 K=34 -> ACCEPT [alg7 min +inf over 8280 pairs, 0 with solutions, 0 disagreements, 7.1s]
+RESULT: C_*(85523) = 35; K(n) = 3; drops d_1..d_K = 002; L = [37, 37, 37, 35, 35, 35, 35, 35, 35, 35]
+==============================================================================
+STATEMENT: For n = 6586523: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 48, where ||m|| is the integer complexity of m (OEIS A005245).
+n=6586523 v=48 C(n)=51 v_obs=48 K=40 -> ACCEPT [alg7 min +inf over 48966 pairs, 0 with solutions, 0 disagreements, 276.7s]
+RESULT: C_*(6586523) = 48; K(n) = 3; drops d_1..d_K = 003; L = [51, 51, 51, 48, 48, 48]
+==============================================================================
+STATEMENT: For n = 670739: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 41, where ||m|| is the integer complexity of m (OEIS A005245).
+n=670739 v=41 C(n)=43 v_obs=41 K=34 -> ACCEPT [alg7 min +inf over 8280 pairs, 0 with solutions, 0 disagreements, 9.2s]
+RESULT: C_*(670739) = 41; K(n) = 3; drops d_1..d_K = 011; L = [43, 43, 42, 41, 41, 41, 41, 41]
+==============================================================================
+STATEMENT: For n = 11553779: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 49, where ||m|| is the integer complexity of m (OEIS A005245).
+n=11553779 v=49 C(n)=52 v_obs=49 K=34 -> ACCEPT [alg7 min +inf over 8280 pairs, 0 with solutions, 0 disagreements, 11.7s]
+RESULT: C_*(11553779) = 49; K(n) = 3; drops d_1..d_K = 012; L = [52, 52, 51, 49, 49, 49]
+==============================================================================
+STATEMENT: For n = 30450419: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 52, where ||m|| is the integer complexity of m (OEIS A005245).
+n=30450419 v=52 C(n)=55 v_obs=52 K=40 -> ACCEPT [alg7 min +inf over 48966 pairs, 0 with solutions, 0 disagreements, 329.9s]
+RESULT: C_*(30450419) = 52; K(n) = 3; drops d_1..d_K = 021; L = [55, 55, 53, 52, 52]
+==============================================================================
+STATEMENT: For n = 127507: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 36, where ||m|| is the integer complexity of m (OEIS A005245).
+n=127507 v=36 C(n)=38 v_obs=36 K=34 -> ACCEPT [alg7 min +inf over 8280 pairs, 0 with solutions, 0 disagreements, 8.1s]
+RESULT: C_*(127507) = 36; K(n) = 3; drops d_1..d_K = 101; L = [38, 37, 37, 36, 36, 36, 36, 36, 36, 36]
+==============================================================================
+STATEMENT: For n = 2272463: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 45, where ||m|| is the integer complexity of m (OEIS A005245).
+n=2272463 v=45 C(n)=48 v_obs=45 K=40 -> ACCEPT [alg7 min +inf over 48966 pairs, 0 with solutions, 0 disagreements, 266.7s]
+RESULT: C_*(2272463) = 45; K(n) = 3; drops d_1..d_K = 102; L = [48, 47, 47, 45, 45, 45, 45]
+==============================================================================
+STATEMENT: For n = 21336179: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 52, where ||m|| is the integer complexity of m (OEIS A005245).
+n=21336179 v=52 C(n)=55 v_obs=52 K=46 -> INFEASIBLE (needs K >= 46)
+==============================================================================
+STATEMENT: For n = 1150763: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 43, where ||m|| is the integer complexity of m (OEIS A005245).
+n=1150763 v=43 C(n)=46 v_obs=43 K=40 -> ACCEPT [alg7 min +inf over 48966 pairs, 0 with solutions, 0 disagreements, 223.2s]
+RESULT: C_*(1150763) = 43; K(n) = 3; drops d_1..d_K = 201; L = [46, 44, 44, 43, 43, 43, 43, 43]
+==============================================================================
+STATEMENT: For n = 54208439: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 54, where ||m|| is the integer complexity of m (OEIS A005245).
+n=54208439 v=54 C(n)=58 v_obs=54 K=41 -> INFEASIBLE (needs K >= 41)
+==============================================================================
+STATEMENT: For n = 10929: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 29, where ||m|| is the integer complexity of m (OEIS A005245).
+n=10929 v=29 C(n)=30 v_obs=29 K=34 -> ACCEPT [alg7 min 29 over 8280 pairs, 1 with solutions, 0 disagreements, 5.0s]
+    attained by (512((64)3^_+1))3^_+1 : 32 at e=(3, 0), j=4, value 29
+RESULT: C_*(10929) = 29; K(n) = 4; drops d_1..d_K = 0001; L = [30, 30, 30, 30, 29, 29, 29, 29, 29, 29, 29, 29]
+==============================================================================
+STATEMENT: For n = 229553: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 38, where ||m|| is the integer complexity of m (OEIS A005245).
+n=229553 v=38 C(n)=40 v_obs=38 K=34 -> ACCEPT [alg7 min +inf over 8280 pairs, 0 with solutions, 0 disagreements, 7.7s]
+RESULT: C_*(229553) = 38; K(n) = 4; drops d_1..d_K = 0002; L = [40, 40, 40, 40, 38, 38, 38, 38, 38]
+==============================================================================
+STATEMENT: For n = 44812401: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 53, where ||m|| is the integer complexity of m (OEIS A005245).
+n=44812401 v=53 C(n)=56 v_obs=53 K=40 -> ACCEPT [alg7 min +inf over 48966 pairs, 0 with solutions, 0 disagreements, 236.3s]
+RESULT: C_*(44812401) = 53; K(n) = 4; drops d_1..d_K = 0003; L = [56, 56, 56, 56, 53]
+==============================================================================
+STATEMENT: For n = 2671367: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 46, where ||m|| is the integer complexity of m (OEIS A005245).
+n=2671367 v=46 C(n)=48 v_obs=46 K=43 -> INFEASIBLE (needs K >= 43)
+==============================================================================
+STATEMENT: For n = 36727331: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 53, where ||m|| is the integer complexity of m (OEIS A005245).
+n=36727331 v=53 C(n)=56 v_obs=53 K=42 -> INFEASIBLE (needs K >= 42)
+==============================================================================
+STATEMENT: For n = 1902899: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 45, where ||m|| is the integer complexity of m (OEIS A005245).
+n=1902899 v=45 C(n)=47 v_obs=45 K=43 -> INFEASIBLE (needs K >= 43)
+==============================================================================
+STATEMENT: For n = 153071: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 37, where ||m|| is the integer complexity of m (OEIS A005245).
+n=153071 v=37 C(n)=39 v_obs=37 K=34 -> ACCEPT [alg7 min +inf over 8280 pairs, 0 with solutions, 0 disagreements, 7.0s]
+RESULT: C_*(153071) = 37; K(n) = 4; drops d_1..d_K = 1001; L = [39, 38, 38, 38, 37, 37, 37, 37, 37, 37]
+==============================================================================
+STATEMENT: For n = 9224819: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 49, where ||m|| is the integer complexity of m (OEIS A005245).
+n=9224819 v=49 C(n)=52 v_obs=49 K=40 -> ACCEPT [alg7 min +inf over 48966 pairs, 0 with solutions, 0 disagreements, 216.4s]
+RESULT: C_*(9224819) = 49; K(n) = 4; drops d_1..d_K = 1002; L = [52, 51, 51, 51, 49, 49]
+==============================================================================
+STATEMENT: For n = 1377359: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 43, where ||m|| is the integer complexity of m (OEIS A005245).
+n=1377359 v=43 C(n)=46 v_obs=43 K=34 -> ACCEPT [alg7 min +inf over 8280 pairs, 0 with solutions, 0 disagreements, 8.9s]
+RESULT: C_*(1377359) = 43; K(n) = 4; drops d_1..d_K = 2001; L = [46, 44, 44, 44, 43, 43, 43, 43]
+==============================================================================
+STATEMENT: For n = 4721323: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 46, where ||m|| is the integer complexity of m (OEIS A005245).
+n=4721323 v=46 C(n)=50 v_obs=46 K=34 -> ACCEPT [alg7 min +inf over 8280 pairs, 0 with solutions, 0 disagreements, 10.4s]
+RESULT: C_*(4721323) = 46; K(n) = 1; drops d_1..d_K = 4; L = [50, 46, 46, 46, 46, 46, 46]
+==============================================================================
+SUMMARY: 23 ACCEPT, 0 REJECT, 8 INFEASIBLE; build 247.2s, checks 580.9s wall (4 workers)
+
+real	13m48.281s
+user	31m30.217s
+sys	0m1.740s

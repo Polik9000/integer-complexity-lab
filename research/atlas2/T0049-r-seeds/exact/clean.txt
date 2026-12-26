@@ -1,0 +1,22 @@
+n=1 q=(1, 2) g=12 l=[18, 54] B=5 tol=3 w=7
+  1|2: need 3 chains<= 5: clean 2 (min 4), nonclean 0 (min -)
+  2|1: need 3 chains<= 5: clean 1 (min 4), nonclean 0 (min -)
+  12: need 5 chains<= 5: clean 0 (min -), nonclean 0 (min -)
+  2/1: need 3 chains<= 5: clean 1 (min 4), nonclean 0 (min -)
+  1/2: need 3 chains<= 5: clean 2 (min 4), nonclean 0 (min -)
+  time 1 s
+n=2 q=(1, 2) g=12 l=[24, 72] B=6 tol=3 w=8
+  1|2: need 4 chains<= 6: clean 1 (min 5), nonclean 0 (min -)
+  2|1: need 4 chains<= 6: clean 0 (min -), nonclean 0 (min -)
+  12: need 6 chains<= 6: clean 0 (min -), nonclean 0 (min -)
+  2/1: need 4 chains<= 6: clean 0 (min -), nonclean 0 (min -)
+  1/2: need 4 chains<= 6: clean 0 (min -), nonclean 0 (min -)
+  time 79 s
+n=1 q=(2, 2) g=12 l=[22, 66] B=6 tol=3 w=8
+  1|2: need 3 chains<= 6: clean 2 (min 4), nonclean 0 (min -)
+  2|1: need 3 chains<= 6: clean 1 (min 6), nonclean 0 (min -)
+  12: need 5 chains<= 6: clean 0 (min -), nonclean 0 (min -)
+  2/1: need 3 chains<= 6: clean 1 (min 6), nonclean 0 (min -)
+  1/2: need 3 chains<= 6: clean 2 (min 4), nonclean 0 (min -)
+  time 43 s
+# run stopped by the author at the 4th case (n=1 q=(1,2,2) g=6 B=5): over 16 CPU-min, not finished

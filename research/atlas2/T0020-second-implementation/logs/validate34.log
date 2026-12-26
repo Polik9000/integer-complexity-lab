@@ -1,0 +1,8 @@
+leaders loaded 3561584 1.9
+k=5 |S_k|=5 leaders(delta<k a)=5 represented=5 (leaders among them 5) missing=0 outside_A=0  [0.1s]
+k=10 |S_k|=25 leaders(delta<k a)=41 represented=41 (leaders among them 41) missing=0 outside_A=0  [0.1s]
+k=15 |S_k|=102 leaders(delta<k a)=427 represented=432 (leaders among them 427) missing=0 outside_A=0  [0.1s]
+k=20 |S_k|=430 leaders(delta<k a)=3054 represented=3100 (leaders among them 3054) missing=0 outside_A=0  [0.1s]
+k=25 |S_k|=1992 leaders(delta<k a)=21359 represented=21843 (leaders among them 21359) missing=0 outside_A=0  [0.1s]
+k=30 |S_k|=10824 leaders(delta<k a)=128666 represented=132598 (leaders among them 128666) missing=0 outside_A=0  [0.5s]
+k=34 |S_k|=42653 leaders(delta<k a)=524523 represented=545767 (leaders among them 524523) missing=0 outside_A=0  [2.5s]

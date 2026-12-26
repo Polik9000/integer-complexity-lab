@@ -1,0 +1,10 @@
+leaders loaded 8623859 5.9
+k=41 |S_k|=523875 leaders(delta<k a)=4816834 represented=5092407 (leaders among them 4816834) missing=0 outside_A=0  [66.2s]
+k=42 |S_k|=769797 leaders(delta<k a)=6468704 represented=6860615 (leaders among them 6468704) missing=0 outside_A=0  [108.5s]
+k=43 |S_k|=1135638 leaders(delta<k a)=8623857 represented=9175815 (leaders among them 8623857) missing=0 outside_A=0  [152.3s]
+
+real	5m48.477s
+user	5m45.047s
+sys	0m2.413s
+
+[exited with code 0]

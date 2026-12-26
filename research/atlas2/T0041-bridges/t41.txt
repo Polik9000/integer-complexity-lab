@@ -1,0 +1,14 @@
+== PRE-REGISTERED: s(A) <= 3: 33818 triples (A,K,c)
+min D = -1.7004 at A=11 K=16 c=11 W=13 C(Y)=58 dst_obs(A)=1.4520
+  W in (1, 2): min D = -0.9988 (A=83,K=5,c=9) | W_exact: -0.9895 (A=29,K=3,c=3)
+  W in (3, 4): min D = -1.5822 (A=29,K=5,c=7) | W_exact: -1.5837 (A=83,K=5,c=9)
+  W in (5, 8): min D = -1.5850 (A=6563,K=7,c=1) | W_exact: -1.8074 (A=6563,K=7,c=1)
+  W in (9, 16): min D = -1.7004 (A=11,K=16,c=11) | W_exact: -1.7004 (A=11,K=16,c=11)
+  W in (17, 99): min D = -0.2479 (A=1,K=20,c=1) | W_exact: -0.3219 (A=1,K=20,c=1)
+== CONTROL (not pre-registered): dense heads A < 3^12 with s(A) >= #digits(A): 518460 triples (A,K,c)
+min D = -3.5850 at A=343243 K=7 c=1 W=6 C(Y)=61 dst_obs(A)=6.1937
+  W in (1, 2): min D = -3.0000 (A=497599,K=5,c=13) | W_exact: -3.0000 (A=497599,K=5,c=13)
+  W in (3, 4): min D = -3.5850 (A=473327,K=6,c=23) | W_exact: -3.5850 (A=473327,K=6,c=23)
+  W in (5, 8): min D = -3.5850 (A=343243,K=7,c=1) | W_exact: -3.8074 (A=343243,K=7,c=1)
+  W in (9, 16): min D = -3.1699 (A=8734,K=11,c=3) | W_exact: -3.3219 (A=8734,K=11,c=3)
+  W in (17, 99): none | W_exact: none

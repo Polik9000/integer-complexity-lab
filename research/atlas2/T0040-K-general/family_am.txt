@@ -1,0 +1,299 @@
+m=  2 h=  5 U=  27 delta<=  4.794 s(A)=  4 side=no prime=False
+m=  3 h=  8 U=  39 delta<=  4.317 s(A)=  6 side=no prime=False
+m=  4 h= 11 U=  52 delta<=  5.175 s(A)=  8 side=ok prime=False
+m=  5 h= 14 U=  64 delta<=  5.130 s(A)= 10 side=ok prime=True  <-- prime: K >= 14, delta_st < 7.13
+m=  6 h= 17 U=  77 delta<=  6.115 s(A)= 12 side=ok prime=False
+m=  7 h= 20 U=  89 delta<=  6.110 s(A)= 14 side=ok prime=True  <-- prime: K >= 20, delta_st < 8.11
+m=  8 h= 23 U= 102 delta<=  7.108 s(A)= 16 side=ok prime=False
+m=  9 h= 26 U= 113 delta<=  6.107 s(A)= 18 side=ok prime=False
+m= 10 h= 29 U= 126 delta<=  7.107 s(A)= 20 side=ok prime=False
+m= 11 h= 32 U= 138 delta<=  7.107 s(A)= 22 side=ok prime=False
+m= 12 h= 35 U= 151 delta<=  8.107 s(A)= 24 side=ok prime=False
+m= 13 h= 38 U= 162 delta<=  7.107 s(A)= 26 side=ok prime=False
+m= 14 h= 41 U= 175 delta<=  8.107 s(A)= 28 side=ok prime=False
+m= 15 h= 44 U= 187 delta<=  8.107 s(A)= 30 side=ok prime=False
+m= 16 h= 47 U= 200 delta<=  9.107 s(A)= 32 side=ok prime=False
+m= 17 h= 50 U= 210 delta<=  7.107 s(A)= 34 side=ok prime=False
+m= 18 h= 53 U= 223 delta<=  8.107 s(A)= 36 side=ok prime=True  <-- prime: K >= 53, delta_st < 10.11
+m= 19 h= 56 U= 235 delta<=  8.107 s(A)= 38 side=ok prime=False
+m= 20 h= 59 U= 248 delta<=  9.107 s(A)= 40 side=ok prime=False
+m= 21 h= 62 U= 259 delta<=  8.107 s(A)= 42 side=ok prime=False
+m= 22 h= 65 U= 272 delta<=  9.107 s(A)= 44 side=ok prime=False
+m= 23 h= 68 U= 284 delta<=  9.107 s(A)= 46 side=ok prime=False
+m= 24 h= 71 U= 297 delta<= 10.107 s(A)= 48 side=ok prime=False
+m= 25 h= 74 U= 307 delta<=  8.107 s(A)= 50 side=ok prime=False
+m= 26 h= 77 U= 320 delta<=  9.107 s(A)= 52 side=ok prime=False
+m= 27 h= 80 U= 332 delta<=  9.107 s(A)= 54 side=ok prime=False
+m= 28 h= 83 U= 345 delta<= 10.107 s(A)= 56 side=ok prime=False
+m= 29 h= 86 U= 356 delta<=  9.107 s(A)= 58 side=ok prime=False
+m= 30 h= 89 U= 369 delta<= 10.107 s(A)= 60 side=ok prime=False
+m= 31 h= 92 U= 381 delta<= 10.107 s(A)= 62 side=ok prime=False
+m= 32 h= 95 U= 394 delta<= 11.107 s(A)= 64 side=ok prime=False
+m= 33 h= 98 U= 403 delta<=  8.107 s(A)= 66 side=ok prime=False
+m= 34 h=101 U= 416 delta<=  9.107 s(A)= 68 side=ok prime=False
+m= 35 h=104 U= 428 delta<=  9.107 s(A)= 70 side=ok prime=False
+m= 36 h=107 U= 441 delta<= 10.107 s(A)= 72 side=ok prime=False
+m= 37 h=110 U= 452 delta<=  9.107 s(A)= 74 side=ok prime=False
+m= 38 h=113 U= 465 delta<= 10.107 s(A)= 76 side=ok prime=False
+m= 39 h=116 U= 477 delta<= 10.107 s(A)= 78 side=ok prime=False
+m= 40 h=119 U= 490 delta<= 11.107 s(A)= 80 side=ok prime=False
+m= 41 h=122 U= 500 delta<=  9.107 s(A)= 82 side=ok prime=False
+m= 42 h=125 U= 513 delta<= 10.107 s(A)= 84 side=ok prime=False
+m= 43 h=128 U= 525 delta<= 10.107 s(A)= 86 side=ok prime=False
+m= 44 h=131 U= 538 delta<= 11.107 s(A)= 88 side=ok prime=False
+m= 45 h=134 U= 549 delta<= 10.107 s(A)= 90 side=ok prime=False
+m= 46 h=137 U= 562 delta<= 11.107 s(A)= 92 side=ok prime=False
+m= 47 h=140 U= 574 delta<= 11.107 s(A)= 94 side=ok prime=False
+m= 48 h=143 U= 587 delta<= 12.107 s(A)= 96 side=ok prime=False
+m= 49 h=146 U= 596 delta<=  9.107 s(A)= 98 side=ok prime=False
+m= 50 h=149 U= 609 delta<= 10.107 s(A)=100 side=ok prime=False
+m= 51 h=152 U= 621 delta<= 10.107 s(A)=102 side=ok prime=False
+m= 52 h=155 U= 634 delta<= 11.107 s(A)=104 side=ok prime=False
+m= 53 h=158 U= 645 delta<= 10.107 s(A)=106 side=ok prime=False
+m= 54 h=161 U= 658 delta<= 11.107 s(A)=108 side=ok prime=False
+m= 55 h=164 U= 670 delta<= 11.107 s(A)=110 side=ok prime=False
+m= 56 h=167 U= 683 delta<= 12.107 s(A)=112 side=ok prime=False
+m= 57 h=170 U= 693 delta<= 10.107 s(A)=114 side=ok prime=False
+m= 58 h=173 U= 706 delta<= 11.107 s(A)=116 side=ok prime=False
+m= 59 h=176 U= 718 delta<= 11.107 s(A)=118 side=ok prime=False
+m= 60 h=179 U= 731 delta<= 12.107 s(A)=120 side=ok prime=False
+m= 61 h=182 U= 742 delta<= 11.107 s(A)=122 side=ok prime=False
+m= 62 h=185 U= 755 delta<= 12.107 s(A)=124 side=ok prime=False
+m= 63 h=188 U= 767 delta<= 12.107 s(A)=126 side=ok prime=False
+m= 64 h=191 U= 780 delta<= 13.107 s(A)=128 side=ok prime=False
+m= 65 h=194 U= 788 delta<=  9.107 s(A)=130 side=ok prime=False
+m= 66 h=197 U= 801 delta<= 10.107 s(A)=132 side=ok prime=False
+m= 67 h=200 U= 813 delta<= 10.107 s(A)=134 side=ok prime=False
+m= 68 h=203 U= 826 delta<= 11.107 s(A)=136 side=ok prime=False
+m= 69 h=206 U= 837 delta<= 10.107 s(A)=138 side=ok prime=False
+m= 70 h=209 U= 850 delta<= 11.107 s(A)=140 side=ok prime=False
+m= 71 h=212 U= 862 delta<= 11.107 s(A)=142 side=ok prime=False
+m= 72 h=215 U= 875 delta<= 12.107 s(A)=144 side=ok prime=False
+m= 73 h=218 U= 885 delta<= 10.107 s(A)=146 side=ok prime=False
+m= 74 h=221 U= 898 delta<= 11.107 s(A)=148 side=ok prime=False
+m= 75 h=224 U= 910 delta<= 11.107 s(A)=150 side=ok prime=False
+m= 76 h=227 U= 923 delta<= 12.107 s(A)=152 side=ok prime=False
+m= 77 h=230 U= 934 delta<= 11.107 s(A)=154 side=ok prime=False
+m= 78 h=233 U= 947 delta<= 12.107 s(A)=156 side=ok prime=False
+m= 79 h=236 U= 959 delta<= 12.107 s(A)=158 side=ok prime=False
+m= 80 h=239 U= 972 delta<= 13.107 s(A)=160 side=ok prime=False
+m= 81 h=242 U= 981 delta<= 10.107 s(A)=162 side=ok prime=False
+m= 82 h=245 U= 994 delta<= 11.107 s(A)=164 side=ok prime=False
+m= 83 h=248 U=1006 delta<= 11.107 s(A)=166 side=ok prime=False
+m= 84 h=251 U=1019 delta<= 12.107 s(A)=168 side=ok prime=False
+m= 85 h=254 U=1030 delta<= 11.107 s(A)=170 side=ok prime=False
+m= 86 h=257 U=1043 delta<= 12.107 s(A)=172 side=ok prime=False
+m= 87 h=260 U=1055 delta<= 12.107 s(A)=174 side=ok prime=False
+m= 88 h=263 U=1068 delta<= 13.107 s(A)=176 side=ok prime=False
+m= 89 h=266 U=1078 delta<= 11.107 s(A)=178 side=ok prime=False
+m= 90 h=269 U=1091 delta<= 12.107 s(A)=180 side=ok prime=False
+m= 91 h=272 U=1103 delta<= 12.107 s(A)=182 side=ok prime=False
+m= 92 h=275 U=1116 delta<= 13.107 s(A)=184 side=ok prime=False
+m= 93 h=278 U=1127 delta<= 12.107 s(A)=186 side=ok prime=False
+m= 94 h=281 U=1140 delta<= 13.107 s(A)=188 side=ok prime=False
+m= 95 h=284 U=1152 delta<= 13.107 s(A)=190 side=ok prime=False
+m= 96 h=287 U=1165 delta<= 14.107 s(A)=192 side=ok prime=False
+m= 97 h=290 U=1173 delta<= 10.107 s(A)=194 side=ok prime=False
+m= 98 h=293 U=1186 delta<= 11.107 s(A)=196 side=ok prime=False
+m= 99 h=296 U=1198 delta<= 11.107 s(A)=198 side=ok prime=False
+m=100 h=299 U=1211 delta<= 12.107 s(A)=200 side=ok prime=False
+m=101 h=302 U=1222 delta<= 11.107 s(A)=202 side=ok prime=False
+m=102 h=305 U=1235 delta<= 12.107 s(A)=204 side=ok prime=False
+m=103 h=308 U=1247 delta<= 12.107 s(A)=206 side=ok prime=False
+m=104 h=311 U=1260 delta<= 13.107 s(A)=208 side=ok prime=False
+m=105 h=314 U=1270 delta<= 11.107 s(A)=210 side=ok prime=False
+m=106 h=317 U=1283 delta<= 12.107 s(A)=212 side=ok prime=False
+m=107 h=320 U=1295 delta<= 12.107 s(A)=214 side=ok prime=False
+m=108 h=323 U=1308 delta<= 13.107 s(A)=216 side=ok prime=False
+m=109 h=326 U=1319 delta<= 12.107 s(A)=218 side=ok prime=False
+m=110 h=329 U=1332 delta<= 13.107 s(A)=220 side=ok prime=False
+m=111 h=332 U=1344 delta<= 13.107 s(A)=222 side=ok prime=False
+m=112 h=335 U=1357 delta<= 14.107 s(A)=224 side=ok prime=False
+m=113 h=338 U=1366 delta<= 11.107 s(A)=226 side=ok prime=False
+m=114 h=341 U=1379 delta<= 12.107 s(A)=228 side=ok prime=False
+m=115 h=344 U=1391 delta<= 12.107 s(A)=230 side=ok prime=False
+m=116 h=347 U=1404 delta<= 13.107 s(A)=232 side=ok prime=False
+m=117 h=350 U=1415 delta<= 12.107 s(A)=234 side=ok prime=False
+m=118 h=353 U=1428 delta<= 13.107 s(A)=236 side=ok prime=False
+m=119 h=356 U=1440 delta<= 13.107 s(A)=238 side=ok prime=False
+m=120 h=359 U=1453 delta<= 14.107 s(A)=240 side=ok prime=False
+m=121 h=362 U=1463 delta<= 12.107 s(A)=242 side=ok prime=False
+m=122 h=365 U=1476 delta<= 13.107 s(A)=244 side=ok prime=False
+m=123 h=368 U=1488 delta<= 13.107 s(A)=246 side=ok prime=False
+m=124 h=371 U=1501 delta<= 14.107 s(A)=248 side=ok prime=False
+m=125 h=374 U=1512 delta<= 13.107 s(A)=250 side=ok prime=False
+m=126 h=377 U=1525 delta<= 14.107 s(A)=252 side=ok prime=False
+m=127 h=380 U=1537 delta<= 14.107 s(A)=254 side=ok prime=False
+m=128 h=383 U=1550 delta<= 15.107 s(A)=256 side=ok prime=False
+m=129 h=386 U=1557 delta<= 10.107 s(A)=258 side=ok prime=False
+m=130 h=389 U=1570 delta<= 11.107 s(A)=260 side=ok prime=False
+m=131 h=392 U=1582 delta<= 11.107 s(A)=262 side=ok prime=False
+m=132 h=395 U=1595 delta<= 12.107 s(A)=264 side=ok prime=False
+m=133 h=398 U=1606 delta<= 11.107 s(A)=266 side=ok prime=False
+m=134 h=401 U=1619 delta<= 12.107 s(A)=268 side=ok prime=False
+m=135 h=404 U=1631 delta<= 12.107 s(A)=270 side=ok prime=False
+m=136 h=407 U=1644 delta<= 13.107 s(A)=272 side=ok prime=False
+m=137 h=410 U=1654 delta<= 11.107 s(A)=274 side=ok prime=False
+m=138 h=413 U=1667 delta<= 12.107 s(A)=276 side=ok prime=False
+m=139 h=416 U=1679 delta<= 12.107 s(A)=278 side=ok prime=False
+m=140 h=419 U=1692 delta<= 13.107 s(A)=280 side=ok prime=False
+m=141 h=422 U=1703 delta<= 12.107 s(A)=282 side=ok prime=False
+m=142 h=425 U=1716 delta<= 13.107 s(A)=284 side=ok prime=False
+m=143 h=428 U=1728 delta<= 13.107 s(A)=286 side=ok prime=False
+m=144 h=431 U=1741 delta<= 14.107 s(A)=288 side=ok prime=False
+m=145 h=434 U=1750 delta<= 11.107 s(A)=290 side=ok prime=False
+m=146 h=437 U=1763 delta<= 12.107 s(A)=292 side=ok prime=False
+m=147 h=440 U=1775 delta<= 12.107 s(A)=294 side=ok prime=False
+m=148 h=443 U=1788 delta<= 13.107 s(A)=296 side=ok prime=False
+m=149 h=446 U=1799 delta<= 12.107 s(A)=298 side=ok prime=False
+m=150 h=449 U=1812 delta<= 13.107 s(A)=300 side=ok prime=False
+m=151 h=452 U=1824 delta<= 13.107 s(A)=302 side=ok prime=False
+m=152 h=455 U=1837 delta<= 14.107 s(A)=304 side=ok prime=False
+m=153 h=458 U=1847 delta<= 12.107 s(A)=306 side=ok prime=False
+m=154 h=461 U=1860 delta<= 13.107 s(A)=308 side=ok prime=False
+m=155 h=464 U=1872 delta<= 13.107 s(A)=310 side=ok prime=True  <-- prime: K >= 464, delta_st < 15.11
+m=156 h=467 U=1885 delta<= 14.107 s(A)=312 side=ok prime=False
+m=157 h=470 U=1896 delta<= 13.107 s(A)=314 side=ok prime=False
+m=158 h=473 U=1909 delta<= 14.107 s(A)=316 side=ok prime=False
+m=159 h=476 U=1921 delta<= 14.107 s(A)=318 side=ok prime=False
+m=160 h=479 U=1934 delta<= 15.107 s(A)=320 side=ok prime=False
+m=161 h=482 U=1942 delta<= 11.107 s(A)=322 side=ok prime=False
+m=162 h=485 U=1955 delta<= 12.107 s(A)=324 side=ok prime=False
+m=163 h=488 U=1967 delta<= 12.107 s(A)=326 side=ok prime=False
+m=164 h=491 U=1980 delta<= 13.107 s(A)=328 side=ok prime=False
+m=165 h=494 U=1991 delta<= 12.107 s(A)=330 side=ok prime=False
+m=166 h=497 U=2004 delta<= 13.107 s(A)=332 side=ok prime=False
+m=167 h=500 U=2016 delta<= 13.107 s(A)=334 side=ok prime=False
+m=168 h=503 U=2029 delta<= 14.107 s(A)=336 side=ok prime=False
+m=169 h=506 U=2039 delta<= 12.107 s(A)=338 side=ok prime=False
+m=170 h=509 U=2052 delta<= 13.107 s(A)=340 side=ok prime=False
+m=171 h=512 U=2064 delta<= 13.107 s(A)=342 side=ok prime=False
+m=172 h=515 U=2077 delta<= 14.107 s(A)=344 side=ok prime=False
+m=173 h=518 U=2088 delta<= 13.107 s(A)=346 side=ok prime=False
+m=174 h=521 U=2101 delta<= 14.107 s(A)=348 side=ok prime=False
+m=175 h=524 U=2113 delta<= 14.107 s(A)=350 side=ok prime=False
+m=176 h=527 U=2126 delta<= 15.107 s(A)=352 side=ok prime=False
+m=177 h=530 U=2135 delta<= 12.107 s(A)=354 side=ok prime=False
+m=178 h=533 U=2148 delta<= 13.107 s(A)=356 side=ok prime=False
+m=179 h=536 U=2160 delta<= 13.107 s(A)=358 side=ok prime=False
+m=180 h=539 U=2173 delta<= 14.107 s(A)=360 side=ok prime=False
+m=181 h=542 U=2184 delta<= 13.107 s(A)=362 side=ok prime=False
+m=182 h=545 U=2197 delta<= 14.107 s(A)=364 side=ok prime=False
+m=183 h=548 U=2209 delta<= 14.107 s(A)=366 side=ok prime=False
+m=184 h=551 U=2222 delta<= 15.107 s(A)=368 side=ok prime=False
+m=185 h=554 U=2232 delta<= 13.107 s(A)=370 side=ok prime=False
+m=186 h=557 U=2245 delta<= 14.107 s(A)=372 side=ok prime=False
+m=187 h=560 U=2257 delta<= 14.107 s(A)=374 side=ok prime=False
+m=188 h=563 U=2270 delta<= 15.107 s(A)=376 side=ok prime=False
+m=189 h=566 U=2281 delta<= 14.107 s(A)=378 side=ok prime=False
+m=190 h=569 U=2294 delta<= 15.107 s(A)=380 side=ok prime=False
+m=191 h=572 U=2306 delta<= 15.107 s(A)=382 side=ok prime=False
+m=192 h=575 U=2319 delta<= 16.107 s(A)=384 side=ok prime=False
+m=193 h=578 U=2326 delta<= 11.107 s(A)=386 side=ok prime=False
+m=194 h=581 U=2339 delta<= 12.107 s(A)=388 side=ok prime=False
+m=195 h=584 U=2351 delta<= 12.107 s(A)=390 side=ok prime=False
+m=196 h=587 U=2364 delta<= 13.107 s(A)=392 side=ok prime=False
+m=197 h=590 U=2375 delta<= 12.107 s(A)=394 side=ok prime=False
+m=198 h=593 U=2388 delta<= 13.107 s(A)=396 side=ok prime=False
+m=199 h=596 U=2400 delta<= 13.107 s(A)=398 side=ok prime=False
+m=200 h=599 U=2413 delta<= 14.107 s(A)=400 side=ok prime=False
+m=201 h=602 U=2423 delta<= 12.107 s(A)=402 side=ok prime=False
+m=202 h=605 U=2436 delta<= 13.107 s(A)=404 side=ok prime=False
+m=203 h=608 U=2448 delta<= 13.107 s(A)=406 side=ok prime=False
+m=204 h=611 U=2461 delta<= 14.107 s(A)=408 side=ok prime=False
+m=205 h=614 U=2472 delta<= 13.107 s(A)=410 side=ok prime=False
+m=206 h=617 U=2485 delta<= 14.107 s(A)=412 side=ok prime=False
+m=207 h=620 U=2497 delta<= 14.107 s(A)=414 side=ok prime=False
+m=208 h=623 U=2510 delta<= 15.107 s(A)=416 side=ok prime=False
+m=209 h=626 U=2519 delta<= 12.107 s(A)=418 side=ok prime=False
+m=210 h=629 U=2532 delta<= 13.107 s(A)=420 side=ok prime=False
+m=211 h=632 U=2544 delta<= 13.107 s(A)=422 side=ok prime=False
+m=212 h=635 U=2557 delta<= 14.107 s(A)=424 side=ok prime=False
+m=213 h=638 U=2568 delta<= 13.107 s(A)=426 side=ok prime=False
+m=214 h=641 U=2581 delta<= 14.107 s(A)=428 side=ok prime=False
+m=215 h=644 U=2593 delta<= 14.107 s(A)=430 side=ok prime=False
+m=216 h=647 U=2606 delta<= 15.107 s(A)=432 side=ok prime=False
+m=217 h=650 U=2616 delta<= 13.107 s(A)=434 side=ok prime=False
+m=218 h=653 U=2629 delta<= 14.107 s(A)=436 side=ok prime=False
+m=219 h=656 U=2641 delta<= 14.107 s(A)=438 side=ok prime=False
+m=220 h=659 U=2654 delta<= 15.107 s(A)=440 side=ok prime=False
+m=221 h=662 U=2665 delta<= 14.107 s(A)=442 side=ok prime=False
+m=222 h=665 U=2678 delta<= 15.107 s(A)=444 side=ok prime=False
+m=223 h=668 U=2690 delta<= 15.107 s(A)=446 side=ok prime=False
+m=224 h=671 U=2703 delta<= 16.107 s(A)=448 side=ok prime=False
+m=225 h=674 U=2711 delta<= 12.107 s(A)=450 side=ok prime=False
+m=226 h=677 U=2724 delta<= 13.107 s(A)=452 side=ok prime=False
+m=227 h=680 U=2736 delta<= 13.107 s(A)=454 side=ok prime=False
+m=228 h=683 U=2749 delta<= 14.107 s(A)=456 side=ok prime=False
+m=229 h=686 U=2760 delta<= 13.107 s(A)=458 side=ok prime=False
+m=230 h=689 U=2773 delta<= 14.107 s(A)=460 side=ok prime=False
+m=231 h=692 U=2785 delta<= 14.107 s(A)=462 side=ok prime=False
+m=232 h=695 U=2798 delta<= 15.107 s(A)=464 side=ok prime=False
+m=233 h=698 U=2808 delta<= 13.107 s(A)=466 side=ok prime=False
+m=234 h=701 U=2821 delta<= 14.107 s(A)=468 side=ok prime=False
+m=235 h=704 U=2833 delta<= 14.107 s(A)=470 side=ok prime=False
+m=236 h=707 U=2846 delta<= 15.107 s(A)=472 side=ok prime=False
+m=237 h=710 U=2857 delta<= 14.107 s(A)=474 side=ok prime=False
+m=238 h=713 U=2870 delta<= 15.107 s(A)=476 side=ok prime=False
+m=239 h=716 U=2882 delta<= 15.107 s(A)=478 side=ok prime=False
+m=240 h=719 U=2895 delta<= 16.107 s(A)=480 side=ok prime=False
+m=241 h=722 U=2904 delta<= 13.107 s(A)=482 side=ok prime=False
+m=242 h=725 U=2917 delta<= 14.107 s(A)=484 side=ok prime=False
+m=243 h=728 U=2929 delta<= 14.107 s(A)=486 side=ok prime=False
+m=244 h=731 U=2942 delta<= 15.107 s(A)=488 side=ok prime=False
+m=245 h=734 U=2953 delta<= 14.107 s(A)=490 side=ok prime=False
+m=246 h=737 U=2966 delta<= 15.107 s(A)=492 side=ok prime=False
+m=247 h=740 U=2978 delta<= 15.107 s(A)=494 side=ok prime=False
+m=248 h=743 U=2991 delta<= 16.107 s(A)=496 side=ok prime=False
+m=249 h=746 U=3001 delta<= 14.107 s(A)=498 side=ok prime=False
+m=250 h=749 U=3014 delta<= 15.107 s(A)=500 side=ok prime=False
+m=251 h=752 U=3026 delta<= 15.107 s(A)=502 side=ok prime=False
+m=252 h=755 U=3039 delta<= 16.107 s(A)=504 side=ok prime=False
+m=253 h=758 U=3050 delta<= 15.107 s(A)=506 side=ok prime=False
+m=254 h=761 U=3063 delta<= 16.107 s(A)=508 side=ok prime=False
+m=255 h=764 U=3075 delta<= 16.107 s(A)=510 side=ok prime=False
+m=256 h=767 U=3088 delta<= 17.107 s(A)=512 side=ok prime=False
+m=257 h=770 U=3094 delta<= 11.107 s(A)=514 side=ok prime=False
+m=258 h=773 U=3107 delta<= 12.107 s(A)=516 side=ok prime=False
+m=259 h=776 U=3119 delta<= 12.107 s(A)=518 side=ok prime=False
+m=260 h=779 U=3132 delta<= 13.107 s(A)=520 side=ok prime=False
+m=261 h=782 U=3143 delta<= 12.107 s(A)=522 side=ok prime=False
+m=262 h=785 U=3156 delta<= 13.107 s(A)=524 side=ok prime=False
+m=263 h=788 U=3168 delta<= 13.107 s(A)=526 side=ok prime=False
+m=264 h=791 U=3181 delta<= 14.107 s(A)=528 side=ok prime=False
+m=265 h=794 U=3191 delta<= 12.107 s(A)=530 side=ok prime=False
+m=266 h=797 U=3204 delta<= 13.107 s(A)=532 side=ok prime=False
+m=267 h=800 U=3216 delta<= 13.107 s(A)=534 side=ok prime=False
+m=268 h=803 U=3229 delta<= 14.107 s(A)=536 side=ok prime=False
+m=269 h=806 U=3240 delta<= 13.107 s(A)=538 side=ok prime=False
+m=270 h=809 U=3253 delta<= 14.107 s(A)=540 side=ok prime=False
+m=271 h=812 U=3265 delta<= 14.107 s(A)=542 side=ok prime=False
+m=272 h=815 U=3278 delta<= 15.107 s(A)=544 side=ok prime=False
+m=273 h=818 U=3287 delta<= 12.107 s(A)=546 side=ok prime=False
+m=274 h=821 U=3300 delta<= 13.107 s(A)=548 side=ok prime=False
+m=275 h=824 U=3312 delta<= 13.107 s(A)=550 side=ok prime=False
+m=276 h=827 U=3325 delta<= 14.107 s(A)=552 side=ok prime=False
+m=277 h=830 U=3336 delta<= 13.107 s(A)=554 side=ok prime=False
+m=278 h=833 U=3349 delta<= 14.107 s(A)=556 side=ok prime=False
+m=279 h=836 U=3361 delta<= 14.107 s(A)=558 side=ok prime=False
+m=280 h=839 U=3374 delta<= 15.107 s(A)=560 side=ok prime=False
+m=281 h=842 U=3384 delta<= 13.107 s(A)=562 side=ok prime=False
+m=282 h=845 U=3397 delta<= 14.107 s(A)=564 side=ok prime=False
+m=283 h=848 U=3409 delta<= 14.107 s(A)=566 side=ok prime=False
+m=284 h=851 U=3422 delta<= 15.107 s(A)=568 side=ok prime=False
+m=285 h=854 U=3433 delta<= 14.107 s(A)=570 side=ok prime=False
+m=286 h=857 U=3446 delta<= 15.107 s(A)=572 side=ok prime=False
+m=287 h=860 U=3458 delta<= 15.107 s(A)=574 side=ok prime=False
+m=288 h=863 U=3471 delta<= 16.107 s(A)=576 side=ok prime=False
+m=289 h=866 U=3479 delta<= 12.107 s(A)=578 side=ok prime=False
+m=290 h=869 U=3492 delta<= 13.107 s(A)=580 side=ok prime=False
+m=291 h=872 U=3504 delta<= 13.107 s(A)=582 side=ok prime=False
+m=292 h=875 U=3517 delta<= 14.107 s(A)=584 side=ok prime=False
+m=293 h=878 U=3528 delta<= 13.107 s(A)=586 side=ok prime=False
+m=294 h=881 U=3541 delta<= 14.107 s(A)=588 side=ok prime=False
+m=295 h=884 U=3553 delta<= 14.107 s(A)=590 side=ok prime=True  <-- prime: K >= 884, delta_st < 16.11
+m=296 h=887 U=3566 delta<= 15.107 s(A)=592 side=ok prime=False
+m=297 h=890 U=3576 delta<= 13.107 s(A)=594 side=ok prime=False
+m=298 h=893 U=3589 delta<= 14.107 s(A)=596 side=ok prime=False
+m=299 h=896 U=3601 delta<= 14.107 s(A)=598 side=ok prime=False
+m=300 h=899 U=3614 delta<= 15.107 s(A)=600 side=ok prime=False

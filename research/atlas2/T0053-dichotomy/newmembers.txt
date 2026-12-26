@@ -1,0 +1,19 @@
+l=18: members 32768; available j: [(1, 20480), (2, 12288)]
+  D histogram [(0, 31060), (1, 1601), (2, 103), (3, 4)]
+  P1 certified unstable share 5.21 % (pred [1, 12]) -> ok
+  P2 max D = 3 (pred <= 2) -> FAIL
+  P3 mu>=2 share 22.34 % (pred [21, 25]) -> ok
+  P4 certified unstable: mu>=2 565/7319 = 7.72 %, mu<2 1143/25449 = 4.49 % -> ok
+  P5 (mu>=2 or D>=1) share 25.82 % (pred [25, 33]) -> ok
+l=19: members 65536; available j: [(0, 40960), (1, 24576)]
+  D histogram [(0, 64251), (1, 1205), (2, 78), (3, 2)]
+  P1 certified unstable share 1.96 % (pred [1, 12]) -> ok
+  P2 max D = 3 (pred <= 2) -> FAIL
+  P3 mu>=2 share 22.34 % (pred [21, 25]) -> ok
+  P4 certified unstable: mu>=2 428/14641 = 2.92 %, mu<2 857/50895 = 1.68 % -> ok
+  P5 (mu>=2 or D>=1) share 23.65 % (pred [25, 33]) -> FAIL
+primes = 2 (mod 3) in [387420489, 407420489): 504914; certified unstable 93254 = 18.47 %; D histogram [(0, 411660), (1, 81352), (2, 11284), (3, 609), (4, 9)]
+
+real	0m5.001s
+user	0m2.170s
+sys	0m0.188s

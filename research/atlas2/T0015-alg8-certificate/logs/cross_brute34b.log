@@ -1,0 +1,8 @@
+n=3019 pairs=8280 solutions=0 min=None mismatches=0  3.2s
+n=14513 pairs=8280 solutions=0 min=None mismatches=0  4.2s
+n=38249 pairs=8280 solutions=0 min=None mismatches=0  4.7s
+n=1 pairs=8280 solutions=35 min=0 mismatches=0  1.3s
+n=2 pairs=8280 solutions=35 min=2 mismatches=0  1.5s
+n=4 pairs=8280 solutions=44 min=4 mismatches=0  1.7s
+n=5 pairs=8280 solutions=23 min=5 mismatches=0  1.7s
+n=7 pairs=8280 solutions=19 min=6 mismatches=0  1.7s

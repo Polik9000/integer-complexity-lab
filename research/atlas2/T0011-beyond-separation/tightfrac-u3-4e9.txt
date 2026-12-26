@@ -1,0 +1,27 @@
+u=3 C(u)=3
+  b= 4 tight=1.0000 mean_excess=0.0000
+  b= 5 tight=1.0000 mean_excess=0.0000
+  b= 6 tight=0.9844 mean_excess=0.0156
+  b= 7 tight=0.9922 mean_excess=0.0078
+  b= 8 tight=0.9805 mean_excess=0.0195
+  b= 9 tight=0.9863 mean_excess=0.0156
+  b=10 tight=0.9785 mean_excess=0.0225
+  b=11 tight=0.9780 mean_excess=0.0220
+  b=12 tight=0.9790 mean_excess=0.0220
+  b=13 tight=0.9762 mean_excess=0.0242
+  b=14 tight=0.9736 mean_excess=0.0273
+  b=15 tight=0.9733 mean_excess=0.0276
+  b=16 tight=0.9715 mean_excess=0.0297
+  b=17 tight=0.9690 mean_excess=0.0322
+  b=18 tight=0.9683 mean_excess=0.0331
+  b=19 tight=0.9665 mean_excess=0.0350
+  b=20 tight=0.9651 mean_excess=0.0366
+  b=21 tight=0.9637 mean_excess=0.0381
+  b=22 tight=0.9623 mean_excess=0.0397
+  b=23 tight=0.9610 mean_excess=0.0411
+  b=24 tight=0.9599 mean_excess=0.0424
+  b=25 tight=0.9588 mean_excess=0.0437
+  b=26 tight=0.9577 mean_excess=0.0449
+  b=27 tight=0.9567 mean_excess=0.0461
+  b=28 tight=0.9557 mean_excess=0.0473
+  b=29 tight=0.9547 mean_excess=0.0484

@@ -1,0 +1,51 @@
+== A: side regime, prime heads 2 <= a < 2187 (minus c <= 26; plus L <= 26) ==
+prime heads (a != 3): 326
+minus side-regime violations: 101
+  heads: 37  smallest: [59, 89, 107]
+  violations with a = 2 mod 3: 91  heads with a = 2 mod 3: 30
+  violations with c divisible by 3: 27
+  max W_c: 13  witnesses with x = 2: 36
+  point sets identical with side.txt: True 101 101
+  author witnesses failing my independent check: 0
+plus side regime points (3 ∤ L): 378  (all L): 488  violations (all L): 0
+
+== B: plus side regime W >= 2(len3 L + len3 a + 2) inside the table, prime heads a < 6561 ==
+points in plus side regime: 488  violations: 0
+heads having at least one such point, by len3 a: {1: 1, 2: 2, 3: 5, 4: 13}  largest such head: 79
+
+== C: T1 (2187 <= a < 6561), independent implementation ==
+T1 heads: 520, certified (exact) violations: 78437
+max(W - 4 delta): minus -1.01, plus 4.15
+window P1: tested points 276, violations 0, heads with non-empty window 10
+window P2: tested points 0, violations 0, heads with non-empty window 0
+window P3: tested points 0, violations 0, heads with non-empty window 0
+minus side-regime violations inside T1 (not reported in README): 25
+T1 delta range: 1.21 .. 6.16
+T1 edges: minus W_c <= 12, plus W <= 12
+
+== D: explore_small.txt (a, d, Delta_obs, W*-, edge-, W*+, edge+, side) with exact delta ==
+rows: 326  includes a = 2: True
+-- 2 <= a < 2187: 326 heads
+  delta [0,1): heads 5, max W*- 4, max W*+ 8
+  delta [1,2): heads 32, max W*- 6, max W*+ 10
+  delta [2,3): heads 110, max W*- 10, max W*+ 13
+  delta [3,4): heads 133, max W*- 13, max W*+ 14
+  delta [4,5): heads 40, max W*- 12, max W*+ 13
+  delta [5,6): heads 5, max W*- 12, max W*+ 13
+  delta [6,7): heads 1, max W*- 12, max W*+ 12
+  uncensored minus: 313 (with a violation 313), max(W*- - 4 delta) = 2.571
+  uncensored plus: 248 (with a violation 248), max(W*+ - 4 delta) = 5.580
+  ALL heads (incl. censored): max(W*- - 4 delta) = 2.571, max(W*+ - 4 delta) = 5.580
+-- 5 <= a < 2187: 325 heads
+  delta [0,1): heads 4, max W*- 4, max W*+ 8
+  delta [1,2): heads 32, max W*- 6, max W*+ 10
+  delta [2,3): heads 110, max W*- 10, max W*+ 13
+  delta [3,4): heads 133, max W*- 13, max W*+ 14
+  delta [4,5): heads 40, max W*- 12, max W*+ 13
+  delta [5,6): heads 5, max W*- 12, max W*+ 13
+  delta [6,7): heads 1, max W*- 12, max W*+ 12
+  uncensored minus: 312 (with a violation 312), max(W*- - 4 delta) = 0.162
+  uncensored plus: 247 (with a violation 247), max(W*+ - 4 delta) = 5.580
+  ALL heads (incl. censored): max(W*- - 4 delta) = 0.162, max(W*+ - 4 delta) = 5.580
+
+train.txt: 224 heads; censored (W* >= edge-1): minus 162, plus 195, either side 196

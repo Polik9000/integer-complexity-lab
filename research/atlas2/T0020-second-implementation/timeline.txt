@@ -1,0 +1,865 @@
+2026-12-24T06:30:41Z Bash: mkdir -p scratch/t0020 && ls -la scratch/t0020/ && ls scratch/ && nproc && free -g && python3 --version && gcc --version | head -1
+2026-12-24T06:30:44Z Bash: wc -l ~/lit/altman-wo/w.txt ~/lit/az/az.txt ~/lit/altman-tcs/a.txt ~/lit/altman1606.txt; grep -n "Definition 4\|Theorem 4\|Proposition 4\|Lemma 4\|^4\.\|Section 4" ~/lit/altman-wo/w.txt | 
+2026-12-24T06:30:46Z Bash: sed -n 280,720p ~/lit/altman-wo/w.txt
+2026-12-24T06:30:48Z Read: ~/.claude/projects/-home-user-integer-complexity-lab/78311375-ca3d-5db8-ad90-d088ff5dd5d8/tool-results/bxvr6otju.txt
+2026-12-24T06:30:58Z Bash: grep -n "Algorithm\|^[0-9]\+\. \|Lemma 6\|Theorem\|Proposition\|Definition\|Corollary" ~/lit/altman1606.txt | head -120
+2026-12-24T06:31:00Z Bash: sed -n 520,1100p ~/lit/altman1606.txt
+2026-12-24T06:31:02Z Read: ~/.claude/projects/-home-user-integer-complexity-lab/78311375-ca3d-5db8-ad90-d088ff5dd5d8/tool-results/bmnu6lzwu.txt
+2026-12-24T06:31:04Z Bash: sed -n 1100,1400p ~/lit/altman1606.txt
+2026-12-24T06:31:31Z Bash: grep -n "Proposition\|Theorem\|Corollary\|Lemma\|Definition" ~/lit/altman-tcs/a.txt | head -80
+2026-12-24T06:31:34Z Bash: sed -n 440,480p ~/lit/altman-tcs/a.txt; echo -----; sed -n 1040,1400p ~/lit/altman-tcs/a.txt
+2026-12-24T06:32:42Z Bash: grep -n "Theorem\|Definition\|Proposition\|Lemma\|Corollary" ~/lit/az/az.txt | head -60
+2026-12-24T06:32:44Z Bash: sed -n 355,780p ~/lit/az/az.txt
+2026-12-24T06:35:11Z Bash: ls -la ~/data/exp0011/; python3 -c "
+import mmap
+f=open('~/data/exp0011/cost.bin','rb'); mm=mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ)
+print(len(mm), [mm[i] for i in range(1,30)])"
+2026-12-24T06:35:40Z Write: scratch/t0020/ldp.py
+2026-12-24T06:35:57Z Edit: scratch/t0020/ldp.py
+2026-12-24T06:36:30Z Write: scratch/t0020/build.py
+2026-12-24T06:36:33Z Bash: cd scratch/t0020 && timeout 600 python3 build.py 14 && head -50 S14.txt
+2026-12-24T06:36:39Z Bash: cd scratch/t0020 && sed -i 's|if cmp_defect(cb + C, Fraction(f1, 2), k1) >= 0:|if cmp_defect(cb + C, 2 * f1, k1) >= 0:|' build.py && grep -n "2 \* f1" build.py && timeout 900 python3 build.py 20 && wc 
+2026-12-24T06:36:51Z Bash: cd scratch/t0020 && (time timeout 3000 python3 build.py 34) 2>&1 | tail -18 && wc -l S34.txt
+2026-12-24T06:37:23Z Bash: cd scratch/t0020 && sed -i 's|        V = V_set(k)$|        V = V_set(k1)|' build.py && grep -n "V = V_set" build.py && (time timeout 3000 python3 build.py 34) 2>&1 | tail -8 && wc -l S34.txt
+2026-12-24T06:38:15Z Write: scratch/t0020/scan.c
+2026-12-24T06:38:18Z Bash: cd scratch/t0020 && gcc -O2 -o scan scan.c -lm && time ./scan ~/data/exp0011/cost.bin 40 leaders40.bin && ls -la leaders40.bin
+2026-12-24T06:38:48Z Write: scratch/t0020/validate.py
+2026-12-24T06:38:50Z Bash: cd scratch/t0020 && time python3 validate.py S_upto_34.pkl leaders40.bin 5,10,15,20,25,30,34 2>&1 | tee validate34.log
+2026-12-24T06:39:00Z Bash: cd scratch/t0020 && (time timeout 3000 python3 build.py 40) > build40.log 2>&1; tail -9 build40.log
+2026-12-24T06:41:52Z Write: scratch/t0020/solver.py
+2026-12-24T06:42:03Z Bash: cd scratch/t0020 && cat > test_solver.py <<'EOF'
+"""Validate solver.min_value against brute force on random pairs/n."""
+import pickle, random, sys, time
+import ldp, solver
+S = pickle.load(open('S_upto_34.pkl','rb'))
+random.seed(20)
+pairs = list(S[34].items())
+# bias: include pairs of each degree
+bydeg = {}
+for f, C in pairs:
+    bydeg.setdefault(ldp.deg(f), []).append((f, C))
+tests = 0; mism = 0; nsol = 0
+t = time.time()
+for d, lst in sorted(bydeg.items()):
+    for f, C in random.sample(lst, min(60, len(lst))):
+        V = solver.lemma61_bound(f)
+        # n's: realizable ones (f at random small exponents times/over powers of 3) and random
+        ns = []
+        for _ in range(4):
+            e = [random.randint(0, 3) for _ in range(d)]
+            N = ldp.eval_list(f, e)
+            sh = random.randint(-2, 2)
+            if sh >= 0: ns.append(N * 3**sh)
+            elif N % 3**(-sh) == 0: ns.append(N // 3**(-sh))
+            else: ns.append(N)
+        ns += [random.randint(1, 10**6) for _ in range(3)]
+        for n in ns:
+            if n > 10**9: continue
+            a, _ = solver.min_value(f, C, n, V)
+            b = solver.brute_min_value(f, C, n, V)
+            tests += 1
+            nsol += a is not None
+            if a != b:
+                mism += 1
+                print('MISMATCH', ldp.to_str(f), C, n, a, b)
+print('tests', tests, 'with solutions', nsol, 'mismatches', mism, 'secs', round(time.time()-t,1))
+EOF
+timeout 1200 python3 test_solver.py 2>&1 | tail -5
+2026-12-24T06:42:15Z Bash: sleep 60; cat scratch/… tail -8 scratch/t0020/build40.log
+2026-12-24T06:43:19Z Bash: cd scratch/t0020 && head -40 build40.log > /dev/null; grep "'k': 3[0-9]\|'k': 40\|T_alpha" build40.log | cut -c1-200 > build40.summary; time python3 validate.py S_upto_40.pkl leaders40.bin 34,36,38,40 
+2026-12-24T06:44:56Z Bash: cd scratch/t0020 && cat >> solver.py <<'EOF'
+
+
+class Covering:
+    """A covering S_K prepared for fast certificate checks."""
+
+    def __init__(self, S, K):
+        self.K = K
+        self.const = {}      # 3-free part of constant -> list of (m, C)
+        rows = []
+        for f, C in S.items():
+            if not f[1]:
+                m = f[0]
+                t = v3(m)
+                self.const.setdefault(m // 3 ** t, []).append((m, C, t))
+            else:
+                rows.append((C - 3 * math.log(val1(f), 3), f, C, lemma61_bound(f)))
+        rows.sort(key=lambda r: r[0])
+        self.rows = rows
+        self.d0 = [r[0] for r in rows]
+
+    def certify(self, n, v, stats=None):
+        K = self.K
+        if ldp.cmp_defect(v - 1, n, K) >= 0:
+            return 'REJECT-cond', None
+        best, witness = None, None
+        # constants m: solution iff m = 3^s n, value = C - 3 s
+        a = v3(n)
+        n0 = n // 3 ** a
+        for m, C, t in self.const.get(n0, ()):
+            s = t - a
+            val = C - 3 * s
+            if best is None or val < best:
+                best, witness = val, (str(m), C, (s, 0))
+        if best is not None and best <= v - 1:
+            return 'REJECT', (best, witness)
+        thr = v - 1 - 3 * math.log(n, 3)
+        import bisect
+        hi = bisect.bisect_right(self.d0, thr + 1e-9)
+        solved = 0
+        for idx in range(hi):
+            d0, f, C, V = self.rows[idx]
+            if d0 > thr - 1e-9 and sign_D_minus_3log3(C - (v - 1), Fraction(val1(f), n)) > 0:
+                continue
+            solved += 1
+            m, arg = min_value(f, C, n, V)
+            if m is not None and (best is None or m < best):
+                best, witness = m, (ldp.to_str(f), C, arg)
+                if best <= v - 1:
+                    break
+        if stats is not None:
+            stats['solved'] = solved
+        if best is not None and best <= v - 1:
+            return 'REJECT', (best, witness)
+        return 'ACCEPT', None
+
+
+def kmin(n, v, kmax=40):
+    """smallest K with (v-1) - 3 log3 n < K alpha"""
+    for K in range(1, kmax + 1):
+        if ldp.cmp_defect(v - 1, n, K) < 0:
+            return K
+    return None
+EOF
+cat > test_cert.py <<'EOF'
+"""End-to-end test of the certificate rule against the exact table.
+For random n, u = min_j C(3^j n) - 3j over 3^j n <= 4e9 (an upper bound on C_*(n)).
+certify(n, u+1) must REJECT (soundness); certify(n, u) should ACCEPT unless n
+stabilizes beyond the table (then the witness must have value < u)."""
+import pickle, random, sys, time, math
+import ldp, solver
+from ldp import cost, LIMIT
+S = pickle.load(open(sys.argv[1], 'rb'))
+KMAX = max(S)
+cov = {}
+def getcov(K):
+    if K not in cov:
+        cov[K] = solver.Covering(S[K], K)
+    return cov[K]
+def ustar(n):
+    best = None; j = 0; m = n
+    while m <= LIMIT:
+        c = cost(m) - 3 * j
+        best = c if best is None else min(best, c)
+        m *= 3; j += 1
+    return best
+random.seed(int(sys.argv[3]) if len(sys.argv) > 3 else 1)
+N = int(sys.argv[2])
+cnt = {'acc_u': 0, 'rej_u': 0, 'cond_u': 0, 'rej_u1': 0, 'acc_u1_BAD': 0, 'cond_u1': 0}
+t = time.time()
+for it in range(N):
+    n = random.choice([random.randint(1, 10**4), random.randint(1, 10**6), random.randint(1, 10**8)])
+    u = ustar(n)
+    for v, tag in ((u, 'u'), (u + 1, 'u1')):
+        K = solver.kmin(n, v, KMAX)
+        if K is None:
+            cnt['cond_' + tag] += 1; continue
+        verdict, info = getcov(K).certify(n, v)
+        if tag == 'u':
+            if verdict == 'ACCEPT': cnt['acc_u'] += 1
+            else:
+                cnt['rej_u'] += 1; print('n=%d u=%d REJECT at v=u: %s' % (n, u, info))
+        else:
+            if verdict == 'ACCEPT':
+                cnt['acc_u1_BAD'] += 1; print('UNSOUND? n=%d v=%d' % (n, v))
+            else:
+                cnt['rej_u1'] += 1
+                if info[0] != u and info[0] < u:
+                    print('n=%d witness %d < table u=%d' % (n, info[0], u))
+print(cnt, 'secs', round(time.time() - t, 1))
+EOF
+timeout 3000 python3 test_cert.py S_upto_40.pkl 300 1 2>&1 | tail -15
+2026-12-24T06:46:15Z Bash: D=research-loop/research/atlas2/T0015-alg8-certificate; ls $D/certs/; wc -l $D/covering_S34.txt; head -30 $D/covering_S34.txt; echo ...; tail -5 $D/covering_S34.txt
+2026-12-24T06:47:24Z Bash: D=research-loop/research/atlas2/T0015-alg8-certificate; for f in $D/certs/*.json; do echo "== $f"; head -c 1500 $f; echo; done 2>&1 | head -150
+2026-12-24T06:47:27Z Bash: D=research-loop/research/atlas2/T0018-certified-minima/logs; ls -la $D/t2_fixed.log $D/delta3.summary.json; wc -l $D/t2_fixed.log; head -60 $D/t2_fixed.log; echo ....; tail -30 $D/t2_fixed.log; echo; head -c 3000 $D/delta3.summa
+2026-12-24T06:47:51Z Bash: D=research-loop/research/atlas2/T0018-certified-minima/logs; grep -E "^n=[0-9]+ v=" $D/t2_fixed.log | sed -E 's/ \[.*//' ; grep -c -E "^n=[0-9]+ v=" $D/t2_fixed.log; grep -n "attained\|pattern\|items" $D/t2_fixed.log | head -40
+2026-12-24T06:48:07Z Bash: cd scratch/t0020 && cat > run_items.py <<'EOF'
+"""Run the certificate check on the 8 T0015 certificates and the 31 T0018 batch items."""
+import pickle, sys, time, json, glob, os, math
+from multiprocessing import Pool
+import ldp, solver
+from ldp import cost, LIMIT
+
+CERTS = 'research-loop/research/atlas2/T0015-alg8-certificate/certs/*.json'
+T2 = 'research-loop/research/atlas2/T0018-certified-minima/logs/t2_fixed.log'
+
+S = pickle.load(open('S_upto_40.pkl', 'rb'))
+COV = {}
+def cov(K):
+    if K not in COV:
+        COV[K] = solver.Covering(S[K], K)
+    return COV[K]
+
+def ustar(n):
+    best = None; j = 0; m = n
+    while m <= LIMIT:
+        c = cost(m) - 3 * j
+        best = c if best is None else min(best, c)
+        m *= 3; j += 1
+    return best
+
+def job(item):
+    src, n, v, K = item
+    t = time.time()
+    km = solver.kmin(n, v, 60)
+    res = {'src': src, 'n': n, 'v': v, 'K_given': K, 'kmin': km, 'C(n)': cost(n) if n <= LIMIT else None,
+           'u_table': ustar(n)}
+    out = []
+    for KK in sorted(set(k for k in (K, km) if k is not None and k <= 40)):
+        st = {}
+        verdict, info = cov(KK).certify(n, v, st)
+        out.append({'K': KK, 'verdict': verdict, 'info': info, 'solved_pairs': st.get('solved'),
+                    'pairs': len(S[KK])})
+    if km is None or km > 40:
+        out.append({'K': km, 'verdict': 'NOT-RUN (kmin > 40)'})
+    res['runs'] = out
+    res['secs'] = round(time.time() - t, 1)
+    return res
+
+if __name__ == '__main__':
+    items = []
+    for fn in sorted(glob.glob(CERTS)):
+        d = json.load(open(fn))
+        items.append(('T0015:' + os.path.basename(fn), d['n'], d['v'], d['K_covering']))
+    import re
+    for line in open(T2):
+        m = re.match(r'^n=(\d+) v=(\d+) .* K=(\d+) -> (\S+)', line)
+        if m:
+            items.append(('T0018:t2(%s)' % m.group(4), int(m.group(1)), int(m.group(2)), int(m.group(3))))
+    for K in (34, 40):
+        cov(K)
+    with Pool(4) as p:
+        for r in p.imap(job, items):
+            print(json.dumps(r), flush=True)
+EOF
+time timeout 3000 python3 run_items.py > items.jsonl 2> items.err; tail -3 items.err; python3 -c "
+import json
+for l in open('scratch/t0020/items.jsonl'):
+    r=json.loads(l)
+    print(r['src'][:28].ljust(28), r['n'], 'v=%d'%r['v'], 'Kg=%s kmin=%s'%(r['K_given'],r['kmin']), 'u=%s'%r['u_table'], ' | '.join('K%s:%s%s'%(x['K'],x['verdict'], (' w=%s'%(x['info'],) if x.get('info') else '')) for x in r['runs']), r['secs'])
+"
+2026-12-24T06:48:33Z Bash: cd scratch/t0020 && cat > altfmt.py <<'EOF'
+"""Parser for Altman's text format of low-defect pairs, e.g.
+   2((3)3^_+1)((8((2)3^_+1))3^_+1) : 16
+   grammar:  expr := factor+ ;  factor := NUMBER | '(' expr ')' [ '3^_+' NUMBER ]
+   '(' f ')3^_+c' means f*x + c with a fresh variable x; juxtaposition is product.
+Strict recursive-descent parser (no eval); returns a canonical ldp tree."""
+import ldp
+
+def parse_expr(s, i):
+    label = 1
+    children = []
+    start = i
+    while i < len(s) and s[i] != ')':
+        if s[i].isdigit():
+            j = i
+            while j < len(s) and s[j].isdigit():
+                j += 1
+            label *= int(s[i:j]); i = j
+        elif s[i] == '(':
+            sub, i = parse_expr(s, i + 1)
+            if i >= len(s) or s[i] != ')':
+                raise ValueError('expected ) at %d in %r' % (i, s))
+            i += 1
+            if s.startswith('3^_+', i):
+                i += 4
+                j = i
+                while j < len(s) and s[j].isdigit():
+                    j += 1
+                if j == i:
+                    raise ValueError('expected constant at %d in %r' % (i, s))
+                c = int(s[i:j]); i = j
+                if c <= 0:
+                    raise ValueError('nonpositive constant')
+                children.append((c, sub))
+            else:
+                # parenthesised product: merge
+                label *= sub[0]
+                children.extend(sub[1])
+        else:
+            raise ValueError('bad char %r at %d in %r' % (s[i], i, s))
+    if i == start:
+        raise ValueError('empty expression at %d in %r' % (i, s))
+    return ldp.mk(label, children), i
+
+def parse_tree(s):
+    s = s.strip()
+    t, i = parse_expr(s, 0)
+    if i != len(s):
+        raise ValueError('trailing input at %d in %r' % (i, s))
+    return t
+
+def parse_line(line):
+    e, c = line.rsplit(':', 1)
+    return parse_tree(e), int(c)
+
+def load(path):
+    out = {}
+    for line in open(path):
+        if line.strip():
+            t, C = parse_line(line)
+            if t in out:
+                raise ValueError('duplicate tree %r' % line)
+            out[t] = C
+    return out
+EOF
+python3 -c "
+import altfmt, ldp
+for s in ['2((3)3^_+1)((8((2)3^_+1))3^_+1)', '(((12)3^_+1)3^_+1)3^_+1', '(((2)3^_+1)3^_+1)((16)3^_+1)', '98((160)3^_+1)', '98072', '(32768((3)3^_+1))3^_+1']:
+    t = altfmt.parse_tree(s); print(s, '->', ldp.to_str(t), 'tree cost', ldp.tree_cost_ub(t))
+T = altfmt.load('research-loop/research/atlas2/T0015-alg8-certificate/covering_S34.txt')
+print(len(T))
+bad = [(ldp.to_str(t),C, ldp.tree_cost_ub(t)) for t,C in T.items() if ldp.tree_cost_ub(t) != C]
+print('pairs with C != tree cost:', len(bad), bad[:5])
+from collections import Counter
+print(Counter(ldp.deg(t) for t in T))
+"
+
+2026-12-24T06:48:57Z Bash: cd scratch/t0020 && python3 -c "
+import altfmt, ldp, pickle
+from collections import Counter
+T = altfmt.load('research-loop/research/atlas2/T0015-alg8-certificate/covering_S34.txt')
+S = pickle.load(open('S_upto_34.pkl','rb'))[34]
+for name, X in (('theirs',T),('mine',S)):
+    Ds = sorted(X.values()); v1 = sorted(ldp.val1(t) for t in X)
+    print(name, 'C range', Ds[0], Ds[-1], 'C>40:', sum(1 for d in Ds if d>40), 'max f(1)', v1[-1], 'f(1)>4e9:', sum(1 for x in v1 if x>4e9))
+inter = set(T) & set(S)
+print('identical trees', len(inter), 'same C', sum(1 for t in inter if T[t]==S[t]))
+"
+
+2026-12-24T06:49:42Z Bash: cd scratch/t0020 && cat > compare.py <<'EOF'
+"""Compare two coverings A (targets) and B (coverers):
+for each pair (g,D) in A decide whether it is covered by some (f,C) in B 'as polynomials up to
+renaming/substitution':  there are a set of fixed variables of f with values 3^k_i and an
+injective map of the variables y_j of g to the remaining variables x_i with shifts 3^k_i
+(x_i = 3^k_i * y_j) such that f o sigma = g identically and C + 3 sum k_i <= D.
+Then every N efficiently 3-represented by (g,D) is efficiently 3-represented by (f,C).
+Identity of multilinear polynomials is tested on the grid y in {1,3}^deg(g) (sufficient).
+Candidates are found by solving f(3^k) = g(1,...,1) with C + 3 sum k <= D.
+usage: compare.py A.(pkl:K|txt) B.(pkl:K|txt) out.jsonl [nproc]"""
+import sys, json, math, pickle, itertools, time
+from fractions import Fraction
+from multiprocessing import Pool
+import ldp, solver, altfmt
+from ldp import deg, val1, lead
+
+def load(spec):
+    if spec.endswith('.txt'):
+        return altfmt.load(spec)
+    p, K = spec.rsplit(':', 1)
+    return pickle.load(open(p, 'rb'))[int(K)]
+
+def edge_layout(node, base=0):
+    """returns list per child: (edge index, sub layout)"""
+    out = []
+    idx = base
+    for c, s in node[1]:
+        out.append((idx, edge_layout(s, idx + 1)))
+        idx += 1 + deg(s)
+    return out
+
+def solve_all(node, lay, T, maxsum):
+    """all exponent dicts {edge idx: e} with node(3^e) = T and sum <= maxsum"""
+    a, ch = node
+    if T % a or maxsum < 0:
+        return []
+    T //= a
+    if not ch:
+        return [{}] if T == 1 else []
+    res = []
+    if len(ch) == 1:
+        (c, s), (idx, sl) = ch[0], lay[0]
+        G = T - c
+        if G <= 0:
+            return []
+        x = 0
+        while x <= maxsum:
+            for sol in solve_all(s, sl, G, maxsum - x):
+                d = dict(sol); d[idx] = x; res.append(d)
+            if G % 3:
+                break
+            G //= 3; x += 1
+        return res
+    (c, s), (idx, sl) = ch[0], lay[0]
+    rest = (1, ch[1:]); rlay = lay[1:]
+    for sv in solve_enum(s, sl, T - c, maxsum):
+        val, sub = sv
+        x = 0; p = val
+        ssum = sum(sub.values())
+        while p + c <= T and ssum + x <= maxsum:
+            F = p + c
+            if T % F == 0:
+                for sol in solve_all(rest, rlay, T // F, maxsum - ssum - x):
+                    d = dict(sol); d.update(sub); d[idx] = x; res.append(d)
+            p *= 3; x += 1
+    return res
+
+def solve_enum(node, lay, bound, maxsum):
+    """all (value, exps) with value <= bound and sum <= maxsum"""
+    a, ch = node
+    if a > bound or maxsum < 0:
+        return []
+    B = bound // a
+    res = [(1, {})]
+    for (c, s), (idx, sl) in zip(ch, lay):
+        fac = []
+        for sv, se in solve_enum(s, sl, B - c, maxsum):
+            p, x = sv, 0
+            ss = sum(se.values())
+            while p + c <= B and ss + x <= maxsum:
+                d = dict(se); d[idx] = x
+                fac.append((p + c, d))
+                p *= 3; x += 1
+        new = []
+        for v, e in res:
+            es = sum(e.values())
+            for F, fe in fac:
+                if v * F <= B and es + sum(fe.values()) <= maxsum:
+                    d = dict(e); d.update(fe); new.append((v * F, d))
+        res = new
+        if not res:
+            return []
+    return [(a * v, e) for v, e in res]
+
+def eval_dict(node, lay, ex):
+    a, ch = node
+    v = a
+    for (c, s), (idx, sl) in zip(ch, lay):
+        v *= eval_dict(s, sl, ex) * 3 ** ex[idx] + c
+    return v
+
+B = None; BROWS = None
+def init(spec):
+    global B, BROWS
+    B = load(spec)
+    rows = []
+    for f, C in B.items():
+        rows.append((C - 3 * math.log(val1(f), 3), f, C, edge_layout(f), deg(f)))
+    rows.sort(key=lambda r: r[0])
+    BROWS = rows
+
+def check(item):
+    g, D = item
+    dg = deg(g)
+    glay = edge_layout(g)
+    N0 = val1(g)
+    thr = D - 3 * math.log(N0, 3)      # need delta_f(0) <= delta_g(0)
+    grid = list(itertools.product((0, 1), repeat=dg))
+    gvals = [eval_dict(g, glay, dict(enumerate(y))) for y in grid]
+    found = []
+    for d0, f, C, flay, df in BROWS:
+        if d0 > thr + 1e-9:
+            break
+        if df < dg or C > D:
+            continue
+        for sol in solve_all(f, flay, N0, (D - C) // 3):
+            cst = C + 3 * sum(sol.values())
+            if cst > D:
+                continue
+            idxs = sorted(sol)
+            for perm in itertools.permutations(idxs, dg):
+                ok = True
+                for y, gv in zip(grid, gvals):
+                    ex = dict(sol)
+                    for j, i in enumerate(perm):
+                        ex[i] = sol[i] + y[j]
+                    if eval_dict(f, flay, ex) != gv:
+                        ok = False; break
+                if ok:
+                    kind = 'identical' if (f == g and cst == D) else ('same-poly' if df == dg and not any(sol.values()) else 'substitution')
+                    found.append((kind, ldp.to_str(f), C, cst))
+                    break
+            if found and found[-1][0] == 'identical':
+                break
+        if found and found[-1][0] == 'identical':
+            break
+    if not found:
+        return (ldp.to_str(g), D, None)
+    found.sort(key=lambda t: ({'identical': 0, 'same-poly': 1, 'substitution': 2}[t[0]], t[3]))
+    return (ldp.to_str(g), D, found[0], len(found))
+
+if __name__ == '__main__':
+    A = load(sys.argv[1]); spec = sys.argv[2]; out = sys.argv[3]
+    nproc = int(sys.argv[4]) if len(sys.argv) > 4 else 4
+    t = time.time()
+    items = sorted(A.items(), key=lambda t: (deg(t[0]), t[1], t[0]))
+    from collections import Counter
+    cnt = Counter()
+    with Pool(nproc, initializer=init, initargs=(spec,)) as p, open(out, 'w') as fh:
+        for r in p.imap(check, items, chunksize=20):
+            fh.write(json.dumps(r) + '\n')
+            cnt[r[2][0] if r[2] else 'NOT COVERED'] += 1
+    print(dict(cnt), 'secs', round(time.time() - t, 1))
+EOF
+python3 - <<'EOF'
+# quick self-test on a toy: g = 2x+1 at shift => 6x+1 covered by 2x+1
+import sys; sys.argv=['x']
+import compare, ldp
+compare.B = {(1, ((1, (2, ())),)): 3}
+compare.BROWS = [(3 - 3*__import__('math').log(3,3), (1, ((1, (2, ())),)), 3, compare.edge_layout((1, ((1, (2, ())),))), 1)]
+print(compare.check(((1, ((1, (6, ())),)), 6)))   # 6x+1 : 6  -> substitution, cost 6
+print(compare.check(((7, ()), 6)))                # 7 : 6 -> substitution (x=3)
+print(compare.check(((1, ((1, (2, ())),)), 3)))   # identical
+print(compare.check(((1, ((1, (6, ())),)), 5)))   # cost too small -> not covered
+EOF
+2026-12-24T06:49:46Z Bash: cd scratch/t0020 && C34=research-loop/research/atlas2/T0015-alg8-certificate/covering_S34.txt; time timeout 3000 python3 compare.py $C34 S_upto_34.pkl:34 cmp_theirs_by_mine.jsonl 4
+2026-12-24T06:50:28Z Bash: cd scratch/t0020 && python3 -c "
+import json
+from collections import Counter
+rows=[json.loads(l) for l in open('cmp_theirs_by_mine.jsonl')]
+sub=[r for r in rows if r[2][0]=='substitution']
+print('strict-cost (vacuous) among substitution:', sum(1 for r in sub if r[2][3] < r[1]))
+for r in sub[:6]+sub[-6:]: print(r)
+" ; C34=research-loop/research/atlas2/T0015-alg8-certificate/covering_S34.txt; time timeout 3000 python3 compare.py S_upto_34.pkl:34 $C34 cmp_mine_by_theirs.jsonl 4
+2026-12-24T06:51:31Z Bash: cd scratch/t0020 && cat > leadercmp.py <<'EOF'
+"""Compare the leaders below 4e9 efficiently represented by two coverings with the exact
+set L_k of leaders with delta < k alpha."""
+import sys, pickle, json, time
+import ldp, altfmt, validate
+from ldp import cost
+K = int(sys.argv[3])
+mine = pickle.load(open(sys.argv[1], 'rb'))[K]
+theirs = altfmt.load(sys.argv[2])
+lev = validate.load_leaders('leaders40.bin')
+L = {N for N, l in lev.items() if l <= K}
+def rep_by_pair(S):
+    out = {}
+    for f, C in S.items():
+        for v, e in validate.enum(f, ldp.LIMIT):
+            if cost(v) == C + 3 * e:
+                out.setdefault(v, []).append(f)
+    return out
+t = time.time()
+rm = rep_by_pair(mine); rt = rep_by_pair(theirs)
+print('rep mine', len(rm), 'rep theirs', len(rt), round(time.time() - t, 1))
+lm = {N for N in rm if N in L}; lt = {N for N in rt if N in L}
+print('L_%d' % K, len(L), 'mine covers', len(lm), 'theirs covers', len(lt),
+      'mine-missing', len(L - lm), 'theirs-missing', len(L - lt))
+print('represented outside A_K: mine', sum(1 for N in rm if validate.level(N, cost(N)) > K),
+      'theirs', sum(1 for N in rt if validate.level(N, cost(N)) > K))
+print('non-leaders represented: mine', sum(1 for N in rm if N not in L and ldp.is_leader_num(N) is False),
+      'theirs', sum(1 for N in rt if N not in L and ldp.is_leader_num(N) is False))
+# pairs of mine not polynomially covered by theirs: what do they represent below 4e9?
+nc = [r for r in map(json.loads, open('cmp_mine_by_theirs.jsonl')) if r[2] is None]
+ncset = {r[0] for r in nc}
+ncpairs = [(f, C) for f, C in mine.items() if ldp.to_str(f) in ncset]
+uniq = 0; leaders_from_nc = set(); vac = 0
+for f, C in ncpairs:
+    reps = [v for v, e in validate.enum(f, ldp.LIMIT) if cost(v) == C + 3 * e]
+    if not reps: vac += 1
+    leaders_from_nc |= {v for v in reps if v in L}
+print('my pairs not poly-covered by theirs:', len(ncpairs), ' representing nothing efficiently <4e9:', vac,
+      ' leaders (delta<K a) they represent:', len(leaders_from_nc), ' of which not covered by theirs:', len(leaders_from_nc - lt))
+from collections import Counter
+print('degree distribution of those pairs', Counter(ldp.deg(f) for f, C in ncpairs))
+EOF
+time python3 leadercmp.py S_upto_34.pkl research-loop/research/atlas2/T0015-alg8-certificate/covering_S34.txt 34 | tee leadercmp34.log
+2026-12-24T06:51:50Z Bash: cd scratch/t0020 && python3 - <<'EOF'
+import json, pickle, ldp, altfmt, validate
+from ldp import cost
+mine = pickle.load(open('S_upto_34.pkl','rb'))[34]
+theirs = altfmt.load('research-loop/research/atlas2/T0015-alg8-certificate/covering_S34.txt')
+nc = [r for r in map(json.loads, open('cmp_mine_by_theirs.jsonl')) if r[2] is None]
+byname = {ldp.to_str(f):(f,C) for f,C in mine.items()}
+# index their reps
+rt = {}
+for f, C in theirs.items():
+    for v, e in validate.enum(f, ldp.LIMIT):
+        if cost(v) == C + 3*e: rt.setdefault(v, []).append((ldp.to_str(f), C, e))
+import random; random.seed(3)
+for r in random.sample(nc, 6):
+    f, C = byname[r[0]]
+    reps = sorted((v, e) for v, e in validate.enum(f, ldp.LIMIT) if cost(v) == C + 3*e)
+    print('MINE', r[0], ':', C, ' #eff reps <4e9:', len(reps))
+    for v, e in reps[:3]:
+        print('    N=%d cost=%d  theirs: %s' % (v, C+3*e, rt.get(v, [])[:2]))
+EOF
+2026-12-24T06:52:36Z Bash: cd scratch/t0020 && cat > decomp.py <<'EOF'
+"""For pairs of A not covered (as a single substitution instance) by a pair of B, try to
+cover them by a finite union of pieces: split a variable x into {x = 3^0} (only for minimal
+variables: a direct truncation, TCS Prop 4.1) and {x -> 3x} (shift: subnode label * 3, budget +3).
+A piece is closed if it is a substitution instance of a pair of B (compare.check), or provably
+useless for leaders of delta < K alpha: ldp.useless (tree cost < budget, or non-leader root),
+or delta_{g,D}(0,..,0) >= K alpha (every represented N then has delta >= K alpha).
+usage: decomp.py A_spec B_spec notcovered.jsonl K maxdepth out.jsonl"""
+import sys, json, math, time
+from multiprocessing import Pool
+import ldp, compare
+from ldp import deg
+
+K = int(sys.argv[4]); MAXD = int(sys.argv[5])
+
+def shift_paths(node, path=()):
+    for i, (c, s) in enumerate(node[1]):
+        yield path + (i,)
+        yield from shift_paths(s, path + (i,))
+
+def shift(node, path):
+    a, ch = node
+    i = path[0]
+    c, s = ch[i]
+    if len(path) == 1:
+        s2 = (s[0] * 3, s[1])
+    else:
+        s2 = shift(s, path[1:])
+    return ldp.mk(a, ch[:i] + ((c, s2),) + ch[i + 1:])
+
+def closed(g, D):
+    if ldp.useless(g, D):
+        return 'useless'
+    if ldp.cmp_defect(D, ldp.val1(g), K) >= 0:
+        return 'defect>=K'
+    r = compare.check((g, D))
+    if r[2] is not None:
+        return 'instance'
+    return None
+
+def cover(g, D, depth, stats):
+    st = closed(g, D)
+    if st:
+        stats[st] = stats.get(st, 0) + 1
+        return True
+    if depth >= MAXD or deg(g) == 0:
+        return False
+    # try each minimal variable as split variable
+    for p in ldp.minimal_paths(g):
+        # path in shift coordinates equals minimal path
+        zero = ldp.substitute(g, p, 0)
+        sh = shift(g, p)
+        st1 = dict(stats)
+        if cover(zero, D, depth + 1, st1) and cover(sh, D + 3, depth + 1, st1):
+            stats.clear(); stats.update(st1)
+            return True
+    # shift-only on non-minimal variables (x -> 3x covers e>=1; e=0 slice not representable)
+    return False
+
+def job(item):
+    s, D = item
+    g = None
+    return s
+
+if __name__ == '__main__':
+    A = compare.load(sys.argv[1])
+    names = {r[0] for r in map(json.loads, open(sys.argv[3])) if r[2] is None}
+    items = [(f, C) for f, C in A.items() if ldp.to_str(f) in names]
+    def work(it):
+        f, C = it
+        stats = {}
+        ok = cover(f, C, 0, stats)
+        return (ldp.to_str(f), C, ok, stats)
+    t = time.time()
+    from collections import Counter
+    cnt = Counter()
+    compare.init(sys.argv[2])
+    import multiprocessing as mp
+    with mp.get_context('fork').Pool(4) as p, open(sys.argv[6], 'w') as fh:
+        for r in p.imap(work, items, chunksize=10):
+            fh.write(json.dumps(r) + '\n'); cnt[r[2]] += 1
+    print(dict(cnt), 'secs', round(time.time() - t, 1))
+EOF
+C34=research-loop/research/atlas2/T0015-alg8-certificate/covering_S34.txt; time timeout 3000 python3 decomp.py S_upto_34.pkl:34 $C34 cmp_mine_by_theirs.jsonl 34 3 decomp34.jsonl
+2026-12-24T06:53:07Z Bash: cd scratch/t0020 && python3 - <<'EOF'
+import json
+from collections import Counter
+c = Counter()
+for r in map(json.loads, open('decomp34.jsonl')):
+    for k, v in r[3].items(): c[k] += v
+print('closure reasons over pieces:', dict(c))
+EOF
+python3 - <<'EOF'
+import math, sys
+sys.path.insert(0, 'scratch/t0020')
+import ldp, solver
+from ldp import cost
+from fractions import Fraction
+X = 166571
+cnt = {'trivial': 0, 'derived': 0, 'need': 0, 'infeasible': 0}
+need = []
+for n in range(1, X):
+    v = cost(n) - 2
+    # trivial: v <= ceil(3 log3 n)  <=> 3^(v-1) < n^3  (i.e. v-1 < 3log3 n)
+    if 3 ** (v - 1) < n ** 3:
+        cnt['trivial'] += 1; continue
+    if n % 3 == 0:
+        cnt['derived'] += 1; continue
+    K = solver.kmin(n, v, 60)
+    if K > 40:
+        cnt['infeasible'] += 1; print('infeasible', n, K)
+    else:
+        cnt['need'] += 1
+print(cnt)
+EOF
+2026-12-24T06:53:28Z Bash: cd scratch/t0020 && cat > delta3_spot.py <<'EOF'
+"""Spot-check of the least-Delta=3 summary (n < 166571): categories reconstructed as
+ trivial:  v = C(n)-2 <= ceil(3 log3 n)  (Selfridge bound alone)
+ derived:  3 | n (Delta(3m) <= Delta(m)), not trivial
+ need:     otherwise; certificate C_*(n) >= C(n)-2 with K = kmin(n, v) <= 40
+Sample 'need' (and some 'derived') items, run the checker with v = C(n)-2 (expect ACCEPT),
+and a negative control v' = u + 1 with u = min_j C(3^j n) - 3j over the table (expect REJECT)."""
+import sys, random, time, json, pickle
+from multiprocessing import Pool
+import ldp, solver
+from ldp import cost, LIMIT
+X = 166571
+S = pickle.load(open('S_upto_40.pkl', 'rb'))
+COV = {}
+def cov(K):
+    if K not in COV:
+        COV[K] = solver.Covering(S[K], K)
+    return COV[K]
+def ustar(n):
+    best = None; j = 0; m = n
+    while m <= LIMIT:
+        c = cost(m) - 3 * j
+        best = c if best is None else min(best, c)
+        m *= 3; j += 1
+    return best
+def cat(n):
+    v = cost(n) - 2
+    if 3 ** (v - 1) < n ** 3: return 'trivial'
+    if n % 3 == 0: return 'derived'
+    K = solver.kmin(n, v, 60)
+    return 'need' if K <= 40 else 'infeasible'
+def job(item):
+    n, kind = item
+    t = time.time()
+    v = cost(n) - 2
+    K = solver.kmin(n, v, 60)
+    r = {'n': n, 'cat': kind, 'v': v, 'K': K}
+    if K <= 40:
+        verdict, info = cov(K).certify(n, v)
+        r['verdict'] = verdict; r['info'] = info
+    else:
+        r['verdict'] = 'kmin>40'
+    if kind == 'neg':
+        u = ustar(n); v2 = u + 1; K2 = solver.kmin(n, v2, 60)
+        r.update(u=u, v2=v2, K2=K2)
+        if K2 <= 40:
+            vd, info = cov(K2).certify(n, v2)
+            r['neg_verdict'] = vd; r['neg_witness'] = info
+        else:
+            r['neg_verdict'] = 'kmin>40'
+    r['secs'] = round(time.time() - t, 3)
+    return r
+if __name__ == '__main__':
+    random.seed(int(sys.argv[2]))
+    nneed, nder, nneg = map(int, sys.argv[3].split(','))
+    cats = {}
+    for n in range(1, X):
+        cats.setdefault(cat(n), []).append(n)
+    print({k: len(v) for k, v in cats.items()}, file=sys.stderr)
+    items = [(n, 'need') for n in random.sample(cats['need'], nneed)]
+    items += [(n, 'derived') for n in random.sample(cats['derived'], nder)]
+    items += [(n, 'neg') for n in random.sample(cats['need'] + cats['derived'], nneg)]
+    items += [(n, 'infeasible') for n in cats.get('infeasible', [])]
+    for K in range(1, 41):
+        cov(K)
+    with Pool(4) as p, open(sys.argv[1], 'w') as fh:
+        for r in p.imap_unordered(job, items, chunksize=8):
+            fh.write(json.dumps(r) + '\n')
+EOF
+time timeout 1200 python3 delta3_spot.py d3_test.jsonl 7 100,20,40 && python3 -c "
+import json
+from collections import Counter
+rs=[json.loads(l) for l in open('scratch/t0020/d3_test.jsonl')]
+print(Counter((r['cat'], r['verdict']) for r in rs)); print(Counter(r.get('neg_verdict') for r in rs if r['cat']=='neg'))
+print('mean secs', sum(r['secs'] for r in rs)/len(rs))"
+2026-12-24T06:53:50Z Bash: cd scratch/t0020 && time timeout 3000 python3 delta3_spot.py d3_spot.jsonl 20 5000,1000,2000 && python3 -c "
+import json
+from collections import Counter
+rs=[json.loads(l) for l in open('scratch/t0020/d3_spot.jsonl')]
+print(Counter((r['cat'], r['verdict']) for r in rs)); print('neg', Counter(r.get('neg_verdict') for r in rs if r['cat']=='neg'))
+bad=[r for r in rs if r['cat']=='neg' and r.get('neg_verdict')=='REJECT' and r['neg_witness'][0]!=r['u']]
+print('neg witnesses with value != table u:', len(bad), bad[:3])
+print('K distribution', sorted(Counter(r['K'] for r in rs).items()))
+print('total secs', round(sum(r['secs'] for r in rs),1))" | tee d3_spot.summary
+2026-12-24T06:56:40Z Bash: sleep 90; cat scratch/… wc -l scratch/t0020/d3_spot.jsonl
+2026-12-24T06:58:17Z Bash: cd scratch/t0020 && ls -la *.pkl && df -h /tmp | tail -1 && free -g | head -2
+2026-12-24T06:58:25Z Bash: cd scratch/t0020 && (time python3 build.py 43) > build43.log 2>&1 &
+cd scratch/t0020 && cat > neg_items.py <<'EOF'
+"""Negative controls for the 39 items: v' = u+1 with u = min_j C(3^j n)-3j (table);
+the checker must REJECT (witness value <= u) whenever kmin(n, v') <= Kavail."""
+import json, sys, pickle
+import solver, ldp
+from run_items import ustar
+S = pickle.load(open(sys.argv[1], 'rb')); KA = max(S)
+cov = {}
+for l in open('items.jsonl'):
+    r = json.loads(l)
+    n = r['n']; u = ustar(n); v2 = u + 1
+    K = solver.kmin(n, v2, 80)
+    if K <= KA:
+        if K not in cov: cov[K] = solver.Covering(S[K], K)
+        vd, info = cov[K].certify(n, v2)
+    else:
+        vd, info = 'kmin>%d' % KA, None
+    print(r['src'][:26], n, 'u=%d v\'=%d K=%d' % (u, v2, K), vd, info if info else '')
+EOF
+sed -i 's/^S = pickle.load(open(.S_upto_40.pkl., .rb.))$/S = pickle.load(open("S_upto_40.pkl", "rb")) if __name__ == "__main__" else None/' run_items.py && grep -n "^S = " run_items.py && timeout 1200 python3 neg_items.py S_upto_40.pkl 2>&1 | tee neg_items.log
+2026-12-24T06:58:40Z Bash: cd scratch/t0020 && ./scan ~/data/exp0011/cost.bin 43 leaders43.bin && sleep 100 && tail -5 build43.log
+2026-12-24T07:00:37Z Bash: sleep 240; tail -4 scratch/t0020/build43.log; free -g | head -2
+2026-12-24T07:02:40Z Bash: sleep 100; tail -4 scratch/t0020/build43.log; free -g | head -2
+2026-12-24T07:04:30Z Bash: cd scratch/t0020 && cat > run43.py <<'EOF'
+"""Items needing K in 41..43 (infeasible for K<=40), the stronger claim C_*(217697) >= 39,
+and negative controls with kmin <= 43."""
+import pickle, json, sys, time
+from multiprocessing import Pool
+import solver, ldp
+from run_items import ustar
+S = pickle.load(open('S_upto_43.pkl', 'rb'))
+COV = {}
+def cov(K):
+    if K not in COV:
+        COV[K] = solver.Covering(S[K], K)
+    return COV[K]
+items = [('t2', 54208439, 54), ('t2', 36727331, 53), ('t2', 2671367, 46), ('t2', 1902899, 45),
+         ('delta3', 98999, None), ('delta3', 103319, None), ('T0015 stronger', 217697, 39),
+         ('neg', 670739, 'u+1'), ('neg', 11553779, 'u+1'), ('neg', 229553, 'u+1'), ('neg', 153071, 'u+1'),
+         ('neg', 1377359, 'u+1'), ('neg', 54208439, 'u+1'), ('neg', 98999, 'u+1'), ('neg', 103319, 'u+1')]
+def job(it):
+    src, n, v = it
+    u = ustar(n)
+    if v is None: v = ldp.cost(n) - 2
+    if v == 'u+1': v = u + 1
+    K = solver.kmin(n, v, 80)
+    t = time.time()
+    if K <= 43:
+        st = {}
+        vd, info = cov(K).certify(n, v, st)
+    else:
+        vd, info, st = 'kmin>43', None, {}
+    return dict(src=src, n=n, v=v, u_table=u, K=K, verdict=vd, info=info, solved=st.get('solved'), secs=round(time.time()-t, 1))
+if __name__ == '__main__':
+    for K in (41, 42, 43): cov(K)
+    with Pool(4) as p:
+        for r in p.imap(job, items):
+            print(json.dumps(r), flush=True)
+EOF
+echo ok
+2026-12-24T07:04:33Z Bash: sleep 115; tail -3 scratch/t0020/build43.log | cut -c1-150
+2026-12-24T07:06:31Z Bash: sleep 118; tail -1 scratch/t0020/build43.log | cut -c1-120
+2026-12-24T07:08:32Z Bash: sleep 118; tail -1 scratch/t0020/build43.log | cut -c1-120
+2026-12-24T07:10:33Z Bash: lscpu | grep -E "Model name|^CPU\(s\)"; python3 --version; cd scratch/t0020 && sha256sum ldp.py build.py solver.py S34.txt | cut -c1-80
+2026-12-24T07:10:37Z Bash: sleep 115; tail -3 scratch/t0020/build43.log | cut -c1-200
+2026-12-24T07:12:35Z Bash: sleep 118; tail -4 scratch/t0020/build43.log | cut -c1-200
+2026-12-24T07:14:36Z Bash: sleep 118; tail -6 scratch/t0020/build43.log | cut -c1-200; ls -la scratch/t0020/*.pkl
+2026-12-24T07:16:38Z Bash: cd scratch/t0020 && time timeout 1500 python3 validate.py S_upto_43.pkl leaders43.bin 41,42,43 2>&1 | tee validate43.log
+2026-12-24T07:18:43Z Bash: sleep 110; cat scratch/…
+2026-12-24T07:20:36Z Bash: sleep 115; cat scratch/…
+2026-12-24T07:22:38Z Bash: cd scratch/t0020 && cp validate43.log validate43.log.bak 2>/dev/null; cat scratch/… > validate43.log; (
+import json
+for l in open('scratch/t0020/items43.jsonl'):
+    r=json.loads(l); print(r['src'].ljust(15), r['n'], 'v=%s u=%s K=%s'%(r['v'],r['u_table'],r['K']), r['verdict'], r['info'] or '', 'solved=%s'%r['solved'], r['secs'])"; tail -3 items43.err
+2026-12-24T07:23:37Z Bash: cd scratch/t0020 && ls; cat d3_spot.summary 2>/dev/null | head -3; (python3 test_solver.py > test_solver.log 2>&1; cat test_solver.log) 
+2026-12-24T07:23:48Z Bash: cd scratch/t0020 && rm -f validate43.log.bak && timeout 600 python3 test_cert.py S_upto_40.pkl 300 1 > test_cert.log 2>&1; cat test_cert.log
+2026-12-24T07:26:00Z SubagentHandback: {"message": "## t0020 report: second implementation (coverings S_k plus the Algorithm 7 checker)\n\n**Result:** no disagreements with T0015 or T0018 anywhere. I wrote everything from scratch in Python stdlib (plus one sma

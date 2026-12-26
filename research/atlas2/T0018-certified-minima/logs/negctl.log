@@ -1,0 +1,213 @@
+Relies on: (A1) level k of build.Builder (build.py sha256 f3c8264a1f5dcc60, ldp.py sha256 f9f7ee775b0bb91b) is a covering of B_{k delta(2)} (Altman arXiv:1310.2894 Thm 4.10 + pruning rules of build.py; validated on the table below 4e9, not formally proven); (A2) the exact table cost.bin; (A3) Lemma 6.1 of arXiv:1606.03635, re-proved in alg7.py; trivial items use only ||m|| >= 3 log3 m.
+items: 40; levels used: [23, 25, 26, 27, 28, 29, 30]; policy min; kmax 30
+k= 2  |S_k|=     2  {'cand': 10, 'after_single': 2, 'kept': 2}  0.0s
+k= 3  |S_k|=     3  {'cand': 13, 'after_single': 3, 'kept': 3}  0.0s
+k= 4  |S_k|=     4  {'cand': 18, 'after_single': 4, 'kept': 4}  0.0s
+k= 5  |S_k|=     5  {'cand': 28, 'after_single': 5, 'kept': 5}  0.0s
+k= 6  |S_k|=     7  {'cand': 38, 'after_single': 7, 'kept': 7}  0.0s
+k= 7  |S_k|=    10  {'cand': 59, 'after_single': 10, 'kept': 10}  0.0s
+k= 8  |S_k|=    13  {'cand': 87, 'after_single': 13, 'kept': 13}  0.0s
+k= 9  |S_k|=    17  {'cand': 131, 'after_single': 17, 'kept': 17}  0.0s
+k=10  |S_k|=    22  {'cand': 188, 'after_single': 25, 'kept': 22}  0.0s
+k=11  |S_k|=    24  {'cand': 275, 'after_single': 31, 'kept': 24}  0.0s
+k=12  |S_k|=    28  {'cand': 371, 'after_single': 41, 'kept': 28}  0.0s
+k=13  |S_k|=    35  {'cand': 509, 'after_single': 56, 'kept': 35}  0.0s
+k=14  |S_k|=    42  {'cand': 685, 'after_single': 73, 'kept': 42}  0.0s
+k=15  |S_k|=    51  {'cand': 926, 'after_single': 96, 'kept': 51}  0.0s
+k=16  |S_k|=    59  {'cand': 1225, 'after_single': 126, 'kept': 59}  0.0s
+k=17  |S_k|=    79  {'cand': 1613, 'after_single': 166, 'kept': 79}  0.0s
+k=18  |S_k|=   104  {'cand': 2124, 'after_single': 216, 'kept': 104}  0.0s
+k=19  |S_k|=   134  {'cand': 2819, 'after_single': 283, 'kept': 134}  0.0s
+k=20  |S_k|=   168  {'cand': 3701, 'after_single': 365, 'kept': 168}  0.0s
+k=21  |S_k|=   214  {'cand': 4871, 'after_single': 470, 'kept': 214}  0.0s
+k=22  |S_k|=   279  {'cand': 6384, 'after_single': 607, 'kept': 279}  0.0s
+k=23  |S_k|=   364  {'cand': 8428, 'after_single': 789, 'kept': 364}  0.1s
+k=24  |S_k|=   477  {'cand': 11113, 'after_single': 1031, 'kept': 477}  0.1s
+k=25  |S_k|=   637  {'cand': 14731, 'after_single': 1375, 'kept': 637}  0.1s
+k=26  |S_k|=   863  {'cand': 19576, 'after_single': 1868, 'kept': 863}  0.2s
+k=27  |S_k|=  1181  {'cand': 26176, 'after_single': 2564, 'kept': 1181}  0.2s
+k=28  |S_k|=  1583  {'cand': 35091, 'after_single': 3501, 'kept': 1583}  0.3s
+k=29  |S_k|=  2105  {'cand': 47157, 'after_single': 4735, 'kept': 2105}  0.5s
+k=30  |S_k|=  2749  {'cand': 63383, 'after_single': 6401, 'kept': 2749}  0.8s
+built S_2..S_30 in one Builder run: 2.5s; |S_30| = 2749
+  S_23: canonical text parses back to the same 364 pairs
+  S_25: canonical text parses back to the same 637 pairs
+  S_26: canonical text parses back to the same 863 pairs
+  S_27: canonical text parses back to the same 1181 pairs
+  S_28: canonical text parses back to the same 1583 pairs
+  S_29: canonical text parses back to the same 2105 pairs
+  S_30: canonical text parses back to the same 2749 pairs
+  level 23: 364 pairs, canonical sha256 e5da4ae3955052a3ca73e4a30fa74807f6732794061e6680dd7887e7dee2cc47
+  level 25: 637 pairs, canonical sha256 596d869d7dad398d10a0c327aaaef48f1bd60fb95b71ab35e993ff4f3250f6c1
+  level 26: 863 pairs, canonical sha256 d6a5f849c01d274ac6a22b3e09b8241292ec17dc3cc6da760851e4ee8b2761ac
+  level 27: 1181 pairs, canonical sha256 571929d2a09c478842828b0d9d5f718c10bd4b7db82d280482fdff2b7f74af2f
+  level 28: 1583 pairs, canonical sha256 836cbf1dfcd0e982606b4ef1b4d54c9edfd93641869014dc3ffa3f25bbf92482
+  level 29: 2105 pairs, canonical sha256 b1bc271fcfa86c9215e3fe3947f344454233086e3e2e997dce53fdbbfa509758
+  level 30: 2749 pairs, canonical sha256 2d76cb86347b4519e0fb402e0844984c3c421edbf2d25bfa509e8a830078dab0
+==============================================================================
+STATEMENT: For n = 498662: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 40, where ||m|| is the integer complexity of m (OEIS A005245).
+n=498662 v=40 C(n)=40 v_obs=39 K=30 -> REJECT [alg7 min 39 over 2749 pairs, 1 with solutions, 0 disagreements, 0.5s] (INCONSISTENT: table gives C_*(n) <= 39 < v)
+    attained by 2((38((3)3^_+1))3^_+1) : 18 at e=(8, 0), j=1, value 39
+==============================================================================
+STATEMENT: For n = 13996: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 30, where ||m|| is the integer complexity of m (OEIS A005245).
+n=13996 v=30 C(n)=30 v_obs=29 K=28 -> REJECT [alg7 min 29 over 1583 pairs, 1 with solutions, 0 disagreements, 0.2s] (INCONSISTENT: table gives C_*(n) <= 29 < v)
+    attained by 4((128((3)3^_+1))3^_+1) : 23 at e=(3, 0), j=1, value 29
+==============================================================================
+STATEMENT: For n = 10390: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 29, where ||m|| is the integer complexity of m (OEIS A005245).
+n=10390 v=29 C(n)=29 v_obs=28 K=26 -> REJECT [alg7 min 28 over 863 pairs, 1 with solutions, 0 disagreements, 0.0s] (INCONSISTENT: table gives C_*(n) <= 28 < v)
+    attained by 2((32((6)3^_+1))3^_+1) : 19 at e=(4, 0), j=1, value 28
+==============================================================================
+STATEMENT: For n = 166576: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 37, where ||m|| is the integer complexity of m (OEIS A005245).
+n=166576 v=37 C(n)=37 v_obs=36 K=30 -> REJECT [alg7 min 36 over 2749 pairs, 1 with solutions, 0 disagreements, 0.5s] (INCONSISTENT: table gives C_*(n) <= 36 < v)
+    attained by 16((128((3)3^_+1))3^_+1) : 27 at e=(4, 0), j=1, value 36
+==============================================================================
+STATEMENT: For n = 55318: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 34, where ||m|| is the integer complexity of m (OEIS A005245).
+n=55318 v=34 C(n)=34 v_obs=33 K=30 -> REJECT [alg7 min 33 over 2749 pairs, 2 with solutions, 0 disagreements, 0.4s] (INCONSISTENT: table gives C_*(n) <= 33 < v)
+    attained by 2((32((32)3^_+1))3^_+1) : 24 at e=(4, 0), j=1, value 33
+    attained by 2((32((96)3^_+1))3^_+1) : 27 at e=(3, 0), j=1, value 33
+==============================================================================
+STATEMENT: For n = 4780: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 27, where ||m|| is the integer complexity of m (OEIS A005245).
+n=4780 v=27 C(n)=27 v_obs=26 K=27 -> REJECT [alg7 min 26 over 1181 pairs, 1 with solutions, 0 disagreements, 0.1s] (INCONSISTENT: table gives C_*(n) <= 26 < v)
+    attained by 4((3584)3^_+1) : 29 at e=(0,), j=1, value 26
+==============================================================================
+STATEMENT: For n = 166571: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 37, where ||m|| is the integer complexity of m (OEIS A005245).
+n=166571 v=37 C(n)=39 v_obs=36 K=30 -> REJECT [alg7 min 36 over 2749 pairs, 1 with solutions, 0 disagreements, 0.6s] (INCONSISTENT: table gives C_*(n) <= 36 < v)
+    attained by (2048((3)3^_+1))3^_+1 : 27 at e=(4, 0), j=1, value 36
+==============================================================================
+STATEMENT: For n = 559915: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 40, where ||m|| is the integer complexity of m (OEIS A005245).
+n=559915 v=40 C(n)=40 v_obs=39 K=27 -> REJECT [alg7 min 39 over 1181 pairs, 1 with solutions, 0 disagreements, 0.2s] (INCONSISTENT: table gives C_*(n) <= 39 < v)
+    attained by (128((6)3^_+1))3^_+1 : 21 at e=(7, 0), j=1, value 39
+==============================================================================
+STATEMENT: For n = 27308: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 32, where ||m|| is the integer complexity of m (OEIS A005245).
+n=27308 v=32 C(n)=32 v_obs=31 K=29 -> REJECT [alg7 min 31 over 2105 pairs, 1 with solutions, 0 disagreements, 0.3s] (INCONSISTENT: table gives C_*(n) <= 31 < v)
+    attained by 4((20480)3^_+1) : 34 at e=(0,), j=1, value 31
+==============================================================================
+STATEMENT: For n = 116512: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 36, where ||m|| is the integer complexity of m (OEIS A005245).
+n=116512 v=36 C(n)=36 v_obs=35 K=30 -> REJECT [alg7 min 35 over 2749 pairs, 1 with solutions, 0 disagreements, 0.6s] (INCONSISTENT: table gives C_*(n) <= 35 < v)
+    attained by 32((32768)3^_+1) : 41 at e=(0,), j=2, value 35
+==============================================================================
+STATEMENT: For n = 54616: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 34, where ||m|| is the integer complexity of m (OEIS A005245).
+n=54616 v=34 C(n)=34 v_obs=33 K=30 -> REJECT [alg7 min 33 over 2749 pairs, 1 with solutions, 0 disagreements, 0.6s] (INCONSISTENT: table gives C_*(n) <= 33 < v)
+    attained by 8((20480)3^_+1) : 36 at e=(0,), j=1, value 33
+==============================================================================
+STATEMENT: For n = 4630: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 27, where ||m|| is the integer complexity of m (OEIS A005245).
+n=4630 v=27 C(n)=27 v_obs=26 K=28 -> REJECT [alg7 min 26 over 1583 pairs, 2 with solutions, 0 disagreements, 0.2s] (INCONSISTENT: table gives C_*(n) <= 26 < v)
+    attained by 2((32((8)3^_+1))3^_+1) : 20 at e=(3, 0), j=1, value 26
+    attained by 2((32((24)3^_+1))3^_+1) : 23 at e=(2, 0), j=1, value 26
+==============================================================================
+STATEMENT: For n = 373420: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 39, where ||m|| is the integer complexity of m (OEIS A005245).
+n=373420 v=39 C(n)=39 v_obs=38 K=28 -> REJECT [alg7 min 38 over 1583 pairs, 1 with solutions, 0 disagreements, 0.2s] (INCONSISTENT: table gives C_*(n) <= 38 < v)
+    attained by 4((128((3)3^_+1))3^_+1) : 23 at e=(6, 0), j=1, value 38
+==============================================================================
+STATEMENT: For n = 6187: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 28, where ||m|| is the integer complexity of m (OEIS A005245).
+n=6187 v=28 C(n)=28 v_obs=27 K=30 -> REJECT [alg7 min 27 over 2749 pairs, 1 with solutions, 0 disagreements, 0.4s] (INCONSISTENT: table gives C_*(n) <= 27 < v)
+    attained by (128((16)3^_+1))3^_+1 : 24 at e=(2, 0), j=1, value 27
+==============================================================================
+STATEMENT: For n = 93334: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 35, where ||m|| is the integer complexity of m (OEIS A005245).
+n=93334 v=35 C(n)=35 v_obs=34 K=26 -> REJECT [alg7 min 34 over 863 pairs, 1 with solutions, 0 disagreements, 0.1s] (INCONSISTENT: table gives C_*(n) <= 34 < v)
+    attained by 2((32((6)3^_+1))3^_+1) : 19 at e=(6, 0), j=1, value 34
+==============================================================================
+STATEMENT: For n = 9562: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 29, where ||m|| is the integer complexity of m (OEIS A005245).
+n=9562 v=29 C(n)=29 v_obs=28 K=28 -> REJECT [alg7 min 28 over 1583 pairs, 1 with solutions, 0 disagreements, 0.2s] (INCONSISTENT: table gives C_*(n) <= 28 < v)
+    attained by 14((2048)3^_+1) : 31 at e=(0,), j=1, value 28
+==============================================================================
+STATEMENT: For n = 349696: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 39, where ||m|| is the integer complexity of m (OEIS A005245).
+n=349696 v=39 C(n)=39 v_obs=38 K=30 -> REJECT [alg7 min 38 over 2749 pairs, 1 with solutions, 0 disagreements, 0.7s] (INCONSISTENT: table gives C_*(n) <= 38 < v)
+    attained by 512((2048)3^_+1) : 41 at e=(0,), j=1, value 38
+==============================================================================
+STATEMENT: For n = 166060: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 37, where ||m|| is the integer complexity of m (OEIS A005245).
+n=166060 v=37 C(n)=37 v_obs=36 K=30 -> REJECT [alg7 min 36 over 2749 pairs, 1 with solutions, 0 disagreements, 0.6s] (INCONSISTENT: table gives C_*(n) <= 36 < v)
+    attained by 4((128((4)3^_+1))3^_+1) : 24 at e=(5, 0), j=1, value 36
+==============================================================================
+STATEMENT: For n = 18608: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 31, where ||m|| is the integer complexity of m (OEIS A005245).
+n=18608 v=31 C(n)=31 v_obs=30 K=30 -> REJECT [alg7 min 30 over 2749 pairs, 1 with solutions, 0 disagreements, 0.5s] (INCONSISTENT: table gives C_*(n) <= 30 < v)
+    attained by 16((32((4)3^_+1))3^_+1) : 24 at e=(3, 0), j=1, value 30
+==============================================================================
+STATEMENT: For n = 4651: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 27, where ||m|| is the integer complexity of m (OEIS A005245).
+n=4651 v=27 C(n)=27 v_obs=26 K=28 -> REJECT [alg7 min 26 over 1583 pairs, 1 with solutions, 0 disagreements, 0.2s] (INCONSISTENT: table gives C_*(n) <= 26 < v)
+    attained by (128((4)3^_+1))3^_+1 : 20 at e=(3, 0), j=1, value 26
+==============================================================================
+STATEMENT: For n = 10411: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 29, where ||m|| is the integer complexity of m (OEIS A005245).
+n=10411 v=29 C(n)=29 v_obs=28 K=26 -> REJECT [alg7 min 28 over 863 pairs, 1 with solutions, 0 disagreements, 0.1s] (INCONSISTENT: table gives C_*(n) <= 28 < v)
+    attained by (128((3)3^_+1))3^_+1 : 19 at e=(4, 0), j=1, value 28
+==============================================================================
+STATEMENT: For n = 4694: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 27, where ||m|| is the integer complexity of m (OEIS A005245).
+n=4694 v=27 C(n)=27 v_obs=26 K=28 -> REJECT [alg7 min 26 over 1583 pairs, 1 with solutions, 0 disagreements, 0.2s] (INCONSISTENT: table gives C_*(n) <= 26 < v)
+    attained by 2((128((6)3^_+1))3^_+1) : 23 at e=(2, 0), j=1, value 26
+==============================================================================
+STATEMENT: For n = 27715: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 32, where ||m|| is the integer complexity of m (OEIS A005245).
+n=27715 v=32 C(n)=32 v_obs=31 K=29 -> REJECT [alg7 min 31 over 2105 pairs, 1 with solutions, 0 disagreements, 0.3s] (INCONSISTENT: table gives C_*(n) <= 31 < v)
+    attained by (38((3)3^_+1))3^_+1 : 16 at e=(6, 0), j=1, value 31
+==============================================================================
+STATEMENT: For n = 279947: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 38, where ||m|| is the integer complexity of m (OEIS A005245).
+n=279947 v=38 C(n)=38 v_obs=37 K=26 -> REJECT [alg7 min 37 over 863 pairs, 1 with solutions, 0 disagreements, 0.1s] (INCONSISTENT: table gives C_*(n) <= 37 < v)
+    attained by (32((4)3^_+1))3^_+1 : 16 at e=(8, 0), j=1, value 37
+==============================================================================
+STATEMENT: For n = 3641: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 26, where ||m|| is the integer complexity of m (OEIS A005245).
+n=3641 v=26 C(n)=26 v_obs=25 K=25 -> REJECT [alg7 min 25 over 637 pairs, 1 with solutions, 0 disagreements, 0.0s] (INCONSISTENT: table gives C_*(n) <= 25 < v)
+    attained by (32768)3^_+1 : 31 at e=(0,), j=2, value 25
+==============================================================================
+STATEMENT: For n = 41644: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 33, where ||m|| is the integer complexity of m (OEIS A005245).
+n=41644 v=33 C(n)=33 v_obs=32 K=28 -> REJECT [alg7 min 32 over 1583 pairs, 1 with solutions, 0 disagreements, 0.2s] (INCONSISTENT: table gives C_*(n) <= 32 < v)
+    attained by 4((128((3)3^_+1))3^_+1) : 23 at e=(4, 0), j=1, value 32
+==============================================================================
+STATEMENT: For n = 6998: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 28, where ||m|| is the integer complexity of m (OEIS A005245).
+n=6998 v=28 C(n)=28 v_obs=27 K=27 -> REJECT [alg7 min 27 over 1181 pairs, 1 with solutions, 0 disagreements, 0.1s] (INCONSISTENT: table gives C_*(n) <= 27 < v)
+    attained by 2((128((3)3^_+1))3^_+1) : 21 at e=(3, 0), j=1, value 27
+==============================================================================
+STATEMENT: For n = 1163: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 23, where ||m|| is the integer complexity of m (OEIS A005245).
+n=1163 v=23 C(n)=23 v_obs=22 K=26 -> REJECT [alg7 min 22 over 863 pairs, 1 with solutions, 0 disagreements, 0.1s] (INCONSISTENT: table gives C_*(n) <= 22 < v)
+    attained by (32((4)3^_+1))3^_+1 : 16 at e=(3, 0), j=1, value 22
+==============================================================================
+STATEMENT: For n = 18454: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 31, where ||m|| is the integer complexity of m (OEIS A005245).
+n=18454 v=31 C(n)=31 v_obs=30 K=30 -> REJECT [alg7 min 30 over 2749 pairs, 2 with solutions, 0 disagreements, 0.5s] (INCONSISTENT: table gives C_*(n) <= 30 < v)
+    attained by 2((32((32)3^_+1))3^_+1) : 24 at e=(3, 0), j=1, value 30
+    attained by 2((32((96)3^_+1))3^_+1) : 27 at e=(2, 0), j=1, value 30
+==============================================================================
+STATEMENT: For n = 55640: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 34, where ||m|| is the integer complexity of m (OEIS A005245).
+n=55640 v=34 C(n)=34 v_obs=33 K=30 -> REJECT [alg7 min 33 over 2749 pairs, 1 with solutions, 0 disagreements, 0.6s] (INCONSISTENT: table gives C_*(n) <= 33 < v)
+    attained by 8((128((6)3^_+1))3^_+1) : 27 at e=(3, 0), j=1, value 33
+==============================================================================
+STATEMENT: For n = 2732: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 25, where ||m|| is the integer complexity of m (OEIS A005245).
+n=2732 v=25 C(n)=25 v_obs=24 K=23 -> REJECT [alg7 min 24 over 364 pairs, 1 with solutions, 0 disagreements, 0.0s] (INCONSISTENT: table gives C_*(n) <= 24 < v)
+    attained by 4((2048)3^_+1) : 27 at e=(0,), j=1, value 24
+==============================================================================
+STATEMENT: For n = 62219: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 34, where ||m|| is the integer complexity of m (OEIS A005245).
+n=62219 v=34 C(n)=34 v_obs=33 K=27 -> REJECT [alg7 min 33 over 1181 pairs, 2 with solutions, 0 disagreements, 0.1s] (INCONSISTENT: table gives C_*(n) <= 33 < v)
+    attained by (32((8)3^_+1))3^_+1 : 18 at e=(6, 0), j=1, value 33
+    attained by (32((24)3^_+1))3^_+1 : 21 at e=(5, 0), j=1, value 33
+==============================================================================
+STATEMENT: For n = 559958: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 40, where ||m|| is the integer complexity of m (OEIS A005245).
+n=559958 v=40 C(n)=40 v_obs=39 K=27 -> REJECT [alg7 min 39 over 1181 pairs, 1 with solutions, 0 disagreements, 0.2s] (INCONSISTENT: table gives C_*(n) <= 39 < v)
+    attained by 2((128((3)3^_+1))3^_+1) : 21 at e=(7, 0), j=1, value 39
+==============================================================================
+STATEMENT: For n = 497840: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 40, where ||m|| is the integer complexity of m (OEIS A005245).
+n=497840 v=40 C(n)=40 v_obs=39 K=30 -> REJECT [alg7 min 39 over 2749 pairs, 1 with solutions, 0 disagreements, 0.8s] (INCONSISTENT: table gives C_*(n) <= 39 < v)
+    attained by 16((32((4)3^_+1))3^_+1) : 24 at e=(6, 0), j=1, value 39
+==============================================================================
+STATEMENT: For n = 27736: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 32, where ||m|| is the integer complexity of m (OEIS A005245).
+n=27736 v=32 C(n)=32 v_obs=31 K=29 -> REJECT [alg7 min 31 over 2105 pairs, 1 with solutions, 0 disagreements, 0.3s] (INCONSISTENT: table gives C_*(n) <= 31 < v)
+    attained by 8((32((4)3^_+1))3^_+1) : 22 at e=(4, 0), j=1, value 31
+==============================================================================
+STATEMENT: For n = 6955: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 28, where ||m|| is the integer complexity of m (OEIS A005245).
+n=6955 v=28 C(n)=28 v_obs=27 K=27 -> REJECT [alg7 min 27 over 1181 pairs, 1 with solutions, 0 disagreements, 0.1s] (INCONSISTENT: table gives C_*(n) <= 27 < v)
+    attained by (128((6)3^_+1))3^_+1 : 21 at e=(3, 0), j=1, value 27
+==============================================================================
+STATEMENT: For n = 55340: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 34, where ||m|| is the integer complexity of m (OEIS A005245).
+n=55340 v=34 C(n)=34 v_obs=33 K=30 -> REJECT [alg7 min 33 over 2749 pairs, 1 with solutions, 0 disagreements, 0.6s] (INCONSISTENT: table gives C_*(n) <= 33 < v)
+    attained by 4((32((16)3^_+1))3^_+1) : 24 at e=(4, 0), j=1, value 33
+==============================================================================
+STATEMENT: For n = 6923: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 28, where ||m|| is the integer complexity of m (OEIS A005245).
+n=6923 v=28 C(n)=28 v_obs=27 K=27 -> REJECT [alg7 min 27 over 1181 pairs, 2 with solutions, 0 disagreements, 0.1s] (INCONSISTENT: table gives C_*(n) <= 27 < v)
+    attained by (32((8)3^_+1))3^_+1 : 18 at e=(4, 0), j=1, value 27
+    attained by (32((24)3^_+1))3^_+1 : 21 at e=(3, 0), j=1, value 27
+==============================================================================
+STATEMENT: For n = 248918: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 38, where ||m|| is the integer complexity of m (OEIS A005245).
+n=248918 v=38 C(n)=38 v_obs=37 K=29 -> REJECT [alg7 min 37 over 2105 pairs, 1 with solutions, 0 disagreements, 0.3s] (INCONSISTENT: table gives C_*(n) <= 37 < v)
+    attained by 2((128((4)3^_+1))3^_+1) : 22 at e=(6, 0), j=1, value 37
+==============================================================================
+STATEMENT: For n = 1498: C_*(n) := min_{j >= 0} (||3^j n|| - 3j) >= 24, where ||m|| is the integer complexity of m (OEIS A005245).
+n=1498 v=24 C(n)=24 v_obs=23 K=29 -> REJECT [alg7 min 23 over 2105 pairs, 1 with solutions, 0 disagreements, 0.2s] (INCONSISTENT: table gives C_*(n) <= 23 < v)
+    attained by 14((320)3^_+1) : 26 at e=(0,), j=1, value 23
+==============================================================================
+SUMMARY: 0 ACCEPT, 40 REJECT, 0 INFEASIBLE; build 2.5s, checks 11.8s wall (1 workers)

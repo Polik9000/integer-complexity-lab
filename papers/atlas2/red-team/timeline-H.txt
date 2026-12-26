@@ -1,0 +1,61 @@
+2026-12-24T06:45:40Z Bash: mkdir -p scratch/redteam/H/ && wc -l research-loop/papers/atlas2/main.md research-loop/papers/atlas2/PREHLED.md research-loop/RESULTS.md && ls research-loop/research/at
+2026-12-24T06:45:42Z Read: research-loop/papers/atlas2/main.md
+2026-12-24T06:45:46Z Bash: cd ~/wt/loop && git log --oneline -5 && grep -n "R-03" RESULTS.md | head -80
+2026-12-24T06:45:56Z Bash: cd ~/wt/loop && git show --stat 4bc1430 | head -20 && git show --stat e47cc99 | head -30 && git diff f161581 e47cc99 -- RESULTS.md | head -80
+2026-12-24T06:45:59Z Read: research-loop/papers/atlas2/PREHLED.md
+2026-12-24T06:47:07Z Bash: cat > scratch/redteam/H/notes.md <<'EOF' ⏎ # Red-team H notes: papers/atlas2/main.md + PREHLED.md (HEAD 4bc1430) ⏎  ⏎ ## Phase 1: label/row comparison with RESULTS.md (HEAD = e47cc99 conte
+2026-12-24T06:47:09Z Bash: cd research-loop/research/atlas2 && ls */ && wc -l */README.md
+2026-12-24T06:47:13Z Bash: cd research-loop/research/atlas2 && cat T0018-certified-minima/README.md && ls T0018-certified-minima/logs/
+2026-12-24T06:47:13Z Bash: cd ~/wt/loop && cat experiments/EXP-0013-coverings-41-43/README.md; ls experiments/EXP-0013-coverings-41-43/
+2026-12-24T06:47:25Z Bash: cd ~/wt/loop && head -c 3000 research/atlas2/T0018-certified-minima/logs/t2_fixed.log; echo; echo ----; grep -E "ACCEPT|REJECT|VERDICT|verdict" research/atlas2/T0018-certified-minima/logs/t2_fixed.log | head -50
+2026-12-24T06:47:32Z Bash: cd ~/wt/loop && head -3 experiments/EXP-0013-coverings-41-43/batch43.log; grep -E "ACCEPT|REJECT|SUMMARY|tamper|negat" experiments/EXP-0013-coverings-41-43/batch43.log; echo ---; cat research/atlas2/T0018-certif
+2026-12-24T06:47:37Z Bash: cd research-loop/research/atlas2/T0018-certified-minima && grep -nE "^items|SUMMARY|policy" logs/negctl.log; wc -l negctl_items.txt; head -50 negctl_items.txt | tr '\n' ' '; echo; grep -n "n=" logs/negctl.log | head
+2026-12-24T06:47:41Z Bash: cd research-loop/research/atlas2/T0018-certified-minima && grep -nE "^items|SUMMARY|REJECT" logs/smoke34.log | cut -c1-150; grep -rn "45" README.md | head; cd ~/wt/loop && grep -rn "45 false\|45 nepravd\|45
+2026-12-24T06:47:49Z Bash: cd research-loop/research/atlas2/T0015-alg8-certificate && cat README.md; ls tampered certs logs
+2026-12-24T06:48:02Z Bash: cd ~/wt/loop && grep -rn "14513\|14 513" --include=*.md . | grep -v "^./papers" | cut -c1-300
+2026-12-24T06:48:09Z Bash: cd ~/wt/loop && cat research/atlas2/T0004-least-witnesses/README.md
+2026-12-24T06:48:23Z Bash: python3 -c " ⏎ import math ⏎ for n in [3019,1787,10929,3643,38249,249779,217697,683,166571,4721323,536522243]: ⏎     print(n, round(math.log(n,3),3)) ⏎ e=2-3*math.log(2,3); print('e',e, 'e/(2ln2)',e/(2*math.log(2)), 'e/l
+2026-12-24T06:48:31Z Bash: cd ~/wt/loop && cat research/atlas2/T0007-multiparameter/README.md
+2026-12-24T06:48:45Z Bash: cd research-loop/lean/IntegerComplexity/Atlas2 && wc -l *.lean && cat Target.lean && grep -n "theorem many_unstable\|theorem dip\b\|theorem dip \|theorem dip_corollary\|theorem F_lower\|theorem dipA\|sorry\|axiom" *
+2026-12-24T06:48:49Z Bash: cd research-loop/lean/IntegerComplexity/Atlas2 && sed -n 125,152p Dips.lean && echo ------ && sed -n 1,60p DipsA.lean && echo ----- && sed -n 100,163p DipsA.lean
+2026-12-24T06:49:06Z Bash: cd research-loop/lean && cat lean-toolchain; ls; cat lakefile* 2>/dev/null | head -30; grep -rn "print axioms" --include=*.lean . | head; grep -rn "axioms" ../research/atlas2/T0010-lean/PLAN.md | head
+2026-12-24T06:49:08Z Bash: cd ~/wt/loop && cat lean/scripts/CheckAxioms.lean | grep -n "Atlas"; sed -n 25,100p research/atlas2/T0010-lean/PLAN.md
+2026-12-24T06:49:14Z Bash: cd research-loop/lean/IntegerComplexity/Atlas2 && sed -n 1,40p Count.lean && sed -n 120,194p Count.lean
+2026-12-24T06:49:22Z Bash: cd research-loop/lean/IntegerComplexity && ls Atlas/ && grep -n "def C\b\|def C \|expression_min\|def L \|def star\|def K " Atlas/*.lean | head -20; grep -n "def len3" Atlas2/Width.lean; grep -n "def F \|def F$\|non
+2026-12-24T06:49:29Z Bash: cd ~/wt/loop && cat research/atlas2/T0016-own-linear-thresholds/README.md
+2026-12-24T06:49:33Z Bash: cd ~/wt/loop && sed -n 1,120p research/atlas2/T0003-witness-size/README.md
+2026-12-24T06:49:38Z Bash: cd ~/wt/loop && sed -n 120,237p research/atlas2/T0003-witness-size/README.md
+2026-12-24T06:49:50Z Bash: cd ~/wt/loop && sed -n 1,122p research/atlas2/T0014-linear-separation/README.md
+2026-12-24T06:50:07Z Bash: cd ~/wt/loop && sed -n 1,203p research/atlas2/T0011-beyond-separation/README.md | grep -n "L1\|L2\|Tvrzení 5\|7c_1\|20\|63\|63,7\|A/2\|/8\|3\^{16}\|gamma(3" | head -60
+2026-12-24T06:50:11Z Bash: cd ~/wt/loop && sed -n 36,60p research/atlas2/T0011-beyond-separation/README.md; sed -n 86,150p research/atlas2/T0011-beyond-separation/README.md
+2026-12-24T06:50:19Z Bash: cd ~/wt/loop && sed -n 1,125p research/atlas2/T0002-lower-density/README.md | head -125
+2026-12-24T06:50:28Z Bash: cd ~/wt/loop && sed -n 1,144p research/atlas2/T0001-density-base/README.md | sed -n 40,144p
+2026-12-24T06:50:34Z Bash: cd research-loop/hypotheses && ls && for f in H-0005* H-0006* H-0007* H-0008* H-0009* H-0010*; do echo "=== $f"; head -30 $f; done
+2026-12-24T06:50:41Z Bash: cd ~/wt/loop && cat research/atlas2/T0017-sharp-constant/README.md; cat research/atlas2/T0013-terminal-valuation/README.md | head -55
+2026-12-24T06:50:51Z Bash: cd ~/wt/loop && grep -n "Theorem E\|Realization\|drop pattern\|F3\|R-02" RESULTS.md | cut -c1-400 | head -20
+2026-12-24T06:50:56Z Bash: cd ~/wt/loop && grep -n "✅\|◐\|○" BIBLIOGRAPHY.md | cut -c1-400 | head -60
+2026-12-24T06:51:06Z Bash: cd ~/wt/loop && sed -n 19p BIBLIOGRAPHY.md; sed -n 23,25p BIBLIOGRAPHY.md; sed -n 22p BIBLIOGRAPHY.md | cut -c1-1500; git diff f161581 e47cc99 -- BIBLIOGRAPHY.md | head -30
+2026-12-24T06:51:17Z Bash: cd ~/wt/loop && cat research/atlas2/T0012-red-team/README.md; grep -n -i "loop reviewer\|reviewer of the loop\|recenzent smyčky\|recenze T00\|ChatGPT" RESEARCH_LOG.md | tail -20 | cut -c1-250
+2026-12-24T06:51:21Z Bash: cd ~/wt/loop && grep -n -i "reviewer" RESEARCH_LOG.md | tail -25 | cut -c1-300
+2026-12-24T06:51:23Z Bash: cd ~/wt/loop && sed -n 395,520p RESEARCH_LOG.md | cut -c1-400
+2026-12-24T06:51:29Z Bash: cd ~/wt/loop && grep -rn -i "chat project\|Claude Chat\|separate chat\|loop reviewer" --include=*.md . 2>/dev/null | grep -v "^./papers\|/review" | cut -c1-250 | head -15
+2026-12-24T06:51:34Z Bash: cd research-loop/papers/atlas2 && grep -n -i -w "new\|first\|novel\|novelty\|independent\|independently\|improv\|best\|optimal\|sharp\|exact" main.md | cut -c1-220
+2026-12-24T06:51:47Z Bash: cd ~/wt/loop && sed -n 34p BIBLIOGRAPHY.md; grep -n "C_avg\|3.236\|Konyagin" research/atlas2/T0006-kmax/README.md | cut -c1-300
+2026-12-24T06:51:50Z Bash: cd ~/wt/loop && sed -n 1,73p research/atlas2/T0006-kmax/README.md | sed -n 25,73p
+2026-12-24T06:52:04Z Bash: cd ~/wt/loop && ls certificates/atlas2/ 2>/dev/null; head -c 600 research/atlas2/T0018-certified-minima/logs/t2_fixed.jsonl; echo; head -40 research/atlas2/T0018-certified-minima/batch_cert.py
+2026-12-24T06:52:56Z Bash: cd ~/wt/loop && git cat-file -t 3276432 2>&1; git show 3276432:papers/integer-complexity-drop-patterns/manuscript/main.tex 2>/dev/null | grep -n -i "lemma\|label{lem\|Theorem E\|human\|review\|formaliz" | head -
+2026-12-24T06:53:01Z Bash: cd ~/wt/loop && git show 3276432:papers/integer-complexity-drop-patterns/manuscript/main.tex | sed -n 25,40p; git show 3276432:papers/integer-complexity-drop-patterns/manuscript/main.tex | sed -n 262,380p
+2026-12-24T06:53:06Z Bash: cd ~/wt/loop && git show 3276432:papers/integer-complexity-drop-patterns/manuscript/main.tex | sed -n 380,420p; git show 3276432:papers/integer-complexity-drop-patterns/manuscript/main.tex | sed -n 1080,1100p
+2026-12-24T06:53:10Z Bash: cd ~/wt/loop && git show 3276432:papers/integer-complexity-drop-patterns/manuscript/main.tex | sed -n 1100,1136p
+2026-12-24T06:53:26Z Bash: cd research-loop/research/atlas2/T0018-certified-minima && for f in logs/*.log logs/*.json; do echo "$f: $(grep -c REJECT $f)"; done; cat logs/delta3.summary.json | head -c 800; echo; grep -n "negctl\|45" least_delt
+2026-12-24T06:53:29Z Bash: cd research-loop/research/atlas2/T0018-certified-minima && grep -n "REJECT\|negative\|control" logs/delta3.log logs/delta4.log | cut -c1-200; grep -n "negctl\|negative" -i least_delta.py | head
+2026-12-24T06:53:39Z Bash: cd research-loop/research/atlas2/T0015-alg8-certificate && for f in logs/*.log; do echo "== $f: $(grep -c -i 'REJECT' $f) rejects; $(head -c 200 $f | tr '\n' ' ')"; done 2>/dev/null | cut -c1-300; grep -l "tamper" l
+2026-12-24T06:53:42Z Bash: cd research-loop/research/atlas2/T0015-alg8-certificate && grep -n -i "reject\|tamper\|verdict" logs/check_40.log logs/check_34.log | head; grep -n -i "verdict\|REJECT" logs/check_A.log | head
+2026-12-24T06:53:49Z Bash: cd ~/wt/loop && git show 3276432:papers/integer-complexity-drop-patterns/manuscript/main.tex | grep -n "107\|Cor.*5\.[45]\|Altman--Zelinsky\|321" | head -20
+2026-12-24T06:54:03Z Bash: cd research-loop/papers/atlas2 && grep -n -i "nov\|prvn\|nezávisl\|dokáz\|všechn\|nejlepší\|přesn\|ověřen" PREHLED.md | cut -c1-200
+2026-12-24T06:55:41Z Bash: cd research-loop/papers/atlas2 && grep -n "No threshold free\|logarithmic terms are necessary\|least such \$n\$)\|not marked as superseded\|45 false\|level 44\|needs exponential width in general\|exponential in the 
+2026-12-24T06:55:59Z Bash: cat >> scratch/redteam/H/notes.md <<'EOF' ⏎  ⏎ ## Phase 2: evidence checks (notes, logs, Lean, bibliography) ⏎ Numbers spot-checked OK (>40): Table 5.3 all 23 T0018 entries (w, C_*, level)
+2026-12-24T06:56:22Z Bash: cat >> scratch/redteam/H/notes.md <<'EOF' ⏎  ⏎ ## FINAL LIST (full) ⏎ O1 main 566, 841; 515-516, 548, 555; PREHLED 58+61-62 — R-0336 label drops RESULTS caveat "tampered copies and negativ
+2026-12-24T06:56:45Z Bash: cat > scratch/redteam/H/report.txt <<'EOF' ⏎ Red-team H: findings for papers/atlas2/main.md (M) and PREHLED.md (P), HEAD 4bc1430. I modified no repository files. Full notes: scratch/…
+2026-12-24T06:57:04Z Bash: cat > scratch/redteam/H/report.txt <<'EOF' ⏎ Red-team H: main.md (M) and PREHLED.md (P), HEAD 4bc1430. No repository files changed. Full notes: scratch/redt
+2026-12-24T06:57:19Z SubagentHandback: {"message": "Red-team H: main.md (M) and PREHLED.md (P), HEAD 4bc1430. No repository files changed. Full notes: scratch/…

@@ -1,0 +1,8 @@
+heads with >= 3 shifts:  2582; max drop of dst_obs over the last 3 shifts = 1.000
+   band minima of D: (-99, 1): -, (1, 2): -0.585 (n=1098), (2, 3): -1.807 (n=8952), (3, 4): -2.322 (n=26832), (4, 99): -3.000 (n=53662)
+heads with >= 6 shifts:   608; max drop of dst_obs over the last 3 shifts = 1.000
+   band minima of D: (-99, 1): -, (1, 2): -0.585 (n=1098), (2, 3): -1.807 (n=8712), (3, 4): -2.322 (n=24174), (4, 99): -3.000 (n=34914)
+heads with >= 9 shifts:   142; max drop of dst_obs over the last 3 shifts = 0.000
+   band minima of D: (-99, 1): -, (1, 2): -0.585 (n=1098), (2, 3): -1.807 (n=7176), (3, 4): -2.322 (n=13644), (4, 99): -2.807 (n=6564)
+heads with >= 12 shifts:    32; max drop of dst_obs over the last 3 shifts = 0.000
+   band minima of D: (-99, 1): -, (1, 2): -0.585 (n=1098), (2, 3): -1.807 (n=4200), (3, 4): -2.322 (n=3744), (4, 99): -

@@ -1,0 +1,56 @@
+heads 729 <= H < 6561 (3 does not divide H), c <= 242 (3 does not divide c)
+points: 5553684, side-regime points: 16412
+negative-sharing nodes (observed delta_st): 6688, heads with one: 1350
+negative-sharing nodes in the side regime: 0
+W_neg^obs(d) = max W over nodes with delta(Z) < min(delta_st^obs(H), d) - 0.93:
+  d =    1: W_neg^obs = -   (nodes: 0)
+  d =  1.5: W_neg^obs = -   (nodes: 0)
+  d =    2: W_neg^obs = -   (nodes: 0)
+  d =  2.5: W_neg^obs = 0   (nodes: 7)
+  d =    3: W_neg^obs = 2   (nodes: 137)
+  d =  3.5: W_neg^obs = 3   (nodes: 748)
+  d =    4: W_neg^obs = 4   (nodes: 2318)
+  d =  4.5: W_neg^obs = 6   (nodes: 4908)
+  d =    5: W_neg^obs = 6   (nodes: 6098)
+  d =    6: W_neg^obs = 7   (nodes: 6688)
+  d =    7: W_neg^obs = 7   (nodes: 6688)
+longest negative-sharing blocks (H, K, c, W, delta(Z), delta_st^obs(H), side):
+   6029 9 7 7 4.231 5.231 False
+   2087 8 7 6 3.128 4.128 False
+   3023 7 1 6 4.116 5.116 False
+   4703 8 8 6 3.909 4.909 False
+   4703 10 80 6 3.909 4.909 False
+   5939 7 1 6 4.272 5.272 False
+   6299 9 17 6 4.111 5.111 False
+   6463 10 29 6 4.041 5.041 False
+   3551 7 5 5 3.676 4.676 False
+   3839 9 29 5 3.463 4.463 False
+   4174 8 14 5 3.235 4.235 False
+   4703 7 5 5 3.909 4.909 False
+   4703 9 61 5 3.909 4.909 False
+   4703 9 79 5 3.909 4.909 False
+   4703 10 127 5 3.909 4.909 False
+   4783 7 5 5 3.863 4.863 False
+   4783 9 79 5 3.863 4.863 False
+   5449 6 1 5 3.507 4.507 False
+   5503 7 5 5 3.480 4.480 False
+   5749 6 1 5 4.361 5.361 False
+   6029 9 71 5 4.231 5.231 False
+   6463 6 2 5 4.041 5.041 False
+   797 8 61 4 2.757 3.756 False
+   863 6 7 4 3.539 4.539 False
+   1031 5 2 4 3.054 4.054 False
+P1 (side regime): candidates 0, of which stable 0
+P2 (W >= 6): candidates 8, of which stable 8
+      6029 9 7 7 4.231 5.231 stable
+      2087 8 7 6 3.128 4.128 stable
+      3023 7 1 6 4.116 5.116 stable
+      4703 8 8 6 3.909 4.909 stable
+      4703 10 80 6 3.909 4.909 stable
+      5939 7 1 6 4.272 5.272 stable
+      6299 9 17 6 4.111 5.111 stable
+      6463 10 29 6 4.041 5.041 stable
+P3 (W > 3d - 5), withdrawn: candidates 0, of which stable 0
+P3' (W > 3d - 4): candidates 0, of which stable 0
+stable candidates overall: 6688 of 6688
+heads with a node whose W is within 1 of the c = 1 edge: 0

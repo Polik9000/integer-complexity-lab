@@ -25,6 +25,36 @@ theorem defect_iff {n E : ℕ} (hn : 0 < n) :
   rw [sub_le_iff_le_add]
   exact eq.trans (by norm_cast)
 
+/-- Equivalent definition of the first stable index, without L, min or star. -/
+theorem stabilizes_iff {n j : ℕ} (hn : 0 < n) :
+    K n ≤ j ↔ ∀ t : ℕ, C (3^t*(3^j*n)) = C (3^j*n) + 3*t := by
+  constructor
+  · intro hj t
+    rw [← shift,price hn,price hn,tail hn (show K n ≤ t+j by omega),tail hn hj]
+    omega
+  · intro ht
+    have h := ht (K n)
+    rw [← shift,price hn,price hn,tail hn (show K n ≤ K n + j by omega)] at h
+    exact first (by omega)
+
+/-- The general family in real notation, with the head, offset and
+onset fixed before k. The full arithmetic data are in theorem_R. -/
+theorem real_R {n q : ℕ} (hn : 0 < n) (hq : 0 < q) (qs : List ℕ)
+    (ht : qs ≠ []) (hs : ∀ i ∈ qs, 0 < i) :
+    ∃ a b k₀ : ℕ, 1 < a ∧ 0 < b ∧ ∀ k ≥ k₀,
+      n*q*qs.prod ≤ K (3^k*a+b) ∧
+      stableDefect (3^k*a+b) ≤ 2*(q : ℝ)+qs.sum+n+1 := by
+  obtain ⟨l,b,he,_,hb,_,k,h⟩ := theorem_R hn hq qs ht hs
+  have hh := congrArg List.length he
+  rw [List.length_map,(constants_spec hn hq qs hs).1] at hh
+  refine ⟨A l,b,k,Abig (by intro hz; rw [hz,List.length_nil] at hh; omega),hb,?_⟩
+  intro i hi
+  have hn' : 0 < 3^i*A l+b := by omega
+  refine ⟨(h i hi).1, ?_⟩
+  have hd := (defect_iff hn').2 (h i hi).2
+  push_cast at hd ⊢
+  exact hd
+
 theorem real_witnesses (D : ℝ) (hD : 9 ≤ D) (X : ℕ) :
     ∃ n : ℕ, X ≤ n ∧ 1 < n ∧ stableDefect n ≤ D ∧ 3 ^ (⌊D / 3⌋₊ - 1) ≤ K n := by
   have hk : 3 ≤ ⌊D / 3⌋₊ := Nat.le_floor (by norm_num; linarith)

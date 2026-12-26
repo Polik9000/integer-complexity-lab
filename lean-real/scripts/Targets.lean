@@ -20,7 +20,7 @@ example (n q : ℕ) (qs : List ℕ) (hn : 0 < n) (hq : 0 < q)
   rw [List.length_map,(constants_spec hn hq qs hs).1] at hh
   exact ⟨A l,b,k,Abig (by intro hz; rw [hz,List.length_nil] at hh; omega),hb,h⟩
 
-example (D : ℝ) (hd : 9 ≤ D) :
+example (D : ℝ) (hd : 0 ≤ D) :
     Kmax D ≤ (2 : ℝ)^D * (4096 * (D + 2)^2) :=
   le_trans (upper_ceil D hd) (envelope_bound D (by linarith))
 
@@ -38,3 +38,7 @@ example (D : ℝ) (hd : 9 ≤ D) :
 #print axioms IntegerComplexity.Atlas.Exponential.continuous_lower
 #print axioms IntegerComplexity.Atlas.Exponential.upper_integer
 #print axioms IntegerComplexity.Atlas.Exponential.upper_real
+#print axioms IntegerComplexity.Atlas.Exponential.stabilizes_iff
+#print axioms IntegerComplexity.Atlas.Exponential.real_R
+#print axioms IntegerComplexity.Atlas.Exponential.stableDefect_nonneg
+#print axioms IntegerComplexity.Atlas.Exponential.upper_pointwise

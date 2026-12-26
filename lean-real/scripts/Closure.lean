@@ -1,4 +1,5 @@
 import Lean
+import Lean.Replay
 
 /-! Inspect the compiled modules without running their initializers. Following
 the worklist in lean-cert/scripts/AxiomCheck.lean, visit the union of the
@@ -25,12 +26,13 @@ def main : IO Unit := do
       | .thmInfo _ => count := count + 1
       | .axiomInfo _ => throw (IO.userError s!"new axiom {ci.name}")
       | _ => pure ()
-      unless ci.isUnsafe do todo := todo.push ci.name
+      unless ci.isUnsafe || ci.isPartial do todo := todo.push ci.name
     IO.println s!"{m}: {count} theorem declarations"
     thms := thms + count
   if modules < 15 || thms == 0 then throw (IO.userError "incomplete module set")
   let mut seen : NameSet := {}
   let mut axs : NameSet := {}
+  let mut decls : Std.HashMap Name ConstantInfo := {}
   while h : todo.size > 0 do
     let n := todo[todo.size - 1]
     todo := todo.pop
@@ -38,6 +40,8 @@ def main : IO Unit := do
     seen := seen.insert n
     let some ci := env.find? n | throw (IO.userError s!"unknown constant {n}")
     if ci.isUnsafe then throw (IO.userError s!"unsafe dependency {n}")
+    if ci.isPartial then throw (IO.userError s!"partial dependency {n}")
+    decls := decls.insert n ci
     todo := todo ++ ci.type.getUsedConstants
     match ci with
     | .axiomInfo _ => axs := axs.insert n
@@ -53,3 +57,13 @@ def main : IO Unit := do
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]
   unless axs.size == allowed.length && allowed.all axs.contains do
     throw (IO.userError "unexpected axiom closure")
+
+  -- Like leanchecker --from-export, add the quotient package just once.
+  -- Replay the *whole* reachable subgraph, including dependencies in Mathlib.
+  let extra := [`Quot.mk, `Quot.lift, `Quot.ind]
+  let input := extra.foldl (fun ds n => ds.erase n) decls
+  let checked ← (← mkEmptyEnvironment).toKernelEnv.replay input
+  for (n, ci) in decls do
+    let some fresh := checked.find? n | throw (IO.userError s!"not replayed: {n}")
+    if fresh != ci then throw (IO.userError s!"declaration mismatch: {n}")
+  IO.println s!"empty kernel replay: {decls.size}/{seen.size} declarations match"

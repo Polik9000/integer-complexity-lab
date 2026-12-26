@@ -5,6 +5,9 @@ import runpy
 
 import pytest
 
+from algorithms.exact_single import ExactSearch
+from algorithms.exact_table import complexity_table
+
 
 ROOT = Path(__file__).resolve().parents[1]
 ATLAS = ROOT / "research" / "atlas2"
@@ -26,11 +29,23 @@ def test_final_term_after_peeling_every_seed(gap):
         drec["margin"](p, (groups, rest), terms[:1])
 
 
-def test_shift_transfer_short_window():
-    # Efficient representation checked against C(387479539) in the table replay.
+@pytest.fixture(scope="module")
+def exact():
+    return ExactSearch(complexity_table(2400)).complexity
+
+
+def test_tight_sum_before_stabilization(exact):
+    n = 123707 * 3**4
+    price = exact(n, 50)
+    assert price == exact(n-1, 49) + 1 == 50
+    assert exact(3*n, 52) - 15 == 37 < price - 12 == 38
+
+
+def test_shift_transfer_short_window(exact):
     ell, k, sigma = 8, 10, 5
     x, y = 3**7, 3**k
     assert (3*x + 1)*y + 1 == (3**ell + 1)*3**k + 1 == 387479539
+    assert exact(387479539, 56) == 5 + 3*(7 + k)
     first = min(e for e in (0, k, k + 7) if e >= ell + sigma)
     assert first == 17 and first > k
     assert 2*sigma <= k < ell + 2*sigma
@@ -46,12 +61,12 @@ def test_real_budget_floor():
         assert 3*exponent + 3 <= d/10
 
 
-def test_head_observation_is_not_stability():
+def test_head_observation_is_not_stability(exact):
     observe = runpy.run_path(str(ATLAS / "T0052-Kmax" / "negshare.py"))["observe"]
     # C(3^j H) for H=887. Index by n, as in EXP-0011.
     costs = bytearray(887*3**4 + 1)
     for j, value in enumerate([23, 25, 28, 31, 34]):
-        costs[887*3**j] = value
+        costs[887*3**j] = exact(887*3**j, value)
     head = observe(costs, 887)
     assert head.shifts_after_observed_min_ge_3 and head.visible_drop
     assert (head.first_min, head.best) == (1, 22)
@@ -59,7 +74,8 @@ def test_head_observation_is_not_stability():
 
     z = 1619*3**2 - 7
     costs = bytearray(z*9 + 1)
-    costs[z], costs[z*3], costs[z*9] = 30, 33, 35
+    for j, value in enumerate([30, 33, 35]):
+        costs[z*3**j] = exact(z*3**j, value)
     node = observe(costs, z)
     assert (node.first_min, node.best) == (2, 29)
     assert node.visible_drop and not node.shifts_after_observed_min_ge_3
@@ -85,7 +101,7 @@ def test_prefix_coverage_of_original_table():
     assert 27*150_000_000 - 4_000_000_000 == 50_000_000
 
 
-def test_five_h0013_refutations():
+def test_five_h0013_refutations(exact):
     import json
     from algorithms.expression import evaluate
 
@@ -100,6 +116,7 @@ def test_five_h0013_refutations():
         cert = json.loads(file.read_text())
         expr = evaluate(cert["expression"])
         assert (expr.value, expr.ones) == (int(cert["n"]), cert["ones"])
+        assert exact(expr.value, expr.ones) == expr.ones
         certs[expr.value] = expr.ones
     assert len(certs) == len(cases)
     for ell, prev, k in cases:
@@ -119,3 +136,51 @@ def test_replayed_sharing_reports():
         assert f"visible drops of H: {rows} rows ({heads} heads)" in after
         assert f"visible drops of Z: {nodes} rows" in after
         assert "stable candidates" not in after
+
+
+def test_uncensored_linear_envelopes():
+    costs = complexity_table(2308)
+    data = ATLAS / "T0050-Q-long" / "explore_small.txt"
+    totals = [0, 0]
+    failures = []
+    for line in data.read_text().splitlines():
+        fields = line.split()
+        a = int(fields[0])
+        if a < 5:
+            continue
+        for sign, (column, margin) in enumerate([(3, 17), (5, 558)]):
+            w, edge = map(int, fields[column:column+2])
+            if not 0 <= w <= edge-2:
+                continue
+            totals[sign] += 1
+            exponent = 400*costs[a] - 100*w
+            # w <= 4*delta + margin/100, with no floating-point comparison.
+            assert a**1200 <= 3**(exponent + margin)
+            if sign == 0 and a**1200 > 3**(exponent + 16):
+                failures.append((a, w))
+    assert totals == [312, 247]
+    assert failures == [(19, 4)]
+    assert 19*3**5 - 1 == 2*2308 and costs[2] + costs[2308] < 15 + costs[19] + 2
+
+
+def test_prime_family_rounding():
+    from decimal import Decimal, localcontext
+
+    def head(m):
+        return 1 + 4*(3**m + 1)*(1 + ((3**m - 3)//2)*(3**(2*m - 1) + 1))
+
+    assert head(1) == 17
+    with localcontext() as ctx:
+        ctx.prec = 50
+        for m, price, bound, ratio in [
+            (5, 64, 5130, 196), (7, 89, 6110, 246), (18, 223, 8108, 524),
+            (155, 1872, 13108, 3070), (295, 3553, 14108, 5488),
+        ]:
+            delta = price - 3*Decimal(head(m)).ln()/Decimal(3).ln()
+            assert 1000*delta < bound
+            if m == 295:
+                assert 100000*head(m) > 199999*3**1179
+                assert 199999**30000 > 3**18927 * 10**150000
+                assert ratio*161073 < 884*1000000 < ratio*161080
+            else:
+                assert 100000*(3*m-1) > ratio*(bound+2000)

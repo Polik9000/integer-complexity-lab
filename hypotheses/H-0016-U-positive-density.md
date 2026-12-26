@@ -1,13 +1,20 @@
-# H-0016: the unstable numbers have positive density; the first-drop hazard depends only on the relative defect
+# H-0016: positive lower density of unstable numbers and a model for the first drop
 
 - **Status:** CONJECTURE (registered 2026-12-25, loop task T0058). Part (b) is the hypothesis behind (a), supported by a
   held-out test; (a) is a heuristic consequence, not implied by (b) alone.
 - **Related:** RQ-10, H-0005, R-0305, R-0300, R-0306, T0058 (`research/atlas2/T0058-U-upper/README.md`), EXP-0021.
 - **Statement.**
-  (a) U has positive lower density; in particular #U(X) = o(X) is false.
+  (a) liminf as X → ∞ of #U(X)/X is strictly positive. This implies that #U(X) = o(X) is false. The converse need not hold.
   (b) For 3 ∤ n with relative defect z = δ(n) − mean δ (at the size of n) in the middle range z ∈ [0.4, 2.2], the probability
   that C(3n) ≤ C(n) + 2 is approximately a fixed increasing function φ(z), independent of the size of n (b ≳ 23). For z ≤ 0
   this is false in the data (see Evidence).
+- **Scope clarification (2026-12-26, after PR #33).** Part (b) is a heuristic model. For the finite Q1 check take uniform counting
+  measure on the integers in each dyadic block with 3 ∤ n and ⌊δ(n)⌋ = d, using only complete cells with C(3n) available.
+  The empirical hazard h is the fraction with a first-step drop. The frozen [Q1 code](../experiments/EXP-0021-T0058-tightness-hazard/q1.py)
+  uses z = d + 0.5 − mean δ of the block, log-linear interpolation on the eight training points, at least 100,000 inputs per
+  test cell within the interpolation range, and 0.8 ≤ h/φ(z) ≤ 1.25. This operational tolerance applies to the registered bin
+  test. It does not specify a convergence law for individual z. The middle band would also need positive limiting lower mass
+  and a positive uniform lower hazard to support (a). The predictions below remain untested on future complete blocks.
 - **Evidence.**
   - Exact table to 4·10⁹ (EXP-0021): at fixed ⌊δ⌋ the first-step hazard falls sharply with size. In z the blocks
     20, 24, 28 give one increasing sequence (3.8 % at z = 0.34, 22 % at z = 1.34, 78 % at z = 2.72); these eight points share

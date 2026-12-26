@@ -14,9 +14,9 @@ Značení:
 
 **Bod 1 je splněný, mez ale není nová.** Mez nezávislá na $n$ platí:
 $K(n)\le2^{\delta_{st}(n)+O(\log(\delta_{st}(n)+2))}$. Je `PROVEN` vůči `LITERATURE` už od T0031 (Důsledek 3, zapsáno v R-0358).
-Mez $K\le n^{0{,}35}$ z R-0358 je jen její důsledek (přes $\delta\le0{,}555\log_3n$). Rozpor mezi STATE („jen $n^{0{,}35}$“) a T0044
-(„$2^{\delta_{st}+O(\log)}$“) je tedy jen ve čtení R-0358: platí obojí. Důkaz závisí jen na $\delta_{st}(n)$, ne na $\delta(n)$; výjimkou
-je pouze $n=1$. Tady ho přepisujeme samostatně a s konstantou menší asi o faktor $9{,}3D$ (Věta 1).
+Podle KO je $\delta_{st}(n)\le\delta(n)\le0{,}5552\log_3n+o(\log n)$, tedy
+$K(n)\le n^{0{,}5552\log_32+o(1)}\le n^{0{,}3503+o(1)}$. Exponent $0{,}35$ samotný z tohoto dosazení neplyne.
+Odhad v defektu potřebuje jen $\delta_{st}(n)$ pro $n>1$. Tady ho přepisujeme samostatně a s konstantou menší asi o faktor $9{,}3D$ (Věta 1).
 
 **Nové v repozitáři** (novost v literatuře netvrdíme, viz „Co ověřeno“):
 1. **Věta 2 (struktura velkého $K$; `PROVEN` vůči Větě 1 z T0047).** Má-li terminální činitel vůdce velkou valuaci $v$, nese jeho větší sčítanec

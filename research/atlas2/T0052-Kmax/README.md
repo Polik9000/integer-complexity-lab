@@ -153,7 +153,7 @@ $\kappa=\prod_\ell\rho_\ell/(1-1/\ell)$. Pro $\ell=2$ je $a_m$ liché, pro $\ell
 | $10^3$ | 2,692 | 3,53 | 4,73 | 7,55 | 0,267 |
 | $10^4$ | 2,620 | 3,43 | 4,61 | 7,35 | 0,260 |
 
-Nalezeno je 5 prvočísel pro $m\le1400$ ($m=5,7,18,155,295$; R-0366), což s odhadem souhlasí. Oponent (`red-team/my_heur.py`)
+Nalezeno je 5 prvočísel pro $5\le m\le1400$ ($m=5,7,18,155,295$; R-0366), což s odhadem souhlasí. Oponent (`red-team/my_heur.py`)
 počítá $a_m\bmod\ell$ přímo z definice v T0040 a dostává stejné $\kappa=2{,}6917$ ($L=10^3$). Součin marginálních hustot
 zanedbává korelace mezi prvočísly se soudělnými řády:
 - společné síto ($\ell\le10^3$, $5\le m\le2\cdot10^5$) dává $\kappa_{emp}=2{,}652$, tedy o 1,5 % méně;
@@ -209,8 +209,8 @@ začíná až od $d\ge1190$. Test neodliší polynom od exponenciály.
 
 Tabulka EXP-0011 (`cost.bin`, 4 000 000 001 bajtů, uint8 pro indexy $0..4\cdot10^9$; jak ji vytvořit, viz `experiments/EXP-0011-*`).
 ```
-python3 negshare.py <cost.bin> 2 729       > train_negshare.txt   # 0,3 s
-python3 negshare.py <cost.bin> 729 6561    > test_negshare.txt    # 5,5 s (test_negshare.time)
+python3 negshare.py <cost.bin> 2 729       > train_negshare_review.txt   # 0,3 s
+python3 negshare.py <cost.bin> 729 6561    > test_negshare_review.txt
 python3 gaps.py <cost.bin> 2 6561          > gaps.txt             # 2,6 s
 (time (python3 heur.py 1000; python3 heur.py 10000)) > heur.txt 2>&1   # 5,4 s, bez tabulky
 python3 un.py <cost.bin>                   > un.txt               # < 1 s

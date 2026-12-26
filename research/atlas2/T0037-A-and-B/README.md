@@ -35,7 +35,7 @@ oponentuře S: dřívější verze měla chybu $2^{5{,}39267}<42$, ve skutečnos
 výsledek zlepšilo z $r\ge39$ na $r\ge19$.)
 
 Věta 1 nepotřebuje stabilitu $a$ ani žádnou podmínku na mezery. Váhová mez z čísla s mnoha číslicemi sama vynutí stabilní
-defekt $\ge3$.
+defekt $\delta_{st}(a)\ge2$. Celočíselnost pak vynutí $C_*(a)\ge3\ell+3$, nikoli $\delta_{st}(a)\ge3$.
 
 ## Tvrzení 2 (co zbývá v (A))
 

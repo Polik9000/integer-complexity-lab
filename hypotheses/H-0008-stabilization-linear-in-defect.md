@@ -3,9 +3,10 @@
 - **Status:** REFUTED (2026-12-24, loop task T0040, R-0365), relative to the affine recurrence (Theorem A, R-0308) and T0030
   Lemma 4. Refuted again the same day unconditionally and `FORMALLY VERIFIED` (loop task T0044, R-0373, Lean `not_H0008`). Registered as CONJECTURE 2026-12-23T22:31Z, before the held-out test below. The record is kept.
 - **Related:** loop tasks T0006, T0013; R-0314 (proven K(n) ≤ n^{3.27+o(1)}).
-- **Statement.** (a) For every **unstable** n ≠ 1: K(n) ≤ 2·δ_st(n) − 2. (b) Stronger, local form: every terminal factor w of a
-  leader (w ≥ 2, w ≠ 3, no tight product) satisfies ν₃(w) ≤ 2·δ(w) − 2.
-  Consequence of (a): K(n) = O(log n), against the proven n^{3.27}.
+- **Statement.** (a) For every **unstable** n > 1: K(n) ≤ 2·δ_st(n) − 2. (b) Equivalent local form (R-0320): every terminal w > 3
+  with 3 ∣ w (no tight product) satisfies ν₃(w) ≤ 2·δ(w) − 2.
+  The original scope missed 3 ∣ w (w = 2 already fails). The exclusions n = 1 and w = 3 are essential.
+  The corrected pair is still refuted by R-0373. Hypothetical consequence of (a): K(n) = O(log n), against the proven n^{3.27}.
 - **Evidence (training, looked at before registration):** in C(1..4·10⁸), terminal w divisible by 3 have ν₃(w) ≤ 6;
   the maxima per defect band (`research/atlas2/T0013-terminal-valuation/termval.c`) are 1, 2, 3, 5, 6 for δ in
   [2,2.5), [2.5,3), [3,3.5), [3.5,4), [4,4.5), attained by 321, 32769, 111105, 885249 = 3⁵·3643, 27883521 = 3⁶·38249;

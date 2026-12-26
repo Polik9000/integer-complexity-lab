@@ -48,11 +48,11 @@ Podmínky:
 
 Na prořezávacích pravidlech T0015/T0020 (podmínka (A2) z T0022) Věta 1 **nezávisí**.
 
-**Důsledek 1** ($\|N_4\|=122$; horní mez $\le122$ je `COMPUTATIONALLY VERIFIED` certifikátem výše; přesná hodnota je podle
-pravidla B-6 `CONJECTURE`). Rovnost plyne už z části Věty 1 pro $k=3$. Kdyby bylo $\|N_4\|\le121$, bylo by
-$\delta(N_4)\le121-3\log_3N_4=2{,}6081<2{,}97$ a $\log_2s(N_4)-\delta(N_4)\ge6-2{,}6081=3{,}39>c_3$, což je spor. Matematicky je
-tedy Důsledek 1 stejně spolehlivý jako Věta 1. Dolní mez ale nemá certifikát, který by ověřil nezávislý kontrolor
-s pevně daným tvrzením, a B-6 pro přesné hodnoty mimo úplnou tabulku takový certifikát vyžaduje. Proto `CONJECTURE`.
+**Důsledek 1 (R-0405).** Matematická implikace z Věty 1 a výrazu za 122 jedniček je `PROVEN` relativně k R-0404.
+Rovnost $\|N_4\|=122$ plyne už z části pro $k=3$. Kdyby bylo $\|N_4\|\le121$, bylo by
+$\delta(N_4)\le121-3\log_3N_4<2{,}61<2{,}97$ a $\log_2s(N_4)-\delta(N_4)>6-2{,}61=3{,}39>c_3$, což je spor.
+**Registr podle B-6.** Horní mez $\le122$ je `COMPUTATIONALLY VERIFIED`. Pro přesnou hodnotu ponecháváme
+`CONJECTURE`, protože chybí samostatný dolní certifikát přijatý kontrolorem s pevným tvrzením.
 $N_4\approx6{,}7\cdot10^{18}$ leží daleko za tabulkou. $\|N_3\|=61$ je naproti tomu v úplné tabulce do $4\cdot10^9$ (R-0303).
 
 **Důsledek 2** (štítek jako u Věty 1). H-0010 platí pro všechna $n<3^{62}\approx10^{29{,}6}$ a $s(n)\le2^{\delta(n)+2{,}3918852}$

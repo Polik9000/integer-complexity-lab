@@ -106,17 +106,23 @@ Pro $m\ge2$ položme $B_m=(3^m-3)/2$ a $a_m=1+4(3^m+1)\bigl(1+B_m(3^{2m-1}+1)\bi
 Výraz pro $a_m$ generuje `family_am.py --expr m`. Certifikáty `ATLAS2-T0040-a{7,18,155,295}.json` (horní meze 89, 223, 1872, 3553)
 přijal `verify.py`.
 
-**Prvočísla v rodině.** Pro $m\le1400$ je $a_m$ prvočíslo právě pro $m=5,7,18,155,295$ (`search_am.py` → `search_am.txt`
-pro $m\le600$, `search_am_range.py 601 1400` → `search_am_601_1400.txt`, 8 CPU-min). Ostatní $m$ vyřadil
+**Prvočísla v rodině.** Pro $2\le m\le1400$ je $a_m$ prvočíslo právě pro $m=5,7,18,155,295$ (`search_am.py` → `search_am.txt`
+pro $2\le m\le600$, `search_am_range.py 601 1400` → `search_am_601_1400.txt`, 8 CPU-min). Ostatní $m$ vyřadil
 Fermatův test se základem 2, a to je důkaz složenosti. Pro každé z těchto pěti $m$ je prvočíselnost dokázaná Lemmatem P.
 
 | $m$ | $h=3m-1$ | $U$ | $\delta(a_m)<$ | $s(A_m)$ | závěr: $K(N)\ge$ | $\delta_{st}(N)<$ | $K/\delta_{st}>$ |
 |---|---|---|---|---|---|---|---|
 | 5 | 14 | 64 | 5,130 | 10 | 14 | 7,13 | 1,96 |
-| 7 | 20 | 89 | 6,110 | 14 | 20 | 8,11 | 2,47 |
-| 18 | 53 | 223 | 8,107 | 36 | 53 | 10,11 | 5,24 |
-| 155 | 464 | 1872 | 13,107 | 310 | 464 | 15,11 | 30,7 |
-| 295 | 884 | 3553 | 14,107 | 590 | 884 | 16,11 | 54,9 |
+| 7 | 20 | 89 | 6,110 | 14 | 20 | 8,11 | 2,46 |
+| 18 | 53 | 223 | 8,108 | 36 | 53 | 10,11 | 5,24 |
+| 155 | 464 | 1872 | 13,108 | 310 | 464 | 15,11 | 30,7 |
+| 295 | 884 | 3553 | 14,108 | 590 | 884 | 16,11 | 54,88 |
+
+Mimo rozsah Věty 3 je ještě $a_1=17$. Meze v posledním sloupci počítáme z $h/(\delta(a_m)+2)$
+před zaokrouhlením. Pro $m=295$ samotné $16{,}108$ nestačí. Dosazením do vzorce výše
+$10^5a_{295}>199999\cdot3^{1179}$ a celočíselně $199999^{30000}>3^{18927}10^{150000}$.
+Tedy $\delta(a_{295})\le3553-3\log_3a_{295}<16-1{,}8927=14{,}1073$,
+takže $884/16{,}1073>54{,}88$. U ostatních řádků stačí meze ve čtvrtém sloupci.
 
 Ve všech řádcích platí $s(A_m)\ge\lfloor\delta\rfloor+3$ a $a_m$ je prvočíslo. Podmínka ($*$) tedy platí a Věta 1 dává uvedené
 závěry (`PROVEN` relativně k R-0308 a T0030 Lemmatu 4). Pro $m=5$ je to tentýž příklad jako v Důsledku 2.
@@ -146,7 +152,7 @@ v exponentu, resp. přesně v základu 2, pokud je nekonečně mnoho prvočísel
 
 *Heuristika* (není tvrzení): $a_m=(2x^4-4x^3-3)/3$ pro $x=3^m$. „Pravděpodobnost“ prvočíselnosti je řádu $1/\ln a_m\approx1/(4{,}4m)$
 krát lokální faktor. Řada diverguje, takže se čeká nekonečně mnoho prvočísel (podobně jako u Mersennových čísel). Pět prvočísel
-pro $m\le1400$, z toho žádné v $601..1400$, je s takovou heuristikou slučitelné, ale nic nedokazuje.
+pro $2\le m\le1400$, z toho žádné v $601..1400$, je s takovou heuristikou slučitelné, ale nic nedokazuje.
 
 ## Proč krok 1 dál nevede, a co místo něj (rozbor)
 
@@ -184,7 +190,7 @@ Oponent U (`red-team/phase1.md` psaný před čtením README, `phase2.md`, skrip
   $(P,Q)$; certifikát; konzistenci s R-0344, R-0358, R-0321.
 - Ověřil Větu 3: počet jedniček je přesně $12m+2+E(m-1)$ pro $m=3..300$ vlastním konstruktorem a striktním parserem.
 - Ověřil Lemma P (klasický $N+1$ test Morrisona / Brillhart–Lehmer–Selfridge s $F=3^h$; vlastní důkaz, druhá implementace
-  s jinými parametry pro všech pět $m$) a Fermatův sken $m\le1400$.
+  s jinými parametry pro všech pět $m$) a Fermatův sken $2\le m\le1400$.
 - Verdikt: žádná matematická chyba, H-0008 `REFUTED` a Outcome A jsou oprávněné.
 
 ## Oprava po oponentuře

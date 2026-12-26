@@ -7,16 +7,15 @@ Zadání `…/loop/tasks/T0017.md`. Hypotéza [H-0010](../../../hypotheses/H-001
 Šířka separace $2M(\Lambda)=2\cdot2^{\Lambda/e}$ i mez $K\le V(\delta_{st})$ pocházejí z ciferné meze $s(n)\le2^{\delta(n)/e}$
 (Lemma 2.1 rukopisu). Dolní mez z T0014/T0016 je $2^{\Lambda-2}$, resp. $2^{s(b)/\sigma(a)-3}$.
 
-**Tvrzení 1 (PROVEN, elementární; proč indukce nedá víc).** Mez tvaru $s(n)\le2^{\kappa\delta(n)}$ bez konstanty platí
+**Tvrzení 1 (PROVEN, elementární; čistá mocninná mez).** Mez tvaru $s(n)\le2^{\kappa\delta(n)}$ bez konstanty platí
 pro všechna $n$ jen při $\kappa\ge1/e$, protože $s(2)=2$ a $\delta(2)=e$. Mez s konstantou, $s(n)\le A\cdot2^{\kappa\delta(n)}$
-s $A>1$, se indukcí přes těsné součiny dokázat nedá: z $s(xy)\le s(x)s(y)$ by vyšlo $A^2$. Exponent $1/e$ je tedy pro metodu
-z rukopisu optimální. Lepší exponent vyžaduje argument, který s malými konstantami (zejména s mocninami 2, kde je
-$s(xy)\le s(x)s(y)$ velmi volné) nezachází multiplikativně.
+s $A>1$, se neuzavře pouhým vynásobením odhadů činitelů těsného součinu. Z $s(xy)\le s(x)s(y)$ by vyšlo $A^2$. Exponent $1/e$ je tedy pro metodu
+z rukopisu optimální. Silnější indukční předpoklad tím vyloučen není.
 
-**Data a hypotéza.** Do $4\cdot10^9$ je $\max(\log_2s(n)-\delta(n))=2{,}392$ ($n=1934950400$, $s=32$); rodina $3^{2^r}-1$
+**Data a hypotéza.** Do $4\cdot10^9$ je $\max(\log_2s(n)-\delta(n))\approx2{,}392$ ($n=1934950400$, $s=32$); rodina $3^{2^r}-1$
 se blíží 2 zdola. **H-0010:** $s(n)\le2^{\delta(n)+3}$ pro všechna $n$. Předregistrovaný falsifikační test T1 (commit
 `40d5bc0` před během) na 2 279 679 strukturovaných číslech mimo tabulku ($2^\alpha\cdot\prod(3^{2^i}+1)\cdot\prod(3^e+1)\cdot\mu$,
-s horní mezí $\|n\|$ ze součtu cen činitelů, tedy s dolní mezí pro $\log_2s-\delta$) **prošel**: maximum 2,392
+s horní mezí $\|n\|$ ze součtu cen činitelů, tedy s dolní mezí pro $\log_2s-\delta$) **nenašel porušení**. Maximum dolních odhadů bylo přibližně 2,392. Skutečné maximum na těchto vstupech z testu neznáme
 (`h0010_test.py`, 27 s).
 
 **Důsledek H-0010 (náčrt, `CONJECTURE`).** Důkazy Věty A a Lemmatu 2.2 používají ciferný součet jen přes $M(D)$. S

@@ -45,7 +45,7 @@ rozhodujícími variantami nerozliší.
      $c\mapsto3c$ je jich 74. Dalších 25 je mezi hlavami T1;
    - (Q⁻) proto potřebuje práh $T$ nad vedlejším režimem: například pro hlavu 107 je $T\ge13$.
 5. **Data délku porušujících úseků mezi lineárním a exponenciálním růstem nerozliší** (`OBSERVATION`):
-   - necenzurovaná maxima splňují $W^*_-\le4\delta+0{,}16$, ale stejně těsně i $W^*_-\le2^\delta+2{,}94$, a v trénovacím rozsahu
+   - necenzurovaná maxima splňují $W^*_-\le4\delta+0{,}17$, ale stejně těsně i $W^*_-\le2^\delta+2{,}94$, a v trénovacím rozsahu
      dokonce konstantu 12;
    - T2 vylučuje jen konstantu (certifikované $W^*_+\ge23$ při $\delta=5{,}62$);
    - předregistrovaný test (P1–P3, lineární model $T=4\delta+O(1)$) **neselhal, ale neměl téměř žádnou sílu**: P2 a P3 nešly
@@ -165,8 +165,11 @@ $3\mid c$ nevynechávají.
   | $[6,7)$ | 1 | 12 | 12 |
 
   - Od $\delta\ge3$ jsou maxima plochá (12–13), což je cenzura hranou tabulky.
-  - Necenzurované hlavy (312 pro (Q⁻), 247 pro (Q⁺)) splňují $W^*_-\le4\delta+0{,}16$ a $W^*_+\le4\delta+5{,}58$. Stejně dobře ale
+  - Necenzurované hlavy (312 pro (Q⁻), 247 pro (Q⁺)) splňují $W^*_-\le4\delta+0{,}17$ a $W^*_+\le4\delta+5{,}58$. Stejně dobře ale
     i $W^*_-\le2^\delta+2{,}94$ a $W^*_+\le2^\delta+6{,}48$ (oponent, `red-team/envelope.txt`).
+  - Oprava R-0384. Pro $a=19$ je $C(a)=9$ a $W^*_-=4$ při hranici 16. Skutečně $19\cdot3^5-1=2\cdot2308$ s cenou
+    $2+23=25<15+9+2$. Protože $19^{1200}>3^{3216}$, stará obálka $4\delta+0{,}16$ selže.
+    Kontrola $a^{1200}\le3^{400C(a)+17-100W}$ platí pro celou uvedenou necenzurovanou množinu.
 - `side.py` → `side.txt`: 101 porušení (Q⁻) ve vedlejším režimu, 37 hlav (nejmenší 59, 89, 107):
   - 27 z nich má $3\mid c$ a jsou to posunuté kopie jiných bodů seznamu, takže nezávislých je 74;
   - 91 ze 101 porušení (30 ze 37 hlav) má $a\equiv2\pmod3$;

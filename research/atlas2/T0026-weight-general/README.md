@@ -13,7 +13,7 @@ Všechny extrémní dvojice pokrytí (T0022) mají tvar $2^{15}\prod(\dots)$. Ro
 exponenty dává $\log_2s-\delta\to\log_2s(2^{15})-15\delta(2)$ pro každé $t$, tedy i pro libovolně velký defekt
 ($\delta\approx1{,}61+t$). Konstanta 2,3918 je tak přirozený kandidát na přesné supremum.
 
-## 2. Proč indukce nefunguje: lemma o asymptotickém režimu
+## 2. Ztráta při násobení odhadů: lemma o asymptotickém režimu
 
 **Lemma 2 (PROVEN, elementární).** Pro low-defect strom $f$ označme $W(f)$ součet ciferných součtů koeficientů a
 $\delta_\infty(f)=C-3\log_3(\text{vedoucí koeficient})$, tedy limitu $\delta_{f,C}(e)$ pro všechna $e_i\to\infty$. Pro
@@ -23,9 +23,9 @@ $\beta_\infty(f):=\log_2W(f)-\delta_\infty(f)$ platí:
 - pro lineární krok je $\beta_\infty(hx+c)\le\beta_\infty(h)$, protože $\log_2(1+s(c))\le C(c)$.
 
 Kladné příspěvky tedy dávají jen konstantní uzly ($K=2^{15}$: 2,39; $K=2$: 0,89). Mez ale *sčítá* příspěvky konstant
-z různých větví, ačkoli se tyto konstanty v číslech násobí ($s(2^{15}\cdot2^{15})=s(2^{30})$, ne $16^2$). Proto žádná mez
-tvaru $s(n)\le2^{\delta(n)+\beta}$ s konstantou $\beta>0$ není uzavřená na těsné součiny. To je přesná podoba překážky
-z T0017 a T0022: indukce musí sledovat, jak se konstanty slučují, nejen jejich počet.
+z různých větví, ačkoli se tyto konstanty v číslech násobí ($s(2^{15}\cdot2^{15})=s(2^{30})$, ne $16^2$). Pouhé vynásobení dvou odhadů $s\le2^{\delta+\beta}$ pro těsný součin vede k
+$s(xy)\le2^{\delta(xy)+2\beta}$. Pro $\beta>0$ tak nezískáme původní konstantu.
+Jde o omezení tohoto kroku. Možnost silnějšího indukčního invariantu zůstává otevřená.
 
 ## 3. Co by obecná H-0010 znamenala pro $\|2^k\|$
 
@@ -54,7 +54,7 @@ dvojky do $2^{31}$ takové $K$ není a pro $k\ge25$ to vylučuje triviální mez
 ## Verdikt
 
 **Outcome C** (přesná překážka): obecná H-0010 implikuje dolní mez $\|2^k\|\ge3k\log_32+\log_2s(2^k)-3$, kterou v přečtených
-zdrojích neznáme (Tvrzení 3). Indukce přes součiny selhává kvůli slučování konstant (Lemma 2). Extrémní konstanta je $2^{15}$
+zdrojích neznáme (Tvrzení 3). Přímé násobení odhadů ztrácí konstantu (Lemma 2). Extrémní konstanta je $2^{15}$
 (Tvrzení 1). Protipříklad jsme nenašli a podle analýzy by musel mít konstantu s neobvykle velkým ciferným součtem.
 
 ## Oprava po T0031 (24. 12.)

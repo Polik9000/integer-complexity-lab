@@ -8,7 +8,7 @@ $\varepsilon_k=-3\log_3(1-3^{-k/2})$, $\delta(2)=e=2-3\log_32$.
 
 1. **H-0009 platí pro všechna $a$ se $\delta_{st}(a)<1+12\delta(2)-\varepsilon_k$** (přibližně $2{,}25$ pro $k\ge8$). To je
    nekonečná třída. Důkaz stojí na klasifikaci Altmana a Zelinského (δ < 12δ(2), `LITERATURE`) a na konečném výpočtu.
-2. Vždy platí $\sigma\ge-C(c)$. Pro $c\le3$ je porušení H-0009 přesně těsný součet $a3^k=(a3^k-c)+c$. V datech je 99,7 %
+2. Vždy platí $\sigma\ge-C(c)$. Pro $c\le3$ je porušení odčítací nerovnosti ekvivalentní souběhu $L_k(a)=C_*(a)$ a těsnosti součtu $a3^k=(a3^k-c)+c$. V datech je 99,7 %
    posledních porušení právě $c=1$.
 3. **Lineární separace pro obecné $b$ neplatí.** Nástup afinního vzorce je pro $a=1$ nutně exponenciální v defektu: pro
    $b=3^m-1-3^j$, $m=2^p$, je $C(3^k+b)<3k+F(1,b)$ ještě při $k\approx2^{s(b)-2}$ (Věta 3). Verze předpokladu (L1) z T0011
@@ -51,8 +51,10 @@ $N=a3^k+b$ má menší sčítanec $\le b$.
 
 **Lemma 3 (PROVEN; tvar porušení).** Vždy platí $\sigma(a,c,k)\ge-C(c)$, protože
 $C_*(a)+3k\le C(a3^k)\le C(a3^k-c)+C(c)$. Rovnost nastane, právě když $C(a3^k)=C_*(a)+3k$ a součet $a3^k=(a3^k-c)+c$ je
-těsný. Pro $c\in\{1,2,3\}$ je $R^*(c)=-C(c)$. Pro tato $c$ tedy H-0009 říká jen to, že $a3^k$ nad prahem nemá optimální
-výraz tvaru $(a3^k-c)+c$. Jde o součtovou část separace pro $b=0$.
+těsný. Pro $c\in\{1,2,3\}$ je $R^*(c)=-C(c)$. Pro tato $c$ vylučuje H-0009 nad prahem
+souběh obou rovností. Samotná těsnost nestačí. Pro $a=123707$, $k=4$, $c=1$ je
+$C(10020267)=50=C(10020266)+1$, ale $L_5(a)=37<38=L_4(a)$. Proto $\sigma\ge0>R^*(1)=-1$.
+Tento příklad pod prahem nevyvrací H-0009.
 *Data:* mezi 12 177 čísly $a\le10^5$ s nějakým porušením (pod prahem) je poslední porušení ve 12 141 případech $c=1$ a ve
 36 případech $c=2$. Příklad: $59\cdot3^5=2^{11}\cdot7+1$ s $C(14337)=C(14336)+1=29$.
 

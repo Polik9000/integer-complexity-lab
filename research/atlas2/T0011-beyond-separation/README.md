@@ -81,10 +81,11 @@ minimem, což může $\sigma$ jen snížit, takže porušení nemohou uniknout. 
 - *Trénink* ($a\le1000$, viděno před registrací): největší onset 6 ($a=59$, $\delta_{st}\approx2{,}87$). Onset je
   $\le2\delta_{st}(a)+2$ všude.
 - *Test* (registrován v commitu `860fd2e` před během): $a\in[1001,10^5]$, $3\nmid a$, tj. 66 000 čísel. Z nich 10 696 má
-  $\lceil2\delta_{st}(a)\rceil+4\le k_{\max}$, celkem 20 447 dvojic $(a,k)$ nad prahem. **0 porušení**, sekundární
-  předpověď (onset $\le\lceil2\delta_{st}\rceil+2$) také 0 porušení, největší onset 10.
+  $\lceil2\delta_{st}^{obs}(a)\rceil+4\le k_{\max}$, celkem 20 447 dvojic $(a,k)$ nad prahem. **0 porušení**, sekundární
+  předpověď (onset $\le\lceil2\delta_{st}^{obs}\rceil+2$) také 0 porušení, největší onset 10.
 - Pro srovnání: rukopis potřebuje šířku $2M(\Lambda)$, pro $\Lambda=3$ tedy $2M(3)=530\,313\,916\approx5{,}3\cdot10^8$ (opraveno po oponentuře D; dříve chybně $8\cdot10^8$).
-- Test není přísně konzervativní v prahu: nadhodnocené $C_*$ zvyšuje i $\delta_{st}$ v $\lceil2\delta_{st}\rceil+4$, takže pár hodnot $k$ těsně nad skutečným prahem mohl zůstat netestován (oponentura D; prakticky zanedbatelné).
+- V testu je $\delta_{st}^{obs}(a)=L_J(a)-3\log_3a$ a odčítáme $L_J(a)\ge C_*(a)$. Hodnota $\sigma$ v testu je tedy dolní mez. H-0009 se týká skutečných minim.
+- Test není přísně konzervativní v prahu: nadhodnocené $C_*$ zvyšuje i $\delta_{st}$ v $\lceil2\delta_{st}\rceil+4$, takže pár hodnot $k$ těsně nad skutečným prahem mohl zůstat netestován (oponentura D).
 
 **Tvrzení 5 (PROVEN; rezerva $\gamma$ je pro $c=1$ a $c=11$ exponenciální doopravdy).** $\gamma(3^{2^r}+1)\le r-1$ pro $r\ge1$.
 Proto pro celé $H$ žádné tvrzení tvaru „$\gamma(3^\ell+1)>H$ pro všechna $\ell\ge\lambda(H)$“ neplatí s $\lambda(H)\le2^{H+1}$.

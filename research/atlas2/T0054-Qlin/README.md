@@ -21,12 +21,12 @@ všech prvočísel úrovně (Poznámka 1).
 
 **Outcome B.** (Q_lin) jsme nerozhodli. Oponentura v novém kontextu (`red-team/`) dala verdikt „správně s opravami“. V důkazech
 chybu nenašla, měla tři výhrady k výkladu. Všechny opravy jsou zapracované (oddíl Oponentura).
-1. **Poznámka 1 (co by znamenalo pohřbení):** konstrukcí (Q_lin) pohřbít nelze.
+1. **Poznámka 1 (co by znamenalo pohřbení):** řídká rodina porušení sama k vyvrácení (Q_lin) nestačí.
    - Selhání (Q_lin) by vyžadovalo, aby pro každý polynom $q$ nekonečně často bylo nestabilních méně než $1/q(\ell)$ prvočísel
      úrovně.
    - Certifikovaně nestabilních prvočísel $a\equiv2\pmod3$ je na úrovních $\ell=8..15$ 16,2–20,3 % (oponentura,
      `red-team/rt_power.txt`) a u $3^{18}$ aspoň 18,47 % (T0053), `OBSERVATION`.
-   - Rodina hlav, která nepokrývá skoro celou úroveň, (Q_lin) nevyvrátí, ať má porušení jakkoli dlouhá.
+   - Vynechá-li rodina na každé dost velké úrovni aspoň podíl $1/q_0(\ell)$, samotné údaje o jejích členech k vyvrácení nestačí.
    - Disjunkce „nestabilní“ k důkazu přímo nepomůže: polynomiální podíl nestabilních prvočísel by dal $\#U(X)\ge X^{1-o(1)}$
      rovnou. Dovoluje ale v důkazu (Q) předpokládat stabilitu, tj. $\Delta(a)=0$, a to zužuje okno v Lemmatu 3 z T0050, ve
      Větě 2 i v Tvrzení 3.
@@ -74,8 +74,7 @@ nul“ (plus-strana, obojí v trojkové soustavě) nejdou levně rozložit na so
   je zatím jen $\exp(c(\ln\ln X)^2)$ (R-0317, R-0350, R-0351). Literaturu o počtu nestabilních čísel jsme celou neprověřili.
 - Kdyby (Q) selhala pro skoro všechna prvočísla a skoro všechna prvočísla byla stabilní, věděli bychom, že cesta je mrtvá.
 
-Ani jedno se nepovedlo. Teď ale přesně víme proč: vyvrácení nejde konstrukcí, a důkaz potřebuje dolní mez, kterou neumíme
-a v přečtených zdrojích jsme ji nenašli.
+Ani jedno se nepovedlo. Poznámka 1 omezuje dosah konstrukcí s malým pokrytím. Nevyřazuje všechny možné konstrukce.
 
 ## Poznámka 1: co by znamenalo pohřbení (Q_lin)
 
@@ -87,11 +86,12 @@ Plynou z toho dvě věci (obě přímo z definice):
     úroveň).
   - Oponentura doplnila úrovně $\ell=8..15$: 16,2–20,3 % s mírně rostoucím trendem (`red-team/rt_power.txt`).
   - Pohřbení by tedy vyžadovalo, aby tento podíl později spadl pod každou polynomiální mez.
-- Rodina $\mathcal F$, pro kterou $|\mathcal F\cap\mathcal P_\ell|\le(1-1/q_0(\ell))|\mathcal P_\ell|$ pro nějaký polynom $q_0$, (Q_lin)
-  nevyvrátí, ať mají její členy porušení jakkoli dlouhá.
-  - Takové jsou všechny explicitní rodiny: $a_m$ z T0040, hlavy $a\equiv-1\pmod{3^h}$ z T0048 i dvoublokové hlavy z dat níže.
+- Rodina $\mathcal F$, pro kterou $|\mathcal F\cap\mathcal P_\ell|\le(1-1/q_0(\ell))|\mathcal P_\ell|$ pro nějaký kladný polynom $q_0$ a všechna dost velká $\ell$,
+  sama o sobě (Q_lin) nevyvrátí. I kdyby každý její člen selhal, všichni vynechaní mohou splňovat disjunkci.
+  Pro $q=2q_0$ by pak požadovaná ostrá nerovnost neplatila na žádné dost velké úrovni.
+  - Mezi zde zkoumané příklady patří $a_m$ z T0040, hlavy $a\equiv-1\pmod{3^h}$ z T0048 i dvoublokové hlavy z dat níže.
 
-**Výklad.** Část „nestabilní“ v (Q_lin) dělá z negace tvrzení o hustotě, které je mimo dosah a data mu odporují. Jako cesta
+**Výklad.** Část „nestabilní“ v (Q_lin) dělá z negace tvrzení o hustotě, které konečná data nerozhodují. Jako cesta
 k důkazu nepomůže přímo, protože polynomiální podíl nestabilních prvočísel by dal $\#U(3^{\ell+1})\ge3^\ell/\mathrm{poly}(\ell)$
 rovnou, bez (Q). Dovoluje ale v důkazu (Q) předpokládat $\Delta(a)=0$ (oponentura, MINOR 4). Rozhodovat má smysl (Q)-část,
 klidně jen pro stabilní hlavy:
@@ -251,7 +251,7 @@ k dispozici nejvýš $\Delta(a)+C(c)+2$ jednotek „rezervy“ a ta na délce ú
 - **Závěr heuristiky.** (Q_lin) je věrohodná s nějakým $A_1$. Pohřbení by naopak vyžadovalo, aby přebytek ceny rozkladů
   s $W$ nerostl u skoro všech stabilních hlav. Lemma 3 to nezakazuje, protože omezuje jen to, o kolik může rozklad podlézt.
   Proti mluví jen vzácnost shod. (Opraveno podle oponentury, MINOR 6.)
-- **Kde konstrukce selže přesně.** Každá konstrukce s pevným mechanismem platí za periodu. Neperiodické shody jsou vzácné.
+- **Kde konstrukce selže přesně.** Zkoumané Hornerovy certifikáty platí za periodu. Neperiodické shody jsou vzácné.
   Převod na důkaz by potřeboval stejnoměrnou dolní mez typu „přebytek roste s délkou bloku“, tedy funkci $g(W)\to\infty$
   z Lemmatu 3 v T0050. Pro obecné zápisy (s odčítáním malých čísel v cestě a s děliči mimo periodu) ji neumíme. Digitální
   metody (Věta W, Lemma 2⁻) dávají jen $g(W)\approx\log_2W$, odtud exponenciální práh z T0050.

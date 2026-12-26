@@ -33,8 +33,10 @@ $k=\lceil c_1(r+1)+c_0(\ell+1)\rceil$. Podle (L1\*) a Lemmatu 1 je $N=a3^k+b\in 
 Pro jednoho člena je (L1\*) mnohem slabší než (L1) s (L2$_G$):
 - jednostranná mez v jednom bodě místo rovnosti $L_j(N)-3k=F(a,3^jb)$ pro všechna $j$;
 - přebytek jen 3 nad $C(a)$, ne $s(b)=r+2$;
-- bez explicitního předpokladu na $\gamma(a)$ a stabilitu $a$. (L1\*) ale sama implikuje $C(a)-C_*(a)\le r-1$, protože Horner dává
-  $C(N)\le C_*(a)+3k+r+2$.
+- bez explicitního předpokladu na $\gamma(a)$ a stabilitu $a$. Pro vedlejší důsledek o $\Delta(a)$ navíc předpokládejme $k-\mathrm{len}_3 b\ge K(a)$.
+  Začneme výrazem pro $3^{k-\mathrm{len}_3 b}a$ za $C_*(a)+3(k-\mathrm{len}_3 b)$ jedniček
+  a Hornerem připojíme číslice $b$. Pak $C(N)\le C_*(a)+3k+r+2$, takže (L1\*) dává $\Delta(a)\le r-1$.
+  Věta 2 používá jen Lemma 1 a počítání, tento dodatečný předpoklad nepotřebuje.
 
 Věta 2 ale používá širší rodinu členů (horní mezera jen $G$), kterou Věta 7 kvůli (L2$_G$) vylučovala. Právě mezi nimi leží
 porušení z EXP-0017 (horní mezera 2–5). Pro členy Věty 7 (s velkou horní mezerou) (L1\*) z (L1) a (L2$_G$) plyne

@@ -11,7 +11,7 @@ Zadání `…/loop/tasks/T0031.md`. Navazuje na T0022 (H-0010 pro $\delta<4{,}61
 Pro každé $n\ge1$ platí
 $$s(n)\ \le\ 2^{\delta(n)+1}\,(\delta(n)+2)^2\,\bigl(14{,}5+2{,}53\log_2(\delta(n)+2)\bigr).$$
 Hypotéza H-0010 ($s(n)\le2^{\delta(n)+3}$) tedy platí až na činitel $(\delta+2)^2\log\delta$, polynomiální v $\delta$. V důsledku
-$\delta(n)\ge\log_2s(n)-(2+o(1))\log_2\log_2s(n)$. Báze 2 je ostrá: pro $n=3^{2^r}-1$ je $s=2^{r+1}$ a $\delta\to r$ (Důsledek 4).
+$\delta(n)\ge\log_2s(n)-(2+o(1))\log_2\log_2s(n)$. Báze 2 je ostrá: pro $n=3^{2^r}-1$ je $s=2^{r+1}$ a $\delta=r+O(\log(r+2))$ (Důsledek 4).
 
 **Důsledek 1 (efektivní růst; `PROVEN` vůči `LITERATURE`).** Pro všechna $a\ge1$, $b\ge0$:
 $$\|2^a3^b\|-3\log_3(2^a3^b)\ \ge\ \log_2N_3(2^a)-(2+o(1))\log_2\log_2N_3(2^a).$$
@@ -48,7 +48,7 @@ $P(D)=(D+2)^2(14{,}5+2{,}53\log_2(D+2))$, $V_W(D)=\lfloor D/e\rfloor(B(D)+\lfloo
 nástupu přesně 2. To je dosud podmíněný závěr R-0342 (za H-0010), teď bez podmínky.
 
 **Důsledek 3 (`PROVEN` vůči `LITERATURE` a R-0314).** $K(n)\le2^{\delta_{st}(n)+O(\log(\delta_{st}(n)+2))}$ pro $n\ne1$. Proto
-$K_{\max}(N)\le N^{0{,}5552\log_32+o(1)}=N^{0{,}3503+o(1)}$ (dříve $N^{3{,}268}$, R-0314).
+$K_{\le N}\le N^{0{,}5552\log_32+o(1)}\le N^{0{,}3503+o(1)}$ (dříve $N^{3{,}268}$, R-0314).
 
 ## Důkaz Věty W
 
@@ -119,10 +119,12 @@ Místo H-0010 dosadíme Větu W:
 Všechny prahy jsou tedy $2^{\Lambda+O(\log(\Lambda+2))}$. Dolní mez $2^{\Lambda-1-o(1)}$ dává R-0329 (pro $a=1$).
 
 *Důsledek 3.* Lemma 2.2′ s $V_W$: $K(n)\le V_W(\delta_{st}(n))=2^{\delta_{st}(n)+O(\log(\delta_{st}+2))}$. S R-0314
-($\delta(n)\le0{,}5552\log_3n+o(\log n)$) dostaneme $K(n)\le n^{0{,}5552\ln2/\ln3+o(1)}=n^{0{,}3503+o(1)}$.
+($\delta(n)\le0{,}5552\log_3n+o(\log n)$) dostaneme $K(n)\le n^{0{,}5552\ln2/\ln3+o(1)}\le n^{0{,}3503+o(1)}$.
 
 **Důsledek 4 (ostrost; `PROVEN` vůči `LITERATURE`).** $\log_2\max\{s(n):\delta(n)<D\}=D+O(\log D)$. Horní mez je Věta W. Dolní
 mez dává $n=3^{2^r}-1=2\prod_{i<r}(3^{2^i}+1)$ se $s(n)=2^{r+1}$ a $\delta(n)\le r-1+3\log_3(3^{2^r}/(3^{2^r}-1))$ (cena $2+\sum_{i<r}(3\cdot2^i+1)=3\cdot2^r+r-1$; R-0324).
+Z Věty W a $\delta\le r-1+o(1)$ plyne $r+1\le\delta+O(\log(r+2))$.
+Tedy $\delta/r\to1$. Rozdíl $\delta-r$ nemůže jít k nule. Pro reálné $D$ stačí zvolit $r=\lfloor D\rfloor$ při velkém $D$.
 Tabulka: $\delta=0{,}32;\ 1{,}034;\ 2{,}0004;\ 3{,}0000$ pro $r=1,\dots,4$ (ověřil oponent Q).
 
 **Důsledek 5 (opakované jedničky; `PROVEN` vůči `LITERATURE`).** Pro $R_m=(3^m-1)/2$ je

@@ -14,7 +14,7 @@ každé etapy je polynomiální ve velikosti předchozího koeficientu. Ukazujem
 * jeden pokles $d_h=G$: $\log_2\log_3 w\le\Xi/e+\log_2(\Xi/e)+5{,}65$, $\Xi=2G+2h+3$ (Věta D), tj. **dvojitá exponenciála**;
 * obecný vzor: $\log_2\log_2\log_3 w(d)\le R+5{,}23+\max\{(h+5)/e+\log_2((h+5)/e)+4{,}40,\ \log_2\Pi+5{,}91\}$,
   kde $h$ je největší mezera mezi poklesy a $\Pi=\Delta+RK+K+R+1$ (Věta E′), tj. **trojitá exponenciála pevné výšky**;
-* dolní mez $w(d)\ge2^{(\Delta-1)/1{,}1072}$ (Tvrzení F); vůči $K$ jen polynomiální $w\gtrsim K^{0{,}097}$.
+* dolní mez $w(d)\ge2^{(\Delta-1)/1{,}1073}$ (Tvrzení F); vůči $K$ jen polynomiální $\log_2 w\ge0{,}0968\log_2K-O(\log\log K)$.
 
 Skutečná minima jsou nepoměrně menší: nejmenší $n$ s prvním poklesem právě v kroku $h$ má pro $h\le8$
 $\log_3n\le h+5{,}3$ (nejhůř $h=2$, jinak $\le h+4{,}5$), nejmenší $n$ s $d_1\ge G$ pro $G\le5$ má $\log_3n\approx4{,}1G-2$ (§7). Mezera je tedy obrovská
@@ -152,7 +152,11 @@ místa nahradíme explicitními hodnotami.
 4. *Volba $k_i$.* Stačí $k_i^*=7\Phi(W_R)+5\log_3(a_{i-1}+1)+L(b_i)+P+K+W_R^2+2W_R+6$: pokrývá Důsledek B pro
    $(a_{i-1},b_i)$ (tím Lemma 5.1 a 6.1), Lemma C(i) s $H_i$ (rezerva (30); dříve chybně „(39)“), $k_i>P+K$, $3^{k_i}>b_i$
    a velikostní podmínky další etapy.
-5. *Velikost.* $\alpha_i=\log_3a_i\le\alpha_{i-1}+k_i^*+1\le7\alpha_{i-1}+8\Phi(W_R)$ (z $a_i<(a_{i-1}+1)3^{k_i}$ a $L(b_i)\le\alpha_{i-1}+1$), $\alpha_0\le\ell^*+1+\log_32$ (zpřesněno v T0012; rozdíl pohltí rezerva mezi $8\Phi$ a $7\Phi$), tedy
+5. *Velikost.* Volíme $k_i=\lceil k_i^*\rceil$. Z $a_i<(a_{i-1}+1)3^{k_i}$ plyne
+   $\alpha_i=\log_3a_i<\alpha_{i-1}+k_i^*+2$ (jedna jednotka pro strop a jedna pro $\log_3(a_{i-1}+1)$).
+   Pro $W=W_R$ máme $L(b_i)\le\alpha_{i-1}+1$, $P\le2W$ a $K\le W$. Tedy
+   $\alpha_i\le7\alpha_{i-1}+7\Phi(W)+W^2+5W+14\le7\alpha_{i-1}+8\Phi(W)$.
+   Protože $\alpha_0\le\ell^*+1+\log_32\le8\Phi(W)$, součet geometrické řady dává $\alpha_R<10\cdot7^R\Phi(W)$, tedy
    $\log_3w(d)\le\alpha_R+1\le17\cdot7^R\Phi(W_R)$ a
    $\log_2\log_3w\le W_R/e+\log_2(W_R/e)+2{,}81R+4{,}1\le2W_R/e$ (protože $W_R\ge m^*$ je obrovské).
    Odtud $\log_2\log_2\log_3w\le\log_2(2/e)+R+\log_2(m^*+Q_0+3)$ a
@@ -163,9 +167,9 @@ $k_i\approx a_{i-1}^{17{,}7}$, tj. $\log_3a_i\approx a_{i-1}^{17{,}7}$, výška 
 
 ## 5. Dolní meze
 
-**Tvrzení F (PROVEN).** (i) $w(d)\ge2^{(\Delta-1)/(3-3\log_32)}=2^{(\Delta-1)/1{,}1072}$. (ii) Je-li $K(n)\ge K$, pak
+**Tvrzení F (PROVEN).** (i) $w(d)\ge2^{(\Delta-1)/(3-3\log_32)}\ge2^{(\Delta-1)/1{,}1073}$. (ii) Je-li $K(n)\ge K$, pak
 $V(D_n)\ge K$ s $D_n=1+3\lfloor\log_2n\rfloor-3\log_3n$, tedy $D_n\ge e\log_2K-e\log_2\log_2K-O(1)$ a
-$\log_2w(d)\ge(e/1{,}1072)\log_2K-O(\log\log K)$.
+$\log_2w(d)\ge(e/1{,}1073)\log_2K-O(\log\log K)$.
 
 *Důkaz.* $\Delta(n)\le\lfloor D_n\rfloor$ a $K(n)\le V(D_n)$ (rukopis §2, „Bounds from the input“);
 $D_n\le1+3(1-\log_32)\log_2n$; $V\le\Phi$ (Lemma 0) a invertování $\Phi$. ∎
@@ -187,7 +191,7 @@ nejmenší nalezené $n$ je proto **přesné minimum** (bez cenzury):
 
 $d_1(536522243)=5$: $C(n)=64$, $C(3n)=62$; obě hodnoty dala jak tabulka (ověřená kontrolou rekurence), tak nezávisle
 `algorithms/exact_single.py` nad tabulkou $4\cdot10^8$. Žádné $n\le4\cdot10^9/3$ nemá $d_1\ge6$; žádné
-$n\le4\cdot10^9/3^9$ nemá první pokles v kroku $\ge9$. To jsou minima **jen pro první pokles**, ne pro celý vzor
+$n$ nemá první pokles v kroku $h\ge9$ s $3^h n\le4\cdot10^9$. O pozdějších krocích mimo tabulku z toho nic neplyne. To jsou minima **jen pro první pokles**, ne pro celý vzor
 (pozdější poklesy z tabulky nevidíme).
 
 ## 7. Kde vzniká ztráta a proč tato metoda nedá jednoexponenciální mez

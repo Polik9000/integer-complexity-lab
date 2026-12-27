@@ -1,0 +1,1211 @@
+% Standalone source. Run pdflatex at least twice, or use make.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=29mm,top=27mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{microtype,booktabs,array,tabularx,xcolor,titlesec,fancyhdr}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{15334A}
+\definecolor{sea}{HTML}{006964}
+\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={Exponential growth of the stabilization length in integer complexity},
+ pdfauthor={Integer Complexity Lab -- working manuscript},
+ pdfsubject={Stabilization under tripling at bounded stable defect}}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Stabilization length in integer complexity}
+\fancyhead[R]{\small\sffamily\color{sea}Atlas II}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Working manuscript\enspace / \enspace 27 December 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .6ex minus .3ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .4ex minus .2ex}{.7ex}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\ds}{\delta_{\st}}
+\newcommand{\cs}{C_*}
+\newcommand{\km}{K_{\max}}
+\newcommand{\len}{\lambda}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\val}{\nu_3}
+\newcommand{\all}{I}
+\newcommand{\lab}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\src}[2]{\href{https://github.com/Polik9000/integer-complexity-lab/#1}{#2}}
+\newcommand{\formal}[2]{\src{blob/afaa260b3f3eb2186c1112396678a887c81560f2/#1}{#2}}
+\newcommand{\expfile}[2]{\formal{lean/IntegerComplexity/Atlas2/Exponential/#1.lean}{#2}}
+\newcommand{\atlasfile}[2]{\formal{lean/IntegerComplexity/Atlas/#1.lean}{#2}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.5pt plus .6pt}
+\widowpenalty=8000 \clubpenalty=8000
+\raggedbottom
+\begin{document}
+\thispagestyle{opening}
+\noindent\lab{INTEGER COMPLEXITY LAB}\hfill
+{\small\sffamily Atlas II \enspace / \enspace Preliminary version}\par
+\vspace{2pt}\hrule height .7pt\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Exponential growth of the stabilization\\[3pt]
+length in integer complexity\par}
+\vspace{9pt}
+\noindent{\small\sffamily Research manuscript for independent review
+\hfill 27 December 2026}\par
+\vspace{14pt}
+\begingroup\small\noindent\textbf{Abstract.}
+Write $C(m)$ for the minimum number of ones needed to express $m$ using
+addition and multiplication. How long can the sequence $C(3^jm)-3j$ take
+to reach its minimum, if the minimum is within $D$ of $3\log_3 m$?
+We prove that the greatest possible waiting time lies between
+$3^{\lfloor D/3\rfloor-1}$ and $4096(D+2)^2\,2^D$ for every real $D\ge9$.
+The lower bound holds along an entire affine family for each budget.
+Its proof uses products of widely separated ternary blocks. A comparison
+at the highest copy of each block rules out a cheaper expression before
+a prescribed step. The upper bound follows by controlling both the number
+and the lengths of coefficients in an expansion of an optimal expression.
+We give elementary proofs and identify the corresponding Lean~4 statements.
+The exact exponential rate remains open.\par
+\medskip\noindent\textit{Keywords.} Integer complexity, stabilization, stable defect,
+ternary digit sums, Lean~4.\par\endgroup
+
+\section{The extremal question}\label{sec:intro}
+Let $\NN=\{0,1,\ldots\}$. An expression is a binary tree with leaves $1$
+and internal operations $+$ or $\times$. Its cost counts every leaf,
+including each occurrence of a repeated subexpression. For $m\ge1$ let
+$C(m)$ be the minimum cost of an expression with value $m$. Define
+\begin{align*}
+ L_j(m)&=C(3^jm)-3j, & \cs(m)&=\min_{j\in\NN}L_j(m),\\
+ K(m)&=\min\{j\in\NN:L_j(m)=\cs(m)\},&
+ \ds(m)&=\cs(m)-3\log_3m .
+\end{align*}
+The ordinary defect is $\delta(m)=C(m)-3\log_3m$. Multiplication by
+$1+1+1$ makes $L_j$ nonincreasing. The elementary bound in
+Section~\ref{sec:base} makes it bounded below. Thus the first minimum is
+the beginning of a constant tail. For real $D\ge0$ set
+\[
+  \km(D)=\sup\{K(m):m\in\NN,\ m\ge1,\ \ds(m)\le D\}.
+\]
+This constraint permits arbitrarily large inputs. In particular it differs
+from a cutoff on $m$. Throughout, $\km$ abbreviates $K_{\max}^{\st}$.
+
+\begin{theorem}[Stabilization length]\label{thm:main}
+The supremum is attained for every real $D\ge0$. For every real $D\ge9$,
+\begin{equation}\label{eq:main}
+ \boxed{\quad 3^{\lfloor D/3\rfloor-1}\ \le\ \km(D)\
+       \le\ 4096(D+2)^2\,2^D .\quad}
+\end{equation}
+Pointwise, $\ds(m)\le D$ implies $K(m)\le4096(D+2)^2\,2^D$ for
+$D\ge0$. For each $D\ge9$ there are arbitrarily large admissible integers
+realizing at least the lower bound.
+\end{theorem}
+
+\subsection{How a long wait arises}
+Suppose that, for fixed positive $A,b,U$ and an integer $h>0$, one has
+$3^hb=AU+1$. Then
+\[
+ 3^h(3^k A+b)=A(3^{k+h}+U)+1 .
+\]
+This gives a short expression at step $h$. The issue is that one might
+already have an equally good expression at step $h-1$, possibly by using
+a proper factor of $A$. We construct $A$ so that every inexpensive
+factorization separates whole groups of its prescribed factors. We then
+measure, in ternary digits, what it costs to use those groups in any order.
+The residual cost is at least one unit too large until step $h$.
+
+\begin{theorem}[Family, R]\label{thm:family}
+Let $r\ge2$ and let $n,q_1,\ldots,q_r$ be arbitrary positive integers.
+There exist fixed integers $A>1$, $b>0$ and $k_0\ge0$ such that every
+$k\ge k_0$ gives $N=3^k A+b$ with
+\begin{equation}\label{eq:family}
+ K(N)\ge n\prod_{i=1}^r q_i,\qquad
+ \ds(N)\le 2q_1+\sum_{i=2}^r q_i+n+1 .
+\end{equation}
+\end{theorem}
+Taking $n=3$, $q_1=1$ and all subsequent $q_i=3$ multiplies the guaranteed
+delay by three for each additional three units of budget. For $r=2$ the
+two low parts of the factors are $2$ and $1+3^3+3^6=757$. Here
+$13\cdot2\cdot757+1=3^9$. Adding the next factor with low part
+$1+3^9+3^{18}$ replaces $9$ by $27$. These small numerical identities
+specify the low parts only. The proof chooses the high positions later.
+
+\subsection{Context and scope of the contribution}\label{sec:prior}
+Altman and Zelinsky established eventual stability under tripling
+\cite{AZ}. Altman introduced a systematic treatment of the defect, its
+well-ordering and finite coverings by low-defect polynomials
+\cite{WO,BD}. In particular, see Theorem~4.10 of \cite{WO} and
+Theorem~1.5 of \cite{BD} in the preprints. Altman's Algorithm~8 computes
+$K(m)$ and $\cs(m)$ \cite{Alg}. His dissertation questions 5.1.11 and 6.5.1 \cite{Thesis} and
+Question~2 in the journal version of \cite{Alg}
+(Question~2.5 in the preprint) ask about density, explicit bounds and
+unboundedness for stabilization phenomena. Theorem~\ref{thm:main}
+addresses the size of $K$ under a defect constraint. It makes no
+density assertion and gives no joint extremal law for $K$ and the total
+saving $\Delta(m)=C(m)-\cs(m)$.
+
+For clarity, the bound also gives a function of $m$ alone. The binary
+expansion starts with one leaf. Each remaining digit costs at most three
+more leaves by doubling and optionally adding one. Hence
+$\ds(m)\le B(m)=1+3\lfloor\log_2m\rfloor-3\log_3m$ and
+$K(m)\le4096(B(m)+2)^2 2^{B(m)}$. Our focus is the substantially finer
+constraint in \eqref{eq:main}.
+
+Theorem~1.18 of Altman and Arias de Reyna \cite{SS} treats degree-one
+families under stability and efficiency hypotheses. For example, stable
+$a$ gives $C((a3^k+1)3^j)=C(a)+3k+3j+1$ for all large $k$ and all
+$j\ge0$. Their bibliography lists \emph{The Complexity of $q3^k+r$}
+as work in preparation (item~[8] of version~6). No full text of that
+work was available for comparison. Priority for general affine formulas
+therefore remains unresolved.
+
+The earlier project manuscript \cite{AtlasI} already gives arbitrary
+finitely supported patterns of the drops $L_{j-1}-L_j$, hence unbounded
+$K$. We reuse its affine method, proving what we need below. The
+additional constraint in \eqref{eq:family} is essential. The proposed
+contribution is a multiplicative delay at additive defect cost for an
+arbitrary number of factors, and the resulting exponential order of the
+extremal function. On the upper side the connection between bounded
+defect, coefficients and valuations has precedents, especially
+Lemma~6.1 of the preprint \cite{Alg}. The direct argument below supplies
+an explicit uniform estimate without a classification of small defects.
+We make no claim of optimal constants.
+
+In fact, a qualitative uniform bound already follows from Altman's
+results. For $K(m)>0$, $z=3^{K(m)}m$ is a leader of ordinary defect
+$\ds(m)$, as shown below. Take a covering threshold strictly above $D$.
+Theorem~4.10 of \cite{WO} represents these leaders by a fixed finite set
+of polynomials evaluated at powers of three, with no free power of three
+outside the polynomial. Each has a nonzero constant term. By Lemma~6.1
+of \cite{Alg}, $\val(z)$ is at most the sum of the ternary lengths of the
+nonzero coefficients of the polynomial used, minus one. The largest of
+these finitely many bounds, enlarged by zero, bounds $K(m)$ uniformly.
+The dependence of those lengths on $D$ is the quantitative issue.
+A related stopping problem for shortest addition chains under doubling
+is treated by Masierak \cite{Mas}. Addition chains allow reuse of
+intermediate values, unlike the expression trees used here.
+Appendix~\ref{sec:record} records the limits of the literature comparison.
+
+\section{Elementary facts}\label{sec:base}
+At an optimal root $m>1$ one has $C(m)=C(x)+C(y)$ where $x\le y$,
+and either $m=x+y$ or $m=xy$ with $x>1$. Indeed each subtree must be
+optimal, and a product by one wastes a leaf. Conversely any such
+decomposition yields an upper bound by joining two expressions.
+
+\begin{lemma}\label{lem:basic}
+For all $m\ge1$, $m^3\le3^{C(m)}$. The sequence $L_j(m)$ reaches a
+nonnegative integer minimum, and
+\[
+ K(m)\le j\quad\Longleftrightarrow\quad
+ C(3^{j+t}m)=C(3^jm)+3t\quad\text{for all }t\ge0 .
+\]
+In particular $\delta(m)\ge\ds(m)\ge0$, and $\cs(xy)\le\cs(x)+\cs(y)$.
+\end{lemma}
+\begin{proof}
+Use induction on $m$, checking $1,2,3$ directly. The product case follows
+by multiplication. If $x,y\ge2$, then $x+y\le xy$. If $x=1$ and
+$y\ge3$, then $(1+1/y)^3\le64/27<3$. These give the asserted bound
+in both sum cases. It follows that $L_j(m)\ge3\log_3m$, so the
+nonincreasing integer sequence is eventually constant. Constancy from
+$j$ is exactly the displayed identity. For the last assertion multiply
+optimal expressions at indices $K(x)$ and $K(y)$ and subtract
+$3(K(x)+K(y))$.
+\end{proof}
+We have $C(3^k)=3k$ for $k\ge1$, whereas $C(1)=1$. Thus
+$\cs(1)=0$, $K(1)=1$ and $\ds(1)=0$. This also proves nonemptiness at
+the left endpoint $D=0$.
+
+Write $s(x)$ for the sum of ternary digits and $\len(x)$ for their
+number, with $s(0)=\len(0)=0$. For $x>0$,
+$\len(x)=1+\lfloor\log_3x\rfloor$. For $x,y,u\in\NN$,
+\begin{equation}\label{eq:digits}
+  s(3^ux)=s(x),\qquad s(x+y)\le s(x)+s(y),\qquad s(xy)\le s(x)s(y).
+\end{equation}
+A carry removes two units of digit sum. Expanding a product before
+carrying gives the product inequality. Also $s(x)\le 2\len(x)$ and
+$s(x)\le C(x)$ for $x>0$. Indeed $2\len(x)\le3(\len(x)-1)$ for
+$\len(x)\ge3$, so Lemma~\ref{lem:basic} suffices. For $4\le x\le8$
+one has $C(x)\ge4$ and the smaller cases are immediate.
+
+A useful exact form of borrowing is
+\begin{equation}\label{eq:borrow}
+ s(3^i-z)=2i-s(z-1)\qquad(1\le z\le3^i).
+\end{equation}
+Subtract $z-1$ from the string of $i$ twos. Consequently, if $3^i\mid x+y$
+with $x>0$, then
+\begin{equation}\label{eq:bridge}
+ 2i\le s(y)+2\len(x).
+\end{equation}
+For $x\le3^i$ use the last $i$ digits of $y$ in \eqref{eq:borrow}.
+For larger $x$ the length term alone suffices.
+
+\section{An explicit upper bound}\label{sec:upper}
+We control the power of three dividing the first stable multiple.
+Call $m$ \emph{reduced} if either $3\nmid m$ or
+$C(m)<C(m/3)+3$. This is the usual leader condition. A reduced number
+can be divisible by a large power of three, so a size-independent
+valuation estimate requires an argument. Set $\rho(m)=3^{C(m)}/m^3$.
+Thus $\rho(m)=3^{\delta(m)}\ge1$.
+
+\subsection{Two estimates for a sum}
+For an optimal sum $m=x+y\ge4$ with $x\le y$,
+\begin{equation}\label{eq:tick}
+ \frac{\rho(m)}{\rho(y)}
+  =3^{C(x)}\left(\frac y{x+y}\right)^3\ge\frac98 .
+\end{equation}
+For $x=1$ the ratio is at least $3(3/4)^3$. For $x\ge2$ use
+$3^{C(x)}\ge9$ and $x+y\le2y$. This numerical estimate on
+$3^{C(x)}(y/(x+y))^3$ uses no optimality. Optimality identifies the
+ratio of the two $\rho$'s with it, both here and in the sharper estimate
+below. In particular
+$\rho(m)^6\ge2\rho(y)^6$ since $9^6>2\cdot8^6$.
+
+Fix an integer budget $E\ge0$, and put $d=E+2$, $w=24d$. At a sum
+with $\delta(m)\le E$ we have
+\begin{equation}\label{eq:small}
+ C(x)=C(m)-C(y)\le E+3\log_3(m/y)<E+2,
+ \qquad 3\len(x)\le E+4 .
+\end{equation}
+For the second inequality use integrality and $3\log_3x\le C(x)$.
+If $y\ge12d$, we claim the sharper charge
+\begin{equation}\label{eq:large}
+  \rho(m)^d\ge3^{d-1}\rho(y)^d.
+\end{equation}
+For $x\ge3$ the ratio in \eqref{eq:tick} is at least $27/8>3$.
+For $x\le2$ use
+$m^{3d}-y^{3d}\le3dxm^{3d-1}\le m^{3d}/2$
+by factoring the difference of powers. Thus $(m/y)^{3d}\le2$ and
+$3^{dC(x)}/2\ge3^{d-1}$. This charge is close to a full unit of defect.
+Charging only \eqref{eq:tick} at every sum would lose the base two.
+
+\subsection{Expanding an optimal expression}
+The counter $j$ below counts the large sums retained in the recursive
+construction. At a product the counts add. Thus $j$ bounds the depth of
+an expanded sum tree and need not equal the depth of the original
+expression. The second counter $t$ controls the sizes of its coefficients.
+
+\begin{lemma}[Expansion, width and valuation]\label{lem:pack}
+If $m\ge1$ and $\delta(m)\le E$, there are integers $j,t\ge0$ such that
+\begin{equation}\label{eq:scores}
+ 3^{(E+1)j}\le\rho(m)^d,\qquad 2^t\le\rho(m)^6 .
+\end{equation}
+Writing $L=wt$, one can express $m$ as a sum of at most $2^j$ terms
+$3^u a$ with $u\ge0$ and $1\le a\le3^L$. Moreover, if $m$ is reduced
+and $m\ne3$, then $\val(m)\le2^j\cdot2L$.
+\end{lemma}
+\begin{proof}
+Every such expansion gives
+\begin{equation}\label{eq:packwt}
+ s(m)\le2^j\cdot2(L+1)
+\end{equation}
+by \eqref{eq:digits}. We argue by strong induction on $m$ with $E$ fixed.
+For $3$ take $j=t=0$ and the single term $3^1\cdot1$. For $1,2$ take
+$j=0,t=1$ since $\rho(1)=3$ and $\rho(2)=9/8$. The valuation assertion
+is immediate there.
+
+\emph{Product.} Suppose $m=xy$ is an optimal product, $1<x\le y$.
+Then $\rho(m)=\rho(x)\rho(y)$, so both children inherit the budget.
+Add their $j$'s and $t$'s. This proves \eqref{eq:scores}, and distributing
+the product gives the required expansion. If $m$ is reduced, neither child
+can be $3$, since a factor $3$ would cost exactly three leaves. Both
+children are reduced. Indeed, if $x=3u$ with $C(x)=C(u)+3$, then
+\[
+  C(m)=C(u)+3+C(y)\ge C(uy)+3\ge C(m),
+\]
+contrary to reducedness, and likewise for $y$. Add their valuations,
+using $2^{j_x}L_x+2^{j_y}L_y\le2^{j_x+j_y}(L_x+L_y)$.
+
+\emph{Small sum.} For an optimal $x+y\ge4$ with $y<12d$ we have
+$m<w$. Take $j=0,t=1$. Inequality~\eqref{eq:tick} gives the second
+score. The entire sum is one coefficient and $3^{\val(m)}\le m<w$.
+
+\emph{Large sum.} If $y\ge12d$, \eqref{eq:tick} gives $\delta(y)\le E$.
+Take $j=j_y+1$, $t=t_y+1$. The scores follow from
+\eqref{eq:large} and \eqref{eq:tick}. Append $x$ as a single term to
+the expansion of $y$. By \eqref{eq:small}, $\len(x)\le w$, and
+$2^{j_y}+1\le2^j$. Finally \eqref{eq:bridge} and the expansion of $y$
+give, even without reducedness,
+\[
+ \val(m)\le 2^{j_y}(L_y+1)+\len(x)
+       \le 2^{j_y}(L_y+1+w)\le 2^j\cdot2(L_y+w).
+\]
+Here $L_y+w=L$. This completes the induction.
+\end{proof}
+
+\begin{prop}\label{prop:ceiling}
+Put $V(E)=2^{E+1}\cdot2\big(288E(E+2)+1\big)$. For every integer
+$E\ge0$ one has
+\[
+  \delta(m)\le E\ \Longrightarrow\ s(m)\le V(E),\qquad
+  \ds(m)\le E\ \Longrightarrow\ K(m)\le V(E),\quad s(m)\le V(E).
+\]
+\end{prop}
+\begin{proof}
+From \eqref{eq:scores}, $(E+1)j\le E(E+2)<(E+1)^2$ and
+$2^t\le3^{6E}\le2^{12E}$. In fact $j\le E$ by integrality. We use the looser bounds $j\le E+1$,
+$t\le12E$ to match the formal estimate.
+Thus \eqref{eq:packwt} and the conditional valuation bound are at most
+$V(E)$. Now take $z=3^{K(m)}m$. We have $\delta(z)=\ds(m)$ and
+$s(z)=s(m)$. If $K(m)>0$, then $z$ is reduced because equality after
+removing one three would attain the minimum a step earlier. For $z=3$
+we have $K(m)\le1$. Otherwise $K(m)\le\val(z)\le V(E)$.
+The case $K(m)=0$ needs only the weight estimate.
+\end{proof}
+
+For $D\ge0$ take $E=\lceil D\rceil$. Then $2^{E+1}\le4\cdot2^D$ and
+$E(E+2)\le(D+1)(D+3)=(D+2)^2-1$. Consequently
+\begin{equation}\label{eq:upper}
+ \km(D)\le V(E)\le 8\cdot2^D\big(288(D+2)^2+1\big)
+           \le4096(D+2)^2\,2^D .
+\end{equation}
+This proves the stated pointwise bound on $K(m)$ whenever $\ds(m)\le D$.
+The same reasoning yields $s(m)\le4096(\delta(m)+2)^2 2^{\delta(m)}$
+by using the ordinary defect in Proposition~\ref{prop:ceiling}.
+The nonempty set of indices is a bounded set of nonnegative integers,
+so the supremum is a maximum. We retain the convenient power of two in
+\eqref{eq:upper} for comparison with the formal statement.
+
+\section{The cost of a fixed affine family}\label{sec:affine}
+For $a\ge1$ and $b\ge0$ fixed we study $3^ka+b$ as $k$ grows. The
+previous section implies that bounded stable defect gives bounded digit
+sum. A long gap of zeros then restricts optimal root decompositions.
+All thresholds in this section are eventual thresholds for fixed data.
+
+\begin{lemma}[Separation]\label{lem:sep}
+Fix integers $a,b$ as above and a real constant $H\ge0$. For every
+sufficiently large $k$ the following assertions hold for $z=3^ka+b$.
+\begin{enumerate}
+\item If $z=x+y$ is an optimal sum with $x\le y$, then $x\le b$.
+\item If $z=uv$, $1\le u\le v$, and $\cs(u)+\cs(v)\le3k+H$,
+then $u\mid b$ and $u\mid 3^ka$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Since $C(z)\le3k+C(a)+b$, the ordinary defect of $z$ is at most
+$E=C(a)+b$. In the first case, \eqref{eq:small} bounds $\len(x)$
+independently of $k$, and \eqref{eq:tick} gives $\delta(y)\le E$.
+If $x>b$, put $q=x-b$. For large $k$ we have $1\le q\le3^k$ and
+$y=(a-1)3^k+(3^k-q)$. Hence $s(y)\ge2k-s(q-1)$ by
+\eqref{eq:borrow}. This contradicts Proposition~\ref{prop:ceiling}
+because $q$ is bounded.
+
+In the second case $\ds(u)+\ds(v)\le H$ since $uv\ge3^k$.
+Each defect is nonnegative, so $s(u)s(v)\le V(\lceil H\rceil)^2$.
+Fix $B$ with $3^B>b$ and write $v=v_0+3^Bv_1$, $0\le v_0<3^B$.
+For $k\ge B$ the integer $l=uv_0$ is congruent to $b$ modulo $3^B$,
+so $l\ge b$. Moreover $l<3^B\sqrt{3^k a+b}$, which is at most
+$3^{\lfloor 2k/3\rfloor}$ for all sufficiently large $k$.
+If $l>b$, \eqref{eq:borrow} applied to $3^Buv_1=3^ka-(l-b)$ gives
+\[
+  s(3^Buv_1)\ge 2k-2\lfloor 2k/3\rfloor .
+\]
+But $s(3^Buv_1)\le s(u)s(v_1)\le s(u)s(v)$ is bounded.
+Thus $l=b$, which proves both divisibilities.
+\end{proof}
+
+\subsection{Paths and their prices}
+A path starting at a pair $(a,b)$ of coefficient and offset has the
+following recursive rules. Its price is the sum of all charges, including
+the final charge.
+\begin{itemize}
+\item At $b=0$ stop and pay $\cs(a)$.
+\item For $1\le x\le b$ pay $C(x)$ and continue at $(a,b-x)$.
+\item If $a=uc$, $b=3^\rho u y$, with $3\nmid u$, $u,c,y\ge1$,
+$\rho\ge0$, and $3^\rho u>1$, pay $L_\rho(u)$ and continue at $(c,y)$.
+\end{itemize}
+Every continuation decreases $b$, and there are finitely many choices.
+Let $F(a,b)$ be the minimum price. The multiplication rule reflects
+\begin{equation}\label{eq:pathid}
+  3^kuc+3^\rho uy=3^\rho u(3^{k-\rho}c+y)\qquad(k\ge\rho).
+\end{equation}
+For $u=1$, $\rho=1$ the charge is zero.
+
+\begin{lemma}\label{lem:pure}
+For all $a\ge1$, $b\ge0$,
+\[
+ \cs(a)\le F(a,b)\le\cs(a)+s(b),\qquad F(1,b)=s(b).
+\]
+\end{lemma}
+\begin{proof}
+The lower bound holds on every path by induction, using
+$L_\rho(u)\ge\cs(u)$ and $\cs(uc)\le\cs(u)+\cs(c)$.
+For the upper bound remove the least ternary digit by that many
+subtractions of one, divide the remaining positive offset by three
+at zero charge, and repeat until the offset vanishes. At coefficient
+one every multiplication step only shifts digits. An addition of $x$
+can account for at most $s(x)\le C(x)$ units by subadditivity.
+Inducting from the stop therefore gives price at least $s(b)$, and
+$\cs(1)=0$ yields equality.
+\end{proof}
+
+\begin{prop}[Uniform affine formula]\label{prop:affine}
+For fixed $a\ge1$, $b\ge0$, there is a single $k_0$ such that for every
+$k\ge k_0$ and $j\ge0$,
+\begin{equation}\label{eq:affine}
+ L_j(3^ka+b)=3k+F(a,3^j b).
+\end{equation}
+In particular, eventually
+\begin{equation}\label{eq:stablebound}
+ 3k+\cs(a)\le\cs(3^ka+b)\le3k+\cs(a)+s(b).
+\end{equation}
+\end{prop}
+\begin{proof}
+First prove $C(3^ka+b)=3k+F(a,b)$ eventually, by strong induction on
+$b$, simultaneously for all fixed $a$. The zero case is stabilization
+of $a$. Each path supplies an eventual upper bound with its own price
+by the addition rule and \eqref{eq:pathid}. In the latter case the
+price increment is $C(3^\rho u)-3\rho$ because the remaining exponent
+is $k-\rho$.
+
+For $b>0$ inspect an optimal root with the smaller child first. In a sum
+Lemma~\ref{lem:sep} gives $x\le b$, so the other child is
+$3^ka+(b-x)$. For a product $uv$ use the same lemma with $H=C(a)+b$,
+since $\cs(u)+\cs(v)\le C(uv)\le3k+H$. The smaller child $u>1$
+divides $b$ and $3^ka$. Write $u=3^\rho u_0$, $3\nmid u_0$.
+Then $u_0\mid a$ and $v=3^{k-\rho}(a/u_0)+b/u$ once $k\ge\rho$.
+Each case is a path step with smaller offset. Only finitely many $x$
+and divisors $u$ of $b$ can occur. We can meet every induction threshold,
+including the shifts $\rho$, by one choice of $k_0$. The exact root cost
+therefore supplies a path price, proving equality.
+
+For fixed $j$, the equality just proved for $(a,3^j b)$ at exponent
+$k+j$ gives \eqref{eq:affine}. We justify uniformity. For all $k$,
+$\ds(3^ka+b)\le C(a)+b$, so $J=V(C(a)+b)$ bounds the first minimum by
+Proposition~\ref{prop:ceiling}. Choose a common threshold for
+$0\le j\le J$. For each fixed $j>J$, use a possibly larger exponent
+where both its formula and the formula for $J$ hold. The two left sides
+are already identical there. Consequently $F(a,3^jb)=F(a,3^Jb)$,
+an identity independent of $k$. This proves \eqref{eq:affine} at the
+original common threshold for every $j$. Lemma~\ref{lem:pure} at the
+first minimum gives \eqref{eq:stablebound}.
+\end{proof}
+
+\begin{cor}[A single factor]\label{cor:single}
+For fixed $c>0$ with $3\nmid c$ and fixed $H\ge0$, all sufficiently
+large $\ell$ give $a=3^\ell+c$ with
+\[
+ C(a)=\cs(a)=3\ell+s(c),\qquad
+ \cs(u)+\cs(v)>\cs(a)+H\quad(uv=a,\ u,v>1).
+\]
+\end{cor}
+\begin{proof}
+Apply \eqref{eq:affine} with coefficient one, since $F(1,3^jc)=s(c)$
+for every $j$. A violating product would have its smaller factor dividing
+both $c$ and $3^\ell$ by Lemma~\ref{lem:sep} with budget $s(c)+H$.
+These numbers are coprime.
+\end{proof}
+
+\section{Products with a controlled cost of splitting}\label{sec:heads}
+Fix the parameters of Theorem~\ref{thm:family}, put $I=\{1,\ldots,r\}$
+and write
+\[
+ Q_0=1,\quad Q_i=\prod_{j=1}^i q_j,\quad h=nQ_r,\quad
+ U=\frac{3^n-1}{2},\qquad R(q,L)=\sum_{j=0}^{q-1}3^{jL}.
+\]
+Define the low parts $c_1=2R(q_1,n)$ and
+$c_i=R(q_i,nQ_{i-1})$ for $i>1$. The sum $s(U)$ equals $n$.
+Every $c_i$ is prime to three, and
+\begin{equation}\label{eq:constants}
+ \sigma_i:=s(c_i)=
+ \begin{cases}2q_1&i=1,\\q_i&i>1,\end{cases}
+ \qquad U\prod_{i=1}^r c_i+1=3^h .
+\end{equation}
+The digit sums follow from distinct positions. For the identity,
+multiply $(3^L-1)R(q,L)=3^{qL}-1$ successively at $L=nQ_{i-1}$.
+The factor two cancels the denominator in $U$.
+
+\begin{lemma}[Weights of multiples]\label{lem:multiple}
+For every $i\in I$ and integer $z\ge1$, $s(c_i z)\ge\sigma_i$.
+\end{lemma}
+\begin{proof}
+Write $c_i=eR(q,L)$ with $e=1$ or $2$. It divides $3^{qL}-1$
+since $e\mid3^L-1$. Starting from $c_i z$, replace a number
+$3^{qL}a+b$, $0\le b<3^{qL}$, $a>0$, by $a+b$.
+This preserves divisibility by $c_i$ and positivity, strictly decreases
+the value and cannot increase the digit sum. The final value has the
+form $R(q,L)t$ with $1\le t\le3^L-1$ and $e\mid t$.
+It consists of $q$ copies of the $L$-digit block of $t$, including
+leading zeros. For $e=2$, $s(t)$ is positive and even since $3\equiv1$
+modulo two. Thus $s(t)\ge e$ in both cases.
+\end{proof}
+
+We will choose integer levels $\ell_i$ in increasing order and set
+$a_i=3^{\ell_i}+c_i$. For $S\subseteq I$ use the notation
+\begin{align*}
+ A_S&=\prod_{i\in S}a_i,& c_S&=\prod_{i\in S}c_i,&
+ \ell(S)&=\sum_{i\in S}\ell_i,\\
+ \sigma(S)&=\sum_{i\in S}\sigma_i,&
+ \Lambda_S&=3\ell(S)+\sigma(S),&
+ d(S)&=\begin{cases}
+ 0&S=\varnothing,\\
+ \sigma(S)-\sigma_{\min S}&S\ne\varnothing .
+ \end{cases}
+\end{align*}
+Empty products are one. Write $A=A_I$ and $\Lambda=\Lambda_I$.
+The quantity $d(S)$ measures the loss allowed when estimating a product
+from below. For every partition of $S$ into groups $R_t$,
+\begin{equation}\label{eq:loss}
+ \sum_t d(R_t)\le d(S),\qquad d(S)<\sigma(S)\quad(S\ne\varnothing).
+\end{equation}
+Indeed, among the omitted minima is the smallest index of $S$.
+Empty groups contribute zero.
+
+\begin{lemma}[Product control, P]\label{lem:P}
+Fix $H\ge0$. At each stage one can take every sufficiently large
+$\ell_i$, after the previous levels have been chosen, so that
+$C(a_i)=\cs(a_i)=3\ell_i+\sigma_i$ and simultaneously for every $S$,
+\begin{align}
+ \cs(A_S)&\ge\Lambda_S-d(S),\label{eq:priceP}\\
+ \cs(u)+\cs(v)&>\Lambda_S+H-d(S)
+ \quad\text{for every nonpartition split } A_S=uv,\quad u,v>1 .
+ \label{eq:gapP}
+\end{align}
+A partition split means $u=A_J$, $v=A_{S\setminus J}$ for some
+$\varnothing\ne J\subsetneq S$. The condition uses only indices in $S$.
+\end{lemma}
+\begin{proof}
+The empty case uses $\cs(1)=0$, and singletons follow from
+Corollary~\ref{cor:single}. Suppose the new index is $m$, the older
+nonempty set is $T\subseteq\{1,\ldots,m-1\}$, and $S=T\cup\{m\}$.
+Write $B=A_T$ and $c=c_m$. Choose $\ell_m$ so that
+\begin{equation}\label{eq:allsmall}
+ \cs((3^{\ell_m}+c)i)\ge3\ell_m+\cs(i)\qquad(1\le i\le B)
+\end{equation}
+by \eqref{eq:stablebound} for $(i,ci)$. Also require the product
+separation of Lemma~\ref{lem:sep} for $(B,cB)$ with budget
+$\Lambda_T+H-d(T)$. All this involves only finitely many $i$ and $T$
+already fixed. Since $d(S)=d(T)+\sigma_m$, taking $i=B$ in
+\eqref{eq:allsmall} proves \eqref{eq:priceP} by induction.
+
+Suppose $A_S=uv$, $1<u\le v$, and
+$\cs(u)+\cs(v)\le3\ell_m+\Lambda_T+H-d(T)$. Separation gives
+$u\mid 3^{\ell_m}B$. Since $3\nmid A_S$, we get $B=ui$ and
+$v=(3^{\ell_m}+c)i$. If $i=1$ this already splits off the new factor.
+Otherwise \eqref{eq:allsmall} gives
+$\cs(u)+\cs(i)\le\Lambda_T+H-d(T)$.
+By induction $ui$ is a partition split of $B$. Attaching the new
+index to the group for $i$ proves that $uv$ is a partition split of
+$A_S$. This proves \eqref{eq:gapP} by contraposition.
+\end{proof}
+We will use $C(A)\le\Lambda$ by multiplication. No primality or pairwise
+coprimality of the $a_i$ is needed.
+
+\section{From paths to ordered groups}\label{sec:routes}
+Fix $g=n+2$ and $H=g+\sigma(I)$ in Lemma~\ref{lem:P}.
+For an offset $x>0$ take disjoint nonempty groups $R_1,\ldots,R_p$
+of indices of $I$, allowing $p=0$. Define
+\[
+ P_t=\bigcup_{u=1}^{t}R_u,\quad S_t=I\setminus P_t,\quad
+ P_0=\varnothing,\quad R_{p+1}=S_p .
+\]
+Thus $P_{p+1}=I$. A route consists of these groups and integers satisfying
+\begin{equation}\label{eq:route}
+ y_0=x,\quad
+ y_{t-1}=T_t+3^{v_t}A_{R_t}y_t\quad(1\le t\le p),\qquad
+ T_{p+1}=y_p,
+\end{equation}
+where $T_t,v_t\ge0$ and $y_t>0$. The final term is charged even if
+$R_{p+1}=\varnothing$. With no group removed the only cost is $s(x)$.
+
+\begin{lemma}[Path reduction, F]\label{lem:F}
+Suppose every route for $x$ satisfies
+\begin{equation}\label{eq:CC}
+ \sum_{t=1}^{p+1}s(T_t)\ \ge\ g+\sum_{t=1}^{p+1}d(R_t).
+\end{equation}
+Then $F(A,x)\ge\Lambda+g$.
+\end{lemma}
+\begin{proof}
+Read a path from $(A,x)$ towards its stop. Between successive
+multiplication steps with $u>1$, collect the subtracted offsets into
+$T$ and the powers of three into $w$. More precisely, the offset $y$
+at the start of this segment and the current offset $y'$ satisfy
+$y=T+3^w y'$. Start with $T=w=0$. Subtracting $z$ replaces $T$ by
+$T+3^w z$, so its digit sum increases by at most $C(z)$.
+A step with $u=1$ increases $w$ by $\rho$ and has nonnegative charge.
+Thus the segment costs at least $s(T)$.
+
+At a step with $u>1$ let the remaining coefficient be $A_S=uc$.
+If $c=1$, take $R=S$. If this is a partition split, take a nonempty
+$R\subsetneq S$ giving $u=A_R$, $c=A_{S\setminus R}$.
+In either case $y=T+3^{w+\rho}A_R y''$ supplies the next line of
+\eqref{eq:route}, and the multiplication costs at least
+$\cs(A_R)\ge\Lambda_R-d(R)$. Reset the segment starting at $y''$.
+
+If the split is of neither kind, the step and the entire remaining path
+cost at least $\cs(u)+\cs(c)>\Lambda_S+H-d(S)$ by
+Lemma~\ref{lem:pure} and \eqref{eq:gapP}. Adding the earlier group
+charges gives more than $\Lambda+H-\sigma(I)=\Lambda+g$ by
+\eqref{eq:loss}. Otherwise the path reaches a stop. Its last segment
+has $y'=0$, so $T=y_p$, and the stop costs at least
+$\Lambda_{S_p}-d(S_p)$, also when $S_p$ is empty. Adding all lower
+bounds gives
+\[
+ \Lambda+\sum_{t=1}^{p+1}\big(s(T_t)-d(R_t)\big)\ge\Lambda+g .
+\]
+This covers every path, regardless of ties between possible partitions.
+\end{proof}
+
+\section{A ternary inequality for every order}\label{sec:windows}
+Here we prove the digit estimate needed in \eqref{eq:CC}. Its main
+difficulty is that carries can conceal digits of a summand. We first
+bound how far such a digit can lie from a prescribed block. We then
+handle subtraction by comparing a separate copy of the block.
+
+\subsection{Spacing and blocks}
+Put $m(S)=\sum_{i\in S}\len(c_i)$, $M=m(I)$, and choose integers
+\begin{align}
+ B_0&=n+1+d(I), & F_0&=2^{r+1}\len(c_I),\notag\\
+ w&=M+\len(U)+1, & 2v&>F_0 B_0,\quad v>0,\notag\\
+ W&=w+v, & \Gamma&=W+M+2r+h+4 .
+ \label{eq:spacingdata}
+\end{align}
+Any integer $v$ as indicated will do. In addition to
+Lemma~\ref{lem:P} require
+\begin{equation}\label{eq:spread}
+  \ell_i\ge 2\sum_{j<i}\ell_j+\Gamma\qquad (i\in I).
+\end{equation}
+All the data in \eqref{eq:spacingdata} are fixed before any level is
+chosen. By looking at the largest differing index we see that the numbers
+$\sum_i\alpha_i\ell_i$, $\alpha_i\in\{0,1,2\}$, are pairwise at least
+$\Gamma$ apart. Thus, for nonnegative integer coefficients less than
+$3^\Gamma$, an expansion at these positions has unique coefficients.
+Indeed each is read from its own interval of $\Gamma$ ternary places.
+We need the digit $2$ in the choice of $\alpha_i$ when two factors
+use the same position.
+
+For $S\subseteq I$ call an integer \emph{supported on $S$ with width $b$}
+if it has an expansion
+\begin{equation}\label{eq:support}
+   Y=\sum_{J\subseteq S}3^{\ell(J)}y_J,\qquad
+   0\le y_J<3^b,\qquad 1\le b\le\Gamma .
+\end{equation}
+Then $s(Y)=\sum_Js(y_J)$. If $R\cap S=\varnothing$, multiplying by
+\begin{equation}\label{eq:expand}
+ A_R=\sum_{K\subseteq R}3^{\ell(K)}c_{R\setminus K}
+\end{equation}
+gives support on $R\cup S$ with width $b+m(R)$ whenever this is
+at most $\Gamma$. Indeed $(K,J)\mapsto K\cup J$ is injective here
+and the new coefficient is $c_{R\setminus K}y_J$.
+In particular $\Omega=AU+1$ has support on $I$ with width $w$.
+The extra one is absorbed at position zero, where $Uc_I+1=3^h$.
+
+\begin{lemma}[A summand and its complement]\label{lem:carry}
+If $x,y\ge0$, $x+y=\Omega$ and $s(x)+s(y)<2v$, then $3^v x$
+has support on $I$ with width $W$.
+\end{lemma}
+\begin{proof}
+List the subset positions in increasing order, starting at zero.
+For consecutive positions $e<e'$ make a cut at $k=e'-v$. We have
+$k\ge e+w$, and
+$\Omega=3^k(3^v a)+b$ with $0\le b<3^{e+w}\le3^k$.
+If the two residues of $x,y$ modulo $3^k$ carried across the cut, the
+two quotients would sum to $3^va-1$, which has at least $v$ trailing
+twos. Their digit sums together would be at least $2v$, impossible.
+Thus the residues sum to $b$. Each is below $3^{e+w}$, so $x$ has
+no digit in $[e+w,e'-v)$. Above the last block use $x\le\Omega$.
+It follows that shifting $x$ by $v$ places puts all digits in the
+intervals $[e,e+W)$, as required. Carries inside an interval are allowed.
+\end{proof}
+
+\subsection{The chain and the last term}
+Take groups as in Section~\ref{sec:routes} and write $l=p+1$.
+Consider nonnegative integers $X_1,\ldots,X_l$ satisfying
+\begin{equation}\label{eq:global}
+ \sum_{t=1}^l A_{P_{t-1}}X_t=\Omega,\qquad 3\mid X_1.
+\end{equation}
+There is always a nonempty first group, since $R_1=I$ when $p=0$.
+Set $Z_0=0$ and $Z_t=\sum_{j=1}^t A_{P_{j-1}}X_j$.
+For $1\le t\le l$, $A_{P_t}$ divides $Z_t-1$ since it divides
+$\Omega-1$ and every later term. Thus
+\begin{equation}\label{eq:rec}
+ D_0=-1,\qquad Z_t=A_{P_t}D_t+1,\qquad
+ X_t=A_{R_t}D_t-D_{t-1},\qquad D_l=U .
+\end{equation}
+Here $D_t$ is an integer auxiliary to the chain. For $t=1$ the value
+$A_{R_1}D_1+1$ is nonnegative and divisible by three, and $A_{R_1}>1$.
+Therefore $D_1>0$. Recursion gives $D_t>0$ for every $t\ge1$.
+
+\begin{example}[The empty remaining group]\label{ex:empty}
+Let $n=3$, $(q_1,q_2)=(1,1)$, $A=(3^i+2)(3^j+1)$ with
+$i\ge2$, $j\ge i+2$. Take $R_1=I$, $R_2=\varnothing$, $D_1=1$,
+$D_2=U=13$. Then $X_1=A+1$, $X_2=12$ and
+$X_1+AX_2=13A+1$. The expansion
+$X_1=3^{i+j}+2\cdot3^j+3^i+3$ has weight five.
+But $X_2=3^2+3$ has weight two. The target below equals
+$3+2+d(I)=6$, so omitting the last term would give $5<6$ while
+the full cost is $7$. This persists for arbitrarily large spacings.
+\end{example}
+
+\begin{lemma}[Alignment, Z]\label{lem:Z}
+Assume \eqref{eq:global} and $\sum_t s(X_t)\le B_0$. For every
+$1\le t\le l$, the integer $3^vD_t$ has support on $S_t$ with width
+$W+m(S_t)$.
+\end{lemma}
+\begin{proof}
+First, \eqref{eq:expand} and \eqref{eq:digits} show
+$s(A_P)\le2^r\cdot2\len(c_I)=F_0$ for any $P\subseteq I$.
+For $Z_t$ and its complement in $\Omega$, their digit sums together
+are at most $F_0\sum_j s(X_j)<2v$ by \eqref{eq:global}.
+This is also true of $X_t$ and its complement. In fact, with
+$P=P_{t-1}$ split the corresponding term as
+$X_t+(A_P-1)X_t$. Since $3\nmid A_P$, subtraction of one needs
+no borrow and $1+s(A_P-1)=s(A_P)$. The same bound follows.
+By Lemma~\ref{lem:carry}, both $3^vZ_t$ and $3^vX_t$ have support
+on $I$ with width $W$.
+
+Now descend from $t=l$, where $3^vD_l=3^v U$ has the required width
+at zero. For $2\le t\le l$ put $P=P_{t-1}$, $S=S_{t-1}$ and
+\[
+  Y=3^v A_{R_t}D_t,\qquad X=3^v X_t,\qquad Z=3^v Z_{t-1}.
+\]
+The induction hypothesis and the disjoint product rule give $Y$ support
+on $S$ with width $W+m(S)$. The prefix $P$ is nonempty. We have
+\begin{equation}\label{eq:back}
+    A_P X+Z=A_P Y+3^v,\qquad Y-X=3^vD_{t-1}.
+\end{equation}
+We compare nonnegative coefficients in the first identity before
+subtracting anything. On the left, a position with coordinates in
+$\{0,1,2\}^r$ receives at most $2^r$ products in $A_P X$,
+each below $3^{M+W}$, and at most one coefficient of $Z$ below $3^W$.
+On the right the product is disjoint and every coefficient is below
+$3^{M+W}$ before adding $3^v$. Both bounds after addition are below
+$3^\Gamma$. Thus all comparisons are exact by \eqref{eq:spread}.
+
+If a nonzero block of $X$ had an index in $P$, multiplying by the
+term $3^{\ell(P)}$ of $A_P$ would produce a positive coefficient with
+a coordinate two. The right side has no such coordinate. Hence $X$ is
+supported on $S$. For each $J\subseteq S$ compare the coefficient
+at $P\cup J$. The full term of $A_P$ has coefficient one, and $P$
+is nonempty so the extra $3^v$ at zero cannot intervene. We obtain
+\[
+       x_J+z_{P\cup J}=y_J .
+\]
+In particular $y_J-x_J\ge0$ even for $J=\varnothing$.
+The differences are all smaller than $3^{W+m(S)}$ and give precisely
+the required expansion of $Y-X$. This proves the backward step.
+\end{proof}
+
+\subsection{The gain in digit sum}
+\begin{prop}[Digit inequality, N]\label{prop:N}
+For every choice of groups and every solution of \eqref{eq:global},
+\begin{equation}\label{eq:N}
+ \sum_{t=1}^l s(X_t)\ \ge\ n+2+\sum_{t=1}^l d(R_t).
+\end{equation}
+\end{prop}
+\begin{proof}
+A failure would have integer cost at most $n+1+d(I)=B_0$
+by \eqref{eq:loss}. We may therefore apply Lemma~\ref{lem:Z}.
+For $R=R_t$, multiply the expansion of $3^vD_t$ by $A_R$.
+The index sets $R$ and $S_t$ are disjoint, and the total width is
+at most $W+M$. There are two types of terms to retain.
+\begin{enumerate}
+\item Choosing every high power from $A_R$ preserves every original block
+of $3^vD_t$, now at an index containing $R$. These blocks contribute
+$s(D_t)$ in total.
+\item Fix any one positive original coefficient $z$, which exists since
+$D_t>0$. For each $i\in R$, choose the low part $c_i$ and all the
+other high powers. This gives a separate coefficient $c_i z$ of
+weight at least $\sigma_i$ by Lemma~\ref{lem:multiple}.
+\end{enumerate}
+All the retained positions are distinct. Hence, also for $R=\varnothing$,
+\begin{equation}\label{eq:gain}
+ s(A_{R_t}D_t)\ge s(D_t)+\sigma(R_t).
+\end{equation}
+For $t\ge2$ use $X_t+D_{t-1}=A_{R_t}D_t$ and subadditivity to get
+\[
+ s(X_t)\ge s(D_t)-s(D_{t-1})+\sigma(R_t).
+\]
+
+At the first step, $3^v X_1=A_{R_1}(3^v D_1)+3^v$. The extra term
+affects only the block at zero, whose resulting width is at most
+$W+M+1<\Gamma$ and whose weight is at least one. All terms of the first
+type are away from zero. If $|R_1|\ge2$, those of the second type are
+also away from zero, since at least one high power remains. If
+$|R_1|=1$, discard the second type for this step. Thus
+\[
+ s(X_1)\ge s(D_1)+1+
+ \begin{cases}
+  \sigma(R_1)& |R_1|\ge2,\\
+  0& |R_1|=1 .
+ \end{cases}
+\]
+Telescope, using $s(D_l)=s(U)=n$. For $|R_1|\ge2$ the result is
+at least $n+1+\sigma(I)$, which suffices by \eqref{eq:loss}.
+For $|R_1|=1$ the result is at least $n+1+\sigma(S_1)$.
+Here $d(R_1)=0$ and $S_1\ne\varnothing$ since $r\ge2$.
+Thus $\sigma(S_1)\ge1+\sum_{t=2}^l d(R_t)$. This proves
+\eqref{eq:N} in every case, contradicting the assumed failure.
+\end{proof}
+
+\section{Delaying the minimum}\label{sec:end}
+\begin{proof}[Proof of Theorem~\ref{thm:family}]
+Choose $n,q_1,\ldots,q_r$ first. Fix the low parts, $g,H$, and the
+spacing data \eqref{eq:spacingdata}. Inductively choose each level
+large enough for both Lemma~\ref{lem:P} and \eqref{eq:spread}.
+This gives fixed $A$ and $\Lambda$. All $\ell_i\ge h$, so
+\eqref{eq:constants} gives $AU+1\equiv c_IU+1\equiv0\pmod{3^h}$.
+Define the positive integer
+\[
+ b=(AU+1)/3^h .
+\]
+At step $h$ the path for $3^h b=AU+1$ can first remove one, then
+remove the multiplier $A$ at $\rho=0$, leaving the pair $(1,U)$.
+By Lemma~\ref{lem:pure} this yields
+\begin{equation}\label{eq:late}
+ F(A,3^h b)\le 1+C(A)+s(U)\le\Lambda+n+1 .
+\end{equation}
+
+Fix $0\le j<h$ and any route for $x=3^jb$. For $1\le t\le p+1$
+set $X_t=3^{h-j+v_1+\cdots+v_{t-1}}T_t$. Expanding
+\eqref{eq:route} gives
+\[
+ \sum_{t=1}^{p+1} A_{P_{t-1}}X_t=3^{h-j}x=AU+1 .
+\]
+In particular $3\mid X_1$. This computation includes $p=0$, when the
+whole offset is the terminal term. Since $s(X_t)=s(T_t)$,
+Proposition~\ref{prop:N} gives \eqref{eq:CC} for every route.
+Lemma~\ref{lem:F} now yields
+\begin{equation}\label{eq:early}
+ F(A,3^jb)\ge\Lambda+n+2\qquad(0\le j<h).
+\end{equation}
+
+Only now choose $k_0$ from Proposition~\ref{prop:affine} for $(A,b)$.
+For every $k\ge k_0$ put $N=3^k A+b$.
+Equations~\eqref{eq:late}--\eqref{eq:early} give $L_j(N)>L_h(N)$
+for every $j<h$. Thus $K(N)\ge h$. A later step may lower the price
+again, which can only improve the following estimate. Since
+$N\ge3^{k+\ell(I)}$,
+\[
+ \ds(N)\le 3k+\Lambda+n+1-3\log_3N
+        \le \sigma(I)+n+1=2q_1+\sum_{i=2}^r q_i+n+1 .
+\]
+This proves both conclusions with the same $A,b,k_0$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+The upper bound and attainment were proved in Section~\ref{sec:upper}.
+For real $D\ge9$ take $r=\lfloor D/3\rfloor-1\ge2$, $n=3$,
+$q_1=1$, $q_i=3$ for $2\le i\le r$. Theorem~\ref{thm:family}
+gives $K(N)\ge3^r$ and
+$\ds(N)\le 2+3(r-1)+3+1=3\lfloor D/3\rfloor\le D$.
+As $k$ grows, these admissible $N$ are unbounded. The lower bound
+is already nine at $D=9$, so the maximum on this range is attained
+also with $m>1$.
+\end{proof}
+
+\begin{cor}\label{cor:rate}
+The logarithm of $\km(D)$ has order $D$. More precisely,
+\[
+ 3^{1/3}\le\liminf_{D\to\infty}\km(D)^{1/D}
+ \le\limsup_{D\to\infty}\km(D)^{1/D}\le2 .
+\]
+In particular no polynomial in stable defect bounds $K$ on all inputs.
+\end{cor}
+\begin{proof}
+The lower bound is at least $3^{D/3-2}$ for real $D\ge9$.
+Take logarithms in \eqref{eq:main} and divide by $D$.
+The contribution $(\log4096+2\log(D+2))/D$ tends to zero.
+A polynomial upper bound on the inputs would also give one for the
+maximum, by replacing its coefficients by their absolute values.
+\end{proof}
+
+The base $3^{1/3}$ is best for the \emph{guarantee} in
+\eqref{eq:family} with the stated cost. Indeed, for positive integers
+$u$ one has $u^{1/u}\le3^{1/3}$. The function $(\log x)/x$ decreases
+for $x\ge3$, and $2^3<3^2$ handles $u=2$. Hence
+$n\prod_i q_i\le3^{(n+\sum_i q_i)/3}$, while our choices attain that
+rate up to a constant factor in terms of the budget. The actual stable
+defects may be smaller. Determining the exponential base, or even
+whether the two limits coincide, remains open. The construction also
+leaves open how small a witness to a given delay can be.
+
+\appendix
+\clearpage
+\section{Formal verification map}\label{sec:lean}
+The formal sources are in separate project revisions \cite{AtlasII}.
+The links in the table point to fixed files in PR~34. The original
+arithmetic project uses Lean without Mathlib. The project
+\texttt{lean-real} uses Mathlib for the real logarithm, real powers,
+rounding and the supremum. The arithmetic namespace is
+\texttt{IntegerComplexity.Atlas}, extended by \texttt{.Exponential}.
+
+\medskip
+\begingroup\small\renewcommand{\arraystretch}{1.2}\noindent%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Mathematical step} & \textbf{Source modules and declarations}\\
+\midrule
+Expressions and first minimum &
+\atlasfile{Spec}{Spec}, \atlasfile{Stable}{Stable},
+\atlasfile{Digits}{Digits}, \atlasfile{Defect}{Defect}.
+\texttt{expression\_min}, \texttt{cube}, \texttt{attains}, \texttt{first},
+\texttt{tail}, \texttt{borrow}, \texttt{sC}, \texttt{root}.\\
+Section~\ref{sec:upper}, two charges and valuation &
+\expfile{Accounting}{Accounting}, \expfile{Packing}{Packing}.
+\texttt{large\_addition}, \texttt{Score.tick}, \texttt{Pack.weight},
+\texttt{estimate}, \texttt{weight\_and\_valuation}, \texttt{upper\_integer}.
+These also use earlier modules, including
+\formal{lean/IntegerComplexity/Atlas2/Bridge.lean}{Bridge}.\\
+Section~\ref{sec:affine}, paths &
+\atlasfile{Separation}{Separation}, \atlasfile{Affine}{Affine},
+\atlasfile{Factors}{Factors}. \texttt{sep\_add}, \texttt{sep\_mul},
+\texttt{capture}, \texttt{trajectory}, \texttt{stable\_bound}, \texttt{seed}.\\
+Lemmas~\ref{lem:multiple}, \ref{lem:P} and \ref{lem:F} &
+\expfile{Constants}{Constants}, \expfile{Core}{Core},
+\expfile{Heads}{Heads}, \expfile{Paths}{Paths}.
+\texttt{lemma\_R}, \texttt{constants\_spec}, \texttt{Part}, \texttt{lemma\_P},
+\texttt{path\_or\_route}, \texttt{lemma\_F}.\\
+Lemmas~\ref{lem:carry}, \ref{lem:Z} and Proposition~\ref{prop:N} &
+\expfile{Windows}{Windows}, \expfile{Weight}{Weight},
+\expfile{Chain}{Chain}, \expfile{Paper}{Paper}.
+\texttt{no\_carry}, \texttt{addend}, \texttt{compare\_windows},
+\texttt{gain}, \texttt{gain\_one}, \texttt{gain\_many}, \texttt{theorem\_Z},
+\texttt{theorem\_N\_at}, \texttt{theorem\_N}.\\
+Recurrence and last cost &
+\expfile{Recurrence}{Recurrence}, \expfile{Regression}{Regression}.
+\texttt{DChain.last}, \texttt{Z\_recurrence}, \texttt{N\_recurrence},
+\texttt{final\_step\_chain}.\\
+Theorem~\ref{thm:family} &
+\expfile{Family}{Family}. \texttt{choose\_levels}, \texttt{R\_at},
+\texttt{theorem\_R}, \texttt{exponential\_family}. See also
+\expfile{Paper}{\texttt{below\_wrap}}.\\
+Theorem~\ref{thm:main}, real domain &
+\formal{lean-real/AtlasReal/Lower.lean}{AtlasReal/Lower}.
+\texttt{defect\_iff}, \texttt{stabilizes\_iff}, \texttt{real\_R},
+\texttt{real\_witnesses}, \texttt{R0399}, \texttt{attained\_max}.
+\formal{lean-real/AtlasReal.lean}{AtlasReal}.
+\texttt{upper\_ceil}, \texttt{envelope\_bound}, \texttt{upper\_real},
+\texttt{upper\_pointwise}.\\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\subsection{Translation between the proofs}
+In Lean, \texttt{star} is $\cs$, and the power comparison for
+$\ds(m)\le E$ is $3^{\cs(m)}\le3^E m^3$ for natural $E$ and $m>0$.
+Factors are stored in decreasing level order. The family theorem takes
+$q_1$ separately and $q_2,\ldots,q_r$ as a nonempty list of parameters. The proof uses occurrences, so it needs no uniqueness of
+subproducts. In \texttt{R0399} the natural floor and truncated subtraction
+coincide with the integer operations for $D\ge9$.
+The real upper theorem uses the equivalent exponent
+$D+2\log_2(D+2)+12$. The product form is checked separately in
+\formal{lean-real/scripts/Targets.lean}{Targets.lean}.
+
+The proof here follows the weighted cut argument. The positions in
+Section~\ref{sec:windows} describe the recursively defined
+\texttt{Clean} blocks. Our spacing suffices for \texttt{Layout} with
+width parameter $M+W+3$, because \eqref{eq:spread} allows two extra
+places per earlier index. Lean also supplies a particular, different
+choice of spacing via \texttt{paper\_layout}. Its \texttt{Flow}
+represents the expanded sum in \eqref{eq:global} and even permits empty
+intermediate groups. The proof uses \texttt{theorem\_Z} and
+\texttt{theorem\_N}. The recurrence interfaces, \texttt{Z\_cut} and
+the regression example are separately checked consequences or tests.
+They are outside the dependency chain of \texttt{R0399}.
+
+Our proof of separation and affine uniformity reuses
+Proposition~\ref{prop:ceiling}. Lean uses earlier, coarser estimates
+instead. In particular \texttt{indices\_bounded} uses
+\texttt{uniform\_star}, giving $(3^{\lceil D\rceil+2})^{13}$ for
+$D\ge0$. This route occurs also in \texttt{upper\_pointwise} and
+\texttt{attained\_max}. The file \texttt{AtlasReal} imports the lower
+module, but the upper estimate does not require the exponential lower
+theorem. The Lean results concern the formal propositions. The displayed
+block comparison, the discussion of rates and the literature comparison
+are mathematical prose.
+
+\subsection{A separate check of definitions}
+PR~35 uses its own expression type, integer-valued normalization
+and infima. Its
+\src{blob/0b5d2a4b02cf9607dd9519c8d072597f1d8e0172/research/atlas2-formalization-audit/lean-audit/scripts/Pinned.lean}{pinned statements}
+include \texttt{cx\_eq\_C}, \texttt{cstar\_eq\_star}, \texttt{kst\_eq\_K},
+\texttt{dst\_eq} and \texttt{kmax\_eq}. The declarations
+\texttt{lower\_witnesses}, \texttt{main\_lower}, \texttt{upper\_all},
+\texttt{upper\_point} and \texttt{main\_upper} give the two bounds
+with these definitions. Its \texttt{kmax\_attained} covers every
+$D\ge0$, extending the range $D\ge9$ of PR~34's \texttt{attained\_max}.
+This checks the translation and the extremal argument independently
+while reusing the substantive arithmetic results of PR~34.
+
+\section{Reproduction and provenance}\label{sec:record}
+\subsection{Pinned inputs}
+The following are full Git commit identifiers in
+\href{https://github.com/Polik9000/integer-complexity-lab}{Polik9000/integer-complexity-lab}.
+PR numbers identify parallel lines of work.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Input & Revision\\
+\midrule
+Original research reviewed & \texttt{ec0eee3bde8c74fedc80d0083dd1f6bcdc47b1b4}\\
+PR 32, corrected research & \texttt{55a658676d225ed96fc865cfdc28e9222249f496}\\
+PR 33, original review & \texttt{63331d2f24ba3cf1ea1ab878d28ee5cf726a2a35}\\
+PR 34, formal sources & \texttt{afaa260b3f3eb2186c1112396678a887c81560f2}\\
+PR 35, formalization audit & \texttt{0b5d2a4b02cf9607dd9519c8d072597f1d8e0172}\\
+\bottomrule
+\end{tabular}
+\end{center}
+PR~33 reviewed the first row. PR~32 records the corrections, including
+the terminal charge in Example~\ref{ex:empty}. PR~34 was based on the
+first row. Its verification record names code revision
+\texttt{9d509bc2a931bf2f70eaa13a088469bb74a894c5}. Only documentation
+and the stored log changed between that revision and the listed PR~34
+snapshot. PR~35 reviews the latter snapshot. None of these reviews
+certifies this new manuscript.
+
+\subsection{How to reproduce the checks}
+The single file \texttt{main.tex} includes its references. Run pdfLaTeX
+until the cross-references stabilize. The companion directory's
+\texttt{make check} also builds the brief and checks the examples.
+Neither proof requires a complexity table.
+
+For the proof check use a full repository clone, Git, Bash~4 or later,
+Elan and Lean~4.35.0. The manifest pins Mathlib v4.35.0 at
+\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.
+Use fresh, separate worktrees from the clone root. The following
+commands fetch the review branches and check the fixed commits even if
+the branches subsequently move.
+\begingroup\small
+\begin{verbatim}
+git fetch origin refs/pull/34/head refs/pull/35/head
+git worktree add --detach ../icl34 afaa260b3f3eb2186c1112396678a887c81560f2
+git worktree add --detach ../icl35 0b5d2a4b02cf9607dd9519c8d072597f1d8e0172
+export LEAN_NUM_THREADS=2
+(cd ../icl34 && bash lean-real/scripts/check.sh)
+(cd ../icl34/lean && lake env leanchecker --fresh IntegerComplexity)
+(cd ../icl35/research/atlas2-formalization-audit/lean-audit &&
+ lake exe cache get && bash scripts/check.sh)
+\end{verbatim}
+\endgroup
+Keep the sibling projects and pinned manifests intact. External packages
+require network access or a populated cache. The repository instructions
+give a smaller optional cache download for PR~34.
+
+\clearpage
+\subsection{Verification evidence and its limits}
+The \formal{research/atlas2-exponential-lean/VERIFICATION.md}{PR~34 record}
+reports the exact axiom set \texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound} for twenty targets. The additional
+\texttt{final\_step\_chain} uses just the first and third.
+It reports 18,233 reachable declarations replayed in an empty Lean
+kernel. Scanning axioms alone cannot check the types of proof terms.
+The \src{blob/0b5d2a4b02cf9607dd9519c8d072597f1d8e0172/research/atlas2-formalization-audit/POSUDEK.md}{PR~35 report}
+records a repeat run, 21 pinned audit statements, negative controls
+and additional export checks with \texttt{nanoda\_lib},
+\texttt{lean4lean}, \texttt{con-ron} and \texttt{con-leche}.
+Those counts and kernel runs are attributed to the respective records.
+The preparation of this paper included source and log inspection,
+without a fresh Lean execution. No inference about priority follows
+from formal verification.
+
+\subsection{How the bounds compare}
+The project had explicit bounds before PR~34, including the coarse
+formal estimate in Appendix~\ref{sec:lean}. For an arithmetic comparison,
+put $P(D)=(D+2)^2(14.5+2.53\log_2(D+2))$ and
+$T=P(D)(2^D+10.1D)$. The older
+\src{blob/55a658676d225ed96fc865cfdc28e9222249f496/research/atlas2/T0048-K-upper/README.md}{T0048 notes}
+give the expressions $B_1=T+15.7D$ and $B_2=0.525T+77.1D$
+for $m>1$. The table evaluates formulas only. It displays the ratio
+of $B=4096(D+2)^2 2^D$ to each earlier expression.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$D$ & 2 & 9 & 12 & 30 & 60\\
+\midrule
+$B/B_1$ & 34.47 & 149.58 & 164.85 & 150.87 & 138.55\\
+$B/B_2$ & 63.47 & 284.72 & 313.97 & 287.36 & 263.90\\
+\bottomrule
+\end{tabular}
+\end{center}
+The earlier expressions are numerically smaller at all these budgets.
+As $D$ grows, each ratio is of order $1/\log D$ by direct division.
+The quantitative gain is the removal of a logarithmic factor in the
+asymptotic upper estimate, together with a direct proof. The older
+bounds are used solely for comparison.
+
+\subsection{Scope of the literature search}
+The comparison as of 27 December 2026 used the cited papers,
+Altman's publication list, web and arXiv searches combining integer
+complexity with stabilization length, stable defect, tripling and
+unboundedness, and the bibliographic reviews in PRs 33 and 35.
+We found no earlier proof in the sources examined of an exponential
+delay under a linear stable-defect budget. This is a limited search
+finding. It cannot exclude independent work, especially the announced
+affine manuscript discussed in Section~\ref{sec:prior}.
+
+\clearpage
+\subsection{Authorship and use of AI}
+AI systems contributed to the mathematics, proof search and software.
+The project records describe Claude Code work on Atlas II and its
+internal checks, Codex work on the separate review, corrections and
+formalization, and a subsequent Claude Code audit. OpenAI's Codex
+prepared this English text, reorganized the proofs, checked references,
+and generated the companion brief, interactive guide and tests.
+The systems' outputs can share errors. The review records are
+AI-assisted checks, and human mathematical review of this version
+remains outstanding. No individual authorship, endorsement or submission
+is implied by the project label.
+
+\begin{thebibliography}{9}\small
+\bibitem{AZ}
+H.~Altman and J.~Zelinsky,
+\emph{Numbers with integer complexity close to the lower bound},
+Integers \textbf{12} (2012), no.~6, 1093--1125.
+\doi{10.1515/integers-2012-0031}. \arx{1207.4841v1}.
+
+\bibitem{Thesis}
+H.~J.~Altman, \emph{Integer Complexity, Addition Chains, and Well-Ordering},
+Ph.D. thesis, University of Michigan, 2014.
+\href{https://hjaltman.github.io/thesis-FIXED.pdf}{Author's corrected copy}.
+
+\bibitem{WO}
+H.~Altman, \emph{Integer complexity and well-ordering},
+Michigan Math. J. \textbf{64} (2015), 509--538.
+\doi{10.1307/mmj/1441116656}. \arx{1310.2894v2}.
+
+\bibitem{BD}
+H.~Altman, \emph{Integer complexity: Representing numbers of bounded defect},
+Theoret. Comput. Sci. \textbf{652} (2016), 64--85.
+\doi{10.1016/j.tcs.2016.09.005}. \arx{1603.06122v1}.
+
+\bibitem{Alg}
+H.~Altman, \emph{Integer complexity: Algorithms and computational results},
+Integers \textbf{18} (2018), A45.
+\href{https://math.colgate.edu/~integers/s45/s45.pdf}{Journal version}.
+\arx{1606.03635v2}.
+
+\bibitem{SS}
+H.~Altman and J.~Arias de Reyna,
+\emph{Integer complexity: Stability and self-similarity},
+Int. J. Number Theory (2026).
+\doi{10.1142/S1793042126500697}. \arx{2111.00671v6}.
+
+\bibitem{Mas}
+P.~Masierak, \emph{Effective stabilization of shortest addition chains
+under repeated doubling}, preprint (2026). \arx{2611.37265v1}.
+
+\bibitem{AtlasI}
+Integer Complexity Lab, \emph{Prescribing drop patterns in integer complexity
+under multiplication by three}, working manuscript, 2026.
+\src{blob/32764320a3d6c7f7e135da40c3287abe8b28c435/papers/integer-complexity-drop-patterns/manuscript/main.tex}{Project PR~30, revision \texttt{3276432}}.
+
+\bibitem{AtlasII}
+Integer Complexity Lab, \emph{Atlas II}, project records and Lean sources,
+2026. \src{tree/55a658676d225ed96fc865cfdc28e9222249f496/research/atlas2/T0049-r-seeds}{Construction},
+\src{tree/63331d2f24ba3cf1ea1ab878d28ee5cf726a2a35/research/atlas2-independent-audit}{review} and
+\src{tree/afaa260b3f3eb2186c1112396678a887c81560f2/research/atlas2-exponential-lean}{formalization}, with a
+\src{tree/0b5d2a4b02cf9607dd9519c8d072597f1d8e0172/research/atlas2-formalization-audit}{subsequent audit}.
+\end{thebibliography}
+\end{document}

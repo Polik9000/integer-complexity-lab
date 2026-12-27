@@ -1,0 +1,153 @@
+% Standalone two-page technical brief, with an explicit page break.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,microtype,fancyhdr}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{15334A}
+\definecolor{sea}{HTML}{006964}
+\definecolor{pale}{HTML}{EAF4F2}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Stabilization length at bounded stable defect -- technical brief},pdfauthor={Integer Complexity Lab}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}INTEGER COMPLEXITY LAB}
+\fancyhead[R]{\small\sffamily\color{ink}Atlas II\enspace / \enspace Technical brief}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Preliminary manuscript\enspace / \enspace 27 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\thepage\ / 2}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\hd}[1]{\par\addvspace{8pt}{\large\color{ink}\bfseries #1\par}\nobreak\vspace{2pt}}
+\newcommand{\lead}[1]{{\LARGE\color{ink}\bfseries #1\par}\vspace{5pt}}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\band}[1]{\par\medskip\begingroup\setlength{\fboxsep}{10pt}%
+\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\par\endgroup\medskip}
+\newcommand{\st}{\delta_{\mathrm{st}}}
+\newcommand{\km}{K_{\max}}
+\newcommand{\pr}[2]{\href{https://github.com/Polik9000/integer-complexity-lab/pull/#1}{#2}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3.7pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\lead{How long can stabilization take?}
+Let $C(m)$ be the minimum number of ones in an expression for $m\ge1$
+using addition and multiplication. Multiplying by three costs at most
+three ones. The normalized costs $L_j(m)=C(3^jm)-3j$ therefore decrease
+weakly. Since $C(m)\ge3\log_3m$, they eventually become constant.
+
+\labeltext{The parameter}
+Set $C_*(m)=\min_{j\ge0} L_j(m)$ and let $K(m)$ be its first attaining
+index. Equivalently, $K(m)$ is the least $j$ such that
+$C(3^{j+t}m)=C(3^jm)+3t$ for \emph{every} $t\ge0$.
+The stable defect is $\st(m)=C_*(m)-3\log_3 m$.
+\band{\textbf{Theorem.} The maximum
+$\km(D)=\max\{K(m):m\ge1,\ \st(m)\le D\}$ exists for all real
+$D\ge0$. For every real $D\ge9$,
+\[
+ \displaystyle\boxed{\quad 3^{\lfloor D/3\rfloor-1}\le\km(D)
+           \le4096(D+2)^2\,2^D .\quad}
+\]
+The right inequality holds for $D\ge0$. The left inequality is
+witnessed by arbitrarily large integers for each fixed $D\ge9$.}
+\hd{Why the lower bound is exponential}
+For every $r\ge2$ and all positive integers $n,q_1,\ldots,q_r$, one can
+fix $A>1$, $b>0$ and $k_0$ so that every $N=3^k A+b$ with $k\ge k_0$
+satisfies
+\[
+ K(N)\ge h=n\prod_{i=1}^{r}q_i,\qquad
+ \st(N)\le 2q_1+\sum_{i=2}^{r}q_i+n+1 .
+\]
+Choose $n=3$, $q_1=1$ and $q_i=3$ thereafter. The delay is at least
+$3^r$ for a budget $3r+3$. For general real $D\ge9$ take
+$r=\lfloor D/3\rfloor-1$. Increasing the budget by three triples the
+guaranteed delay. Examples below are bounds, with no assertion of equality.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Budget $D$ & 9 & 12 & 15 & 30 & 60\\
+\midrule
+Factors $r$ & 2 & 3 & 4 & 9 & 19\\
+Guaranteed $K$ & 9 & 27 & 81 & 19,683 & 1,162,261,467\\
+\bottomrule
+\end{tabular}
+\end{center}
+\hd{What this settles}
+The logarithm of the maximum has order $D$. No polynomial in the stable
+defect can bound the waiting time. The exponential rate is bracketed by
+\[
+ 3^{1/3}\le\liminf_{D\to\infty}\km(D)^{1/D}
+ \le\limsup_{D\to\infty}\km(D)^{1/D}\le2 .
+\]
+Whether the limit exists, how small the witnesses can be and how often
+instability occurs remain open here. A large waiting time need not mean
+many savings. One late drop can suffice.
+
+\hd{Which numbers are being compared?}
+At $D=9$ the lower statement produces arbitrarily large $m$ with
+$\st(m)\le9$ and $K(m)\ge9$. Other admissible numbers settle
+immediately. For example $m=3^t$ with $t\ge1$ has $\st(m)=0$ and
+$K(m)=0$, since $C(3^{t+j})=3(t+j)$ for all $j\ge0$.
+\newpage
+\lead{Proof structure and checks}
+\hd{1\enspace A direct upper estimate}
+Let $z=3^{K(m)}m$. Its ordinary defect is $\st(m)$.
+When $K(m)>0$, removing a factor three from $z$ must lose optimality,
+since otherwise the minimum would already occur at $K(m)-1$.
+Thus it suffices to bound the ternary valuation of such reduced numbers.
+
+For integer budget $E=\lceil D\rceil$ write $d=E+2$ and
+$\rho(z)=3^{C(z)}/z^3$. At an optimal sum $z=x+y\ge4$ with $x\le y$,
+the ratio $\rho(z)/\rho(y)$ is at least $9/8$. When $y\ge12d$, its
+$d$th power is at least $3^{d-1}$. These two charges control coefficient
+sizes and the number of large additions. At optimal products they combine
+multiplicatively. Expanding the expression yields at most $2^{E+1}$
+shifted coefficients, each at most $3^{288E(E+2)}$.
+A ternary borrow at a sum and inheritance of reducedness at a product
+give $K(m)\le 2^{E+1}\cdot2(288E(E+2)+1)$, including $z=3$ separately.
+Rounding gives the stated bound. Bounded integer indices have a maximum,
+since $m=1$ is admissible even for $D=0$.
+
+\hd{2\enspace A late saving that cannot occur earlier}
+Put $Q_i=\prod_{j\le i}q_j$, $Q_0=1$, $U=(3^n-1)/2$.
+Take $c_i=\sum_{a=0}^{q_i-1}3^{anQ_{i-1}}$, doubling only $c_1$.
+Then $U\prod c_i+1=3^h$. For sufficiently separated levels
+$\ell_i$, let $A=\prod(3^{\ell_i}+c_i)$ and $b=(AU+1)/3^h$.
+At step $h$ one can use the inexpensive expression
+$3^hN=A(3^{k+h}+U)+1$.
+
+The reverse inequality is the main issue. For all sufficiently large $k$,
+one finite path price $F$ describes each column via
+$L_j(N)=3k+F(A,3^jb)$. Every cheap split of the coefficient partitions
+its factors. In any removal order, a long zero gap bars a carry across a
+chosen cut. Comparing the block containing every earlier high power then
+keeps the residual coefficients nonnegative even after subtraction.
+Summing the resulting digit inequalities gives, for
+$\Lambda=\sum_i(3\ell_i+s_3(c_i))$,
+\[
+ F(A,3^jb)\ge\Lambda+n+2\quad(j<h),\qquad
+ F(A,3^h b)\le\Lambda+n+1.
+\]
+The last residual digit sum must be paid even when the remaining product
+is one. The gap proves $K(N)\ge h$ and allows further savings after $h$.
+
+\labeltext{Check the last term}
+With $U=13$, $A=(3^2+2)(3^4+1)=902$, write
+$13A+1=(A+1)+12A$. The two digit charges are $s_3(903)=5$ and
+$s_3(12)=2$. Dropping the latter changes a valid $7\ge6$ into $5<6$.
+This tests the accounting only. See Example~7.2 for arbitrary spacings.
+
+\hd{3\enspace Prior work and verification}
+\begingroup\small
+\href{https://math.colgate.edu/~integers/s45/s45.pdf}{Altman, Integers 18 (2018), A45, Question 2}
+asks about explicit bounds and unboundedness. Earlier covering and
+valuation results imply a qualitative bound at fixed defect. The
+\pr{30}{earlier project manuscript} gives unboundedness. The proposed
+advance is the exponential delay at linear defect cost, paired with a
+direct base-two upper estimate. Priority of the affine method is unresolved.
+
+\pr{32}{PR 32} and \pr{33}{PR 33} document the construction and corrections.
+\pr{34}{PR 34} gives the Lean 4.35.0 proofs, including
+\texttt{R0399} and \texttt{upper\_real}.
+\pr{35}{PR 35} checks independently defined quantities and attainment for
+$D\ge0$. See the manuscript appendices for exact revisions and commands.
+AI contributed to research, proofs, audits and writing. Human review is pending.
+\endgroup
+\end{document}

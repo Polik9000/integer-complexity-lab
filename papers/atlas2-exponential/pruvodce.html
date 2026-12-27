@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kdy už trojnásobení nic neušetří? · Atlas II</title>
+<style>
+:root{--ink:#132f43;--teal:#006863;--soft:#e1f1ed;--paper:#f8f7f2;--line:#cbd9d7;--rust:#9c4524;--fade:#465e6a}
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.6 system-ui,sans-serif}
+header{background:#102e41;color:#fbfaf3}header>div,main,footer{max-width:980px;margin:auto;padding:0 40px}
+header>div{padding-block:32px 38px}.brand,.eyebrow{font-size:.77rem;letter-spacing:.13em;font-weight:750;text-transform:uppercase}
+.brand{color:#93dfce;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1,h2,h3,.formula,.big,output{font-family:Georgia,'Times New Roman',serif;font-weight:normal;line-height:1.16}
+h1{font-size:clamp(2.35rem,5.6vw,4.35rem);margin:.42em 0 .28em;letter-spacing:-.03em;max-width:800px}
+h1 em{color:#9fe0d1}h2{font-size:clamp(1.95rem,4.3vw,2.7rem);margin:.23em 0 .45em;letter-spacing:-.03em}
+h3{font-size:1.4rem;margin:0 0 .45em}p{margin:.65em 0}header p{max-width:670px;color:#daebe9;font-size:1.08rem}
+a{color:var(--teal);text-underline-offset:.2em}nav{display:flex;flex-wrap:wrap;gap:6px 21px;margin-top:22px}
+nav a{font-size:.9rem;color:#fcf9eb;line-height:2.1}section{padding:42px 0;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--teal)}section>p{max-width:79ch}strong{font-weight:690}
+.lab{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;min-width:0}
+.lab>:last-child,details>:last-child{margin-bottom:0}.flex{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin:18px 0}
+.note,.warn{border-left:4px solid var(--teal);padding:.7em 1em;background:var(--soft);border-radius:0 6px 6px 0;margin:16px 0 0}
+.warn{background:#fff1e5;color:#793313;border-color:var(--rust)}
+.fine,small{font-size:.89rem;line-height:1.55;color:var(--fade)}.formula{font-size:1.33rem;padding:10px 0;overflow-wrap:anywhere;line-height:1.6}
+.big,output{color:var(--teal);font-size:clamp(1.6rem,4vw,2.15rem);font-variant-numeric:lining-nums tabular-nums;overflow-wrap:anywhere;display:block;margin:4px 0}
+.rust{color:var(--rust)}.ok{color:var(--teal)}.formula sup,.formula sub,.big sup{font-size:.7em}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;border:1px solid #a6bbb8;border-radius:7px;background:white;padding:8px 14px;min-height:44px;font-size:.95rem}
+button:hover,select:hover{border-color:var(--teal);background:var(--soft)}button.on,button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+button[disabled]{opacity:.55;cursor:default}input{accent-color:var(--teal)}input[type=range]{width:100%;margin:12px 0;cursor:pointer;min-height:30px}
+input[type=checkbox]{width:20px;height:20px;margin:0 8px 0 0;vertical-align:middle}
+label{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #bd6a1e;outline-offset:3px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;font-size:.97rem}
+th{font-size:.85em;color:var(--fade)}th,td{padding:9px 8px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
+tr.drop{color:var(--teal);font-weight:bold;background:var(--soft)}#traj{margin:15px 0}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:650;color:var(--teal)}
+svg{width:100%;height:auto;display:block;margin-top:10px}svg text{font:13px system-ui,sans-serif;fill:var(--fade)}.legend{font-size:.88rem;font-weight:650}
+.pair{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.digits{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}.digits span{display:inline-grid;place-items:center;min-width:1.8em;height:2.15em;border-radius:5px;font:1rem/1.4 ui-monospace,monospace;background:#eff1f2;color:#64717e}
+.digits .active{color:#fff;background:var(--teal)}.digits .dbl{background:var(--rust);color:white}
+.step{font-weight:bold;color:var(--teal);padding-right:7px}.tag{color:var(--fade);font-weight:500;font-size:.83rem}
+fieldset{border:0;border-bottom:1px solid var(--line);margin:0 0 18px;padding:0 0 16px;min-width:0}
+legend{font-weight:650;margin-bottom:12px;padding:0}fieldset label{display:block;padding:6px 0}fieldset p{font-size:.96rem}
+footer{padding-block:26px 50px;font-size:.9rem;color:var(--fade)}footer a{line-height:2.1}
+@media(max-width:620px){body{font-size:16px}header>div,main,footer{padding-inline:19px}section{padding-block:31px}
+.cols{grid-template-columns:1fr;gap:14px}.lab{padding:15px}.pair{gap:4px}.formula{font-size:1.18rem}td,th{padding:7px 4px}table{font-size:.87rem}
+.brand{font-size:.68rem}nav{gap:3px 14px}.digits span{min-width:1.45em}svg text{font-size:16px}h1{font-size:2.55rem}}
+@media print{body{font-size:10pt;background:white}header{background:white;color:var(--ink)}header p,.brand,h1 em{color:var(--ink)}
+nav,button,input[type=range],#reset{display:none}header>div,main,footer{padding:0}section{padding:15px 0}.lab{break-inside:avoid}h2{break-after:avoid}.digits span{border:1px solid #bbb}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="brand"><span>Integer Complexity Lab</span><span>Atlas II &nbsp;·&nbsp; Studijní průvodce</span></div>
+<h1>Kdy už trojnásobení <em>nic neušetří?</em></h1>
+<p>Začni číslem 3 019. Při prvním násobení třemi zaplatíš všechny tři jedničky. Při druhém jednu ušetříš. Jak dlouho můžeš na poslední takovou úsporu čekat?</p>
+<nav aria-label="Kapitoly"><a href="#kroky">01 Poklesy</a><a href="#meze">02 Meze</a><a href="#rodina">03 Konstrukce</a><a href="#bloky">04 Trojková čísla</a><a href="#dukaz">05 Důkaz</a><a href="#kviz">06 Kvíz</a></nav>
+</div></header>
+<main>
+<noscript><p class="warn">Pro výpočty a kvíz zapni v prohlížeči JavaScript. Výklad a rozbalovací důkazy lze číst i bez něj.</p></noscript>
+<section id="kroky">
+<div class="eyebrow">01 &nbsp; / &nbsp; Co vlastně měříme</div>
+<h2>Kolik jedniček stojí číslo?</h2>
+<p>Z jedniček smíš stavět výrazy pomocí sčítání, násobení a závorek. Například 11 = (1 + 1 + 1) × (1 + 1 + 1) + 1 + 1. Je tu osm jedniček. Nejmenšímu možnému počtu říkáme <strong>celočíselná složitost</strong>. U jedenáctky je C(11) = 8. Každý výskyt jedničky se počítá zvlášť.</p>
+<p>Číslo 3 stojí tři jedničky. Proto vždy platí C(3m) ≤ C(m) + 3. Když po každém kroku odečteš tyto tři jedničky, zbude cena, která už nemůže růst.</p>
+<div class="formula">L<sub>j</sub>(m) = C(3<sup>j</sup>m) − 3j</div>
+<div class="lab">
+<div class="pair"><label for="start"><strong>Vyber počáteční číslo m</strong></label>
+<select id="start"><option value="3019">3 019</option><option value="107">107</option><option value="683">683</option><option value="11">11</option><option value="3">3</option><option value="1">1</option></select></div>
+<table id="traj"><thead><tr><th>krok j</th><th>3<sup>j</sup>m</th><th>C(3<sup>j</sup>m)</th><th>L<sub>j</sub></th><th>úspora</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="flex"><button id="next" class="on">Další krok × 3</button><button id="all">Ukázat vše</button><button id="again">Od začátku</button></div>
+<p class="note" id="observation" aria-live="polite"></p>
+<details><summary>Jak se počítají hodnoty v tabulce?</summary>
+<p>Pro každé celé n od 2 dál vyzkoušíme všechny součty a + b = n a všechny součiny ab = n s oběma činiteli většími než 1. Nejmenší hodnota C(a) + C(b) je přesně C(n). Stačí začít u C(1) = 1. Každý optimální výraz totiž končí jednou z těchto operací a obě jeho části musí být optimální. Prohlížeč pro zvolené příklady dopočítá potřebné hodnoty nejvýše do 30 000.</p></details>
+</div>
+<p>Posloupnost L<sub>j</sub> je celočíselná a zdola ji omezuje 3 log<sub>3</sub> m. Proto jednou dosáhne minima <strong>C<sub>*</sub>(m)</strong>. První index tohoto minima je <strong>K(m)</strong>. Od té chvíle už všechna další násobení třemi stojí přesně tři jedničky.</p>
+<p><strong>Pozor na předčasný závěr.</strong> U čísla 3 019 vidíš hodnoty 27, 27, 26. První rovnost nestačila. Z těchto tří hodnot plyne K ≥ 2. K vyloučení všech dalších poklesů potřebuješ další argument.</p>
+<details><summary>Proč platí dolní mez 3 log₃ m?</summary><p>Stačí dokázat m³ ≤ 3<sup>C(m)</sup> indukcí podle m. Pro 1, 2 a 3 to ověř přímo. U součinu vynásob nerovnosti pro oba činitele. Pro součet x + y, kde x, y ≥ 2, použij x + y ≤ xy. Zbývá 1 + y s y ≥ 3. Zde (1 + 1/y)³ ≤ 64/27 &lt; 3, takže jediná přidaná jednička stačí. Po dosazení 3<sup>j</sup>m se člen 3j odečte.</p></details>
+</section>
+<section id="meze">
+<div class="eyebrow">02 &nbsp; / &nbsp; Hlavní věta</div>
+<h2>Jak dlouhé čekání dovolí defekt?</h2>
+<p>Stabilní defekt <strong>δ<sub>st</sub>(m) = C<sub>*</sub>(m) − 3 log<sub>3</sub> m</strong> měří, o kolik je konečná upravená cena vyšší než teoretické minimum. Ze všech čísel s defektem nejvýše D vyber to, které čeká nejdéle. Jeho délka čekání je K<sub>max</sub>(D). Rozpočet D neomezuje velikost vstupního čísla.</p>
+<div class="formula">3<sup>⌊D/3⌋−1</sup> ≤ K<sub>max</sub>(D) ≤ 4096 (D + 2)² · 2<sup>D</sup></div>
+<p>Obě meze platí současně pro reálná D ≥ 9. Horní mez a dosažení maxima platí už pro D ≥ 0. Závorky ⌊ ⌋ znamenají zaokrouhlení dolů.</p>
+<div class="lab">
+<div class="pair"><label for="budget"><strong>Posuň hranici stabilního defektu</strong></label><output id="budgetText" for="budget">D = 12</output></div>
+<input type="range" min="90" max="600" step="1" value="120" id="budget" aria-label="Desetiny defektu D">
+<div class="flex" id="choices"><button data-d="90">9</button><button data-d="119">11,9</button><button data-d="120">12</button><button data-d="300">30</button><button data-d="600">60</button></div>
+<div class="cols" aria-live="polite"><div><div class="legend ok">Dolní mez · schody</div><div class="big" id="lower"></div><div class="fine" id="rlab"></div></div>
+<div><div class="legend rust">Horní mez · hladká křivka</div><div class="big rust" id="upper"></div><div class="fine" id="ulab"></div></div></div>
+<svg id="plot" role="img" aria-labelledby="graphTitle graphDesc" viewBox="0 0 620 275">
+<title id="graphTitle">Meze délky stabilizace pro D od 9 do 60</title><desc id="graphDesc">Svislá osa je dvojkový logaritmus počtu kroků. Dolní mez roste po schodech, horní mez spojitě. Přesné maximum uvnitř pásma neznáme.</desc>
+<g id="axes"></g><g id="curves"></g><g id="marker"></g></svg>
+<div class="fine">Na svislé ose je log₂ počtu kroků. Posun o 10 nahoru násobí počet kroků 1 024krát. Šedozelená plocha vyznačuje možné rozmezí. Křivky neukazují naměřená maxima.</div>
+<p id="interpret" class="note"></p>
+</div>
+<details><summary>Proč má maximum vůbec smysl?</summary><p>Do množiny patří m = 1. Platí C(1) = 1 a C(3<sup>j</sup>) = 3j pro j ≥ 1, proto C<sub>*</sub>(1) = 0, δ<sub>st</sub>(1) = 0 a K(1) = 1. Horní mez omezuje všechna přípustná K. Jsou to celá čísla, takže mezi nimi existuje největší. Samotných vstupů přitom může být nekonečně mnoho.</p></details>
+</section>
+<section id="rodina">
+<div class="eyebrow">03 &nbsp; / &nbsp; Dolní mez</div>
+<h2>Za tři jednotky třikrát delší čekání</h2>
+<p>Věta 1.2 v článku začíná kladnými celými čísly n a q₁ až qᵣ, kde r ≥ 2. Zaručená délka h vzniká násobením. Náklady ve stabilním defektu se sčítají.</p>
+<div class="formula">h = n · q₁ · … · qᵣ &nbsp; &nbsp; D₀ = n + 1 + 2q₁ + q₂ + … + qᵣ</div>
+<div class="lab">
+<div class="pair"><label for="count"><strong>Počet faktorů r</strong></label><output for="count" id="rval"></output></div>
+<input type="range" min="2" max="12" value="3" id="count">
+<div class="flex"><label>n <select id="n"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+<label>q₁ <select id="q1"><option>1</option><option>2</option><option>3</option></select></label>
+<label>Další q <select id="q"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+<button id="optimal">Vrátit volbu z článku</button></div>
+<div class="cols" aria-live="polite"><div><strong>Defekt je nanejvýš</strong><div class="big" id="d0"></div><div id="dmath" class="fine"></div></div>
+<div><strong>Čekání trvá nejméně</strong><div class="big" id="h"></div><div id="hmath" class="fine"></div></div></div>
+<div class="note" id="change"></div>
+</div>
+<p>Pro každý takový výběr existují <strong>pevné</strong> A, b a k₀. Každé číslo N = 3<sup>k</sup>A + b s k ≥ k₀ pak splňuje obě záruky. Kalkulačka počítá parametry důkazu. Konkrétní velké N ani přesnou hodnotu K(N) z ní nezískáš.</p>
+<details><summary>Proč jsou výhodné právě trojky?</summary>
+<p>Za cenu q získáš násobek q. Na jednu jednotku defektu tak připadá faktor q<sup>1/q</sup>. Pro q = 2 a 4 je to přibližně 1,414. Pro q = 3 dostaneš přibližně 1,442. Od tří dál funkce ln(x)/x klesá. První q₁ stojí dvojnásobek, proto se v jednoduché volbě z věty nastaví na 1. Výsledek se týká této konstrukce. Skutečná exponenciální báze maxima může být větší.</p></details>
+<details><summary>Co skrývá zápis A a b? Spočítej případ r = 2.</summary>
+<p>Pro n = 3 a dvojici (1, 3) vezmi U = (3³ − 1)/2 = 13, c₁ = 2 a c₂ = 1 + 3³ + 3⁶ = 757. Pak 13 · 2 · 757 + 1 = 19 683 = 3⁹. Zvol dvě dostatečně vzdálené vysoké pozice i, j a polož A = (3<sup>i</sup> + 2)(3<sup>j</sup> + 757). Pro i, j ≥ 9 je b = (13A + 1)/3⁹ celé. Samotná dělitelnost ke zpoždění nestačí. Pozice musejí splnit i podmínky lemmatu P a rozestup z oddílu 7.</p>
+<p>V devátém kroku platí 3⁹N = A(3<sup>k+9</sup> + 13) + 1. Faktor A lze využít najednou. Důkaz ukazuje, že dřívější postupy jsou po odečtení ceny násobení alespoň o jednu jedničku dražší.</p></details>
+</section>
+<section id="bloky">
+<div class="eyebrow">04 &nbsp; / &nbsp; Ciferná kontrola</div>
+<h2>Proč se nesmí vynechat poslední člen?</h2>
+<p>Zapiš číslo v trojkové soustavě. Součet jeho číslic značíme s. Například 12 = (110)₃ má s(12) = 2. Násobení třemi připíše nulu, a tak s nezmění. Přenos tří jednotek na vyšší pozici sníží součet o dvě.</p>
+<p>Uvažuj malý kontrolní příklad z oponentury s n = 3 a dvojicí (1, 1). Máme U = 13 a A = (3<sup>i</sup> + 2)(3<sup>j</sup> + 1). Po odebrání obou faktorů zůstane ještě člen 12. Identita zní 13A + 1 = (A + 1) + A · 12. Ciferné ceny počítáme z A + 1 a z 12 před vynásobením.</p>
+<div class="lab">
+<div class="flex"><label>i <select id="small"><option>2</option><option>3</option><option>4</option></select></label><label>j − i <select id="gap"><option>2</option><option>3</option><option>5</option></select></label><span id="aval"></span></div>
+<p id="first"></p><div id="digs1" class="digits"></div>
+<label><input type="checkbox" checked id="last"><strong>Započítat zbývající člen 12</strong></label>
+<div id="residual"><div class="digits" id="digs2"></div></div>
+<p id="price" class="note" aria-live="polite"></p>
+</div>
+<p class="fine">Malé pozice slouží jen ke kontrole totožnosti a ceny. Číslo A zde není ověřeným svědkem velkého K. Stejná oprava je nutná i pro libovolně vzdálené pozice.</p>
+<details><summary>Jak je možné, že jednotlivé bloky nezmizí při přenosu?</summary><p>Před dalším blokem součtu x + y je řada nul délky <em>v</em>. Kdyby odspodu přešla jednička do této mezery, horní části x a y by musely dohromady dát násobek 3<sup>v</sup> zmenšený o 1. Na konci takového čísla stojí <em>v</em> dvojek. To vyžaduje součet číslic alespoň 2v. U levných cest je k dispozici méně. Toto je obsah lemmatu 7.1.</p>
+<p>U rozdílu je potřeba jiný argument. V lemmatu 7.3 se porovnávají dvě rovné sumy. Sledujeme kopii bloku posunutou na všechny už odebrané vysoké pozice. Tam nezasáhne původní přičtená jednička. Proto lze po jednotlivých blocích dokázat nezápornost rozdílu ještě před odečtením.</p></details>
+</section>
+<section id="dukaz">
+<div class="eyebrow">05 &nbsp; / &nbsp; Jak číst důkazy</div>
+<h2>Dvě cesty ke stejné veličině</h2>
+<div class="cols">
+<div><h3>Odhad shora</h3><p><span class="step">1</span>Vezmi první stabilní násobek z = 3<sup>K(m)</sup>m. Jeho běžný defekt se rovná stabilnímu defektu původního čísla.</p>
+<p><span class="step">2</span>Je-li K &gt; 0, ze z nelze optimálně oddělit trojku. Jinak by minimum nastalo dřív. Stačí omezit počet trojek v rozkladu z.</p>
+<p><span class="step">3</span>V optimálním výrazu mají velké součty cenu blízkou jedné jednotce defektu. Každý takový součet dovolí nejvýše zdvojnásobit počet bloků. Odtud pochází 2<sup>D</sup>. Délku bloků hlídá druhý odhad.</p></div>
+<div><h3>Odhad zdola</h3><p><span class="step">1</span>Afinní vzorec převádí výpočet složitosti na nejlevnější postup F. Pro jednu volbu A a b platí od společného prahu pro všechny kroky j.</p>
+<p><span class="step">2</span>Lemma P omezí levné rozklady A na skupiny celých faktorů. Lemma F převede každý postup na skupiny a zbytkové ceny.</p>
+<p><span class="step">3</span>Lemma Z a nerovnost N ohlídají cifry při každém pořadí skupin. Cena v kroku h je nižší než ve všech dřívějších krocích. Proto K ≥ h. Další poklesy jsou stále možné.</p></div>
+</div>
+<div class="lab">
+<h3>Vyzkoušej si výpůjčku</h3>
+<p>Když 3<sup>i</sup> dělí x + y a 1 ≤ x ≤ 3<sup>i</sup>, posledních i číslic čísla y tvoří zápis 3<sup>i</sup> − x. Nastav x a sleduj posledních šest míst.</p>
+<div class="pair"><label for="borrow">Menší sčítanec x</label><output id="xnum" for="borrow"></output></div>
+<input type="range" min="1" max="729" value="4" id="borrow">
+<div>x − 1</div><div class="digits" id="sub"></div>
+<div>3⁶ − x</div><div class="digits" id="comp"></div>
+<p id="sumdigits" class="note" aria-live="polite"></p>
+<p class="fine">Číslice v každém sloupci dají 2. Proto s(3⁶ − x) = 12 − s(x − 1). Odtud v článku plyne nerovnost (2.3) a díky ní omezení počtu trojek v součtu.</p>
+</div>
+<details><summary>Která část byla prověřena v Leanu?</summary><p>Lean 4 je systém, který kontroluje formální důkazy. V PR #34 věta <code>R0399</code> dokazuje dolní mez pro libovolný počet faktorů a <code>upper_real</code> horní mez. V PR #35 věta <code>kmax_attained</code> pokrývá dosažení maxima pro všechna D ≥ 0. Oponentura používá vlastní definice a navazuje na aritmetiku z PR #34. Příloha A rukopisu uvádí přesné souvislosti. Kontrola formálních vět sama nerozhodne, kdo výsledek objevil jako první.</p></details>
+</section>
+<section id="kviz">
+<div class="eyebrow">06 &nbsp; / &nbsp; Ověř si porozumění</div>
+<h2>Čtyři otázky na závěr</h2>
+<div class="lab"><div id="questions"></div><div class="pair"><strong aria-live="polite" id="score"></strong><button id="reset">Zkusit znovu</button></div></div>
+<p><strong>Co zůstává otevřené?</strong> Z důkazů plyne, že logaritmus K<sub>max</sub>(D) roste řádově jako D. Dolní mez pro exponenciální bázi je ∛3 ≈ 1,442 a horní je 2. Dosud nevíme, zda se K<sub>max</sub>(D)<sup>1/D</sup> vůbec blíží jedinému číslu. Věta také neurčuje, jak často náhodné číslo vykáže pokles.</p>
+</section>
+</main>
+<footer><strong>Další čtení</strong><br>
+<a href="main.pdf">Úplný článek v angličtině</a> &nbsp; · &nbsp; <a href="brief.pdf">Dvoustránkové shrnutí</a> &nbsp; · &nbsp;
+<a href="https://math.colgate.edu/~integers/s45/s45.pdf">Altmanova otázka 2</a><br>
+<a href="https://github.com/Polik9000/integer-complexity-lab/pull/32">Výzkum #32</a> &nbsp; · &nbsp;
+<a href="https://github.com/Polik9000/integer-complexity-lab/pull/33">Oponentura #33</a> &nbsp; · &nbsp;
+<a href="https://github.com/Polik9000/integer-complexity-lab/pull/34">Lean #34</a> &nbsp; · &nbsp;
+<a href="https://github.com/Polik9000/integer-complexity-lab/pull/35">Kontrola formalizace #35</a>
+<p>Pracovní verze z 27. prosince 2026. Výzkum, důkazy, oponentury i příprava textu využily AI. Odborná lidská recenze rukopisu zbývá. Výpočty běží pouze v prohlížeči. Pro místní odkazy ponech obě PDF vedle tohoto souboru.</p></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString('cs-CZ',{maximumFractionDigits:2});
+const weight=x=>[...x.toString(3)].reduce((a,d)=>a+Number(d),0);
+const costs=new Uint16Array(30001); costs[1]=1;let built=1;
+function ensure(n){
+ for(let m=built+1;m<=n;m++){
+  let best=m;
+  for(let a=1;a+a<=m;a++)best=Math.min(best,costs[a]+costs[m-a]);
+  for(let a=2;a*a<=m;a++)if(m%a===0)best=Math.min(best,costs[a]+costs[m/a]);
+  costs[m]=best;
+ }
+ built=Math.max(built,n);
+}
+let stage=1;
+function trajectory(){
+ const m=+$('start').value,limit=Math.min(6,Math.floor(Math.log(30000/m)/Math.log(3)));
+ stage=Math.min(stage,limit);ensure(m*3**stage);
+ let prev=null,drop=0,row='';
+ for(let j=0;j<=stage;j++){
+  const num=m*3**j,c=costs[num],value=c-3*j,save=prev===null?0:prev-value;
+  if(save>0)drop=j;
+  row+='<tr class="'+(save?'drop':'')+'"><td>'+j+'</td><td>'+fmt(num)+'</td><td>'+c+'</td><td>'+value+'</td><td>'+(j===0?'—':save)+'</td></tr>';
+  prev=value;
+ }
+ $('rows').innerHTML=row;
+ $('all').disabled=$('next').disabled=stage>=limit;
+ $('again').disabled=stage===0;
+ let message=drop?'Poslední zobrazený pokles nastal v kroku '+drop+'. Proto K ≥ '+drop+'.':'Zatím nevidíme pokles. Ani několik stejných hodnot samo o sobě nedokazuje stabilitu.';
+ if(stage===0)message='Výchozí cena je C(m). Stiskni Další krok × 3.';
+ else if(m===1||m===3)message='Pro mocniny tří známe celý průběh z důkazu. '+(m===1?'U jedničky je K(1) = 1.':'U trojky je K(3) = 0.');
+ else if(stage===limit)message+=' Tabulka tu končí. Další pokles nelze vyloučit jen z tohoto výpočtu.';
+ $('observation').textContent=message;
+}
+$('start').onchange=()=>{stage=1;trajectory()};$('next').onclick=()=>{stage++;trajectory()};
+$('all').onclick=()=>{stage=6;trajectory()};$('again').onclick=()=>{stage=0;trajectory()};trajectory();
+
+const X=d=>52+548*(d-9)/51,Y=e=>236-2.37*e;
+const upExp=d=>12+2*Math.log2(d+2)+d;
+const loExp=d=>(Math.floor(d/3)-1)*Math.log2(3);
+function plot(){
+ let grid='<text x="12" y="16">log₂ K</text>';
+ for(let v=0;v<=90;v+=15){
+  grid+='<path stroke="#dbe4e3" d="M52 '+Y(v)+'H600"/><text text-anchor="end" x="42" y="'+(Y(v)+5)+'">'+v+'</text>';
+ }
+ for(let v of [9,15,24,33,42,51,60])grid+='<text x="'+X(v)+'" text-anchor="middle" y="259">'+v+'</text>';
+ $('axes').innerHTML=grid+'<text x="608" y="230">D</text>';
+ let low='M52 '+Y(loExp(9)),high='M52 '+Y(upExp(9));
+ for(let d=12;d<=60;d+=3)low+='H'+X(d)+'V'+Y(loExp(d));
+ for(let a=91;a<=600;a++)high+='L'+X(a/10)+' '+Y(upExp(a/10));
+ let fill=low;
+ for(let a=600;a>=90;a--)fill+='L'+X(a/10)+' '+Y(upExp(a/10));
+ $('curves').innerHTML='<path fill="#e1f1ed" d="'+fill+'Z"/><path d="'+low+'" fill="none" stroke="#006863" stroke-width="3"/><path d="'+high+'" fill="none" stroke="#9c4524" stroke-width="3"/>';
+}
+function budget(){
+ const t=+$('budget').value,d=t/10,r=Math.floor(t/30)-1,lo=3**r;
+ $('budget').setAttribute('aria-valuetext','D = '+fmt(d));
+ $('budgetText').textContent='D = '+fmt(d);$('lower').textContent=fmt(lo);
+ $('rlab').textContent='r = '+r+', tedy 3 na '+r+'.';
+ const exp=upExp(d)*Math.LOG10E*Math.LN2,order=Math.floor(exp);
+ const exact=Number.isInteger(d)&&d<=30;
+ $('upper').innerHTML=exact?fmt(4096n*BigInt(d+2)**2n*2n**BigInt(d)):'≈ '+fmt(10**(exp-order))+' × 10<sup>'+order+'</sup>';
+ $('ulab').textContent='4096 × ('+fmt(d)+' + 2)² × 2 na '+fmt(d);
+ $('marker').innerHTML='<path stroke="#29465c" stroke-dasharray="4 4" stroke-width="1.5" d="M'+X(d)+' 22V236"/>'+
+ [loExp(d),upExp(d)].map((e,i)=>'<circle cx="'+X(d)+'" cy="'+Y(e)+'" r="5.6" stroke="white" stroke-width="2" fill="'+(i?'#9c4524':'#006863')+'"/>').join('');
+ $('interpret').textContent='Existují libovolně velká čísla se stabilním defektem nejvýše '+fmt(d)+', u nichž je K alespoň '+fmt(lo)+'. Při D = '+(3*r+6)+' se dolní mez zvýší na '+fmt(3*lo)+'.';
+ document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.d===t)));
+}
+$('budget').oninput=budget;document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{$('budget').value=b.dataset.d;budget()});plot();budget();
+function family(){
+ const [n,q1,q,r]=['n','q1','q','count'].map(id=>+$(id).value);
+ const d=n+1+2*q1+q*(r-1),h=n*q1*q**(r-1);
+ $('rval').textContent=r;$('d0').textContent=fmt(d);$('h').textContent=fmt(h);
+ $('dmath').textContent=n+' + 1 + 2 × '+q1+' + '+(r-1)+' × '+q;
+ $('hmath').textContent=n+' × '+q1+' × '+q+' na '+(r-1)+'.';
+ $('change').textContent='Další faktor s q = '+q+' zvýší horní odhad defektu na '+fmt(d+q)+' a zaručenou délku na '+fmt(h*q)+'.'+(q===1?' Za tento faktor platíš, ale čekání se neprodlouží.':'');
+}
+for(let id of ['count','q1','q','n'])$(id).oninput=family;
+$('optimal').onclick=()=>{$('n').value='3';$('q1').value='1';$('q').value='3';family()};family();
+function digits(id,x,len=1){
+ const s=x.toString(3).padStart(len,'0');
+ $(id).innerHTML=[...s].map(d=>'<span class="'+(d==='0'?'':d==='1'?'active':'dbl')+'">'+d+'</span>').join('');
+ $(id).setAttribute('role','img');$(id).setAttribute('aria-label','Trojkový zápis '+s.split('').join(' '));
+}
+function last(){
+ const i=+$('small').value,j=i+ +$('gap').value,a=(3**i+2)*(3**j+1),on=$('last').checked;
+ $('aval').textContent='j = '+j+', A = '+fmt(a);
+ $('first').textContent='A + 1 = '+fmt(a+1)+' má součet číslic '+weight(a+1)+'.';
+ digits('digs1',a+1);digits('digs2',12);$('residual').hidden=!on;
+ const total=weight(a+1)+(on?weight(12):0);
+ $('price').className=on?'note':'warn';
+ $('price').textContent=on?'5 + 2 = '+total+' ≥ 6. Nerovnost platí. Poslední posun stojí další dvě jednotky, i když zbývající součin je 1.':total+' < 6. Cena je podhodnocená. Prázdná skupina faktorů ještě neznamená nulovou cenu posledního posunu.';
+}
+for(let id of ['small','gap','last'])$(id).onchange=last;last();
+function borrow(){
+ const x=+$('borrow').value;
+ $('xnum').textContent='x = '+x;digits('sub',x-1,6);digits('comp',729-x,6);
+ $('sumdigits').textContent='s('+(x-1)+') + s('+(729-x)+') = '+weight(x-1)+' + '+weight(729-x)+' = 12.';
+}
+$('borrow').oninput=borrow;borrow();
+const quiz=[
+ ['Co plyne z prvních tří hodnot 27, 27, 26?',['K = 0','K = 2','K ≥ 2'],2,'Pokles ve druhém kroku vylučuje dřívější minimum. O pozdějších krocích zatím nic nevíme.'],
+ ['Jaká je dolní mez z hlavní věty pro D = 11,9?',['9','27','11,9'],0,'Dolní celá část z 11,9 / 3 je 3. Zbývá 3² = 9. K přechodu na 27 dojde až při D = 12.'],
+ ['Co se stane s posledním členem po odebrání všech faktorů?',['Je vždy nulový.','Jeho ciferná cena se započítá.','Odečte se jedna jednička.'],1,'Zůstane koeficient 1. Posun přesto může být kladný, například 12 = (110)₃.'],
+ ['Co znamená horní mez pro jedno přípustné m?',['Musí čekat přesně tak dlouho.','Jeho velikost m je omezená touto mezí.','Jeho K nemůže tuto mez překročit.'],2,'Věta omezuje délku stabilizace. Velikost vstupu zůstává neomezená.']
+];
+function renderQuiz(){
+ $('questions').innerHTML=quiz.map(([q,answers],i)=>'<fieldset><legend>'+(i+1)+'. '+q+'</legend>'+answers.map((a,t)=>'<label><input type="radio" name="q'+i+'" value="'+t+'"> '+a+'</label>').join('')+'<p id="reply'+i+'" hidden aria-live="polite"></p></fieldset>').join('');
+ $('questions').onchange=grade;grade();
+}
+function grade(){
+ let count=0,answered=0;
+ quiz.forEach(([, ,answer,why],i)=>{
+  const checked=document.querySelector('input[name="q'+i+'"]:checked'),p=$('reply'+i);
+  if(!checked)return;
+  answered++;const good=+checked.value===answer;
+  if(good)count++;
+  p.hidden=false;p.className=good?'note':'warn';p.textContent=(good?'Správně. ':'Zkus to ještě jednou. ')+why;
+ });
+ $('score').textContent='Správně '+count+' ze 4 · zbývá zodpovědět '+(4-answered);
+}
+$('reset').onclick=()=>{renderQuiz();document.querySelector('#questions input').focus()};renderQuiz();
+</script>
+</body></html>

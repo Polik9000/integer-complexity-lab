@@ -225,3 +225,6 @@ end Audit
 #print axioms IntegerComplexity.Atlas.BaseTwo.block_cost
 #print axioms IntegerComplexity.Atlas.BaseTwo.from_block
 #print axioms IntegerComplexity.Atlas.BaseTwo.dyadic_lower
+#print axioms IntegerComplexity.Atlas.BaseTwo.offset_price
+#print axioms IntegerComplexity.Atlas.BaseTwo.lift_stable
+#print axioms IntegerComplexity.Atlas.BaseTwo.pulse_from_block

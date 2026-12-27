@@ -33,3 +33,4 @@ import IntegerComplexity.Atlas2.PlusCost
 import IntegerComplexity.Atlas2.Horner
 import IntegerComplexity.Atlas2.DefectMono
 import IntegerComplexity.Atlas3.ExponentialBase
+import IntegerComplexity.Atlas3.Profile

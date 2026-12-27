@@ -2,3 +2,6 @@
 'IntegerComplexity.Atlas.BaseTwo.block_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegerComplexity.Atlas.BaseTwo.from_block' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegerComplexity.Atlas.BaseTwo.dyadic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.BaseTwo.offset_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.BaseTwo.lift_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.BaseTwo.pulse_from_block' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,31 @@
+residue: t=0 gives 2 ; t=1..400 min 3 attained 11 times
+family members with 3a <= table: 90111 visibly unstable heads: 5019 least gap histogram: {1: 4903, 2: 111, 3: 5}
+exact F(a,b) - C(a) for the smallest visibly unstable heads:
+  a 6923 l 8 es (3, 4, 5) C(a) 28 C_*(a) 27 F - C(a) 5
+  a 20747 l 9 es (4, 5, 6) C(a) 31 C_*(a) 30 F - C(a) 5
+  a 22124 l 9 es (5, 7) C(a) 32 C_*(a) 31 F - C(a) 4
+  a 27308 l 9 es (4, 5, 6, 8) C(a) 32 C_*(a) 31 F - C(a) 4
+  a 62219 l 10 es (5, 6, 7) C(a) 34 C_*(a) 33 F - C(a) 5
+  a 79499 l 10 es (3, 6, 9) C(a) 36 C_*(a) 35 F - C(a) 5
+  a 85655 l 10 es (3, 4, 5, 8, 9) C(a) 36 C_*(a) 35 F - C(a) 7
+  a 86303 l 10 es (3, 5, 6, 8, 9) C(a) 36 C_*(a) 35 F - C(a) 7
+  a 186635 l 11 es (6, 7, 8) C(a) 37 C_*(a) 36 F - C(a) 5
+  a 200027 l 11 es (3, 5, 6, 7, 9) C(a) 39 C_*(a) 38 F - C(a) 7
+r = 1 heads 3^l + 11: visibly stable?, margins C(a3^k+b) - 3k - C(a) for k = 0, 1, ... inside the table
+  l 3 True 11233233333333333
+  l 4 True 11223233333333333
+  l 5 True 1122222233333333
+  l 6 True 123322333333333
+  l 7 True 01111213233333
+  l 8 True 0022332133333
+  l 9 True 012232331333
+  l 10 True 01233333313
+  l 11 True 0123323333
+  l 12 True 012332333
+  l 13 True 01233333
+  l 14 True 0123333
+  l 15 True 012333
+  l 16 True 01233
+  l 17 True 0123
+  l 18 True 012
+  l 19 True 01

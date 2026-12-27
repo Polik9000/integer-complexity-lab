@@ -37,7 +37,7 @@ def test_roots_and_size(data):
         for x in range(1,n//2+1):
             adds += c[x]+c[n-x] == c[n]
             prods += x>1 and x*x<=n and n%x==0 and c[x]+c[n//x]==c[n]
-    assert control.roots(c[:301]) == dict(leaf=1,sums=adds,products=prods,total=adds+prods+1)
+    assert control.roots(c[:301]) == dict(leaf=1,sums=adds,products=prods,splits=adds+prods)
     with pytest.raises(ValueError):
         control.verify(path / "table")
 
@@ -122,3 +122,33 @@ def test_blocks(data):
             sum(c[2*n]-c[n]==2 for n in group),
             sum(c[2*n]<c[n] for n in group),sum(c[2*n]==c[n] for n in group)]
     assert not expected
+
+
+def test_segment_and_cross(data):
+    path,c=data
+    if not shutil.which("g++"):
+        pytest.skip("g++ required")
+    for name in ("segment","cross"):
+        subprocess.run(["g++","-std=c++17","-O2",HERE/(name+".cpp"),"-o",path/name],check=True)
+    subprocess.run([path/"segment",path/"mini","4096"],check=True)
+    assert (path/"mini").read_bytes()==c
+    assert subprocess.run([path/"segment",path/"mini","73"]).returncode!=0
+    assert (path/"mini").read_bytes()==c
+    assert subprocess.run([path/"cross",path/"mini"]).returncode!=0
+
+
+def test_freeze_and_outputs():
+    def read(name):
+        with (HERE/name).open() as f:
+            return list(csv.DictReader(f))
+
+    assert control.roots(bytes([0,1]))["splits"]==0
+    for name, length in [("low.csv",400000000),("high.csv",3600000000)]:
+        rows=read(name)
+        for t in ("fibre","height","run"):
+            assert sum(int(r["count"])*(int(r["a"]) if t=="run" else 1)
+                       for r in rows if r["type"]==t)==length
+    candidates=read("candidates.csv")
+    assert len(candidates)==27
+    assert all(int(r["Cn"])-int(r["C4n"])==2 and int(r["Cn"])-int(r["C2n"])!=1
+               for r in candidates)

@@ -54,7 +54,7 @@ def roots(c):
     for d in range(2, math.isqrt(len(c)-1)+1):
         for f in range(d, (len(c)-1)//d+1):
             prods += c[d]+c[f] == c[d*f]
-    return {"leaf": 1, "sums": adds, "products": prods, "total": 1+adds+prods}
+    return {"leaf": 1, "sums": adds, "products": prods, "splits": adds+prods}
 
 
 def rows(pin, name, sha):
@@ -95,7 +95,7 @@ def main(path):
         c = f.read(1000001)
         require(c[:10001] == independent(10000), "independent DP")
         r = roots(c)
-        require(r["total"] == 4275220, "root census")
+        require(r["splits"] == 4275220, "root census")
         print(json.dumps({"hashes": [SMALL,FULL], "unpruned": 10000,
                           "roots": r, "sparse": sparse(f)}, indent=2))
 

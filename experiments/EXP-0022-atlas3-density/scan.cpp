@@ -7,7 +7,12 @@
 #include <unistd.h>
 #include <vector>
 
-constexpr int Q = 20, bins = 320, max_step = 6, blocks = 32;
+#ifdef RAW_COST
+constexpr int Q = 1;
+#else
+constexpr int Q = 20;
+#endif
+constexpr int bins = 320, max_step = 6, blocks = 32;
 struct Cell {
     uint64_t before, after, hit, first, at_risk, amount;
 };
@@ -22,6 +27,8 @@ int main(int argc, char **argv) {
     auto c = static_cast<const uint8_t *>(mmap(nullptr, st.st_size, PROT_READ, MAP_PRIVATE, fd, 0));
     close(fd);
     if (c == MAP_FAILED || c[0] != 0 || c[1] != 1) return 2;
+    int j = 0;
+#ifndef RAW_COST
     std::vector<uint64_t> ends;
     unsigned long long v;
     while (std::scanf("%llu", &v) == 1) {
@@ -29,9 +36,11 @@ int main(int argc, char **argv) {
         ends.push_back(v);
     }
     if (ends.empty() || ends[0] != 1 || ends.back() < N/3) return 2;
-    int j = 0;
+#endif
     for (uint64_t n = 1; n <= N/3; ++n) {
+#ifndef RAW_COST
         while (n > ends[j]) ++j;
+#endif
         const int b = 63 - __builtin_clzll(n), cop = n % 3 != 0;
         const int a = c[n] * Q - j;
         if (a < 0 || a >= bins) return 3;

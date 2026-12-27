@@ -138,3 +138,51 @@ These implications isolate two distributional inputs. They do not prove
 either input for unbounded integer complexity. In particular even perfect
 knowledge of finitely many fixed-horizon frequencies does not discharge
 the upper-bound requirement in (15).
+
+## 4. All intermediate histograms on a fixed population
+
+Let $f_{i,k}$ be the count at level $k$ at time $0\le i\le h$, measured on the
+**same individuals** at all times. Assume equal totals and downward feasibility
+for every successive pair of histograms, separately within each invariant
+residue class. Write $D_{i,j,k}$ for the upper tail at time $i$ minus the upper
+tail at time $j$ in that class. Let $p_{h,k}$ count individuals starting at
+$k$ who have moved strictly down by time $h$. The sharp interval given the
+entire series of histograms is
+
+$$ f_{0,k}-\min_{0\le i\le h} f_{i,k}
+ \ \le\ p_{h,k}\ \le\ \min(f_{0,k},D_{0,h,k}). \tag{19} $$
+
+Both extremes can be attained simultaneously over all starting levels and
+horizons, one coupling for each extreme. In particular intermediate times
+improve only the lower endpoint in this model.
+
+**Proof.** Among the $f_{0,k}$ original individuals let $S$ still be at $k$
+just before the next step. There is no return after leaving. To maximize
+survivors, at the new level $k$ first retain these $S$, up to the new capacity
+$f_{i,k}$. Then complete the descending matching of §1. The survivor count is
+$\min(S,f_{i,k})$. Iteration gives the left side.
+
+To minimize survivors, give incoming sources from higher levels priority as
+in §1. Exactly $\min(f_{i-1,k},D_{i-1,i,k})$ individuals then leave level $k$.
+Choose the original survivors first among those leaving. The new survivor
+count is $(S-D_{i-1,i,k})_+$, because $S\le f_{i-1,k}$. The excesses are
+nonnegative and telescope. These tie choices can be made at every level at
+once, as the waiting count does not depend on identities. This proves the
+right side and the attainment claims. $\square$
+
+The following are exact counts from [histories.csv](../../experiments/EXP-0022-atlas3-density/histories.csv).
+Raw levels are $C(3^i n)-3i$. Fine levels use the defect grid of §2. Columns
+marked "all" use all the time marginals. The last column needs the pairs.
+
+| Block, population, $h$ | Size | Raw min, ends | Raw min, all | Fine min, ends | Fine min, all | Fine max | Observed by $h$ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 29, $3\nmid n$, 1 | 357913941 | 10328143 | 10328143 | 13580389 | 13580389 | 23765881 | 22198864 |
+| 29, all, 1 | 536870912 | 11245709 | 11245709 | 14754152 | 14754152 | 25959708 | 24312640 |
+| 27, $3\mid n$, 2 | 44739243 | 281387 | 285746 | 440284 | 440919 | 698041 | 675637 |
+| 26, $3\nmid n$, 3 | 44739243 | 1584838 | 1584838 | 2197722 | 2203029 | 3741994 | 3519542 |
+
+For example, knowing both intermediate fine histograms in the last row
+forces 5,307 more decreases than knowing only the two endpoints. The raw
+histograms in that row give no such improvement. For a truncated block one
+cannot use the separate scans for each $h$ in (19) without first restricting
+all scans to a common population. The comparisons here use complete blocks.

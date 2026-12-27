@@ -57,12 +57,14 @@ def test_both_extrema_are_attainable(monkeypatch):
 
 
 @pytest.mark.skipif(not shutil.which("g++"), reason="requires g++")
-def test_every_cell_by_unpruned_dp(tmp_path):
+@pytest.mark.parametrize("raw", [False, True])
+def test_every_cell_by_unpruned_dp(tmp_path, raw):
     c = direct(7000)
     file = tmp_path / "cost.bin"
     file.write_bytes(bytes(c))
     scan = tmp_path / "scan"
-    subprocess.run(["g++", "-std=c++17", "-O2", EXP/"scan.cpp", "-o", scan], check=True)
+    flags = ["-DRAW_COST"] if raw else []
+    subprocess.run(["g++", "-std=c++17", "-O2", *flags, EXP/"scan.cpp", "-o", scan], check=True)
     endpoints = list(load("edges").endpoints((len(c)-1)//3))
     for j, a in enumerate(endpoints):
         assert a**60 <= 3**j < (a+1)**60
@@ -76,7 +78,7 @@ def test_every_cell_by_unpruned_dp(tmp_path):
         seen[key] = values[4:]
     expected = defaultdict(lambda: [0]*6)
     for n in range(1, len(c)):
-        k = math.floor(20*c[n]-60*math.log(n, 3)+1e-10)
+        k = c[n] if raw else math.floor(20*c[n]-60*math.log(n, 3)+1e-10)
         prev = 0
         for h in range(1, 7):
             if n*3**h >= len(c):
@@ -85,7 +87,7 @@ def test_every_cell_by_unpruned_dp(tmp_path):
             key = n.bit_length()-1, h, int(n % 3 != 0)
             a = expected[key+(k,)]
             a[0] += 1
-            expected[key+(k-20*d,)][1] += 1
+            expected[key+(k-(1 if raw else 20)*d,)][1] += 1
             a[2] += d > 0
             a[3] += prev == 0 and d > 0
             a[4] += prev == 0
@@ -106,3 +108,94 @@ def test_stored_windows_and_masks():
         _, w, g, r, count, sharp, tight, first = map(int, row.values())
         assert count == math.comb(w-1-(r-1)*(g-1), r-1)
         assert sharp <= tight <= first <= count
+
+
+def test_all_time_marginals(monkeypatch):
+    """Enumerate all three-person, three-step downward trajectories on four levels."""
+    monkeypatch.syspath_prepend(str(EXP))
+    history_bounds = load("histories").history_bounds
+    for start in itertools.combinations_with_replacement(range(4), 3):
+        ways = defaultdict(set)
+        choices = [list(itertools.combinations_with_replacement(range(a+1), 3))
+                   for a in start]
+        for per_person in itertools.product(*choices):
+            marg = tuple(tuple(sorted(col)) for col in zip(*per_person))[::-1]
+            strict = Counter(a for a, v in zip(start, per_person) if v[0] < a)
+            ways[marg].add(tuple(strict[i] for i in range(4)))
+        for key, possible in ways.items():
+            low, high = history_bounds([Counter(start), *map(Counter, key)], 1)
+            assert tuple(low[i] for i in range(4)) in possible
+            assert tuple(high[i] for i in range(4)) in possible
+            assert all(all(low[i] <= v[i] <= high[i] for i in range(4)) for v in possible)
+
+
+def test_separated_hazard_intervals():
+    rows = {}
+    for row in csv.DictReader((EXP/"relative.csv").read_text().splitlines()):
+        b, h, start, end, size, low, hit, high, *_ = map(int, row.values())
+        if h == 1 and 20 <= b <= 29 and 15 <= start <= 40:
+            assert end == start+5 and low <= hit <= high
+            rows[b, start] = (size, low, high)
+    assert len(rows) == 60
+    for b in range(20, 30):
+        for start in range(15, 40, 5):
+            n1, _, hi = rows[b, start]
+            n2, lo, _ = rows[b, start+5]
+            assert 10000*(lo*n1 - hi*n2) > 215*n1*n2
+
+
+def test_antichain_expansion():
+    """Check all plane forests up to six vertices, with varying exponent labels."""
+    from fractions import Fraction
+    for n in range(1, 7):
+        # A valid preorder closes zero or more open ancestors at each step.
+        for depth in itertools.product(*(range(i+1) for i in range(n))):
+            if any(b > a+1 for a, b in zip(depth, depth[1:])):
+                continue
+            ancestors, stack = [], []
+            for v, d in enumerate(depth):
+                stack = stack[:d]
+                ancestors.append(set(stack))
+                stack.append(v)
+            x = [v % 4 + 1 for v in range(n)]
+            base = [2**(v % 3) * 3**((n+v) % 4) for v in range(n)]
+            full, mono = base.copy(), base.copy()
+            for v in reversed(range(n)):
+                full[v] += x[v]
+                if ancestors[v]:
+                    parent = max(ancestors[v])
+                    full[parent] *= full[v]
+                    mono[parent] *= mono[v]
+            terms = [Fraction(x[v], mono[v]) for v in range(n)]
+            total = 0
+            for mask in range(1 << n):
+                chosen = {v for v in range(n) if (mask >> v) & 1}
+                if all(ancestors[v].isdisjoint(chosen) for v in chosen):
+                    total += math.prod(terms[v] for v in chosen)
+            assert total * math.prod(base) == math.prod(full[v] for v in range(n) if not depth[v])
+
+
+def test_rank_code_with_signed_residuals():
+    """Exercise ties, lookahead and forced rank recovery in (7)."""
+    a, checked = 2, 0
+    modulus = 3**13
+    inverse = pow(107, -1, modulus)
+    for p in (3, 5, 6):
+        target = 1+3**p
+        for seq in itertools.combinations_with_replacement(range(8), 3):
+            for labels in [(1, 2, 2), (2, 107, 107), (107, 1070, 2140)]:
+                partial = (107*target - sum(u*3**q for u, q in zip(labels, seq)))*inverse
+                bad = [i for i in range(3) if (labels[i]-107) % (3**a)]
+                ranks = []
+                for i, q in enumerate(seq):
+                    if i in bad[::2] and (i == 2 or seq[i+1] >= q+a):
+                        pos = [j for j in range(13) if ((partial % modulus)//3**j) % 3]
+                        rank = sum(j < q for j in pos)
+                        assert rank == sum(j < q for j in (0, p))
+                        assert 0 <= pos[rank]-q < a
+                        ranks.append(rank)
+                        checked += 1
+                    partial += inverse*labels[i]*3**q
+                assert partial % modulus == target
+                assert ranks == sorted(ranks)
+    assert checked > 100

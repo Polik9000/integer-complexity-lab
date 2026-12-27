@@ -13,3 +13,8 @@ python3 analyse.py "$out/cells.csv" "$out"
 python3 family.py "$table" > "$out/family.csv"
 for name in windows relative family; do cmp "$name.csv" "$out/$name.csv"; done
 sha256sum "$out/cells.csv"
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -DRAW_COST -o "$out/raw" scan.cpp
+"$out/raw" "$table" > "$out/raw.csv"
+python3 histories.py "$out/raw.csv" "$out/cells.csv" "$out/histories.csv"
+cmp histories.csv "$out/histories.csv"
+sha256sum "$out/raw.csv"

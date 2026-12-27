@@ -71,13 +71,13 @@ arithmetic of 107.
 
 Suppose $B=Z$. Then $b\ge3(L+j)+C_*(a)$ and
 
-$$ T_x\le r+\Delta(a)-1. \tag{30} $$
+$$ T_x\le r+\Delta(a)-1. \tag{29a} $$
 
 Each singleton coefficient $B/A_v$ in the antichain expansion is an
 integer divisor of $B$. Write it as $u_v3^{q_v}$, where $u_v\mid a$,
 $q_v\ge0$. After dividing by $3^j$ and using all singletons we get
 
-$$ 0\le a\sum_{p\in P}3^p-\sum_v u_v x_v 3^{q_v-j}<1/8 . \tag{31} $$
+$$ 0\le a\sum_{p\in P}3^p-\sum_v u_v x_v 3^{q_v-j}<1/8 . \tag{29b} $$
 
 The upper error follows from the estimate on higher-degree terms before
 (12). Split each $x_v$ into $s_3(x_v)$ powers of three including repetitions.
@@ -87,7 +87,7 @@ $1\le u\le a$ and integer $z$ of either sign.
 For every $p\in P$ at least one exponent must lie in $[p-g/3,p]$.
 Indeed all terms below this window total at most
 $a(r+\Delta(a))3^{p-g/3}<3^p/4$ for large $L$, in both parameter ranges.
-Terms above it are multiples of $3^{p+1}$. On the left of (31) the
+Terms above it are multiples of $3^{p+1}$. On the left of (29b) the
 target has residue between $3^p$ and $(2+1/4)3^p$ modulo $3^{p+1}$,
 since $3\nmid a$ and the earlier positions contribute at most
 $a3^p/(3^g-1)$. The error $<1/8$ cannot make these compatible.
@@ -99,10 +99,10 @@ $B=Z$, without (27).
 
 Now suppose the violation is in task 2. Here $j$ is bounded independently
 of $L$. Since $Y^2>M$, all large sums are along one path. There are no
-higher-degree terms in (31). Before division by $3^j$ we have the exact
+higher-degree terms in (29b). Before division by $3^j$ we have the exact
 integer identity
 
-$$ a\sum_{p\in P}3^{j+p}=\sum_v x_v u_v3^{q_v}. \tag{32} $$
+$$ a\sum_{p\in P}3^{j+p}=\sum_v x_v u_v3^{q_v}. \tag{29c} $$
 
 Each coefficient is the value of a subproduct of the remaining forest,
 so its cost and the cost of the complementary factors are charged disjointly
@@ -119,12 +119,12 @@ cost in this accounting, consistent with $C_*(1)=0$.
 It remains to exclude coefficients with $u_v=1$ or with $u_v=a$ and
 $q_v>j$. Use the individual terms of §2 before division by $3^j$.
 There are at most $\Delta(a)$ of them below exponent $j+2g/3$ by
-(30), since the $r-1$ positive mask positions require disjoint terms
+(29a), since the $r-1$ positive mask positions require disjoint terms
 at or above this exponent. Fix $w$ with $3^w>4a(\Delta(a)+1)$.
 Choose an integer $J$ between $j+g/4$ and $j+g/2$ with no term in
 $[J-w,J)$. This is possible since at most a fixed number of intervals
 of length $w$ are forbidden. The sum below $J$ is less than $3^J$.
-By (32) it equals $a3^j$ modulo $3^J$, hence equals it exactly.
+By (29c) it equals $a3^j$ modulo $3^J$, hence equals it exactly.
 A term of coefficient $a$ there would already exceed $a3^j$.
 The sum thus consists of powers of 3 and requires at least $s_3(a)$
 terms by carrying. This contradicts (27). Both tasks now exclude $B=Z$.

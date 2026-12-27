@@ -1285,3 +1285,7 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   inequality through cutoff 500 with exact fractions. No bound on the
   full upper natural density of U follows. Choices of weights and cutoffs
   are part of the proof.
+* Closing checks for III B. All 254 local tests and 24 existing certificate
+  checks passed. The five stored CSVs matched the final analysis run.
+  The subsequent editorial pass separates auxiliary equation labels (29a–c)
+  from (30)–(33) and pins the profile scan to its exact source revision.

@@ -73,7 +73,7 @@ The second took 233.013 s (223.753 + 8.769 s CPU) with a built-in
 unpruned cross-check through 20,000. Both regenerated the exact R-0303 digest
 above, including index 0. For the exhaustive recurrence audit of the original
 binary see EXP-0011. The original analysis reproduced all three initial CSVs
-byte for byte in the two runs (26.016 and 42.182 s). The extended script with
+byte for byte in the two runs (26.016 and 42.182 s). The first extended script with
 the additional raw scan and fourth CSV took 45.141 s (42.654 + 2.382 s CPU)
 on the second binary. It compares all four CSVs with the tracked versions.
 
@@ -135,8 +135,8 @@ mathematical priority are intended.
 ## Follow-up · first drops at steps 1 to 5
 
 **COMPUTATIONALLY VERIFIED** for the finite columns. The version for this
-addition is the commit introducing `profiles.py`, obtained from the root with
-`git log -1 --format=%H --diff-filter=A -- experiments/EXP-0022-atlas3-density/profiles.py`.
+addition is `4301f102fe1884383e4383814aaf1df8b86af21d`, the commit introducing
+`profiles.py`.
 Use this revision of `run.sh` to include a fifth CSV. It took 52.851 s
 (47.771 + 4.910 s CPU) on the second table, with all earlier outputs unchanged.
 The additional standalone command from this directory is

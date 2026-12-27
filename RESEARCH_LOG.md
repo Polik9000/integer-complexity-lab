@@ -1276,3 +1276,12 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   finite prefixes at steps 1–5, exact transfer often fails in crowded small
   examples. The five-CSV replay passed. The two new finite tests distinguish
   the first observed drop from equality of all observed columns.
+* R-III-B7 · [logarithmic upper bound](research/atlas3-density/LOG-BOUND.md).
+  The elementary ternary average alone gives no strict bound at slope 3.
+  The alternative multiplication at 6n+2 and the binary savings budget give
+  a strict bound for F₁, also at that slope. The literature input (Konyagin
+  and Oganesyan, Theorem 2) improves it to less than 0.888. The analytic
+  implication is PROVEN. Tested the pointwise inequality and the weighted
+  inequality through cutoff 500 with exact fractions. No bound on the
+  full upper natural density of U follows. Choices of weights and cutoffs
+  are part of the proof.

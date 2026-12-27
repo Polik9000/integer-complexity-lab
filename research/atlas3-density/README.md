@@ -101,6 +101,17 @@ věty E v [PR #30](https://github.com/Polik9000/integer-complexity-lab/pull/30)
 s vyšší rezervou pro rozklady. Obecný důsledek je relativní k tomuto rukopisu.
 Hlavní meze pro 107 ani důkaz pro stabilní čísla na něm nezávisejí.
 
+## Horní mez pro první krok
+
+[LOG-BOUND, (30)–(33)](LOG-BOUND.md) kombinuje dva zápisy čísla $6n+2$
+a sčítá úspory s vahami $1/n$. Pro množinu prvních poklesů $F_1$ mezi
+všemi přirozenými čísly dostáváme elementárně
+$\overline d_{\log}(F_1)<0{,}944$ a s větou 2 Konyagina a Oganesyana
+$\overline d_{\log}(F_1)<0{,}888$. Pokud by $U$ měla hustotu 1, čísla
+s prvním poklesem až po prvním kroku by tak musela mít dolní logaritmickou
+hustotu přes 0,112. Odhad 0,888 nelze použít na celé $U$ ani na horní
+přirozenou hustotu.
+
 ## Rozdělení cen a relativní defekt
 
 [DISTRIBUTIONS](DISTRIBUTIONS.md) dává ostré meze při známých histogramech

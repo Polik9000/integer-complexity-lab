@@ -4,7 +4,7 @@ Current state of knowledge. Every row has an evidence status as defined in
 [`CLAUDE.md` §4](CLAUDE.md#4-evidence-statuses). Superseded rows are moved to the
 "History" section, never deleted.
 
-Last updated 2026-12-27 ([Atlas III B](research/atlas3-density/), R-III-B1 through B6). Previous update 2026-12-26 ([Atlas II review response](REVIEW-RESPONSE.md), R-0300..R-0406 on research/loop). Previous milestones (eleventh update, 2026-12-23: R-0300..R-0362, Atlas II unstable numbers, witness sizes and maxima. tenth update: B-6 rule adopted, k = 40..54 certified, R-0201 evidence completed; ninth update: Iraids et al. 2012 read from the source; R-0206 superseded by R-0207; eighth update: EXP-0008, ‖2^k−1‖ for k = 62..69, R-0203..R-0206).
+Last updated 2026-12-27 ([Atlas III B](research/atlas3-density/), R-III-B1 through B7). Previous update 2026-12-26 ([Atlas II review response](REVIEW-RESPONSE.md), R-0300..R-0406 on research/loop). Previous milestones (eleventh update, 2026-12-23: R-0300..R-0362, Atlas II unstable numbers, witness sizes and maxima. tenth update: B-6 rule adopted, k = 40..54 certified, R-0201 evidence completed; ninth update: Iraids et al. 2012 read from the source; R-0206 superseded by R-0207; eighth update: EXP-0008, ‖2^k−1‖ for k = 62..69, R-0203..R-0206).
 
 ## R-0001 … benchmark N = 2^61 − 1 = 2305843009213693951
 
@@ -176,13 +176,14 @@ For definitions, parameter ranges and the proof dependency order see
 | R-III-B4 | Sharp simultaneous bounds on levels with two or more marginal histograms under downward coupling. Conditional density criteria via total variation and concentration. | `PROVEN` | [Ordered matchings, (13)–(15), (19)](research/atlas3-density/DISTRIBUTIONS.md) |
 | R-III-B5 | Of 357,913,941 sources coprime to 3 in block 29, 22,198,864 have a first drop. Fine marginal bounds alone force the ordering of all 50 selected adjacent high-defect comparisons in blocks 20–29. | `COMPUTATIONALLY VERIFIED` for the finite counts | [EXP-0022](experiments/EXP-0022-atlas3-density/) and [§2](research/atlas3-density/DISTRIBUTIONS.md) |
 | R-III-B6 | Multiplying a fixed seed satisfying (27) by almost every admissible mask preserves all its drops at the cube-root scale and every fixed prefix at the square-root scale. Thus every fixed finite pattern has both counts, with the respective tail convention. | `PROVEN` for transfer, `PROVEN` relative to the PR #30 construction for arbitrary patterns | [Seed margin, transfer and counts (27)–(29)](research/atlas3-density/PATTERNS.md) |
+| R-III-B7 | Upper logarithmic density of the first-step set F₁ among all integers is below 0.944 elementarily and below 0.888 with KO Theorem 2. If U has density 1, delayed first drops have lower logarithmic density above 0.112 with KO. | `PROVEN` for the implication (30), stronger numerical bound relative to `LITERATURE` | [Two savings budgets, (30)–(33)](research/atlas3-density/LOG-BOUND.md) |
 
-These results leave the power lower bound, positive lower density, upper density
-below 1 and existence of natural density open. H-0016 remains a conjecture.
+For U these results leave the power lower bound, positive lower density, upper
+density below 1 and existence of natural density open. H-0016 remains a conjecture.
 
 ## History
 
-- 2026-12-27. Atlas III B added R-III-B1 through B6. No Atlas II status changed.
+- 2026-12-27. Atlas III B added R-III-B1 through B7. No Atlas II status changed.
 
 - 2026-12-25 (T0059): new R-0404..R-0406. R-0341 and R-0343 gain notes pointing to R-0404 (lower end of the supremum at least c₄; (A2)-independent version); their statuses are unchanged.
 - 2026-12-14 (B-6): label rule for pruned searches adopted (CLAUDE.md §4; the lead delegated the choice). k = 40..54 certified (all 15 values unchanged, both checkers accept, tampered copies rejected). R-0201 keeps `COMPUTATIONALLY VERIFIED`; its old status text was "`COMPUTATIONALLY VERIFIED` (two independent implementations)" with evidence EXP-0002, EXP-0003 only. R-0204 stays `CONJECTURE` under the rule.

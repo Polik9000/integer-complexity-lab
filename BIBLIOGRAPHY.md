@@ -63,8 +63,9 @@ extraction that garbled some formulas · ○ not read yet (cited by others).
   Rechecked the statement about almost all n. LITERATURE only. No replication
   of that proof or claim of uniformity in a growing number of shifts.
 * [Research input and scope of the comparison with Atlas II](research/atlas3-density/BASELINE.md).
-  The counting and matching proofs in III B do not require an external theorem
-  about the distribution of complexity. No priority survey is implied.
+  The mask counting and matching proofs in III B do not require an external
+  theorem about the distribution of complexity. R-III-B7 uses Theorem 2 only
+  for the numerical strengthening of the elementary logarithmic bound. No priority survey is implied.
 * [PR #30, source of the realization manuscript](https://github.com/Polik9000/integer-complexity-lab/blob/32764320a3d6c7f7e135da40c3287abe8b28c435/papers/integer-complexity-drop-patterns/manuscript/main.tex).
   For R-III-B6 inspected the realization statement, factor excess transfer,
   insertion hypotheses, weight plan, digit induction and final selection

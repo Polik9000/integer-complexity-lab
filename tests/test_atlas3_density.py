@@ -309,3 +309,31 @@ def test_separated_singletons_with_fractional_shifts():
         for j in (0, 3, 100):
             for J in range(j+g//4, j+g//2+1):
                 assert (target*3**j) % 3**J == a*3**j
+
+
+def test_logarithmic_savings_budget():
+    """Pointwise (32) and the finite inequality (33) at all cutoffs through 500."""
+    from fractions import Fraction
+
+    c = direct(3002)
+    assert 2**65 > 3**41
+    for rho, limit in [(3, 944), (Fraction(306, 100), 888)]:
+        assert (Fraction(53, 2)-(6+Fraction(41, 65))*rho)/7 < Fraction(limit, 1000)
+
+    def savings(n, b):
+        d = c[n]+b-c[b*n]
+        gaps = [c[b*n]+i-c[b*n+i] for i in range(b)]
+        e = d+Fraction(sum(gaps), b)
+        assert e == b+Fraction(b-1, 2)+c[n]-Fraction(sum(c[b*n:b*n+b]), b)
+        return d, gaps, e
+
+    left = right = 0
+    for n in range(1, 501):
+        d, (_, g, _), _ = savings(n, 3)
+        dd, (_, _, gg), _ = savings(2*n, 3)
+        _, _, e = savings(n, 2)
+        i = int(d > 0)
+        assert d+g <= e + gg + dd-int(dd > 0)
+        left += Fraction(7*i+5*(d-i)+3*g, n)
+        right += e/n+sum(6*savings(j, 3)[2]/j for j in (2*n-1, 2*n))
+        assert left <= right

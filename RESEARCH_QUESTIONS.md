@@ -38,3 +38,7 @@ The historical RQ-10 row records earlier steps. H-0016 is open.
 * Can one control the tail uniformly in the horizon or sharpen (19) using
   the arithmetic links between successive populations? [EXP-0022](experiments/EXP-0022-atlas3-density/)
   isolates exactly what the marginal information alone implies.
+* [Logarithmic averaging](research/atlas3-density/LOG-BOUND.md) gives a strict
+  upper bound at the first step. Can an independent bound on delayed first
+  drops convert this to an upper bound below 1 for U? The count of delays
+  would need to cover unbounded horizons.

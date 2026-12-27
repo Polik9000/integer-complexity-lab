@@ -199,3 +199,69 @@ def test_rank_code_with_signed_residuals():
                 assert partial % modulus == target
                 assert ranks == sorted(ranks)
     assert checked > 100
+
+
+def test_ternary_merge_code():
+    """Recover signed clusters with arbitrarily small nonzero child sums (GROUPS §3)."""
+    from fractions import Fraction
+
+    def power(k):
+        return Fraction(3)**k
+
+    def choices(b, c):
+        # Normalize the *ratio* exactly, with no bound on its exponent.
+        x = abs(b / c)
+        j = 0
+        while x > 1:
+            j += 1
+            x /= 3
+        while x <= Fraction(1, 3):
+            j -= 1
+            x *= 3
+        return [v for v in range(j-2, j+2) if Fraction(1, 3) <= abs(b / c) / power(v) <= 3]
+
+    def encode_and_check(terms):
+        coeffs, exps = zip(*terms)
+        coeffs = tuple(map(Fraction, coeffs))
+        # Each active item stores its true sum and leftmost leaf for the encoder.
+        active = [(b * power(z), i, i) for i, (b, z) in enumerate(terms)]
+        assert abs(sum(v for v, _, _ in active)) < Fraction(1, 8)
+        while max(abs(v) for v, _, _ in active) >= Fraction(1, 2):
+            active.sort(key=lambda t: -abs(t[0]))
+            j = next(j for j in range(len(active)-1)
+                     if abs(active[j][0]) <= 3*abs(active[j+1][0]))
+            a, i1, t1 = active.pop(j)
+            b, i2, t2 = active.pop(j)
+            opts = choices(a / power(exps[i1]), b / power(exps[i2]))
+            assert 1 <= len(opts) <= 3
+            code = opts.index(exps[i2]-exps[i1])
+            active.append((a+b, i1, (t1, t2, code)))
+
+        def decode(t):
+            if isinstance(t, int):
+                return coeffs[t], {t: 0}
+            a, left = decode(t[0])
+            b, right = decode(t[1])
+            shift = choices(a, b)[t[2]]
+            return a + b*power(shift), {**left, **{i: z+shift for i, z in right.items()}}
+
+        seen = set()
+        for value, _, tree in active:
+            b, rel = decode(tree)
+            anchor = max(rel)  # need not be the leftmost leaf
+            base = exps[anchor] - rel[anchor]
+            assert b * power(base) == value
+            assert all(base+z == exps[i] for i, z in rel.items())
+            assert seen.isdisjoint(rel)
+            seen.update(rel)
+        assert len(seen) == len(terms)
+
+    for p, q in itertools.combinations(range(6), 2):
+        for i, j in itertools.product(range(-3, 5), repeat=2):
+            x = Fraction(107, 11)
+            y = Fraction(2, 5)
+            residual = x*power(i)+y*power(j)-power(p)-power(q)+power(-5)
+            encode_and_check([(residual, 0), (1, p), (1, q), (-x, i), (-y, j)])
+    for size in (5, 80, 500):
+        encode_and_check([(1, size), (-(1+power(-size)), size), (1, 0)])
+        encode_and_check([(1, 0), (-1, 1), (2, 0), (1, -size)])

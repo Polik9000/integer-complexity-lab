@@ -24,7 +24,9 @@ once they exist. Status: `open`, `active`, `answered` (see RESULTS), `parked`, `
 
 [The count now exceeds the earlier squared-logarithm scale](research/atlas3-density/ENDPOINT.md)
 even with a first drop and 3 ∤ n. [Actual stability](research/atlas3-density/GROUPS.md)
-also has a large explicit family. Both estimates remain subpower.
+also has a large explicit family. The [transfer theorem](research/atlas3-density/PATTERNS.md) also gives
+quantitative counts for fixed patterns using the PR #30 seed construction.
+Both estimates remain subpower.
 The historical RQ-10 row records earlier steps. H-0016 is open.
 
 * Can one encode the ordered forest and its action on the low digits jointly

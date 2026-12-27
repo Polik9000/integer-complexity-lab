@@ -1268,3 +1268,11 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   direct dynamic programming checks of both scanners, exhaustive small
   couplings, and exact rational tests of the signed merging rule. The
   temporary four-billion-byte files are outside the repository.
+* Follow-up on the same branch. [R-III-B6](research/atlas3-density/PATTERNS.md)
+  transfers a fixed seed by separating unit contributions in the exact
+  product and excluding intermediate factor splits. The general pattern
+  application uses PR #30 at `32764320a3d6c7f7e135da40c3287abe8b28c435`
+  with an extra fixed reserve in the last induction. For the exploratory
+  finite prefixes at steps 1–5, exact transfer often fails in crowded small
+  examples. The five-CSV replay passed. The two new finite tests distinguish
+  the first observed drop from equality of all observed columns.

@@ -131,3 +131,39 @@ theorem nor evidence that a particular positive fraction persists. The data
 alone do not label a number with D_h = 0 as stable. No extrapolation to
 H-0016, no new test of its pre-registered full blocks, and no claim of
 mathematical priority are intended.
+
+## Follow-up · first drops at steps 1 to 5
+
+**COMPUTATIONALLY VERIFIED** for the finite columns. The version for this
+addition is the commit introducing `profiles.py`, obtained from the root with
+`git log -1 --format=%H --diff-filter=A -- experiments/EXP-0022-atlas3-density/profiles.py`.
+Use this revision of `run.sh` to include a fifth CSV. It took 52.851 s
+(47.771 + 4.910 s CPU) on the second table, with all earlier outputs unchanged.
+The additional standalone command from this directory is
+`python3 profiles.py "$B/independent.bin" > "$B/profiles.csv"` (0.476 s).
+
+The seeds were selected after inspection for a first drop at h, one for
+each h from 1 through 5. For each, test all binary masks containing 0
+with the same W choices as in the family scan and no further gap
+restriction. Stop separately for each seed when the largest h-shifted
+multiple in the full W = L family no longer fits. In [profiles.csv](profiles.csv)
+`before` and `after` are normalized seed costs at 0 and h. We check that
+the intervening normalized costs equal the initial one. For the multiples,
+`first_at_h` requires only a first drop at h, `same_prefix` also requires the
+same drop size and `exact_costs` requires every one of the h+1 columns in
+[PATTERNS (28)](../../research/atlas3-density/PATTERNS.md).
+Here are the last full-width rows.
+
+| a | h | L = W | masks | first at h | same prefix | exact costs |
+|---:|---:|---:|---:|---:|---:|---:|
+| 107 | 1 | 14 | 8192 | 2519 | 2489 | 478 |
+| 3019 | 2 | 10 | 512 | 31 | 30 | 11 |
+| 1787 | 3 | 9 | 256 | 23 | 23 | 10 |
+| 14513 | 4 | 7 | 64 | 7 | 7 | 6 |
+| 3643 | 5 | 7 | 64 | 5 | 5 | 3 |
+
+In particular the 482 sharp products at (107,14,14) in the earlier scan
+include four that miss exact equality in the next column. These finite
+full-width tests are outside the asymptotic spacing regime. Selection
+does not certify condition (27) for the delayed seeds or determine
+whether any additional drop occurs after h.

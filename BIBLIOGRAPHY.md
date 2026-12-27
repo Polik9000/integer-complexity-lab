@@ -65,3 +65,8 @@ extraction that garbled some formulas · ○ not read yet (cited by others).
 * [Research input and scope of the comparison with Atlas II](research/atlas3-density/BASELINE.md).
   The counting and matching proofs in III B do not require an external theorem
   about the distribution of complexity. No priority survey is implied.
+* [PR #30, source of the realization manuscript](https://github.com/Polik9000/integer-complexity-lab/blob/32764320a3d6c7f7e135da40c3287abe8b28c435/papers/integer-complexity-drop-patterns/manuscript/main.tex).
+  For R-III-B6 inspected the realization statement, factor excess transfer,
+  insertion hypotheses, weight plan, digit induction and final selection
+  of exponents. The corollary (29) is relative to that project proof.
+  The new counting argument is separate from the formalization of existence.

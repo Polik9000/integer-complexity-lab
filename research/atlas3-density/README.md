@@ -84,6 +84,23 @@ $(O(r^3/W))^s$. Při lineárním $r$ oba odhady ztrácejí účinnost. Navíc i
 při změně počítání by pro mocninný výsledek touto cestou bylo nutné uvolnit
 rostoucí mezery. Tyto ztráty omezují postup, nikoli skutečný počet výjimek.
 
+## Přenos libovolného předepsaného vzoru
+
+[PATTERNS, (27)–(29)](PATTERNS.md) zobecňuje obě meze. Pro každou pevnou
+konečnou posloupnost nezáporných celočíselných poklesů platí následující
+dva závěry s konstantami závisejícími na posloupnosti.
+
+* Pro přesně tento začátek bez omezení dalších kroků je pod mezí $X$
+  alespoň $\exp(c_1\sqrt{\ln X}\,\ln\ln X)$ realizací nedělitelných třemi.
+* Požadujeme-li navíc **nulové poklesy ve všech dalších krocích**, zůstane
+  alespoň $\exp(c_2(\ln X)^{1/3}\ln\ln X)$ realizací nedělitelných třemi.
+
+Samotný přenos z pevného čísla splňujícího (27) má samostatný důkaz.
+Pro získání takového čísla pro každý vzor využíváme konstrukci z důkazu
+věty E v [PR #30](https://github.com/Polik9000/integer-complexity-lab/pull/30)
+s vyšší rezervou pro rozklady. Obecný důsledek je relativní k tomuto rukopisu.
+Hlavní meze pro 107 ani důkaz pro stabilní čísla na něm nezávisejí.
+
 ## Rozdělení cen a relativní defekt
 
 [DISTRIBUTIONS](DISTRIBUTIONS.md) dává ostré meze při známých histogramech

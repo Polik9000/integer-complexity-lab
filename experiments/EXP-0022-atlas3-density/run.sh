@@ -18,3 +18,5 @@ g++ -std=c++17 -O3 -Wall -Wextra -Werror -DRAW_COST -o "$out/raw" scan.cpp
 python3 histories.py "$out/raw.csv" "$out/cells.csv" "$out/histories.csv"
 cmp histories.csv "$out/histories.csv"
 sha256sum "$out/raw.csv"
+python3 profiles.py "$table" > "$out/profiles.csv"
+cmp profiles.csv "$out/profiles.csv"

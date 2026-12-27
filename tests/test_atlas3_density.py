@@ -265,3 +265,47 @@ def test_ternary_merge_code():
     for size in (5, 80, 500):
         encode_and_check([(1, size), (-(1+power(-size)), size), (1, 0)])
         encode_and_check([(1, 0), (-1, 1), (2, 0), (1, -size)])
+
+
+def test_finite_profiles_and_independent_columns():
+    import io
+    # Compare every output that fits into a small direct unpruned table.
+    c = direct(5000)
+    out = io.StringIO()
+    load("profiles").profiles(c, csv.writer(out), seeds=(107,))
+    got = list(csv.DictReader(io.StringIO(out.getvalue())))
+    reference = list(csv.DictReader((EXP/"profiles.csv").read_text().splitlines()))
+    assert got and got == reference[:len(got)]
+    # Independently recorded h=1 counters, pooled over the r strata.
+    family = Counter()
+    for row in csv.DictReader((EXP/"family.csv").read_text().splitlines()):
+        if row["min_gap"] == "1":
+            family[row["L"], row["W"]] += int(row["first"])
+    steps = set()
+    for row in reference:
+        a, h, L, W, before, after, count, same, exact, first = map(int, row.values())
+        steps.add(h)
+        assert before > after and a % 3 != 0
+        assert count == 2**(W-1) and 0 <= exact <= same <= first <= count
+        assert a*3**h * (3**L+(3**L-1)//2) <= 4_000_000_000
+        if h == 1:
+            assert first == family[str(L), str(W)]
+    assert steps == set(range(1, 6))
+
+
+def test_separated_singletons_with_fractional_shifts():
+    """PATTERNS §2 allows negative powers and arbitrarily large integer shifts."""
+    from fractions import Fraction
+
+    g = 48
+    for a in (2, 10, 35, 107, 3019):
+        for p in (0, g, 2*g):
+            modulus = 3**(p+1)
+            target = a*sum(3**q for q in (0, g, 2*g))
+            assert 3**p <= target % modulus <= Fraction(9, 4)*3**p
+            # Even putting all 40 terms just below the window is too small.
+            small = 40*a*Fraction(3)**(p-g//3-1)
+            assert small + Fraction(1, 8) < target % modulus
+        for j in (0, 3, 100):
+            for J in range(j+g//4, j+g//2+1):
+                assert (target*3**j) % 3**J == a*3**j

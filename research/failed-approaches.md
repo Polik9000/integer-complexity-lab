@@ -75,3 +75,27 @@ what happened, why we think it failed, and what might still be worth trying.
 - **Data:** pre-registered T47 (R-0380) shows sharing at small W (F2 fails; an estimation artefact is unlikely but not excluded); the regime of
   Věta 6′ (W ≥ 2^21) is beyond the table.
 - **Do not retry** without a new lower-bound principle for numbers with a periodic block relative to their head.
+
+## 2026-12-27 · Atlas III B · RQ-10
+
+* Replacing the exponential separation constant by the sharper one from W
+  still gives only O(ln ln X) free digits. The check of the PR #33 argument
+  is in [BASELINE](atlas3-density/BASELINE.md). It does not supply a power.
+* The direct restoration order in [COUNT](atlas3-density/COUNT.md) loses
+  a factor depending on r for each vertex and each multiplier location.
+  The cancellation in [ENDPOINT](atlas3-density/ENDPOINT.md) improves the
+  range to the square-root scale. Its final exception estimate contains
+  (2r²/W)^d times an exponential in d. It cannot certify tightness at
+  linear r. At that scale the assumed growing gaps also preclude the masks.
+  Fixed gaps alone do not repair the counting loss.
+* At arbitrary shifts incomparable large sums can lie in distinct branches.
+  The one-path formula fails as a general description. Encoding one unrestricted
+  exponent per branch in [ALL-SHIFTS](atlas3-density/ALL-SHIFTS.md) loses
+  r ln r in the logarithm. [Grouping](atlas3-density/GROUPS.md) removes this
+  loss, but the forest and the list of coefficient choices still give r³/W.
+* The raw and fine marginals can give different lower bounds, even at h = 1.
+  In [EXP-0022](../experiments/EXP-0022-atlas3-density/) neither recovers the
+  paired count. Extra observation times can improve the minimum but never the
+  maximum under the ordered-matching assumptions of (19). A finite-horizon
+  maximum cannot be used for eventual instability. New arithmetic restrictions
+  or a uniform tail estimate are needed for that approach.

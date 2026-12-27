@@ -1237,3 +1237,55 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   successfully after freeing the temporary table. All 241 Python tests, certificate checks, Lean core
   replay, the 243-theorem axiom inventory and [CI for the corrected tree](https://github.com/Polik9000/integer-complexity-lab/actions/runs/51966489181)
   passed. The reviewer's [extensions](research/atlas2/REVIEW-EXTENSIONS.md) are UNVERIFIED pending separate review.
+
+## 2026-12-27 · Atlas III B (Codex, research/atlas3-density)
+
+* Started from PR #32 at `55a658676d225ed96fc865cfdc28e9222249f496`.
+  [Rechecked](research/atlas3-density/BASELINE.md) the counting extension
+  of PR #33 at `63331d2f24ba3cf1ea1ab878d28ee5cf726a2a35` including the
+  uniformity in the first-drop variant. R-III-B1 is PROVEN relative to the
+  stated Atlas II inputs. Historical review decisions are unchanged.
+* Planned [EXP-0022](experiments/EXP-0022-atlas3-density/) before regeneration.
+  Two table builders reproduced R-0303 through four billion. The scan repeats
+  the archived 30 blocks and measures what is forced without pairs.
+  Finite counts R-III-B5 are COMPUTATIONALLY VERIFIED. Continued translation
+  of the relative-defect curve to larger scales remains an OBSERVATION
+  on the tested range only.
+* [New counting proofs](research/atlas3-density/). First counted exceptions
+  to tight multiplication by 107 using a forest of optimal sums, then
+  recovered the active terms via antichains and ordered the multipliers.
+  Charging nonexact leading products by a long run of twos reaches the
+  square-root scale for first drops. A separate signed grouping argument
+  at the cube-root scale gives exact stable tails simultaneously over
+  unbounded shifts. R-III-B2 and B3 are PROVEN by hand, self-checked and
+  submitted for independent review. There is no Lean claim.
+* R-III-B4 is PROVEN by descending ordered matching. Intermediate histograms
+  can improve the lower endpoint. Bounded spread and control of the
+  long-horizon marginal discrepancy remain unproved. See the [failure
+  record](research/failed-approaches.md). No power lower bound, strict
+  density bound or resolution of H-0016.
+* Local validation includes the Python suite, existing certificate verifier,
+  direct dynamic programming checks of both scanners, exhaustive small
+  couplings, and exact rational tests of the signed merging rule. The
+  temporary four-billion-byte files are outside the repository.
+* Follow-up on the same branch. [R-III-B6](research/atlas3-density/PATTERNS.md)
+  transfers a fixed seed by separating unit contributions in the exact
+  product and excluding intermediate factor splits. The general pattern
+  application uses PR #30 at `32764320a3d6c7f7e135da40c3287abe8b28c435`
+  with an extra fixed reserve in the last induction. For the exploratory
+  finite prefixes at steps 1–5, exact transfer often fails in crowded small
+  examples. The five-CSV replay passed. The two new finite tests distinguish
+  the first observed drop from equality of all observed columns.
+* R-III-B7 · [logarithmic upper bound](research/atlas3-density/LOG-BOUND.md).
+  The elementary ternary average alone gives no strict bound at slope 3.
+  The alternative multiplication at 6n+2 and the binary savings budget give
+  a strict bound for F₁, also at that slope. The literature input (Konyagin
+  and Oganesyan, Theorem 2) improves it to less than 0.888. The analytic
+  implication is PROVEN. Tested the pointwise inequality and the weighted
+  inequality through cutoff 500 with exact fractions. No bound on the
+  full upper natural density of U follows. Choices of weights and cutoffs
+  are part of the proof.
+* Closing checks for III B. All 254 local tests and 24 existing certificate
+  checks passed. The five stored CSVs matched the final analysis run.
+  The subsequent editorial pass separates auxiliary equation labels (29a–c)
+  from (30)–(33) and pins the profile scan to its exact source revision.

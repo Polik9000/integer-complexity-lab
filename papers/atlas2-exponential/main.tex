@@ -1,0 +1,393 @@
+% Standalone source. Run pdflatex at least twice, or use make.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=29mm,top=27mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{microtype,booktabs,array,tabularx,xcolor,titlesec,fancyhdr}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{15334A}
+\definecolor{sea}{HTML}{006964}
+\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={Exponential growth of the stabilization length in integer complexity},
+ pdfauthor={Integer Complexity Lab -- working manuscript},
+ pdfsubject={Stabilization under tripling at bounded stable defect}}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Stabilization length in integer complexity}
+\fancyhead[R]{\small\sffamily\color{sea}Atlas II}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Working manuscript\enspace / \enspace 27 December 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .6ex minus .3ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .4ex minus .2ex}{.7ex}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\ds}{\delta_{\st}}
+\newcommand{\cs}{C_*}
+\newcommand{\km}{K_{\max}}
+\newcommand{\len}{\lambda}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\val}{\nu_3}
+\newcommand{\all}{I}
+\newcommand{\lab}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\src}[2]{\href{https://github.com/Polik9000/integer-complexity-lab/#1}{#2}}
+\newcommand{\formal}[2]{\src{blob/afaa260b3f3eb2186c1112396678a887c81560f2/#1}{#2}}
+\newcommand{\expfile}[2]{\formal{lean/IntegerComplexity/Atlas2/Exponential/#1.lean}{#2}}
+\newcommand{\atlasfile}[2]{\formal{lean/IntegerComplexity/Atlas/#1.lean}{#2}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.5pt plus .6pt}
+\widowpenalty=8000 \clubpenalty=8000
+\raggedbottom
+\begin{document}
+\thispagestyle{opening}
+\noindent\lab{INTEGER COMPLEXITY LAB}\hfill
+{\small\sffamily Atlas II \enspace / \enspace Preliminary version}\par
+\vspace{2pt}\hrule height .7pt\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Exponential growth of the stabilization\\[3pt]
+length in integer complexity\par}
+\vspace{9pt}
+\noindent{\small\sffamily Research manuscript for independent review
+\hfill 27 December 2026}\par
+\vspace{14pt}
+\begingroup\small\noindent\textbf{Abstract.}
+Write $C(m)$ for the minimum number of ones needed to express $m$ using
+addition and multiplication. How long can the sequence $C(3^jm)-3j$ take
+to reach its minimum, if the minimum is within $D$ of $3\log_3 m$?
+We prove that the greatest possible waiting time lies between
+$3^{\lfloor D/3\rfloor-1}$ and $4096(D+2)^2\,2^D$ for every real $D\ge9$.
+The lower bound holds along an entire affine family for each budget.
+Its proof uses products of widely separated ternary blocks. A comparison
+at the highest copy of each block rules out a cheaper expression before
+a prescribed step. The upper bound follows by controlling both the number
+and the lengths of coefficients in an expansion of an optimal expression.
+We give elementary proofs and identify the corresponding Lean~4 statements.
+The exact exponential rate remains open.\par
+\medskip\noindent\textit{Keywords.} Integer complexity, stabilization length,
+stable defect, ternary digit sums, formal verification.\par\endgroup
+
+\section{The extremal question}\label{sec:intro}
+Let $\NN=\{0,1,\ldots\}$. An expression is a binary tree with leaves $1$
+and internal operations $+$ or $\times$. Its cost counts every leaf,
+including each occurrence of a repeated subexpression. For $m\ge1$ let
+$C(m)$ be the minimum cost of an expression with value $m$. Define
+\begin{align*}
+ L_j(m)&=C(3^jm)-3j, & \cs(m)&=\min_{j\in\NN}L_j(m),\\
+ K(m)&=\min\{j\in\NN:L_j(m)=\cs(m)\},&
+ \ds(m)&=\cs(m)-3\log_3m .
+\end{align*}
+The ordinary defect is $\delta(m)=C(m)-3\log_3m$. Multiplication by
+$1+1+1$ makes $L_j$ nonincreasing. The elementary bound in
+Section~\ref{sec:base} makes it bounded below. Thus the first minimum is
+the beginning of a constant tail. For real $D\ge0$ set
+\[
+  \km(D)=\sup\{K(m):m\in\NN,\ m\ge1,\ \ds(m)\le D\}.
+\]
+This constraint permits arbitrarily large inputs. In particular it differs
+from a cutoff on $m$.
+
+\begin{theorem}[Stabilization length]\label{thm:main}
+The supremum is attained for every real $D\ge0$. For every real $D\ge9$,
+\begin{equation}\label{eq:main}
+ \boxed{\quad 3^{\lfloor D/3\rfloor-1}\ \le\ \km(D)\
+       \le\ 4096(D+2)^2\,2^D .\quad}
+\end{equation}
+The upper bound holds already for $D\ge0$. For each $D\ge9$ there are
+arbitrarily large admissible integers realizing at least the lower bound.
+\end{theorem}
+
+\subsection{How a long wait arises}
+Suppose that, for fixed positive $A,b,U$ and an integer $h>0$, one has
+$3^hb=AU+1$. Then
+\[
+ 3^h(3^k A+b)=A(3^{k+h}+U)+1 .
+\]
+This gives a short expression at step $h$. The issue is that one might
+already have an equally good expression at step $h-1$, possibly by using
+a proper factor of $A$. We construct $A$ so that every inexpensive
+factorization separates whole groups of its prescribed factors. We then
+measure, in ternary digits, what it costs to use those groups in any order.
+The residual cost is at least one unit too large until step $h$.
+
+\begin{theorem}[Family, R]\label{thm:family}
+Let $r\ge2$ and let $n,q_1,\ldots,q_r$ be arbitrary positive integers.
+There exist fixed integers $A>1$, $b>0$ and $k_0\ge0$ such that every
+$k\ge k_0$ gives $N=3^k A+b$ with
+\begin{equation}\label{eq:family}
+ K(N)\ge n\prod_{i=1}^r q_i,\qquad
+ \ds(N)\le 2q_1+\sum_{i=2}^r q_i+n+1 .
+\end{equation}
+\end{theorem}
+Taking $n=3$, $q_1=1$ and all subsequent $q_i=3$ multiplies the guaranteed
+delay by three for each additional three units of budget. For $r=2$ the
+two low parts of the factors are $2$ and $1+3^3+3^6=757$. Here
+$13\cdot2\cdot757+1=3^9$. Adding the next factor with low part
+$1+3^9+3^{18}$ replaces $9$ by $27$. These small numerical identities
+specify the low parts only. The proof chooses the high positions later.
+
+\subsection{Context and scope of the contribution}\label{sec:prior}
+Altman and Zelinsky established eventual stability under tripling
+\cite{AZ}. Altman introduced a systematic treatment of the defect, its
+well-ordering and finite coverings by low-defect polynomials
+\cite{WO,BD}. In particular, see Theorem~4.10 of \cite{WO} and
+Theorem~1.5 of \cite{BD} in the preprints. Altman's Algorithm~8 computes
+$K(m)$ and $\cs(m)$ \cite{Alg}. His Question~2 in the journal version
+(Question~2.5 in the preprint) asks about density, explicit bounds and
+unboundedness for stabilization phenomena. Theorem~\ref{thm:main}
+addresses the size of $K$ under a defect constraint. It makes no
+density assertion and gives no joint extremal law for $K$ and the total
+saving $\Delta(m)=C(m)-\cs(m)$.
+
+For clarity, the bound also gives a function of $m$ alone. The binary
+expansion starts with one leaf. Each remaining digit costs at most three
+more leaves by doubling and optionally adding one. Hence
+$\ds(m)\le B(m)=1+3\lfloor\log_2m\rfloor-3\log_3m$ and
+$K(m)\le4096(B(m)+2)^2 2^{B(m)}$. Our focus is the substantially finer
+constraint in \eqref{eq:main}.
+
+Theorem~1.18 of Altman and Arias de Reyna \cite{SS} treats degree-one
+families under stability and efficiency hypotheses. For example, stable
+$a$ gives $C((a3^k+1)3^j)=C(a)+3k+3j+1$ for all large $k$ and all
+$j\ge0$. Their bibliography lists \emph{The Complexity of $q3^k+r$}
+as work in preparation (item~[8] of version~6). No full text of that
+work was available for comparison. Priority for general affine formulas
+therefore remains unresolved.
+
+The earlier project manuscript \cite{AtlasI} already gives arbitrary
+finitely supported patterns of the drops $L_{j-1}-L_j$, hence unbounded
+$K$. We reuse its affine method, proving what we need below. The
+additional constraint in \eqref{eq:family} is essential. The proposed
+contribution is a multiplicative delay at additive defect cost for an
+arbitrary number of factors, and the resulting exponential order of the
+extremal function. On the upper side the connection between bounded
+defect, coefficients and valuations has precedents, especially
+Lemma~6.1 of the preprint \cite{Alg}. The direct argument below supplies
+an explicit uniform estimate without a classification of small defects.
+We make no claim of optimal constants. The sources surveyed and the
+limits of this comparison are recorded in Appendix~\ref{sec:record}.
+
+\section{Elementary facts}\label{sec:base}
+At an optimal root $m>1$ one has $C(m)=C(x)+C(y)$ where $x\le y$,
+and either $m=x+y$ or $m=xy$ with $x>1$. Indeed each subtree must be
+optimal, and a product by one wastes a leaf. Conversely any such
+decomposition yields an upper bound by joining two expressions.
+
+\begin{lemma}\label{lem:basic}
+For all $m\ge1$, $m^3\le3^{C(m)}$. The sequence $L_j(m)$ reaches a
+nonnegative integer minimum, and
+\[
+ K(m)\le j\quad\Longleftrightarrow\quad
+ C(3^{j+t}m)=C(3^jm)+3t\quad\text{for all }t\ge0 .
+\]
+In particular $\delta(m)\ge\ds(m)\ge0$, and $\cs(xy)\le\cs(x)+\cs(y)$.
+\end{lemma}
+\begin{proof}
+Use induction on $m$, checking $1,2,3$ directly. The product case follows
+by multiplication. If $x,y\ge2$, then $x+y\le xy$. If $x=1$ and
+$y\ge3$, then $(1+1/y)^3\le64/27<3$. These give the asserted bound
+in both sum cases. It follows that $L_j(m)\ge3\log_3m$, so the
+nonincreasing integer sequence is eventually constant. Constancy from
+$j$ is exactly the displayed identity. For the last assertion multiply
+optimal expressions at indices $K(x)$ and $K(y)$ and subtract
+$3(K(x)+K(y))$.
+\end{proof}
+We have $C(3^k)=3k$ for $k\ge1$, whereas $C(1)=1$. Thus
+$\cs(1)=0$, $K(1)=1$ and $\ds(1)=0$. This also proves nonemptiness at
+the left endpoint $D=0$.
+
+Write $s(x)$ for the sum of ternary digits and $\len(x)$ for their
+number, with $s(0)=\len(0)=0$. For $x>0$,
+$\len(x)=1+\lfloor\log_3x\rfloor$. For $x,y,u\in\NN$,
+\begin{equation}\label{eq:digits}
+  s(3^ux)=s(x),\qquad s(x+y)\le s(x)+s(y),\qquad s(xy)\le s(x)s(y).
+\end{equation}
+A carry removes two units of digit sum. Expanding a product before
+carrying gives the product inequality. Also $s(x)\le 2\len(x)$ and
+$s(x)\le C(x)$ for $x>0$. Indeed $2\len(x)\le3(\len(x)-1)$ for
+$\len(x)\ge3$, so Lemma~\ref{lem:basic} suffices. For $4\le x\le8$
+one has $C(x)\ge4$ and the smaller cases are immediate.
+
+A useful exact form of borrowing is
+\begin{equation}\label{eq:borrow}
+ s(3^i-z)=2i-s(z-1)\qquad(1\le z\le3^i).
+\end{equation}
+Subtract $z-1$ from the string of $i$ twos. Consequently, if $3^i\mid x+y$
+with $x>0$, then
+\begin{equation}\label{eq:bridge}
+ 2i\le s(y)+2\len(x).
+\end{equation}
+For $x\le3^i$ use the last $i$ digits of $y$ in \eqref{eq:borrow}.
+For larger $x$ the length term alone suffices.
+
+\section{An explicit upper bound}\label{sec:upper}
+We control the power of three dividing the first stable multiple.
+Call $m$ \emph{reduced} if either $3\nmid m$ or
+$C(m)<C(m/3)+3$. This is the usual leader condition. A reduced number
+can be divisible by a large power of three, so a size-independent
+valuation estimate requires an argument. Set $\rho(m)=3^{C(m)}/m^3$.
+Thus $\rho(m)=3^{\delta(m)}\ge1$.
+
+\subsection{Two estimates for a sum}
+For an optimal sum $m=x+y\ge4$ with $x\le y$,
+\begin{equation}\label{eq:tick}
+ \frac{\rho(m)}{\rho(y)}
+  =3^{C(x)}\left(\frac y{x+y}\right)^3\ge\frac98 .
+\end{equation}
+For $x=1$ the ratio is at least $3(3/4)^3$. For $x\ge2$ use
+$3^{C(x)}\ge9$ and $x+y\le2y$. In particular
+$\rho(m)^6\ge2\rho(y)^6$ since $9^6>2\cdot8^6$.
+
+Fix an integer budget $E\ge0$, and put $d=E+2$, $w=24d$. At a sum
+with $\delta(m)\le E$ we have
+\begin{equation}\label{eq:small}
+ C(x)=C(m)-C(y)\le E+3\log_3(m/y)<E+2,
+ \qquad 3\len(x)\le E+4 .
+\end{equation}
+For the second inequality use integrality and $3\log_3x\le C(x)$.
+If $y\ge12d$, we claim the sharper charge
+\begin{equation}\label{eq:large}
+  \rho(m)^d\ge3^{d-1}\rho(y)^d.
+\end{equation}
+For $x\ge3$ the ratio in \eqref{eq:tick} is at least $27/8>3$.
+For $x\le2$ use
+$m^{3d}-y^{3d}\le3dxm^{3d-1}\le m^{3d}/2$
+by factoring the difference of powers. Thus $(m/y)^{3d}\le2$ and
+$3^{dC(x)}/2\ge3^{d-1}$. This charge is close to a full unit of defect.
+Charging only \eqref{eq:tick} at every sum would lose the base two.
+
+\subsection{Expanding an optimal expression}
+\begin{lemma}[Depth, width and valuation]\label{lem:pack}
+If $m\ge1$ and $\delta(m)\le E$, there are integers $j,t\ge0$ such that
+\begin{equation}\label{eq:scores}
+ 3^{(E+1)j}\le\rho(m)^d,\qquad 2^t\le\rho(m)^6 .
+\end{equation}
+Writing $L=wt$, one can express $m$ as a sum of at most $2^j$ terms
+$3^u a$ with $u\ge0$ and $1\le a\le3^L$. Moreover, if $m$ is reduced
+and $m\ne3$, then $\val(m)\le2^j\cdot2L$.
+\end{lemma}
+\begin{proof}
+Every such expansion gives
+\begin{equation}\label{eq:packwt}
+ s(m)\le2^j\cdot2(L+1)
+\end{equation}
+by \eqref{eq:digits}. We argue by strong induction on $m$ with $E$ fixed.
+For $3$ take $j=t=0$ and the single term $3^1\cdot1$. For $1,2$ take
+$j=0,t=1$ since $\rho(1)=3$ and $\rho(2)=9/8$. The valuation assertion
+is immediate there.
+
+\emph{Product.} Suppose $m=xy$ is an optimal product, $1<x\le y$.
+Then $\rho(m)=\rho(x)\rho(y)$, so both children inherit the budget.
+Add their $j$'s and $t$'s. This proves \eqref{eq:scores}, and distributing
+the product gives the required expansion. If $m$ is reduced, neither child
+can be $3$, since a factor $3$ would cost exactly three leaves. Both
+children are reduced. Indeed, if $x=3u$ with $C(x)=C(u)+3$, then
+\[
+  C(m)=C(u)+3+C(y)\ge C(uy)+3\ge C(m),
+\]
+contrary to reducedness, and likewise for $y$. Add their valuations,
+using $2^{j_x}L_x+2^{j_y}L_y\le2^{j_x+j_y}(L_x+L_y)$.
+
+\emph{Small sum.} For an optimal $x+y\ge4$ with $y<12d$ we have
+$m<w$. Take $j=0,t=1$. Inequality~\eqref{eq:tick} gives the second
+score. The entire sum is one coefficient and $3^{\val(m)}\le m<w$.
+
+\emph{Large sum.} If $y\ge12d$, \eqref{eq:tick} gives $\delta(y)\le E$.
+Take $j=j_y+1$, $t=t_y+1$. The scores follow from
+\eqref{eq:large} and \eqref{eq:tick}. Append $x$ as a single term to
+the expansion of $y$. By \eqref{eq:small}, $\len(x)\le w$, and
+$2^{j_y}+1\le2^j$. Finally \eqref{eq:bridge} and the expansion of $y$
+give, even without reducedness,
+\[
+ \val(m)\le 2^{j_y}(L_y+1)+\len(x)
+       \le 2^{j_y}(L_y+1+w)\le 2^j\cdot2(L_y+w).
+\]
+Here $L_y+w=L$. This completes the induction.
+\end{proof}
+
+\begin{prop}\label{prop:ceiling}
+Put $V(E)=2^{E+1}\cdot2\big(288E(E+2)+1\big)$. For every integer
+$E\ge0$ one has
+\[
+  \delta(m)\le E\ \Longrightarrow\ s(m)\le V(E),\qquad
+  \ds(m)\le E\ \Longrightarrow\ K(m)\le V(E),\quad s(m)\le V(E).
+\]
+\end{prop}
+\begin{proof}
+From \eqref{eq:scores}, $(E+1)j\le E(E+2)<(E+1)^2$ and
+$2^t\le3^{6E}\le2^{12E}$. We may use $j\le E+1$, $t\le12E$.
+Thus \eqref{eq:packwt} and the conditional valuation bound are at most
+$V(E)$. Now take $z=3^{K(m)}m$. We have $\delta(z)=\ds(m)$ and
+$s(z)=s(m)$. If $K(m)>0$, then $z$ is reduced because equality after
+removing one three would attain the minimum a step earlier. For $z=3$
+we have $K(m)\le1$. Otherwise $K(m)\le\val(z)\le V(E)$.
+The case $K(m)=0$ needs only the weight estimate.
+\end{proof}
+
+For $D\ge0$ take $E=\lceil D\rceil$. Then $2^{E+1}\le4\cdot2^D$ and
+$E(E+2)\le(D+1)(D+3)=(D+2)^2-1$. Consequently
+\begin{equation}\label{eq:upper}
+ \km(D)\le V(E)\le 8\cdot2^D\big(288(D+2)^2+1\big)
+           \le4096(D+2)^2\,2^D .
+\end{equation}
+The nonempty set of indices is a bounded set of nonnegative integers,
+so the supremum is a maximum. We retain the convenient power of two in
+\eqref{eq:upper} for comparison with the formal statement.
+
+\begin{thebibliography}{9}\small
+\bibitem{AZ}
+H.~Altman and J.~Zelinsky,
+\emph{Numbers with integer complexity close to the lower bound},
+Integers \textbf{12} (2012), no.~6, 1093--1125.
+\doi{10.1515/integers-2012-0031}. \arx{1207.4841v1}.
+
+\bibitem{WO}
+H.~Altman, \emph{Integer complexity and well-ordering},
+Michigan Math. J. \textbf{64} (2015), 509--538.
+\doi{10.1307/mmj/1441116656}. \arx{1310.2894v2}.
+
+\bibitem{BD}
+H.~Altman, \emph{Integer complexity: Representing numbers of bounded defect},
+Theoret. Comput. Sci. \textbf{652} (2016), 64--85.
+\doi{10.1016/j.tcs.2016.09.005}. \arx{1603.06122v1}.
+
+\bibitem{Alg}
+H.~Altman, \emph{Integer complexity: Algorithms and computational results},
+Integers \textbf{18} (2018), A45.
+\href{https://math.colgate.edu/~integers/s45/s45.pdf}{Journal version}.
+\arx{1606.03635v2}.
+
+\bibitem{SS}
+H.~Altman and J.~Arias de Reyna,
+\emph{Integer complexity: Stability and self-similarity},
+Int. J. Number Theory (2026).
+\doi{10.1142/S1793042126500697}. \arx{2111.00671v6}.
+
+\bibitem{AtlasI}
+Integer Complexity Lab, \emph{Prescribing drop patterns in integer complexity
+under multiplication by three}, working manuscript, 2026.
+\src{blob/32764320a3d6c7f7e135da40c3287abe8b28c435/papers/integer-complexity-drop-patterns/manuscript/main.tex}{Project PR~30, revision \texttt{3276432}}.
+
+\bibitem{AtlasII}
+Integer Complexity Lab, \emph{Atlas II}, project records and Lean sources,
+2026. \src{tree/55a658676d225ed96fc865cfdc28e9222249f496/research/atlas2/T0049-r-seeds}{Construction},
+\src{tree/63331d2f24ba3cf1ea1ab878d28ee5cf726a2a35/research/atlas2-independent-audit}{review} and
+\src{tree/afaa260b3f3eb2186c1112396678a887c81560f2/research/atlas2-exponential-lean}{formalization}.
+\end{thebibliography}
+\end{document}

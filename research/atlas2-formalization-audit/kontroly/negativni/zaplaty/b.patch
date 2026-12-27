@@ -1,0 +1,19 @@
+--- a/lean-real/AtlasReal.lean
++++ b/lean-real/AtlasReal.lean
+@@ -30,9 +30,15 @@
+   apply mul_le_mul_of_nonneg_left _ (by positivity)
+   nlinarith [sq_nonneg D]
+ 
++/-- NEGATIVE CHECK (b): a new axiom, not part of PR #34. -/
++axiom FaultyAssumption : False
++
+ /-- An explicit instance of the base-two asymptotic upper bound.
+ No external number-theoretic theorem is needed. -/
+-theorem upper_real (D : ℝ) (hD : 0 ≤ D) :
++theorem upper_real (D : ℝ) (_hD : 0 ≤ D) :
++    Kmax D ≤ (2 : ℝ) ^ (D + 2 * Real.logb 2 (D + 2) + 12) := FaultyAssumption.elim
++
++theorem upper_real_orig (D : ℝ) (hD : 0 ≤ D) :
+     Kmax D ≤ (2 : ℝ) ^ (D + 2 * Real.logb 2 (D + 2) + 12) := by
+   apply le_trans (upper_ceil D hD)
+   apply le_trans (envelope_bound D hD)

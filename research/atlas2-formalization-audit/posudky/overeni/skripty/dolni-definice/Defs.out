@@ -1,0 +1,109 @@
+def IntegerComplexity.Atlas.Exponential.stableDefect : ℕ → ℝ :=
+fun n => ↑(IntegerComplexity.Atlas.star n) - 3 * Real.logb 3 ↑n
+def IntegerComplexity.Atlas.Exponential.indices : ℝ → Set ℝ :=
+fun D => {z | ∃ n, 0 < n ∧ IntegerComplexity.Atlas.Exponential.stableDefect n ≤ D ∧ z = ↑(IntegerComplexity.Atlas.K n)}
+def IntegerComplexity.Atlas.Exponential.Kmax : ℝ → ℝ :=
+fun D => SupSet.sSup (IntegerComplexity.Atlas.Exponential.indices D)
+def IntegerComplexity.Atlas.L : ℕ → ℕ → ℕ :=
+fun n j => IntegerComplexity.Atlas.C (3 ^ j * n) - 3 * j
+def IntegerComplexity.Atlas.C : ℕ → ℕ :=
+fun n => if h : 0 < n then ⋯.choose else 0
+@theorem_R : ∀ {n m : ℕ},
+  0 < n →
+    0 < m →
+      ∀ (qs : List ℕ),
+        qs ≠ [] →
+          (∀ i ∈ qs, 0 < i) →
+            ∃ (l : Seeds) (b : ℕ),
+              List.map Seed.c l = constants n m qs ∧
+                Separated (gamma (List.length l) (n * m * qs.prod) n (n + 1 + qs.sum)) l ∧
+                  0 < b ∧
+                    3 ^ (n * m * qs.prod) * b = A l * qOnes n + 1 ∧
+                      Ev fun (k : ℕ) =>
+                        n * m * qs.prod ≤ K (3 ^ k * A l + b) ∧
+                          3 ^ Atlas.star (3 ^ k * A l + b) ≤ 3 ^ (2 * m + qs.sum + n + 1) * (3 ^ k * A l + b) ^ 3
+@real_R : ∀ {n q : ℕ},
+  0 < n →
+    0 < q →
+      ∀ (qs : List ℕ),
+        qs ≠ [] →
+          (∀ i ∈ qs, 0 < i) →
+            ∃ a b k₀,
+              1 < a ∧
+                0 < b ∧
+                  ∀ k ≥ k₀,
+                    n * q * qs.prod ≤ K (3 ^ k * a + b) ∧ stableDefect (3 ^ k * a + b) ≤ 2 * ↑q + ↑qs.sum + ↑n + 1
+exponential_family : ∀ (r X : ℕ), 2 ≤ r → ∃ N, X ≤ N ∧ 1 < N ∧ 3 ^ r ≤ K N ∧ 3 ^ Atlas.star N ≤ 3 ^ (3 * r + 3) * N ^ 3
+R0399 : ∀ (D : Real),
+  @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 9) (@instOfNatAtLeastTwo Real (nat_lit 9) Real.instNatCast ⋯)) D →
+    @LE.le Real Real.instLE
+      (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+        (@OfNat.ofNat Real (nat_lit 3) (@instOfNatAtLeastTwo Real (nat_lit 3) Real.instNatCast ⋯))
+        (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+          (@Nat.floor Real Real.semiring Real.partialOrder
+            (@FloorRing.toFloorSemiring Real Real.instRing Real.linearOrder Real.instFloorRing)
+            (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) D
+              (@OfNat.ofNat Real (nat_lit 3) (@instOfNatAtLeastTwo Real (nat_lit 3) Real.instNatCast ⋯))))
+          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (Kmax D)
+real_R (of_decide_eq_true (id (Eq.refl true))) (of_decide_eq_true (id (Eq.refl true))) [1, 1, 5]
+  (of_eq_true
+    (Eq.trans (congrArg Not (eq_false' fun h => False.elim (noConfusion_of_Nat List.ctorIdx h))) not_false_eq_true))
+  (of_eq_true
+    (Eq.trans
+      (Eq.trans
+        (forall_congr fun i =>
+          implies_congr
+            (Eq.trans List.mem_cons._simp_1
+              (Eq.trans
+                (congrArg (Or (i = 1))
+                  (Eq.trans List.mem_cons._simp_1
+                    (congrArg (Or (i = 1))
+                      (Eq.trans List.mem_cons._simp_1
+                        (Eq.trans (congrArg (Or (i = 5)) List.not_mem_nil._simp_1) (or_false (i = 5)))))))
+                or_self_left._simp_1))
+            (Eq.refl (0 < i)))
+        forall_eq_or_imp._simp_1)
+      (Eq.trans
+        (congr (congrArg And (Eq.trans Order.lt_one_iff._simp_1 (eq_self 0)))
+          (Eq.trans forall_eq._simp_1 Nat.ofNat_pos._simp_1))
+        (and_self
+          True)))) : ∃ a b k₀,
+  1 < a ∧
+    0 < b ∧
+      ∀ k ≥ k₀,
+        2 * 3 * [1, 1, 5].prod ≤ K (3 ^ k * a + b) ∧ stableDefect (3 ^ k * a + b) ≤ 2 * ↑3 + ↑[1, 1, 5].sum + ↑2 + 1
+theorem_R (of_decide_eq_true (id (Eq.refl true))) (of_decide_eq_true (id (Eq.refl true))) [3]
+  (of_eq_true (Eq.trans (congrArg Not (List.cons_ne_self._simp_1 3 [])) not_false_eq_true))
+  (of_eq_true
+    (Eq.trans
+      (Eq.trans
+        (forall_congr fun i =>
+          implies_congr
+            (Eq.trans List.mem_cons._simp_1
+              (Eq.trans (congrArg (Or (i = 3)) List.not_mem_nil._simp_1) (or_false (i = 3))))
+            (Eq.refl (0 < i)))
+        forall_eq._simp_1)
+      Nat.ofNat_pos._simp_1)) : ∃ l b,
+  List.map Seed.c l = constants 4 2 [3] ∧
+    Separated (gamma (List.length l) (4 * 2 * [3].prod) 4 (4 + 1 + [3].sum)) l ∧
+      0 < b ∧
+        3 ^ (4 * 2 * [3].prod) * b = A l * qOnes 4 + 1 ∧
+          Ev fun k =>
+            4 * 2 * [3].prod ≤ K (3 ^ k * A l + b) ∧
+              3 ^ Atlas.star (3 ^ k * A l + b) ≤ 3 ^ (2 * 2 + [3].sum + 4 + 1) * (3 ^ k * A l + b) ^ 3
+exponential_family 2 1000
+  (of_decide_eq_true
+    (id (Eq.refl true))) : ∃ N, 1000 ≤ N ∧ 1 < N ∧ 3 ^ 2 ≤ K N ∧ 3 ^ Atlas.star N ≤ 3 ^ (3 * 2 + 3) * N ^ 3
+IntegerComplexity.Atlas.Exponential.upper_pointwise -> IntegerComplexity.Atlas.Exponential.indices_bounded: true
+IntegerComplexity.Atlas.Exponential.upper_pointwise -> IntegerComplexity.Atlas.uniform_star: true
+IntegerComplexity.Atlas.Exponential.upper_pointwise -> IntegerComplexity.Atlas.Exponential.theorem_R: false
+IntegerComplexity.Atlas.Exponential.upper_pointwise -> IntegerComplexity.Atlas.Exponential.R0399: false
+IntegerComplexity.Atlas.Exponential.upper_ceil -> IntegerComplexity.Atlas.Exponential.indices_bounded: false
+IntegerComplexity.Atlas.Exponential.upper_ceil -> IntegerComplexity.Atlas.uniform_star: false
+IntegerComplexity.Atlas.Exponential.upper_ceil -> IntegerComplexity.Atlas.Exponential.theorem_R: false
+IntegerComplexity.Atlas.Exponential.R0399 -> IntegerComplexity.Atlas.Exponential.upper_integer: false
+IntegerComplexity.Atlas.Exponential.R0399 -> IntegerComplexity.Atlas.Exponential.upper_ceil: false
+IntegerComplexity.Atlas.Exponential.R0399 -> IntegerComplexity.Atlas.uniform_star: true
+'IntegerComplexity.Atlas.Exponential.upper_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.R0399' depends on axioms: [propext, Classical.choice, Quot.sound]

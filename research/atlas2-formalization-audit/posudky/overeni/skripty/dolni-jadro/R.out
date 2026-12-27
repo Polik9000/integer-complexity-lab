@@ -1,0 +1,8 @@
+R0399 : ∀ (D : ℝ), 9 ≤ D → 3 ^ (⌊D / 3⌋₊ - 1) ≤ Kmax D
+real_witnesses : ∀ (D : ℝ),
+  9 ≤ D → ∀ (X : ℕ), ∃ n, X ≤ n ∧ 1 < n ∧ stableDefect n ≤ D ∧ 3 ^ (⌊D / 3⌋₊ - 1) ≤ IntegerComplexity.Atlas.K n
+exponential_family : ∀ (r X : ℕ),
+  2 ≤ r →
+    ∃ N,
+      X ≤ N ∧ 1 < N ∧ 3 ^ r ≤ IntegerComplexity.Atlas.K N ∧ 3 ^ IntegerComplexity.Atlas.star N ≤ 3 ^ (3 * r + 3) * N ^ 3
+'IntegerComplexity.Atlas.Exponential.R0399' depends on axioms: [propext, Classical.choice, Quot.sound]

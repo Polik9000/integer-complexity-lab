@@ -1,0 +1,13 @@
+--- a/lean-real/AtlasReal.lean
++++ b/lean-real/AtlasReal.lean
+@@ -34,6 +34,10 @@
+ No external number-theoretic theorem is needed. -/
+ theorem upper_real (D : ℝ) (hD : 0 ≤ D) :
+     Kmax D ≤ (2 : ℝ) ^ (D + 2 * Real.logb 2 (D + 2) + 12) := by
++  sorry
++
++theorem upper_real_orig (D : ℝ) (hD : 0 ≤ D) :
++    Kmax D ≤ (2 : ℝ) ^ (D + 2 * Real.logb 2 (D + 2) + 12) := by
+   apply le_trans (upper_ceil D hD)
+   apply le_trans (envelope_bound D hD)
+   have h2 : (0 : ℝ) < 2 := by norm_num

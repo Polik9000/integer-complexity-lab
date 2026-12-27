@@ -1,0 +1,12 @@
+== sestavení kontrolního projektu v $SCRATCH/ext-checkers/run-selftest/kontrola-skiptc
+info: SkipTC.lean:18:0: 'SkipTC.uses_bad' does not depend on any axioms
+== Lean leanchecker (vlastní replay jádra Lean) na SkipTC
+  leanchecker: odmítnuto (očekáváno)
+  skipKernelTC / nanoda: odmítnuto, exit 101 (očekáváno)
+  skipKernelTC / lean4lean: odmítnuto, exit 1 (očekáváno)
+uncaught exception: at SkipTC.bad: (kernel) declaration type mismatch, 'SkipTC.bad' has type
+axioms: ['AxiomCtl.myAx', 'sorryAx']
+  axiomy / skript: nepovolené axiomy zachyceny (očekáváno)
+  axiomy / nanoda: odmítnuto, exit 1 (očekáváno): Error: export file declares unpermitted axiom "AxiomCtl.myAx"
+  (lean4lean --import axiomy nefiltruje; proto je kontrola axiomů vždy i ve skriptu a v nanodě)
+== SELFTEST: vše podle očekávání

@@ -1,0 +1,28 @@
+--- /dev/null
++++ b/lean/IntegerComplexity/Atlas/Faulty.lean
+@@ -0,0 +1,7 @@
++/-! NEGATIVE CHECK (b2), not part of PR #34: a new axiom in a module outside
++the prefix `IntegerComplexity.Atlas2.Exponential` selected by Closure.lean. -/
++namespace IntegerComplexity.Atlas
++
++axiom FaultyAssumption : False
++
++end IntegerComplexity.Atlas
+--- a/lean/IntegerComplexity/Atlas2/Exponential/Packing.lean
++++ b/lean/IntegerComplexity/Atlas2/Exponential/Packing.lean
+@@ -1,4 +1,5 @@
+ import IntegerComplexity.Atlas2.Exponential.Accounting
++import IntegerComplexity.Atlas.Faulty
+ 
+ namespace IntegerComplexity.Atlas.Exponential
+ variable {l p q r t : Seeds} {b : Seed} {x y z a w v W k B U : Nat}
+@@ -184,6 +185,9 @@
+ /-- A finite form of the base-two upper estimate in R-0358. This
+ uses only the arithmetic of optimal expressions, also for n = 1. -/
+ theorem upper_integer (hn : 0 < n) (hb : 3^star n ≤ 3^D*n^3) :
++    K n ≤ envelope D := FaultyAssumption.elim
++
++theorem upper_integer_orig (hn : 0 < n) (hb : 3^star n ≤ 3^D*n^3) :
+     K n ≤ envelope D := by
+   by_cases hk : K n = 0
+   · omega

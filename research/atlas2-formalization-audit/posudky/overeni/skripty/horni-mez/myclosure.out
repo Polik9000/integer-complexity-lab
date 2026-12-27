@@ -1,0 +1,54 @@
+ROOT IntegerComplexity.Atlas.Exponential.upper_integer: total 2182, IntegerComplexity.* 275, modules 11
+  modules: #[IntegerComplexity.Atlas.Defect, IntegerComplexity.Atlas.Digits, IntegerComplexity.Atlas.Spec, IntegerComplexity.Atlas.Stable, IntegerComplexity.Atlas2.Bridge, IntegerComplexity.Atlas2.Exponential.Accounting, IntegerComplexity.Atlas2.Exponential.Packing, IntegerComplexity.Atlas2.Onset, IntegerComplexity.Atlas2.Width, IntegerComplexity.Basic, IntegerComplexity.PoC.Selfridge]
+  axioms: #[Classical.choice, Quot.sound, propext]
+  constants from forbidden modules: 0 in []
+  watched names present: []
+ROOT IntegerComplexity.Atlas.Exponential.weight_and_valuation: total 2158, IntegerComplexity.* 256, modules 11
+  modules: #[IntegerComplexity.Atlas.Defect, IntegerComplexity.Atlas.Digits, IntegerComplexity.Atlas.Spec, IntegerComplexity.Atlas.Stable, IntegerComplexity.Atlas2.Bridge, IntegerComplexity.Atlas2.Exponential.Accounting, IntegerComplexity.Atlas2.Exponential.Packing, IntegerComplexity.Atlas2.Onset, IntegerComplexity.Atlas2.Width, IntegerComplexity.Basic, IntegerComplexity.PoC.Selfridge]
+  axioms: #[Classical.choice, Quot.sound, propext]
+  constants from forbidden modules: 0 in []
+  watched names present: []
+ROOT IntegerComplexity.Atlas.Exponential.upper_ceil: total 16556, IntegerComplexity.* 283, modules 13
+  modules: #[AtlasReal, AtlasReal.Lower, IntegerComplexity.Atlas.Defect, IntegerComplexity.Atlas.Digits, IntegerComplexity.Atlas.Spec, IntegerComplexity.Atlas.Stable, IntegerComplexity.Atlas2.Bridge, IntegerComplexity.Atlas2.Exponential.Accounting, IntegerComplexity.Atlas2.Exponential.Packing, IntegerComplexity.Atlas2.Onset, IntegerComplexity.Atlas2.Width, IntegerComplexity.Basic, IntegerComplexity.PoC.Selfridge]
+  axioms: #[Classical.choice, Quot.sound, propext]
+  constants from forbidden modules: 0 in []
+  watched names present: []
+ROOT IntegerComplexity.Atlas.Exponential.envelope_bound: total 16804, IntegerComplexity.* 3, modules 2
+  modules: #[AtlasReal, IntegerComplexity.Atlas2.Exponential.Packing]
+  axioms: #[Classical.choice, Quot.sound, propext]
+  constants from forbidden modules: 0 in []
+  watched names present: []
+ROOT IntegerComplexity.Atlas.Exponential.upper_real: total 17272, IntegerComplexity.* 285, modules 13
+  modules: #[AtlasReal, AtlasReal.Lower, IntegerComplexity.Atlas.Defect, IntegerComplexity.Atlas.Digits, IntegerComplexity.Atlas.Spec, IntegerComplexity.Atlas.Stable, IntegerComplexity.Atlas2.Bridge, IntegerComplexity.Atlas2.Exponential.Accounting, IntegerComplexity.Atlas2.Exponential.Packing, IntegerComplexity.Atlas2.Onset, IntegerComplexity.Atlas2.Width, IntegerComplexity.Basic, IntegerComplexity.PoC.Selfridge]
+  axioms: #[Classical.choice, Quot.sound, propext]
+  constants from forbidden modules: 0 in []
+  watched names present: []
+ROOT IntegerComplexity.Atlas.Exponential.upper_pointwise: total 17328, IntegerComplexity.* 337, modules 13
+  modules: #[AtlasReal, AtlasReal.Lower, IntegerComplexity.Atlas.Defect, IntegerComplexity.Atlas.Digits, IntegerComplexity.Atlas.Spec, IntegerComplexity.Atlas.Stable, IntegerComplexity.Atlas2.Bridge, IntegerComplexity.Atlas2.Exponential.Accounting, IntegerComplexity.Atlas2.Exponential.Packing, IntegerComplexity.Atlas2.Onset, IntegerComplexity.Atlas2.Width, IntegerComplexity.Basic, IntegerComplexity.PoC.Selfridge]
+  axioms: #[Classical.choice, Quot.sound, propext]
+  constants from forbidden modules: 0 in []
+  watched names present: [IntegerComplexity.Atlas.uniform_star, IntegerComplexity.Atlas.defect, IntegerComplexity.Atlas.Budget, IntegerComplexity.Atlas.Exponential.indices_bounded]
+ROOT IntegerComplexity.Atlas.Exponential.R0399: total 17219, IntegerComplexity.* 796, modules 24
+  modules: #[AtlasReal.Lower, IntegerComplexity.Atlas.Affine, IntegerComplexity.Atlas.Defect, IntegerComplexity.Atlas.Digits, IntegerComplexity.Atlas.Factors, IntegerComplexity.Atlas.Separation, IntegerComplexity.Atlas.Spec, IntegerComplexity.Atlas.Stable, IntegerComplexity.Atlas2.Cubic, IntegerComplexity.Atlas2.Exponential.Chain, IntegerComplexity.Atlas2.Exponential.Constants, IntegerComplexity.Atlas2.Exponential.Core, IntegerComplexity.Atlas2.Exponential.Family, IntegerComplexity.Atlas2.Exponential.Heads, IntegerComplexity.Atlas2.Exponential.Paper, IntegerComplexity.Atlas2.Exponential.Paths, IntegerComplexity.Atlas2.Exponential.Weight, IntegerComplexity.Atlas2.Exponential.Windows, IntegerComplexity.Atlas2.MuBound, IntegerComplexity.Atlas2.Onset, IntegerComplexity.Atlas2.Quadratic, IntegerComplexity.Atlas2.Width, IntegerComplexity.Basic, IntegerComplexity.PoC.Selfridge]
+  axioms: #[Classical.choice, Quot.sound, propext]
+  constants from forbidden modules: 368 in [IntegerComplexity.Atlas2.Exponential.Windows, IntegerComplexity.Atlas2.Exponential.Family, IntegerComplexity.Atlas2.Exponential.Chain, IntegerComplexity.Atlas2.Exponential.Constants, IntegerComplexity.Atlas2.Exponential.Weight, IntegerComplexity.Atlas2.Exponential.Core, IntegerComplexity.Atlas2.Exponential.Heads, IntegerComplexity.Atlas2.Exponential.Paths, IntegerComplexity.Atlas2.Exponential.Paper]
+  watched names present: [IntegerComplexity.Atlas.uniform_star, IntegerComplexity.Atlas.defect, IntegerComplexity.Atlas.Budget, IntegerComplexity.Atlas.Exponential.indices_bounded, IntegerComplexity.Atlas.Exponential.R0399]
+ROOT IntegerComplexity.Atlas.leader_no_three: total 1681, IntegerComplexity.* 84, modules 5
+  modules: #[IntegerComplexity.Atlas.Spec, IntegerComplexity.Atlas.Stable, IntegerComplexity.Atlas2.Leader, IntegerComplexity.Basic, IntegerComplexity.PoC.Selfridge]
+  axioms: #[Classical.choice, Quot.sound, propext]
+  constants from forbidden modules: 3 in [IntegerComplexity.Atlas2.Leader]
+  watched names present: []
+ROOT IntegerComplexity.Atlas.s_terms_bound: total 1605, IntegerComplexity.* 49, modules 5
+  modules: #[IntegerComplexity.Atlas.Digits, IntegerComplexity.Atlas.Stable, IntegerComplexity.Atlas2.Runs, IntegerComplexity.Atlas2.Weight, IntegerComplexity.Atlas2.Width]
+  axioms: #[Quot.sound, propext]
+  constants from forbidden modules: 6 in [IntegerComplexity.Atlas2.Weight]
+  watched names present: []
+ROOT IntegerComplexity.Atlas.s_two_terms: total 1552, IntegerComplexity.* 25, modules 2
+  modules: #[IntegerComplexity.Atlas.Digits, IntegerComplexity.Atlas2.DefectMono]
+  axioms: #[Quot.sound, propext]
+  constants from forbidden modules: 2 in [IntegerComplexity.Atlas2.DefectMono]
+  watched names present: []
+
+real	0m7.830s
+user	0m6.599s
+sys	0m1.286s

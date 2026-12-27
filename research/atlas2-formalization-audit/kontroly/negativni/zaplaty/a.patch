@@ -1,0 +1,119 @@
+--- a/lean-real/AtlasReal.lean
++++ b/lean-real/AtlasReal.lean
+@@ -1,4 +1,5 @@
+ import AtlasReal.Lower
++import AtlasReal.Bogus
+ import IntegerComplexity.Atlas2.Exponential.Packing
+ 
+ /-! A direct upper estimate. The lower-bound module uses only its own
+@@ -34,6 +35,9 @@
+ No external number-theoretic theorem is needed. -/
+ theorem upper_real (D : ℝ) (hD : 0 ≤ D) :
+     Kmax D ≤ (2 : ℝ) ^ (D + 2 * Real.logb 2 (D + 2) + 12) := by
++  exact bogus3.elim
++theorem upper_real_orig (D : ℝ) (hD : 0 ≤ D) :
++    Kmax D ≤ (2 : ℝ) ^ (D + 2 * Real.logb 2 (D + 2) + 12) := by
+   apply le_trans (upper_ceil D hD)
+   apply le_trans (envelope_bound D hD)
+   have h2 : (0 : ℝ) < 2 := by norm_num
+--- /dev/null
++++ b/lean-real/AtlasReal/Bogus.lean
+@@ -0,0 +1,42 @@
++import Lean
++import AtlasReal.Lower
++
++/-! NEGATIVE CHECK (a), audit of PR #34. NOT part of PR #34.
++Two ill-typed "theorems" of type `False` are added with `Lean.addDecl` while
++`debug.skipKernelTC` is set, i.e. without kernel type checking.
++* `bogus`  has the value `True.intro` (its closure contains no axiom);
++* `bogus3` has a garbage value that merely mentions `propext`,
++  `Classical.choice` and `Quot.sound`, so that every theorem proved from it has
++  exactly the whitelisted axiom closure. -/
++open Lean Elab Command
++
++namespace IntegerComplexity.Atlas.Exponential
++
++#eval show CommandElabM Unit from liftCoreM do
++  withOptions (fun o => debug.skipKernelTC.set o true) do
++    addDecl <| .thmDecl {
++      name := `IntegerComplexity.Atlas.Exponential.bogus
++      levelParams := []
++      type := mkConst ``False
++      value := mkConst ``True.intro }
++    addDecl <| .thmDecl {
++      name := `IntegerComplexity.Atlas.Exponential.bogus3
++      levelParams := []
++      type := mkConst ``False
++      value := mkApp3 (mkConst ``True.intro) (mkConst ``propext)
++        (mkConst ``Classical.choice [Level.one]) (mkConst ``Quot.sound [Level.one]) }
++
++/-- A strengthened (false) form of the upper bound, derived from `bogus3`. -/
++theorem Kmax_le_zero (D : ℝ) (_hD : 0 ≤ D) : Kmax D ≤ 0 := bogus3.elim
++
++/-- Same, from `bogus` (closure without any axiom). -/
++theorem Kmax_le_zero' (D : ℝ) (_hD : 0 ≤ D) : Kmax D ≤ 0 := bogus.elim
++
++/-- The false statement contradicts R0399 inside the same environment. -/
++theorem inconsistent : False := by
++  have h1 := R0399 9 (le_refl _)
++  have h2 := Kmax_le_zero 9 (by norm_num)
++  have h3 : (0 : ℝ) < (3 : ℝ) ^ (⌊(9 : ℝ) / 3⌋₊ - 1) := by positivity
++  linarith
++
++end IntegerComplexity.Atlas.Exponential
+--- /dev/null
++++ b/lean-real/scripts/TargetsA.lean
+@@ -0,0 +1,53 @@
++import AtlasReal
++import IntegerComplexity.Atlas2.Exponential.Regression
++
++open IntegerComplexity.Atlas IntegerComplexity.Atlas.Exponential
++
++-- Repeat the statements independently of the packaging definitions.
++example (D : ℝ) (hd : 9 ≤ D) :
++    (3 : ℝ) ^ (⌊D / 3⌋₊ - 1) ≤
++      sSup {z : ℝ | ∃ n : ℕ, 0 < n ∧
++        (IntegerComplexity.Atlas.star n : ℝ) - 3 * Real.logb 3 (n : ℝ) ≤ D ∧ z = (K n : ℝ)} :=
++  R0399 D hd
++
++example (n q : ℕ) (qs : List ℕ) (hn : 0 < n) (hq : 0 < q)
++    (ht : qs ≠ []) (hs : ∀ i ∈ qs, 0 < i) :
++    ∃ a b k₀ : ℕ, 1 < a ∧ 0 < b ∧ ∀ k ≥ k₀,
++      n*q*qs.prod ≤ K (3^k*a+b) ∧
++      3^IntegerComplexity.Atlas.star (3^k*a+b) ≤ 3^(2*q+qs.sum+n+1)*(3^k*a+b)^3 := by
++  obtain ⟨l,b,he,_,hb,_,k,h⟩ := theorem_R hn hq qs ht hs
++  have hh := congrArg List.length he
++  rw [List.length_map,(constants_spec hn hq qs hs).1] at hh
++  exact ⟨A l,b,k,Abig (by intro hz; rw [hz,List.length_nil] at hh; omega),hb,h⟩
++
++example (D : ℝ) (hd : 0 ≤ D) :
++    Kmax D ≤ (2 : ℝ)^D * (4096 * (D + 2)^2) :=
++  le_trans (upper_ceil D hd) (envelope_bound D (by linarith))
++
++#print axioms IntegerComplexity.Atlas.Exponential.lemma_P
++#print axioms IntegerComplexity.Atlas.Exponential.lemma_F
++#print axioms IntegerComplexity.Atlas.Exponential.theorem_Z
++#print axioms IntegerComplexity.Atlas.Exponential.Z_cut
++#print axioms IntegerComplexity.Atlas.Exponential.theorem_N
++#print axioms IntegerComplexity.Atlas.Exponential.R_at
++#print axioms IntegerComplexity.Atlas.Exponential.theorem_R
++#print axioms IntegerComplexity.Atlas.Exponential.exponential_family
++#print axioms IntegerComplexity.Atlas.Exponential.real_witnesses
++#print axioms IntegerComplexity.Atlas.Exponential.R0399
++#print axioms IntegerComplexity.Atlas.Exponential.attained_max
++#print axioms IntegerComplexity.Atlas.Exponential.continuous_lower
++#print axioms IntegerComplexity.Atlas.Exponential.upper_integer
++#print axioms IntegerComplexity.Atlas.Exponential.upper_real
++#print axioms IntegerComplexity.Atlas.Exponential.stabilizes_iff
++#print axioms IntegerComplexity.Atlas.Exponential.real_R
++#print axioms IntegerComplexity.Atlas.Exponential.stableDefect_nonneg
++#print axioms IntegerComplexity.Atlas.Exponential.upper_pointwise
++#print axioms IntegerComplexity.Atlas.Exponential.Z_recurrence
++#print axioms IntegerComplexity.Atlas.Exponential.N_recurrence
++#print axioms IntegerComplexity.Atlas.Exponential.final_step_chain
++#print axioms IntegerComplexity.Atlas.Exponential.bogus
++#print axioms IntegerComplexity.Atlas.Exponential.bogus3
++#print axioms IntegerComplexity.Atlas.Exponential.Kmax_le_zero
++#print axioms IntegerComplexity.Atlas.Exponential.Kmax_le_zero'
++#print axioms IntegerComplexity.Atlas.Exponential.inconsistent
++example : False := IntegerComplexity.Atlas.Exponential.inconsistent

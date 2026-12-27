@@ -1,0 +1,258 @@
+== IntegerComplexity.Atlas.Exponential.R0399: 17219 reachable constants, 24 project modules
+   AtlasReal.Lower: 12
+   IntegerComplexity.Basic: 39
+   IntegerComplexity.Atlas.Affine: 60
+   IntegerComplexity.Atlas.Defect: 68
+   IntegerComplexity.Atlas.Digits: 56
+   IntegerComplexity.Atlas.Factors: 13
+   IntegerComplexity.Atlas.Separation: 36
+   IntegerComplexity.Atlas.Spec: 7
+   IntegerComplexity.Atlas.Stable: 32
+   IntegerComplexity.Atlas2.Cubic: 16
+   IntegerComplexity.Atlas2.MuBound: 4
+   IntegerComplexity.Atlas2.Onset: 12
+   IntegerComplexity.Atlas2.Quadratic: 23
+   IntegerComplexity.Atlas2.Width: 22
+   IntegerComplexity.PoC.Selfridge: 36
+   IntegerComplexity.Atlas2.Exponential.Chain: 73
+   IntegerComplexity.Atlas2.Exponential.Constants: 24
+   IntegerComplexity.Atlas2.Exponential.Core: 67
+   IntegerComplexity.Atlas2.Exponential.Family: 37
+   IntegerComplexity.Atlas2.Exponential.Heads: 33
+   IntegerComplexity.Atlas2.Exponential.Paper: 22
+   IntegerComplexity.Atlas2.Exponential.Paths: 22
+   IntegerComplexity.Atlas2.Exponential.Weight: 40
+   IntegerComplexity.Atlas2.Exponential.Windows: 50
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Cubic: 16 [IntegerComplexity.Atlas.rep._f, IntegerComplexity.Atlas.rep.match_1, IntegerComplexity.Atlas.qTail_rep._proof_1_4, IntegerComplexity.Atlas.rep_s, IntegerComplexity.Atlas.s_mod2, IntegerComplexity.Atlas.s_mod2._proof_1_2, IntegerComplexity.Atlas.rep_s._proof_1_1, IntegerComplexity.Atlas.rep.eq_2, IntegerComplexity.Atlas.rep_mod, IntegerComplexity.Atlas.two_le_s_two_mul, IntegerComplexity.Atlas.two_le_s_two_mul._proof_1_1, IntegerComplexity.Atlas.rep, IntegerComplexity.Atlas.two_le_s_two_mul._proof_1_2, IntegerComplexity.Atlas.rep_s_mul, IntegerComplexity.Atlas.qTail_rep, IntegerComplexity.Atlas.s_mod2._proof_1_1]
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Reduction: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.SubCount: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Dichotomy: 0 []
+== IntegerComplexity.Atlas.Exponential.continuous_lower: 17916 reachable constants, 24 project modules
+   AtlasReal.Lower: 14
+   IntegerComplexity.Basic: 39
+   IntegerComplexity.Atlas.Affine: 60
+   IntegerComplexity.Atlas.Defect: 68
+   IntegerComplexity.Atlas.Digits: 56
+   IntegerComplexity.Atlas.Factors: 13
+   IntegerComplexity.Atlas.Separation: 36
+   IntegerComplexity.Atlas.Spec: 7
+   IntegerComplexity.Atlas.Stable: 32
+   IntegerComplexity.Atlas2.Cubic: 16
+   IntegerComplexity.Atlas2.MuBound: 4
+   IntegerComplexity.Atlas2.Onset: 12
+   IntegerComplexity.Atlas2.Quadratic: 23
+   IntegerComplexity.Atlas2.Width: 22
+   IntegerComplexity.PoC.Selfridge: 36
+   IntegerComplexity.Atlas2.Exponential.Chain: 73
+   IntegerComplexity.Atlas2.Exponential.Constants: 24
+   IntegerComplexity.Atlas2.Exponential.Core: 67
+   IntegerComplexity.Atlas2.Exponential.Family: 37
+   IntegerComplexity.Atlas2.Exponential.Heads: 33
+   IntegerComplexity.Atlas2.Exponential.Paper: 22
+   IntegerComplexity.Atlas2.Exponential.Paths: 22
+   IntegerComplexity.Atlas2.Exponential.Weight: 40
+   IntegerComplexity.Atlas2.Exponential.Windows: 50
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Cubic: 16 [IntegerComplexity.Atlas.rep._f, IntegerComplexity.Atlas.rep.match_1, IntegerComplexity.Atlas.qTail_rep._proof_1_4, IntegerComplexity.Atlas.rep_s, IntegerComplexity.Atlas.s_mod2, IntegerComplexity.Atlas.s_mod2._proof_1_2, IntegerComplexity.Atlas.rep_s._proof_1_1, IntegerComplexity.Atlas.rep.eq_2, IntegerComplexity.Atlas.rep_mod, IntegerComplexity.Atlas.two_le_s_two_mul, IntegerComplexity.Atlas.two_le_s_two_mul._proof_1_1, IntegerComplexity.Atlas.rep, IntegerComplexity.Atlas.two_le_s_two_mul._proof_1_2, IntegerComplexity.Atlas.rep_s_mul, IntegerComplexity.Atlas.qTail_rep, IntegerComplexity.Atlas.s_mod2._proof_1_1]
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Reduction: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.SubCount: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Dichotomy: 0 []
+== IntegerComplexity.Atlas.Exponential.attained_max: 17251 reachable constants, 24 project modules
+   AtlasReal.Lower: 14
+   IntegerComplexity.Basic: 39
+   IntegerComplexity.Atlas.Affine: 60
+   IntegerComplexity.Atlas.Defect: 68
+   IntegerComplexity.Atlas.Digits: 56
+   IntegerComplexity.Atlas.Factors: 13
+   IntegerComplexity.Atlas.Separation: 36
+   IntegerComplexity.Atlas.Spec: 7
+   IntegerComplexity.Atlas.Stable: 33
+   IntegerComplexity.Atlas2.Cubic: 16
+   IntegerComplexity.Atlas2.MuBound: 4
+   IntegerComplexity.Atlas2.Onset: 12
+   IntegerComplexity.Atlas2.Quadratic: 23
+   IntegerComplexity.Atlas2.Width: 22
+   IntegerComplexity.PoC.Selfridge: 36
+   IntegerComplexity.Atlas2.Exponential.Chain: 73
+   IntegerComplexity.Atlas2.Exponential.Constants: 24
+   IntegerComplexity.Atlas2.Exponential.Core: 67
+   IntegerComplexity.Atlas2.Exponential.Family: 37
+   IntegerComplexity.Atlas2.Exponential.Heads: 33
+   IntegerComplexity.Atlas2.Exponential.Paper: 22
+   IntegerComplexity.Atlas2.Exponential.Paths: 22
+   IntegerComplexity.Atlas2.Exponential.Weight: 40
+   IntegerComplexity.Atlas2.Exponential.Windows: 50
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Cubic: 16 [IntegerComplexity.Atlas.rep._f, IntegerComplexity.Atlas.rep.match_1, IntegerComplexity.Atlas.qTail_rep._proof_1_4, IntegerComplexity.Atlas.rep_s, IntegerComplexity.Atlas.s_mod2, IntegerComplexity.Atlas.s_mod2._proof_1_2, IntegerComplexity.Atlas.rep_s._proof_1_1, IntegerComplexity.Atlas.rep.eq_2, IntegerComplexity.Atlas.rep_mod, IntegerComplexity.Atlas.two_le_s_two_mul, IntegerComplexity.Atlas.two_le_s_two_mul._proof_1_1, IntegerComplexity.Atlas.rep, IntegerComplexity.Atlas.two_le_s_two_mul._proof_1_2, IntegerComplexity.Atlas.rep_s_mul, IntegerComplexity.Atlas.qTail_rep, IntegerComplexity.Atlas.s_mod2._proof_1_1]
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Reduction: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.SubCount: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Dichotomy: 0 []
+== IntegerComplexity.Atlas.Exponential.real_witnesses: 17202 reachable constants, 23 project modules
+   AtlasReal.Lower: 7
+   IntegerComplexity.Basic: 39
+   IntegerComplexity.Atlas.Affine: 60
+   IntegerComplexity.Atlas.Defect: 68
+   IntegerComplexity.Atlas.Digits: 56
+   IntegerComplexity.Atlas.Factors: 13
+   IntegerComplexity.Atlas.Separation: 36
+   IntegerComplexity.Atlas.Spec: 7
+   IntegerComplexity.Atlas.Stable: 32
+   IntegerComplexity.Atlas2.Cubic: 16
+   IntegerComplexity.Atlas2.MuBound: 4
+   IntegerComplexity.Atlas2.Quadratic: 23
+   IntegerComplexity.Atlas2.Width: 22
+   IntegerComplexity.PoC.Selfridge: 36
+   IntegerComplexity.Atlas2.Exponential.Chain: 73
+   IntegerComplexity.Atlas2.Exponential.Constants: 24
+   IntegerComplexity.Atlas2.Exponential.Core: 67
+   IntegerComplexity.Atlas2.Exponential.Family: 37
+   IntegerComplexity.Atlas2.Exponential.Heads: 33
+   IntegerComplexity.Atlas2.Exponential.Paper: 22
+   IntegerComplexity.Atlas2.Exponential.Paths: 22
+   IntegerComplexity.Atlas2.Exponential.Weight: 40
+   IntegerComplexity.Atlas2.Exponential.Windows: 50
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Cubic: 16 [IntegerComplexity.Atlas.rep._f, IntegerComplexity.Atlas.rep.match_1, IntegerComplexity.Atlas.qTail_rep._proof_1_4, IntegerComplexity.Atlas.rep_s, IntegerComplexity.Atlas.s_mod2, IntegerComplexity.Atlas.s_mod2._proof_1_2, IntegerComplexity.Atlas.rep_s._proof_1_1, IntegerComplexity.Atlas.rep.eq_2, IntegerComplexity.Atlas.rep_mod, IntegerComplexity.Atlas.two_le_s_two_mul, IntegerComplexity.Atlas.two_le_s_two_mul._proof_1_1, IntegerComplexity.Atlas.rep, IntegerComplexity.Atlas.two_le_s_two_mul._proof_1_2, IntegerComplexity.Atlas.rep_s_mul, IntegerComplexity.Atlas.qTail_rep, IntegerComplexity.Atlas.s_mod2._proof_1_1]
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Reduction: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.SubCount: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Dichotomy: 0 []
+== IntegerComplexity.Atlas.Exponential.upper_real: 17272 reachable constants, 13 project modules
+   AtlasReal: 3
+   AtlasReal.Lower: 5
+   IntegerComplexity.Basic: 39
+   IntegerComplexity.Atlas.Defect: 28
+   IntegerComplexity.Atlas.Digits: 38
+   IntegerComplexity.Atlas.Spec: 7
+   IntegerComplexity.Atlas.Stable: 22
+   IntegerComplexity.Atlas2.Bridge: 8
+   IntegerComplexity.Atlas2.Onset: 5
+   IntegerComplexity.Atlas2.Width: 18
+   IntegerComplexity.PoC.Selfridge: 36
+   IntegerComplexity.Atlas2.Exponential.Accounting: 23
+   IntegerComplexity.Atlas2.Exponential.Packing: 63
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Cubic: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Reduction: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.SubCount: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Dichotomy: 0 []
+== IntegerComplexity.Atlas.Exponential.upper_pointwise: 17328 reachable constants, 13 project modules
+   AtlasReal: 5
+   AtlasReal.Lower: 6
+   IntegerComplexity.Basic: 39
+   IntegerComplexity.Atlas.Defect: 59
+   IntegerComplexity.Atlas.Digits: 44
+   IntegerComplexity.Atlas.Spec: 7
+   IntegerComplexity.Atlas.Stable: 22
+   IntegerComplexity.Atlas2.Bridge: 8
+   IntegerComplexity.Atlas2.Onset: 17
+   IntegerComplexity.Atlas2.Width: 18
+   IntegerComplexity.PoC.Selfridge: 36
+   IntegerComplexity.Atlas2.Exponential.Accounting: 23
+   IntegerComplexity.Atlas2.Exponential.Packing: 63
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Cubic: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Reduction: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.SubCount: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Dichotomy: 0 []
+== IntegerComplexity.Atlas.Exponential.upper_integer: 2182 reachable constants, 11 project modules
+   IntegerComplexity.Basic: 39
+   IntegerComplexity.Atlas.Defect: 28
+   IntegerComplexity.Atlas.Digits: 38
+   IntegerComplexity.Atlas.Spec: 7
+   IntegerComplexity.Atlas.Stable: 20
+   IntegerComplexity.Atlas2.Bridge: 8
+   IntegerComplexity.Atlas2.Onset: 5
+   IntegerComplexity.Atlas2.Width: 18
+   IntegerComplexity.PoC.Selfridge: 36
+   IntegerComplexity.Atlas2.Exponential.Accounting: 23
+   IntegerComplexity.Atlas2.Exponential.Packing: 63
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Cubic: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Reduction: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.SubCount: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Dichotomy: 0 []
+== IntegerComplexity.Atlas.Exponential.exponential_family: 3701 reachable constants, 22 project modules
+   IntegerComplexity.Basic: 39
+   IntegerComplexity.Atlas.Affine: 60
+   IntegerComplexity.Atlas.Defect: 68
+   IntegerComplexity.Atlas.Digits: 56
+   IntegerComplexity.Atlas.Factors: 13
+   IntegerComplexity.Atlas.Separation: 36
+   IntegerComplexity.Atlas.Spec: 7
+   IntegerComplexity.Atlas.Stable: 32
+   IntegerComplexity.Atlas2.Cubic: 16
+   IntegerComplexity.Atlas2.MuBound: 4
+   IntegerComplexity.Atlas2.Quadratic: 23
+   IntegerComplexity.Atlas2.Width: 22
+   IntegerComplexity.PoC.Selfridge: 36
+   IntegerComplexity.Atlas2.Exponential.Chain: 73
+   IntegerComplexity.Atlas2.Exponential.Constants: 24
+   IntegerComplexity.Atlas2.Exponential.Core: 67
+   IntegerComplexity.Atlas2.Exponential.Family: 37
+   IntegerComplexity.Atlas2.Exponential.Heads: 33
+   IntegerComplexity.Atlas2.Exponential.Paper: 22
+   IntegerComplexity.Atlas2.Exponential.Paths: 22
+   IntegerComplexity.Atlas2.Exponential.Weight: 40
+   IntegerComplexity.Atlas2.Exponential.Windows: 50
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Cubic: 16 [IntegerComplexity.Atlas.rep._f, IntegerComplexity.Atlas.rep.match_1, IntegerComplexity.Atlas.qTail_rep._proof_1_4, IntegerComplexity.Atlas.rep_s, IntegerComplexity.Atlas.s_mod2, IntegerComplexity.Atlas.s_mod2._proof_1_2, IntegerComplexity.Atlas.rep_s._proof_1_1, IntegerComplexity.Atlas.rep.eq_2, IntegerComplexity.Atlas.rep_mod, IntegerComplexity.Atlas.two_le_s_two_mul, IntegerComplexity.Atlas.two_le_s_two_mul._proof_1_1, IntegerComplexity.Atlas.rep, IntegerComplexity.Atlas.two_le_s_two_mul._proof_1_2, IntegerComplexity.Atlas.rep_s_mul, IntegerComplexity.Atlas.qTail_rep, IntegerComplexity.Atlas.s_mod2._proof_1_1]
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Reduction: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.SubCount: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Dichotomy: 0 []
+== IntegerComplexity.Atlas.Exponential.theorem_R: 3682 reachable constants, 22 project modules
+   IntegerComplexity.Basic: 39
+   IntegerComplexity.Atlas.Affine: 60
+   IntegerComplexity.Atlas.Defect: 68
+   IntegerComplexity.Atlas.Digits: 56
+   IntegerComplexity.Atlas.Factors: 13
+   IntegerComplexity.Atlas.Separation: 36
+   IntegerComplexity.Atlas.Spec: 7
+   IntegerComplexity.Atlas.Stable: 32
+   IntegerComplexity.Atlas2.Cubic: 16
+   IntegerComplexity.Atlas2.MuBound: 4
+   IntegerComplexity.Atlas2.Quadratic: 23
+   IntegerComplexity.Atlas2.Width: 22
+   IntegerComplexity.PoC.Selfridge: 36
+   IntegerComplexity.Atlas2.Exponential.Chain: 73
+   IntegerComplexity.Atlas2.Exponential.Constants: 24
+   IntegerComplexity.Atlas2.Exponential.Core: 67
+   IntegerComplexity.Atlas2.Exponential.Family: 29
+   IntegerComplexity.Atlas2.Exponential.Heads: 33
+   IntegerComplexity.Atlas2.Exponential.Paper: 22
+   IntegerComplexity.Atlas2.Exponential.Paths: 22
+   IntegerComplexity.Atlas2.Exponential.Weight: 40
+   IntegerComplexity.Atlas2.Exponential.Windows: 50
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Cubic: 16 [IntegerComplexity.Atlas.rep._f, IntegerComplexity.Atlas.rep.match_1, IntegerComplexity.Atlas.qTail_rep._proof_1_4, IntegerComplexity.Atlas.rep_s, IntegerComplexity.Atlas.s_mod2, IntegerComplexity.Atlas.s_mod2._proof_1_2, IntegerComplexity.Atlas.rep_s._proof_1_1, IntegerComplexity.Atlas.rep.eq_2, IntegerComplexity.Atlas.rep_mod, IntegerComplexity.Atlas.two_le_s_two_mul, IntegerComplexity.Atlas.two_le_s_two_mul._proof_1_1, IntegerComplexity.Atlas.rep, IntegerComplexity.Atlas.two_le_s_two_mul._proof_1_2, IntegerComplexity.Atlas.rep_s_mul, IntegerComplexity.Atlas.qTail_rep, IntegerComplexity.Atlas.s_mod2._proof_1_1]
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Reduction: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.SubCount: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Dichotomy: 0 []
+== IntegerComplexity.Atlas.Exponential.N_recurrence: 2241 reachable constants, 12 project modules
+   IntegerComplexity.Atlas.Defect: 4
+   IntegerComplexity.Atlas.Digits: 42
+   IntegerComplexity.Atlas.Stable: 3
+   IntegerComplexity.Atlas2.MuBound: 4
+   IntegerComplexity.Atlas2.Width: 22
+   IntegerComplexity.Atlas2.Exponential.Chain: 72
+   IntegerComplexity.Atlas2.Exponential.Core: 63
+   IntegerComplexity.Atlas2.Exponential.Heads: 1
+   IntegerComplexity.Atlas2.Exponential.Paper: 22
+   IntegerComplexity.Atlas2.Exponential.Recurrence: 11
+   IntegerComplexity.Atlas2.Exponential.Weight: 40
+   IntegerComplexity.Atlas2.Exponential.Windows: 50
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Cubic: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Reduction: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.SubCount: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Dichotomy: 0 []
+== IntegerComplexity.Atlas.Exponential.Z_recurrence: 2182 reachable constants, 11 project modules
+   IntegerComplexity.Atlas.Defect: 4
+   IntegerComplexity.Atlas.Digits: 42
+   IntegerComplexity.Atlas.Stable: 3
+   IntegerComplexity.Atlas2.Width: 22
+   IntegerComplexity.Atlas2.Exponential.Chain: 47
+   IntegerComplexity.Atlas2.Exponential.Core: 56
+   IntegerComplexity.Atlas2.Exponential.Heads: 1
+   IntegerComplexity.Atlas2.Exponential.Paper: 32
+   IntegerComplexity.Atlas2.Exponential.Recurrence: 10
+   IntegerComplexity.Atlas2.Exponential.Weight: 14
+   IntegerComplexity.Atlas2.Exponential.Windows: 50
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Cubic: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Reduction: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.SubCount: 0 []
+   constants from PR#32-changed module IntegerComplexity.Atlas2.Dichotomy: 0 []
+
+real	0m55.218s
+user	0m45.802s
+sys	0m2.362s

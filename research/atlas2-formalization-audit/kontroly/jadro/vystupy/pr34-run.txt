@@ -1,0 +1,50 @@
+== výstup: $SCRATCH/ext-checkers/run-pr34
+== export: $SCRATCH/clean-pr34/lean-real / AtlasReal,IntegerComplexity.Atlas2.Exponential.Regression / 15 deklarací
+[measure] lean4export: exit=0 wall=8.1s user=6.8s sys=1.2s maxrss=2534MiB
+export.ndjson  89356830 bajtů  1686645 řádků  sha256 975ff307e8c7f4aa610d4024a4138b23c0a0f6735ce25a6841572b21538a738b
+meta: {"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc", "version": "4.35.0"}}
+declarations: 18600 {"axiom": 3, "ctor": 660, "def": 4484, "inductive": 578, "opaque": 14, "quot": 4, "rec": 580, "thm": 12277}
+axioms: ['Classical.choice', 'Quot.sound', 'propext']
+target IntegerComplexity.Atlas.Exponential.R0399: thm
+target IntegerComplexity.Atlas.Exponential.continuous_lower: thm
+target IntegerComplexity.Atlas.Exponential.attained_max: thm
+target IntegerComplexity.Atlas.Exponential.real_R: thm
+target IntegerComplexity.Atlas.Exponential.real_witnesses: thm
+target IntegerComplexity.Atlas.Exponential.theorem_R: thm
+target IntegerComplexity.Atlas.Exponential.exponential_family: thm
+target IntegerComplexity.Atlas.Exponential.upper_integer: thm
+target IntegerComplexity.Atlas.Exponential.upper_real: thm
+target IntegerComplexity.Atlas.Exponential.upper_pointwise: thm
+target IntegerComplexity.Atlas.Exponential.upper_ceil: thm
+target IntegerComplexity.Atlas.Exponential.envelope_bound: thm
+target IntegerComplexity.Atlas.Exponential.final_step_chain: thm
+target IntegerComplexity.Atlas.Exponential.N_recurrence: thm
+target IntegerComplexity.Atlas.Exponential.Z_recurrence: thm
+axiomy v exportu: Classical.choice  Quot.sound  propext (vše povoleno)
+== nanoda_lib
+axiom propext {a b : Prop} : Iff a b → Eq a b
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+Checked 18600 declarations with no errors
+[measure] nanoda: exit=0 wall=14.1s user=14.6s sys=0.1s maxrss=112MiB
+== lean4lean
+checked 17357 declarations
+[measure] lean4lean: exit=0 wall=33.1s user=31.4s sys=0.2s maxrss=216MiB
+== negativní kontroly na IntegerComplexity.Atlas.Exponential.R0399 (exportován samostatně, je poslední řádek souboru)
+tampered IntegerComplexity.Atlas.Exponential.R0399: value replaced by Sort 0; 0 new expression node(s)
+tampered IntegerComplexity.Atlas.Exponential.R0399: type literal #1: 9 -> 10; 6 new expression node(s)
+tampered IntegerComplexity.Atlas.Exponential.R0399: swapped the last two arguments of occurrence #1 of LE.le (expr 1142825 <-> 2); 3 new expression node(s)
+  base / nanoda: přijato (očekáváno)
+  base / lean4lean: přijato (očekáváno)
+  value / nanoda: odmítnuto, exit 101 (očekáváno)
+  value / lean4lean: odmítnuto, exit 1 (očekáváno)
+  lit / nanoda: odmítnuto, exit 101 (očekáváno)
+  lit / lean4lean: odmítnuto, exit 1 (očekáváno)
+  swap / nanoda: odmítnuto, exit 101 (očekáváno)
+  swap / lean4lean: odmítnuto, exit 1 (očekáváno)
+base.ndjson  81996826 bajtů  1546895 řádků  sha256 090d45920badf62c060f5266949162fad90e0f2454fd13c31ae2f00f04289ab5
+value.ndjson  81996821 bajtů  1546895 řádků  sha256 a17d3a738b4deb088cbc8b8250db61d8a07204a0b0f38252de848fa1df69606e
+lit.ndjson  81997201 bajtů  1546901 řádků  sha256 01482eb977cecb2ba3dc51ca70af6875013fef3f746199ad05f4c9c9ec4a9af6
+swap.ndjson  81997060 bajtů  1546898 řádků  sha256 3d7570f9922858d9c371f8382899f7bfcb38e23229b5ebfa8f52190541b9cae5
+== VÝSLEDEK: vše v pořádku
+[measure] run.sh check --negative: exit=0 wall=233.1s user=238.9s sys=6.7s maxrss=2534MiB

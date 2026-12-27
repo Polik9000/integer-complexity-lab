@@ -1,0 +1,34 @@
+$AUDIT/posudky/overeni/skripty/dolni-definice/Mut.lean:25:2: error: Type mismatch
+  R0399 D hd
+has type
+  3 ^ (⌊D / 3⌋₊ - 1) ≤ Kmax D
+but is expected to have type
+  3 ^ (⌊D / 3⌋₊ - 1) ≤ sSup {z | ∃ n, ↑(Atlas.star n) - 3 * Real.logb 3 ↑n ≤ D ∧ z = ↑(K n)}
+$AUDIT/posudky/overeni/skripty/dolni-definice/Mut.lean:31:2: error: Type mismatch
+  R0399 D hd
+has type
+  3 ^ (⌊D / 3⌋₊ - 1) ≤ Kmax D
+but is expected to have type
+  3 ^ (⌊D / 3⌋₊ - 1) ≤ sSup {z | ∃ n, 0 < n ∧ ↑(Atlas.star n) - 3 * Real.logb 3 ↑n < D ∧ z = ↑(K n)}
+$AUDIT/posudky/overeni/skripty/dolni-definice/Mut.lean:33:68: error: Type mismatch
+  R0399 D hd
+has type
+  3 ^ (⌊D / 3⌋₊ - 1) ≤ Kmax D
+but is expected to have type
+  3 ^ (⌈D / 3⌉₊ - 1) ≤ Kmax D
+$AUDIT/posudky/overeni/skripty/dolni-definice/Mut.lean:39:2: error: Type mismatch
+  real_R hn hq qs ht hs
+has type
+  ∃ a b k₀,
+    1 < a ∧
+      0 < b ∧ ∀ k ≥ k₀, n * q * qs.prod ≤ K (3 ^ k * a + b) ∧ stableDefect (3 ^ k * a + b) ≤ 2 * ↑q + ↑qs.sum + ↑n + 1
+but is expected to have type
+  ∀ (k : ℕ),
+    ∃ a b,
+      1 < a ∧ 0 < b ∧ n * q * qs.prod ≤ K (3 ^ k * a + b) ∧ stableDefect (3 ^ k * a + b) ≤ 2 * ↑q + ↑qs.sum + ↑n + 1
+$AUDIT/posudky/overeni/skripty/dolni-definice/Mut.lean:45:2: error: Type mismatch
+  R0399 D hd
+has type
+  3 ^ (⌊D / 3⌋₊ - 1) ≤ Kmax D
+but is expected to have type
+  3 ^ (⌊D / 3⌋₊ - 1) ≤ sSup {z | ∃ n, 0 < n ∧ ↑(Atlas.star n) - 3 * Real.logb 2 ↑n ≤ D ∧ z = ↑(K n)}

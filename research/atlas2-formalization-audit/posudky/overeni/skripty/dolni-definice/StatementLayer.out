@@ -1,0 +1,245 @@
+def IntegerComplexity.Atlas.C : ℕ → ℕ :=
+fun n => if h : 0 < n then ⋯.choose else 0
+def IntegerComplexity.Atlas.L : ℕ → ℕ → ℕ :=
+fun n j => C (3 ^ j * n) - 3 * j
+def IntegerComplexity.Atlas.star : ℕ → ℕ :=
+fun n => ⋯.choose
+def IntegerComplexity.Atlas.K : ℕ → ℕ :=
+fun n => ⋯.choose
+def IntegerComplexity.Atlas.Ev : (ℕ → Prop) → Prop :=
+fun P => ∃ k₀, ∀ (k : ℕ), k₀ ≤ k → P k
+def IntegerComplexity.Atlas.Exponential.stableDefect : ℕ → ℝ :=
+fun n => ↑(Atlas.star n) - 3 * Real.logb 3 ↑n
+def IntegerComplexity.Atlas.Exponential.indices : ℝ → Set ℝ :=
+fun D => {z | ∃ n, 0 < n ∧ stableDefect n ≤ D ∧ z = ↑(K n)}
+def IntegerComplexity.Atlas.Exponential.Kmax : ℝ → ℝ :=
+fun D => sSup (indices D)
+def IntegerComplexity.Atlas.Exponential.A : Seeds → ℕ :=
+fun x => List.brecOn x A._f
+structure IntegerComplexity.Atlas.Exponential.Seed : Type
+number of parameters: 0
+fields:
+  IntegerComplexity.Atlas.Exponential.Seed.k : ℕ
+  IntegerComplexity.Atlas.Exponential.Seed.c : ℕ
+  IntegerComplexity.Atlas.Exponential.Seed.hk : 0 < self.k
+  IntegerComplexity.Atlas.Exponential.Seed.unit : ¬3 ∣ self.c
+  IntegerComplexity.Atlas.Exponential.Seed.minimum : ∀ (t : ℕ), 0 < t → s self.c ≤ s (self.c * t)
+constructor:
+  IntegerComplexity.Atlas.Exponential.Seed.mk (k c : ℕ) (hk : 0 < k) (unit : ¬3 ∣ c)
+    (minimum : ∀ (t : ℕ), 0 < t → s c ≤ s (c * t)) : Seed
+def IntegerComplexity.Atlas.Exponential.constants : ℕ → ℕ → List ℕ → List ℕ :=
+fun n m qs => more (m * n) qs ++ [qTail n m]
+def IntegerComplexity.Atlas.Exponential.more : ℕ → List ℕ → List ℕ :=
+fun n x => List.brecOn (motive := fun x => ℕ → List ℕ) x more._f n
+def IntegerComplexity.Atlas.rep : ℕ → ℕ → ℕ :=
+fun L x => Nat.brecOn x (rep._f L)
+def IntegerComplexity.Atlas.qTail : ℕ → ℕ → ℕ :=
+fun n x => Nat.brecOn x (qTail._f n)
+def IntegerComplexity.Atlas.qOnes : ℕ → ℕ :=
+fun x => Nat.brecOn x qOnes._f
+R0399 : ∀ (D : ℝ), (9 : ℝ) ≤ D → (3 : ℝ) ^ (⌊D / (3 : ℝ)⌋₊ - (1 : ℕ)) ≤ Kmax D
+R0399 : ∀ (D : Real),
+  @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 9) (@instOfNatAtLeastTwo Real (nat_lit 9) Real.instNatCast ⋯)) D →
+    @LE.le Real Real.instLE
+      (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+        (@OfNat.ofNat Real (nat_lit 3) (@instOfNatAtLeastTwo Real (nat_lit 3) Real.instNatCast ⋯))
+        (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+          (@Nat.floor Real Real.semiring Real.partialOrder
+            (@FloorRing.toFloorSemiring Real Real.instRing Real.linearOrder Real.instFloorRing)
+            (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) D
+              (@OfNat.ofNat Real (nat_lit 3) (@instOfNatAtLeastTwo Real (nat_lit 3) Real.instNatCast ⋯))))
+          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (Kmax D)
+real_witnesses : ∀ (D : ℝ), 9 ≤ D → ∀ (X : ℕ), ∃ n, X ≤ n ∧ 1 < n ∧ stableDefect n ≤ D ∧ 3 ^ (⌊D / 3⌋₊ - 1) ≤ K n
+exponential_family : ∀ (r X : ℕ), 2 ≤ r → ∃ N, X ≤ N ∧ 1 < N ∧ 3 ^ r ≤ K N ∧ 3 ^ Atlas.star N ≤ 3 ^ (3 * r + 3) * N ^ 3
+@theorem_R : ∀ {n m : ℕ},
+  0 < n →
+    0 < m →
+      ∀ (qs : List ℕ),
+        qs ≠ [] →
+          (∀ i ∈ qs, 0 < i) →
+            ∃ l b,
+              List.map Seed.c l = constants n m qs ∧
+                Separated (gamma (List.length l) (n * m * qs.prod) n (n + 1 + qs.sum)) l ∧
+                  0 < b ∧
+                    3 ^ (n * m * qs.prod) * b = A l * qOnes n + 1 ∧
+                      Ev fun k =>
+                        n * m * qs.prod ≤ K (3 ^ k * A l + b) ∧
+                          3 ^ Atlas.star (3 ^ k * A l + b) ≤ 3 ^ (2 * m + qs.sum + n + 1) * (3 ^ k * A l + b) ^ 3
+@R_at : ∀ {l : Seeds} {n h : ℕ},
+  0 < n →
+    0 < h →
+      2 ≤ List.length l →
+        qOnes n * coeff l + 1 = 3 ^ h →
+          Ready (n + 2 + sig l) l →
+            C (A l) ≤ priceSum l →
+              Separated (gamma (List.length l) h n (n + 1 + Exponential.loss l)) l →
+                ∃ b,
+                  0 < b ∧
+                    3 ^ h * b = A l * qOnes n + 1 ∧
+                      Ev fun k =>
+                        h ≤ K (3 ^ k * A l + b) ∧
+                          3 ^ Atlas.star (3 ^ k * A l + b) ≤ 3 ^ (sig l + n + 1) * (3 ^ k * A l + b) ^ 3
+choose_levels : ∀ (cs : List ℕ),
+  (∀ i ∈ cs, Exponential.Valid i) →
+    ∀ (H W : ℕ), ∃ l, List.map Seed.c l = cs ∧ Spread W l ∧ Ready H l ∧ (l ≠ [] → C (A l) ≤ priceSum l)
+@real_R : ∀ {n q : ℕ},
+  0 < n →
+    0 < q →
+      ∀ (qs : List ℕ),
+        qs ≠ [] →
+          (∀ i ∈ qs, 0 < i) →
+            ∃ a b k₀,
+              1 < a ∧
+                0 < b ∧
+                  ∀ k ≥ k₀,
+                    n * q * qs.prod ≤ K (3 ^ k * a + b) ∧ stableDefect (3 ^ k * a + b) ≤ 2 * ↑q + ↑qs.sum + ↑n + 1
+attained_max : ∀ (D : ℝ), 9 ≤ D → ∃ n, 1 < n ∧ stableDefect n ≤ D ∧ Kmax D = ↑(K n)
+continuous_lower : ∀ (D : ℝ), 9 ≤ D → 2 ^ ((D / 3 - 2) * Real.logb 2 3) ≤ Kmax D
+indices_bounded : ∀ (D : ℝ), BddAbove (indices D)
+@uniform_star : ∀ {n D k : ℕ}, 3 ^ k ≤ n → Atlas.star n ≤ 3 * k + D → K n ≤ (3 ^ D) ^ 13
+@pow_conv : ∀ {D n c : ℕ}, 3 ^ c ≤ 3 ^ D * n ^ 3 → 0 < n → 3 ^ (len3 n - 1) ≤ n ∧ c ≤ 3 * (len3 n - 1) + D + 2
+@stabilizes_iff : ∀ {n j : ℕ}, 0 < n → (K n ≤ j ↔ ∀ (t : ℕ), C (3 ^ t * (3 ^ j * n)) = C (3 ^ j * n) + 3 * t)
+@defect_iff : ∀ {n E : ℕ}, 0 < n → (stableDefect n ≤ ↑E ↔ 3 ^ Atlas.star n ≤ 3 ^ E * n ^ 3)
+@upper_integer : ∀ {n D : ℕ}, 0 < n → 3 ^ Atlas.star n ≤ 3 ^ D * n ^ 3 → K n ≤ envelope D
+upper_ceil : ∀ (D : ℝ), 0 ≤ D → Kmax D ≤ ↑(envelope ⌈D⌉₊)
+@upper_pointwise : ∀ {n : ℕ}, 0 < n → ↑(K n) ≤ 2 ^ (stableDefect n + 2 * Real.logb 2 (stableDefect n + 2) + 12)
+$AUDIT/posudky/overeni/skripty/dolni-definice/StatementLayer.lean:117:24: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+theorem_R (of_decide_eq_true (id (Eq.refl true))) (of_decide_eq_true (id (Eq.refl true))) [1]
+  (of_eq_true (Eq.trans (congrArg Not (List.cons_ne_self._simp_1 1 [])) not_false_eq_true))
+  (of_eq_true
+    (Eq.trans
+      (Eq.trans
+        (forall_congr fun i =>
+          implies_congr
+            (Eq.trans List.mem_cons._simp_1
+              (Eq.trans (congrArg (Or (i = 1)) List.not_mem_nil._simp_1) (or_false (i = 1))))
+            (Eq.refl (0 < i)))
+        forall_eq._simp_1)
+      (Eq.trans Order.lt_one_iff._simp_1
+        (eq_self
+          0)))) : ∃ l b,
+  List.map Seed.c l = constants 1 1 [1] ∧
+    Separated (gamma (List.length l) (1 * 1 * [1].prod) 1 (1 + 1 + [1].sum)) l ∧
+      0 < b ∧
+        3 ^ (1 * 1 * [1].prod) * b = A l * qOnes 1 + 1 ∧
+          Ev fun k =>
+            1 * 1 * [1].prod ≤ K (3 ^ k * A l + b) ∧
+              3 ^ Atlas.star (3 ^ k * A l + b) ≤ 3 ^ (2 * 1 + [1].sum + 1 + 1) * (3 ^ k * A l + b) ^ 3
+real_R (of_decide_eq_true (id (Eq.refl true))) (of_decide_eq_true (id (Eq.refl true))) [4, 6, 2]
+  (of_eq_true
+    (Eq.trans (congrArg Not (eq_false' fun h => False.elim (noConfusion_of_Nat List.ctorIdx h))) not_false_eq_true))
+  (of_eq_true
+    (Eq.trans
+      (Eq.trans
+        (forall_congr fun i =>
+          implies_congr
+            (Eq.trans List.mem_cons._simp_1
+              (congrArg (Or (i = 4))
+                (Eq.trans List.mem_cons._simp_1
+                  (congrArg (Or (i = 6))
+                    (Eq.trans List.mem_cons._simp_1
+                      (Eq.trans (congrArg (Or (i = 2)) List.not_mem_nil._simp_1) (or_false (i = 2))))))))
+            (Eq.refl (0 < i)))
+        forall_eq_or_imp._simp_1)
+      (Eq.trans
+        (congr (congrArg And Nat.ofNat_pos._simp_1)
+          (Eq.trans forall_eq_or_imp._simp_1
+            (Eq.trans
+              (congr (congrArg And Nat.ofNat_pos._simp_1)
+                (Eq.trans forall_eq._simp_1 (Eq.trans Order.lt_two_iff._simp_1 zero_le._simp_1)))
+              (and_self True))))
+        (and_self
+          True)))) : ∃ a b k₀,
+  1 < a ∧
+    0 < b ∧
+      ∀ k ≥ k₀,
+        2 * 2 * [4, 6, 2].prod ≤ K (3 ^ k * a + b) ∧ stableDefect (3 ^ k * a + b) ≤ 2 * ↑2 + ↑[4, 6, 2].sum + ↑2 + 1
+([387440173, 757, 2], [2, 757, 387440173])
+IntegerComplexity.Atlas.Exponential.R0399 uses IntegerComplexity.Atlas.Exponential.upper_integer: false
+IntegerComplexity.Atlas.Exponential.R0399 uses IntegerComplexity.Atlas.Exponential.envelope: false
+IntegerComplexity.Atlas.Exponential.R0399 uses IntegerComplexity.Atlas.Exponential.weight_and_valuation: false
+IntegerComplexity.Atlas.Exponential.attained_max uses IntegerComplexity.Atlas.Exponential.upper_integer: false
+IntegerComplexity.Atlas.Exponential.R0399 uses IntegerComplexity.Atlas.uniform_star: true
+IntegerComplexity.Atlas.Exponential.R0399 uses IntegerComplexity.Atlas.Exponential.theorem_R: true
+IntegerComplexity.Atlas.Exponential.upper_ceil uses IntegerComplexity.Atlas.Exponential.theorem_R: false
+IntegerComplexity.Atlas.Exponential.upper_ceil uses IntegerComplexity.Atlas.Exponential.exponential_family: false
+IntegerComplexity.Atlas.Exponential.upper_ceil uses IntegerComplexity.Atlas.Exponential.R0399: false
+IntegerComplexity.Atlas.Exponential.upper_ceil uses IntegerComplexity.Atlas.Exponential.indices_bounded: false
+IntegerComplexity.Atlas.Exponential.upper_ceil uses IntegerComplexity.Atlas.uniform_star: false
+IntegerComplexity.Atlas.Exponential.envelope_bound uses IntegerComplexity.Atlas.Exponential.theorem_R: false
+IntegerComplexity.Atlas.Exponential.upper_pointwise uses IntegerComplexity.Atlas.Exponential.indices_bounded: true
+IntegerComplexity.Atlas.Exponential.upper_pointwise uses IntegerComplexity.Atlas.uniform_star: true
+IntegerComplexity.Atlas.Exponential.upper_pointwise uses IntegerComplexity.Atlas.Exponential.theorem_R: false
+IntegerComplexity.Atlas.Exponential.R0399: 17219 constants; project modules: [AtlasReal.Lower,
+ IntegerComplexity.Atlas.Affine,
+ IntegerComplexity.Atlas.Defect,
+ IntegerComplexity.Atlas.Digits,
+ IntegerComplexity.Atlas.Factors,
+ IntegerComplexity.Atlas.Separation,
+ IntegerComplexity.Atlas.Spec,
+ IntegerComplexity.Atlas.Stable,
+ IntegerComplexity.Atlas2.Cubic,
+ IntegerComplexity.Atlas2.Exponential.Chain,
+ IntegerComplexity.Atlas2.Exponential.Constants,
+ IntegerComplexity.Atlas2.Exponential.Core,
+ IntegerComplexity.Atlas2.Exponential.Family,
+ IntegerComplexity.Atlas2.Exponential.Heads,
+ IntegerComplexity.Atlas2.Exponential.Paper,
+ IntegerComplexity.Atlas2.Exponential.Paths,
+ IntegerComplexity.Atlas2.Exponential.Weight,
+ IntegerComplexity.Atlas2.Exponential.Windows,
+ IntegerComplexity.Atlas2.MuBound,
+ IntegerComplexity.Atlas2.Onset,
+ IntegerComplexity.Atlas2.Quadratic,
+ IntegerComplexity.Atlas2.Width,
+ IntegerComplexity.Basic,
+ IntegerComplexity.PoC.Selfridge]
+IntegerComplexity.Atlas.Exponential.upper_ceil: 16556 constants; project modules: [AtlasReal,
+ AtlasReal.Lower,
+ IntegerComplexity.Atlas.Defect,
+ IntegerComplexity.Atlas.Digits,
+ IntegerComplexity.Atlas.Spec,
+ IntegerComplexity.Atlas.Stable,
+ IntegerComplexity.Atlas2.Bridge,
+ IntegerComplexity.Atlas2.Exponential.Accounting,
+ IntegerComplexity.Atlas2.Exponential.Packing,
+ IntegerComplexity.Atlas2.Onset,
+ IntegerComplexity.Atlas2.Width,
+ IntegerComplexity.Basic,
+ IntegerComplexity.PoC.Selfridge]
+IntegerComplexity.Atlas.Exponential.upper_integer: 2182 constants; project modules: [IntegerComplexity.Atlas.Defect,
+ IntegerComplexity.Atlas.Digits,
+ IntegerComplexity.Atlas.Spec,
+ IntegerComplexity.Atlas.Stable,
+ IntegerComplexity.Atlas2.Bridge,
+ IntegerComplexity.Atlas2.Exponential.Accounting,
+ IntegerComplexity.Atlas2.Exponential.Packing,
+ IntegerComplexity.Atlas2.Onset,
+ IntegerComplexity.Atlas2.Width,
+ IntegerComplexity.Basic,
+ IntegerComplexity.PoC.Selfridge]
+IntegerComplexity.Atlas.Exponential.indices_bounded: 16498 constants; project modules: [AtlasReal.Lower,
+ IntegerComplexity.Atlas.Defect,
+ IntegerComplexity.Atlas.Digits,
+ IntegerComplexity.Atlas.Spec,
+ IntegerComplexity.Atlas.Stable,
+ IntegerComplexity.Atlas2.Onset,
+ IntegerComplexity.Atlas2.Width,
+ IntegerComplexity.Basic,
+ IntegerComplexity.PoC.Selfridge]
+pointwise_direct uses IntegerComplexity.Atlas.uniform_star: false
+pointwise_direct uses IntegerComplexity.Atlas.Exponential.indices_bounded: false
+pointwise_direct uses IntegerComplexity.Atlas.Exponential.theorem_R: false
+'theorem_R_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'constants_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pointwise_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.uniform_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.pow_conv' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.indices_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'floor_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rep_eq' depends on axioms: [propext, Quot.sound]
+'more_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,62 @@
+1164c1164
+< IntegerComplexity.Atlas2.Dichotomy IntegerComplexity.Atlas.dichotomy_count_sub 825242601 3537098506
+---
+> IntegerComplexity.Atlas2.Dichotomy IntegerComplexity.Atlas.dichotomy_count_sub 2493518346 2774293021
+2380c2380
+< IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.L1StarAt 3974620921 3533089099
+---
+> IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.L1StarAt 3974620921 323764833
+2386c2386
+< IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.l1star_count 2463132527 385821168
+---
+> IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.l1star_count 2463132527 4201442367
+2388,2389c2388,2390
+< IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.l1star_count._proof_1_10 294712120 1377582771
+< IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.l1star_count._proof_1_11 2058079497 1678688328
+---
+> IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.l1star_count._proof_1_10 4274318825 1284899574
+> IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.l1star_count._proof_1_11 294712120 1377582771
+> IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.l1star_count._proof_1_12 2058079497 1678688328
+2392,2397c2393,2398
+< IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.l1star_count._proof_1_4 4099141749 942389729
+< IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.l1star_count._proof_1_5 4125844911 2453910118
+< IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.l1star_count._proof_1_6 2040664088 3443689331
+< IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.l1star_count._proof_1_7 2114246805 4203911458
+< IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.l1star_count._proof_1_8 1343317144 656785431
+< IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.l1star_count._proof_1_9 4274318825 1284899574
+---
+> IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.l1star_count._proof_1_4 3896698776 1908245748
+> IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.l1star_count._proof_1_5 4099141749 942389729
+> IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.l1star_count._proof_1_6 4125844911 2453910118
+> IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.l1star_count._proof_1_7 2040664088 3443689331
+> IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.l1star_count._proof_1_8 2114246805 4203911458
+> IntegerComplexity.Atlas2.Reduction IntegerComplexity.Atlas.l1star_count._proof_1_9 1343317144 656785431
+2656c2657
+< IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.L1StarOn 3982850485 3194543843
+---
+> IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.L1StarOn 3982850485 1833999875
+2659c2660
+< IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.l1star_count_sub 3394608988 319337904
+---
+> IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.l1star_count_sub 3394608988 750272092
+2661,2663c2662,2665
+< IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.l1star_count_sub._proof_1_10 4274318825 1284899574
+< IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.l1star_count_sub._proof_1_11 2456044921 3294809798
+< IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.l1star_count_sub._proof_1_12 590326692 4203835236
+---
+> IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.l1star_count_sub._proof_1_10 2283536439 2503438580
+> IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.l1star_count_sub._proof_1_11 4274318825 1284899574
+> IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.l1star_count_sub._proof_1_12 2456044921 3294809798
+> IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.l1star_count_sub._proof_1_13 590326692 4203835236
+2667,2671c2669,2673
+< IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.l1star_count_sub._proof_1_5 1157306515 2959058631
+< IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.l1star_count_sub._proof_1_6 2014941894 1130751129
+< IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.l1star_count_sub._proof_1_7 1796355656 843632360
+< IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.l1star_count_sub._proof_1_8 702046521 2549895731
+< IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.l1star_count_sub._proof_1_9 2283536439 2503438580
+---
+> IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.l1star_count_sub._proof_1_5 3277842143 1514465604
+> IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.l1star_count_sub._proof_1_6 1157306515 2959058631
+> IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.l1star_count_sub._proof_1_7 2014941894 1130751129
+> IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.l1star_count_sub._proof_1_8 1796355656 843632360
+> IntegerComplexity.Atlas2.SubCount IntegerComplexity.Atlas.l1star_count_sub._proof_1_9 702046521 2549895731

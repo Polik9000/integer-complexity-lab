@@ -350,6 +350,286 @@ The nonempty set of indices is a bounded set of nonnegative integers,
 so the supremum is a maximum. We retain the convenient power of two in
 \eqref{eq:upper} for comparison with the formal statement.
 
+\section{The cost of a fixed affine family}\label{sec:affine}
+For $a\ge1$ and $b\ge0$ fixed we study $3^ka+b$ as $k$ grows. The
+previous section implies that bounded stable defect gives bounded digit
+sum. A long gap of zeros then restricts optimal root decompositions.
+All thresholds in this section are eventual thresholds for fixed data.
+
+\begin{lemma}[Separation]\label{lem:sep}
+Fix integers $a,b$ as above and a real constant $H\ge0$. For every
+sufficiently large $k$ the following assertions hold for $z=3^ka+b$.
+\begin{enumerate}
+\item If $z=x+y$ is an optimal sum with $x\le y$, then $x\le b$.
+\item If $z=uv$, $1\le u\le v$, and $\cs(u)+\cs(v)\le3k+H$,
+then $u\mid b$ and $u\mid 3^ka$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Since $C(z)\le3k+C(a)+b$, the ordinary defect of $z$ is at most
+$E=C(a)+b$. In the first case, \eqref{eq:small} bounds $\len(x)$
+independently of $k$, and \eqref{eq:tick} gives $\delta(y)\le E$.
+If $x>b$, put $q=x-b$. For large $k$ we have $1\le q\le3^k$ and
+$y=(a-1)3^k+(3^k-q)$. Hence $s(y)\ge2k-s(q-1)$ by
+\eqref{eq:borrow}. This contradicts Proposition~\ref{prop:ceiling}
+because $q$ is bounded.
+
+In the second case $\ds(u)+\ds(v)\le H$ since $uv\ge3^k$.
+Each defect is nonnegative, so $s(u)s(v)\le V(\lceil H\rceil)^2$.
+Fix $B$ with $3^B>b$ and write $v=v_0+3^Bv_1$, $0\le v_0<3^B$.
+For $k\ge B$ the integer $l=uv_0$ is congruent to $b$ modulo $3^B$,
+so $l\ge b$. Moreover $l<3^B\sqrt{3^k a+b}$, which is at most
+$3^{\lfloor 2k/3\rfloor}$ for all sufficiently large $k$.
+If $l>b$, \eqref{eq:borrow} applied to $3^Buv_1=3^ka-(l-b)$ gives
+\[
+  s(3^Buv_1)\ge 2k-2\lfloor 2k/3\rfloor .
+\]
+But $s(3^Buv_1)\le s(u)s(v_1)\le s(u)s(v)$ is bounded.
+Thus $l=b$, which proves both divisibilities.
+\end{proof}
+
+\subsection{Paths and their prices}
+A path starting at a pair $(a,b)$ of coefficient and offset has the
+following recursive rules. Its price is the sum of all charges, including
+the final charge.
+\begin{itemize}
+\item At $b=0$ stop and pay $\cs(a)$.
+\item For $1\le x\le b$ pay $C(x)$ and continue at $(a,b-x)$.
+\item If $a=uc$, $b=3^\rho u y$, with $3\nmid u$, $u,c,y\ge1$,
+$\rho\ge0$, and $3^\rho u>1$, pay $L_\rho(u)$ and continue at $(c,y)$.
+\end{itemize}
+Every continuation decreases $b$, and there are finitely many choices.
+Let $F(a,b)$ be the minimum price. The multiplication rule reflects
+\begin{equation}\label{eq:pathid}
+  3^kuc+3^\rho uy=3^\rho u(3^{k-\rho}c+y)\qquad(k\ge\rho).
+\end{equation}
+For $u=1$, $\rho=1$ the charge is zero.
+
+\begin{lemma}\label{lem:pure}
+For all $a\ge1$, $b\ge0$,
+\[
+ \cs(a)\le F(a,b)\le\cs(a)+s(b),\qquad F(1,b)=s(b).
+\]
+\end{lemma}
+\begin{proof}
+The lower bound holds on every path by induction, using
+$L_\rho(u)\ge\cs(u)$ and $\cs(uc)\le\cs(u)+\cs(c)$.
+For the upper bound remove the least ternary digit by that many
+subtractions of one, divide the remaining positive offset by three
+at zero charge, and repeat until the offset vanishes. At coefficient
+one every multiplication step only shifts digits. An addition of $x$
+can account for at most $s(x)\le C(x)$ units by subadditivity.
+Inducting from the stop therefore gives price at least $s(b)$, and
+$\cs(1)=0$ yields equality.
+\end{proof}
+
+\begin{prop}[Uniform affine formula]\label{prop:affine}
+For fixed $a\ge1$, $b\ge0$, there is a single $k_0$ such that for every
+$k\ge k_0$ and $j\ge0$,
+\begin{equation}\label{eq:affine}
+ L_j(3^ka+b)=3k+F(a,3^j b).
+\end{equation}
+In particular, eventually
+\begin{equation}\label{eq:stablebound}
+ 3k+\cs(a)\le\cs(3^ka+b)\le3k+\cs(a)+s(b).
+\end{equation}
+\end{prop}
+\begin{proof}
+First prove $C(3^ka+b)=3k+F(a,b)$ eventually, by strong induction on
+$b$, simultaneously for all fixed $a$. The zero case is stabilization
+of $a$. Each path supplies an eventual upper bound with its own price
+by the addition rule and \eqref{eq:pathid}. In the latter case the
+price increment is $C(3^\rho u)-3\rho$ because the remaining exponent
+is $k-\rho$.
+
+For $b>0$ inspect an optimal root with the smaller child first. In a sum
+Lemma~\ref{lem:sep} gives $x\le b$, so the other child is
+$3^ka+(b-x)$. For a product $uv$ use the same lemma with $H=C(a)+b$,
+since $\cs(u)+\cs(v)\le C(uv)\le3k+H$. The smaller child $u>1$
+divides $b$ and $3^ka$. Write $u=3^\rho u_0$, $3\nmid u_0$.
+Then $u_0\mid a$ and $v=3^{k-\rho}(a/u_0)+b/u$ once $k\ge\rho$.
+Each case is a path step with smaller offset. Only finitely many $x$
+and divisors $u$ of $b$ can occur. We can meet every induction threshold,
+including the shifts $\rho$, by one choice of $k_0$. The exact root cost
+therefore supplies a path price, proving equality.
+
+For fixed $j$, the equality just proved for $(a,3^j b)$ at exponent
+$k+j$ gives \eqref{eq:affine}. We justify uniformity. For all $k$,
+$\ds(3^ka+b)\le C(a)+b$, so $J=V(C(a)+b)$ bounds the first minimum by
+Proposition~\ref{prop:ceiling}. Choose a common threshold for
+$0\le j\le J$. For each fixed $j>J$, use a possibly larger exponent
+where both its formula and the formula for $J$ hold. The two left sides
+are already identical there. Consequently $F(a,3^jb)=F(a,3^Jb)$,
+an identity independent of $k$. This proves \eqref{eq:affine} at the
+original common threshold for every $j$. Lemma~\ref{lem:pure} at the
+first minimum gives \eqref{eq:stablebound}.
+\end{proof}
+
+\begin{cor}[A single factor]\label{cor:single}
+For fixed $c>0$ with $3\nmid c$ and fixed $H\ge0$, all sufficiently
+large $\ell$ give $a=3^\ell+c$ with
+\[
+ C(a)=\cs(a)=3\ell+s(c),\qquad
+ \cs(u)+\cs(v)>\cs(a)+H\quad(uv=a,\ u,v>1).
+\]
+\end{cor}
+\begin{proof}
+Apply \eqref{eq:affine} with coefficient one, since $F(1,3^jc)=s(c)$
+for every $j$. A violating product would have its smaller factor dividing
+both $c$ and $3^\ell$ by Lemma~\ref{lem:sep} with budget $s(c)+H$.
+These numbers are coprime.
+\end{proof}
+
+\section{Products with a controlled cost of splitting}\label{sec:heads}
+Fix the parameters of Theorem~\ref{thm:family}, put $I=\{1,\ldots,r\}$
+and write
+\[
+ Q_0=1,\quad Q_i=\prod_{j=1}^i q_j,\quad h=nQ_r,\quad
+ U=\frac{3^n-1}{2},\qquad R(q,L)=\sum_{j=0}^{q-1}3^{jL}.
+\]
+Define the low parts $c_1=2R(q_1,n)$ and
+$c_i=R(q_i,nQ_{i-1})$ for $i>1$. The sum $s(U)$ equals $n$.
+Every $c_i$ is prime to three, and
+\begin{equation}\label{eq:constants}
+ \sigma_i:=s(c_i)=
+ \begin{cases}2q_1&i=1,\\q_i&i>1,\end{cases}
+ \qquad U\prod_{i=1}^r c_i+1=3^h .
+\end{equation}
+The digit sums follow from distinct positions. For the identity,
+multiply $(3^L-1)R(q,L)=3^{qL}-1$ successively at $L=nQ_{i-1}$.
+The factor two cancels the denominator in $U$.
+
+\begin{lemma}[Weights of multiples]\label{lem:multiple}
+For every $i\in I$ and integer $z\ge1$, $s(c_i z)\ge\sigma_i$.
+\end{lemma}
+\begin{proof}
+Write $c_i=eR(q,L)$ with $e=1$ or $2$. It divides $3^{qL}-1$
+since $e\mid3^L-1$. Starting from $c_i z$, replace a number
+$3^{qL}a+b$, $0\le b<3^{qL}$, $a>0$, by $a+b$.
+This preserves divisibility by $c_i$ and positivity, strictly decreases
+the value and cannot increase the digit sum. The final value has the
+form $R(q,L)t$ with $1\le t\le3^L-1$ and $e\mid t$.
+It consists of $q$ copies of the $L$-digit block of $t$, including
+leading zeros. For $e=2$, $s(t)$ is positive and even since $3\equiv1$
+modulo two. Thus $s(t)\ge e$ in both cases.
+\end{proof}
+
+We will choose integer levels $\ell_i$ in increasing order and set
+$a_i=3^{\ell_i}+c_i$. For $S\subseteq I$ use the notation
+\begin{align*}
+ A_S&=\prod_{i\in S}a_i,& c_S&=\prod_{i\in S}c_i,&
+ \ell(S)&=\sum_{i\in S}\ell_i,\\
+ \sigma(S)&=\sum_{i\in S}\sigma_i,&
+ \Lambda_S&=3\ell(S)+\sigma(S),&
+ d(S)&=\begin{cases}
+ 0&S=\varnothing,\\
+ \sigma(S)-\sigma_{\min S}&S\ne\varnothing .
+ \end{cases}
+\end{align*}
+Empty products are one. Write $A=A_I$ and $\Lambda=\Lambda_I$.
+The quantity $d(S)$ measures the loss allowed when estimating a product
+from below. For every partition of $S$ into groups $R_t$,
+\begin{equation}\label{eq:loss}
+ \sum_t d(R_t)\le d(S),\qquad d(S)<\sigma(S)\quad(S\ne\varnothing).
+\end{equation}
+Indeed, among the omitted minima is the smallest index of $S$.
+Empty groups contribute zero.
+
+\begin{lemma}[Product control, P]\label{lem:P}
+Fix $H\ge0$. At each stage one can take every sufficiently large
+$\ell_i$, after the previous levels have been chosen, so that
+$C(a_i)=\cs(a_i)=3\ell_i+\sigma_i$ and simultaneously for every $S$,
+\begin{align}
+ \cs(A_S)&\ge\Lambda_S-d(S),\label{eq:priceP}\\
+ \cs(u)+\cs(v)&>\Lambda_S+H-d(S)
+ \quad\text{for every nonpartition split } A_S=uv,\quad u,v>1 .
+ \label{eq:gapP}
+\end{align}
+A partition split means $u=A_J$, $v=A_{S\setminus J}$ for some
+$\varnothing\ne J\subsetneq S$. The condition uses only indices in $S$.
+\end{lemma}
+\begin{proof}
+The empty case uses $\cs(1)=0$, and singletons follow from
+Corollary~\ref{cor:single}. Suppose the new index is $m$, the older
+nonempty set is $T\subseteq\{1,\ldots,m-1\}$, and $S=T\cup\{m\}$.
+Write $B=A_T$ and $c=c_m$. Choose $\ell_m$ so that
+\begin{equation}\label{eq:allsmall}
+ \cs((3^{\ell_m}+c)i)\ge3\ell_m+\cs(i)\qquad(1\le i\le B)
+\end{equation}
+by \eqref{eq:stablebound} for $(i,ci)$. Also require the product
+separation of Lemma~\ref{lem:sep} for $(B,cB)$ with budget
+$\Lambda_T+H-d(T)$. All this involves only finitely many $i$ and $T$
+already fixed. Since $d(S)=d(T)+\sigma_m$, taking $i=B$ in
+\eqref{eq:allsmall} proves \eqref{eq:priceP} by induction.
+
+Suppose $A_S=uv$, $1<u\le v$, and
+$\cs(u)+\cs(v)\le3\ell_m+\Lambda_T+H-d(T)$. Separation gives
+$u\mid 3^{\ell_m}B$. Since $3\nmid A_S$, we get $B=ui$ and
+$v=(3^{\ell_m}+c)i$. If $i=1$ this already splits off the new factor.
+Otherwise \eqref{eq:allsmall} gives
+$\cs(u)+\cs(i)\le\Lambda_T+H-d(T)$.
+By induction $ui$ is a partition split of $B$. Attaching the new
+index to the group for $i$ proves that $uv$ is a partition split of
+$A_S$. This proves \eqref{eq:gapP} by contraposition.
+\end{proof}
+We will use $C(A)\le\Lambda$ by multiplication. No primality or pairwise
+coprimality of the $a_i$ is needed.
+
+\section{From paths to ordered groups}\label{sec:routes}
+Fix $g=n+2$ and $H=g+\sigma(I)$ in Lemma~\ref{lem:P}.
+For an offset $x>0$ take disjoint nonempty groups $R_1,\ldots,R_p$
+of indices of $I$, allowing $p=0$. Define
+\[
+ P_t=\bigcup_{u=1}^{t}R_u,\quad S_t=I\setminus P_t,\quad
+ P_0=\varnothing,\quad R_{p+1}=S_p .
+\]
+Thus $P_{p+1}=I$. A route consists of these groups and integers satisfying
+\begin{equation}\label{eq:route}
+ y_0=x,\quad
+ y_{t-1}=T_t+3^{v_t}A_{R_t}y_t\quad(1\le t\le p),\qquad
+ T_{p+1}=y_p,
+\end{equation}
+where $T_t,v_t\ge0$ and $y_t>0$. The final term is charged even if
+$R_{p+1}=\varnothing$. With no group removed the only cost is $s(x)$.
+
+\begin{lemma}[Path reduction, F]\label{lem:F}
+Suppose every route for $x$ satisfies
+\begin{equation}\label{eq:CC}
+ \sum_{t=1}^{p+1}s(T_t)\ \ge\ g+\sum_{t=1}^{p+1}d(R_t).
+\end{equation}
+Then $F(A,x)\ge\Lambda+g$.
+\end{lemma}
+\begin{proof}
+Read a path from $(A,x)$ towards its stop. Between successive
+multiplication steps with $u>1$, collect the subtracted offsets into
+$T$ and the powers of three into $w$. More precisely, the offset $y$
+at the start of this segment and the current offset $y'$ satisfy
+$y=T+3^w y'$. Start with $T=w=0$. Subtracting $z$ replaces $T$ by
+$T+3^w z$, so its digit sum increases by at most $C(z)$.
+A step with $u=1$ increases $w$ by $\rho$ and has nonnegative charge.
+Thus the segment costs at least $s(T)$.
+
+At a step with $u>1$ let the remaining coefficient be $A_S=uc$.
+If $c=1$, take $R=S$. If this is a partition split, take a nonempty
+$R\subsetneq S$ giving $u=A_R$, $c=A_{S\setminus R}$.
+In either case $y=T+3^{w+\rho}A_R y''$ supplies the next line of
+\eqref{eq:route}, and the multiplication costs at least
+$\cs(A_R)\ge\Lambda_R-d(R)$. Reset the segment starting at $y''$.
+
+If the split is of neither kind, the step and the entire remaining path
+cost at least $\cs(u)+\cs(c)>\Lambda_S+H-d(S)$ by
+Lemma~\ref{lem:pure} and \eqref{eq:gapP}. Adding the earlier group
+charges gives more than $\Lambda+H-\sigma(I)=\Lambda+g$ by
+\eqref{eq:loss}. Otherwise the path reaches a stop. Its last segment
+has $y'=0$, so $T=y_p$, and the stop costs at least
+$\Lambda_{S_p}-d(S_p)$, also when $S_p$ is empty. Adding all lower
+bounds gives
+\[
+ \Lambda+\sum_{t=1}^{p+1}\big(s(T_t)-d(R_t)\big)\ge\Lambda+g .
+\]
+This covers every path, regardless of ties between possible partitions.
+\end{proof}
+
 \begin{thebibliography}{9}\small
 \bibitem{AZ}
 H.~Altman and J.~Zelinsky,

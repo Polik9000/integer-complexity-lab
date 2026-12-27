@@ -29,7 +29,7 @@ TOOLS="${TOOLS:-${XDG_CACHE_HOME:-$HOME/.cache}/ic-ext-checkers}"
 ALLOWED_AXIOMS="${ALLOWED_AXIOMS:-propext Classical.choice Quot.sound}"
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 NANODA_THREADS="${NANODA_THREADS:-2}"
-export PATH="$HOME/.elan/bin:$HOME/.cargo/bin:/root/.cargo/bin:$PATH"
+export PATH="$HOME/.elan/bin:$HOME/.cargo/bin:$PATH"
 
 # Připnuté verze (ověřeno 2026-12-26).
 L4E_URL=https://github.com/leanprover/lean4export.git

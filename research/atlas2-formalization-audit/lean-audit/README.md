@@ -6,7 +6,8 @@ PR #34 **vlastními definicemi** a odvozuje je z formalizace PR #34.
 
 Stav: všech 21 zmrazených výroků je dokázáno, bez `sorry`, sestavení bez varování, uzávěr axiomů
 přesně `{propext, Classical.choice, Quot.sound}` (`FORMALLY VERIFIED` ve smyslu `CLAUDE.md`, oddíl 4,
-pro výroky v podobě dané `AtlasAudit/Spec.lean` + `scripts/Pinned.lean`). Žádný zmrazený výrok se
+pro výroky v podobě dané `AtlasAudit/Spec.lean` + `scripts/Pinned.lean`, s výhradou, že projekt leží mimo `lean/`;
+viz `../POSUDEK.md`, oddíl 11). Žádný zmrazený výrok se
 neukázal jako nedokazatelný ani chybně formulovaný.
 
 ## Soubory
@@ -184,8 +185,8 @@ Uzávěry `lower_witnesses` a `seeds` zasahují 22 modulů a 92 pojmenovaných k
   exit 0. Moduly `lean`, `lean-real` a `lean-audit` se přeložily od nuly, Mathlib se vzal z cache. Log je v
   [`logy/replikace-e1adcd5.txt`](logy/replikace-e1adcd5.txt).
 - Nezávislá jádra (`../kontroly/jadro/`): export 21 vět (19 009 deklarací, 91 MB) přijaly `nanoda_lib`, `lean4lean`,
-  `con-ron` i `con-leche`. Pozměněné exporty `main_lower` (důkaz → `Sort 0`, literál 9→10, prohozené `≤`) a
-  `cx_eq_C` všechna jádra odmítla.
+  `con-ron` i `con-leche`. Pozměněné exporty `main_lower` (důkaz → `Sort 0`, literál 9→10, prohozené `≤`) odmítla
+  všechna čtyři jádra, pozměněnou hodnotu v `cx_eq_C` `nanoda_lib` a `lean4lean` (jen na nich byla spuštěna).
 - Záměny definic ve `Spec.lean` (`../kontroly/negativni/skripty/spec-mutace.sh`) rozbijí sestavení `Bridge.lean`.
   Šlo o cenu násobení $+1$, $L_j$ bez $-3j$, $K_{\max}$ podle velikosti a $\log_2$. Důkaz přes `native_decide`
   přidává axiom, který zachytí kontrola s přesným seznamem.

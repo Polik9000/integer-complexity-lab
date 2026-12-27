@@ -29,7 +29,8 @@ jsem; **nelze ověřit** = s dostupnými prostředky to nejde. Statusy podle CLA
 5. **Numerické kontroly prošly.** Prověřil jsem všech 160 374 965 optimálních součtů $n=x+y\le3^{18}$ a celou indukci
    `estimate` pro $n\le2\cdot10^5$ při dvou volbách rozkladu. Samotnou horní mez **nelze numericky testovat**: pro každé
    $m$, které není mocninou 3, je $\lceil\delta_{\rm st}(m)\rceil\ge1$, tedy mez je aspoň $\mathrm{envelope}(1)=6920$,
-   zatímco tabulka do $3^{18}$ vidí jen $K_{\rm obs}\le18$.
+   zatímco tabulka do $3^{18}$ vidí jen $K_{\rm obs}\le6$. *(Opraveno podle protiověření H11: původně zde stálo „$\le18$“,
+   což je jen strop okna; pozorované maximum je 6.)*
 6. **Mez je velmi hrubá, ale má správný tvar.** Odpovídá tvaru $2^{\delta_{\rm st}+O(\log(\delta_{\rm st}+2))}$
    z R-0358. Je však 36krát až 160krát větší než mez T0048 Věta 1 (R-0381, `PROVEN` vůči `LITERATURE`) pro
    $1\le D\le50$. Menší bude až pro $\log_2(D+2)>1613$. Uvnitř téže metody lze konstantu snížit asi o dva řády.

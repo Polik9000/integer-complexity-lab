@@ -22,8 +22,9 @@ projektu.
    (21 výroků připnutých předem, oddíl 3). Důkazové termy PR #34 i mé reformulace přijalo jádro Lean
    (`leanchecker`, přehrání do prázdného prostředí) a čtyři další typové kontroly: `nanoda_lib`, `lean4lean`,
    `con-ron` a `con-leche`. Uzávěr axiomů je přesně `propext`, `Classical.choice`, `Quot.sound`. Doporučený status
-   obou vět: **`FORMALLY VERIFIED`**. Pro reálné tvary platí výhrada k umístění v `lean-real` (oddíl 11).
-2. **Nenašel jsem kritický ani závažný nález.** Zbývá 15 nálezů, 11 drobných a 4 informativní (oddíl 10). Týkají se
+   obou vět: **`FORMALLY VERIFIED`**. Pro reálné tvary (v `lean-real`) a pro reformulaci (v `lean-audit`) platí výhrada k umístění mimo `lean/`
+   (oddíl 11).
+2. **Nenašel jsem kritický ani závažný nález.** Nálezů je celkem 15: 11 drobných a 4 informativní (oddíl 10). Týkají se
    dokumentace, formulací pro článek a jednoho zděděného zastaralého řádku v `RESULTS.md`.
 3. **Definice $C$, $K$, $\delta_{\rm st}$ a $K_{\max}$ v PR #34 odpovídají zadání.** Shodu jsem dokázal v Leanu: `cx = C`,
    `cstar = star`, `kst = K`, `dst = stableDefect`, `kmax = Kmax`. Technické hodnoty (nula, oříznuté odčítání, `sSup`
@@ -31,18 +32,22 @@ projektu.
 4. **Důkaz horní meze je správný.** Text `UPPER.md` je ale jen zhuštěný průvodce formálním důkazem, ne samostatný
    důkaz pro recenzenta (oddíl 7).
 5. **Horní mez opravdu nepoužívá klasifikační ani pokrývací věty.** To platí na úrovni konstant jádra (dvě nezávislé
-   kontroly uzávěru). Jedinou výjimku tvoří bodová věta `upper_pointwise` a věta `attained_max`. Ty zbytečně jdou přes
-   starou hrubou mez `uniform_star`, což dokumentace neuvádí. Moje reformulace, i dosažení maxima pro **každé**
+   kontroly uzávěru). Bodová věta `upper_pointwise` a věta `attained_max` však zbytečně jdou přes starou hrubou mez
+   `uniform_star` (není to klasifikační věta), což dokumentace neuvádí. Moje reformulace, i dosažení maxima pro **každé**
    $D\ge0$, se bez ní obejde.
 6. **Původnost.**
    - Dolní mez a s ní neomezenost $K$ jsem v literatuře nenašel.
    - Explicitní horní mez pro $K$ v literatuře není. Altman ji uvádí jako otevřenou otázku.
    - Ze stroje Altmana (pokrývací věta a Lemma 6.1) však plyne **neexplicitní** mez $K\le G(\delta_{\rm st})$. Dva
      agenti to odvodili nezávisle na sobě.
-   - Projekt měl už před PR #34 explicitní formální mez $K\le(3^D)^{13}$.
+   - Projekt měl už před PR #34 explicitní formální mez $K\le(3^{\lceil D\rceil+2})^{13}$ (`Atlas.uniform`, `uniform_star`) a
+     explicitní meze tvaru $2^D$ krát polynom a logaritmus (R-0381/T0048, T0031), opřené o literaturu. Ty jsou pro
+     $D\le60$ 34–315× menší než nová mez.
 
-   Novinkou horní meze je tedy báze 2 s polynomiálním činitelem, explicitní konstanta, důkaz bez pokrytí a
-   formalizace. Samotná existence omezení novinkou není (oddíl 8).
+   Vůči publikované literatuře je tedy nová mez první explicitní. Vůči projektu nová není ani báze 2, ani explicitní
+   konstanta. Novinkou PR #34 je mez bez dodatečného logaritmického činitele (asymptoticky o $\Theta(\log D)$ lepší,
+   numericky až pro astronomická $D$), důkaz bez literatury a bez pokrývací věty, báze 2 místo dřívější formální
+   $3^{13}$ a formalizace. Samotná existence omezení novinkou není (oddíl 8).
 7. **PR #34 je s opravami PR #32 kompatibilní.** Technicky jde o čisté sloučení, plná kontrola sloučeného stromu
    prošla. Obsahově PR #34 už používá opravený koncový člen i reálný převod (oddíl 9).
 
@@ -50,12 +55,12 @@ projektu.
 
 | Část | Kde | Výsledek |
 |---|---|---|
-| Čisté sestavení a plná kontrola PR #34 v kopii `git archive afaa260` | oddíl 4 | `check.sh` exit 0: 63 + 2115 úloh, 0 varování, 20/20 kontrol axiomů, 18 233 deklarací přehráno do prázdného jádra, `leanchecker` OK |
+| Čisté sestavení a plná kontrola PR #34 v kopii `git archive afaa260` | oddíl 4 | `check.sh` exit 0 (60 s): 63 + 2115 úloh, 0 varování, 20/20 kontrol axiomů, 18 233 deklarací přehráno do prázdného jádra, `leanchecker` OK; log [`kontroly/jadro/vystupy/pr34-check-sh.txt`](kontroly/jadro/vystupy/pr34-check-sh.txt) |
 | Nezávislá formulace obou vět v Leanu (vlastní definice, 21 předem připnutých výroků) | [`lean-audit/`](lean-audit/), oddíl 3 | vše dokázáno, `check.sh` exit 0 |
-| Nezávislá jádra a negativní kontroly exportů | [`kontroly/jadro/`](kontroly/jadro/), oddíl 4 | 4 jádra přijala, všech 7 pozměněných exportů odmítnuto |
+| Nezávislá jádra a negativní kontroly exportů | [`kontroly/jadro/`](kontroly/jadro/), oddíl 4 | 4 jádra přijala; všech 7 pozměněných exportů odmítlo každé jádro, na kterém byly spuštěny |
 | Negativní kontroly ověřovacího řetězce PR #34 | [`kontroly/negativni/`](kontroly/negativni/), oddíl 5 | 6 podvržených variant, každou zachytí aspoň dvě vrstvy |
 | Posudek vrstvy výroků dolní meze | [`posudky/dolni-definice.md`](posudky/dolni-definice.md) + [ověření](posudky/overeni/dolni-definice.md) | bez závady, nálezy F1–F3 drobné |
-| Posudek aritmetického jádra dolní meze | [`posudky/dolni-jadro.md`](posudky/dolni-jadro.md) + [ověření](posudky/overeni/dolni-jadro.md) | bez závady, nálezy N1–N8 drobné |
+| Posudek aritmetického jádra dolní meze | [`posudky/dolni-jadro.md`](posudky/dolni-jadro.md) + [ověření](posudky/overeni/dolni-jadro.md) | bez závady; N2 drobný, N1 a N5–N7 formální, N3, N4, N8 informativní |
 | Posudek horní meze a `UPPER.md`, numerika | [`posudky/horni-mez.md`](posudky/horni-mez.md) + [ověření](posudky/overeni/horni-mez.md), [`kontroly/horni/`](kontroly/horni/) | bez závady, 0 porušení na 160 374 965 optimálních součtech |
 | Původnost a literatura | [`posudky/puvodnost.md`](posudky/puvodnost.md) + [ověření](posudky/overeni/puvodnost.md) | oddíl 8 |
 | Kompatibilita s PR #32 | [`kontroly/pr32/`](kontroly/pr32/README.md) | čisté sloučení, plná kontrola sloučeného stromu prošla |
@@ -68,7 +73,7 @@ tedy sestavení, `check.sh` obou projektů, externí jádra a numeriku horní me
 
 | # | Bod zadání | Verdikt | Opora |
 |---|---|---|---|
-| 1 | Shoda skutečných definic $C$, $K$, stabilního defektu a $K_{\max}$ se zadáním | **ano** | Lean: `cx_eq_C`, `cstar_eq_star`, `kst_eq_K`, `dst_eq`, `kmax_eq` (oddíl 3); `dolni-definice.md` bod 1 |
+| 1 | Shoda skutečných definic $C$, $K$, stabilního defektu a $K_{\max}$ se zadáním | **ano** | Lean: `cx_eq_C`, `cstar_eq_star`, `kst_eq_K`, `dst_eq`, `kmax_eq` (oddíl 3); `dolni-definice.md` bod 1. Konvence: $K^{\rm st}_{\max}$ v PR #34 i v auditu zahrnuje $m=1$ ($K(1)=1$), T0048 bere $n\ne1$. Na hlavní věty to vliv nemá: horní mez platí pro větší množinu, tedy i pro menší, a dolní mez má svědky $m>1$ (`lower_witnesses`, `kmax_attained_big`) |
 | 2 | Kvantifikátory a neprázdnost předpokladů | **ano** | `real_R`, `theorem_R`, `exponential_family` mají $\exists a,b,k_0$ před $\forall k$. Předpoklady jsou splnitelné (konkrétní instance). `R0399` není prázdný, protože sám implikuje neprázdnost a omezenost množiny indexů. Pinned `adm_nonempty`, `adm_bdd` |
 | 3 | Výrok pro libovolný počet semínek | **ano**, pro $r\ge2$ | `theorem_R`/`real_R` pro libovolný neprázdný seznam `qs` (opakování a nesoudělnost se nevyžadují); pinned `seeds` pro `q : Fin r → ℕ`, $r\ge2$. Případ $r=1$ nevyslovuje PR #34 ani audit |
 | 4 | Přenosy, výpůjčky, opravený koncový člen | **ano** | žádný předpoklad o absenci přenosů. `no_carry` a `borrow` se dokazují z rozpočtu. Koncový člen počítá $s(y_p)$ i pro prázdný zbytek (`DChain.last`, `loss [] = 0`). Regrese kóduje protipříklad PR #33 ($5<6\le7$) a jádrem ověřená instance splňuje i `Separated` (`dolni-jadro.md`, ověření) |
@@ -84,12 +89,13 @@ tedy sestavení, `check.sh` obou projektů, externí jádra a numeriku horní me
 | 14 | Nezávislé ověřovače důkazových termů | **použity** | `nanoda_lib`, `lean4lean` (obojí přeloženo z připnutých zdrojů), `con-ron`, `con-leche` |
 | 15 | Matematický důkaz v `UPPER.md` | **správný, neúplný jako text** | oddíl 7 |
 | 16 | Originalita nového přístupu | **střední** | oddíl 8 |
+| 17 | Samostatná větev a PR s českým posudkem, kontrolním kódem a doporučením pro článek; nic nemergovat, nikoho nekontaktovat, neměnit původní výzkum | **ano** | větev `research/atlas2-formalization-audit`, samostatný PR proti `research/atlas2-exponential-lean` (nemerguji); doporučení pro článek v oddílu 12; mimo `research/atlas2-formalization-audit/` se nemění žádný soubor (`git diff --name-only afaa260 HEAD` mimo tento adresář je prázdný) |
 
 ## 3. Nezávislá formulace v Leanu (`lean-audit/`)
 
-**Postup.** Nejdřív jsem napsal vlastní definice a znění 21 výroků. Commit `93fbdbe` obsahuje jen `Spec.lean`,
-`Imports.lean` a `Pinned.lean` a vznikl dřív než jakýkoli důkaz. Oba soubory jsou zmrazeny (SHA-256 kontroluje
-`check.sh`). Důkazy (`Bridge.lean`, `Main.lean`) vznikly až potom. Žádný zmrazený výrok nebylo nutné měnit.
+**Postup.** Nejdřív jsem napsal vlastní definice a znění 21 výroků. Commit `93fbdbe` obsahuje z Lean zdrojů jen
+`Spec.lean`, `Imports.lean` (importuje jen Mathlib) a `Pinned.lean`, dále konfiguraci projektu. Vznikl dřív než
+jakýkoli důkaz. Zmrazeny jsou `Spec.lean` a `Pinned.lean` (SHA-256 kontroluje `check.sh`). Důkazy (`Bridge.lean`, `Main.lean`) vznikly až potom. Žádný zmrazený výrok nebylo nutné měnit.
 
 **Definice** (`AtlasAudit/Spec.lean`, importuje jen Mathlib):
 - vlastní syntax `Tm` z `1`, `+`, `*`;
@@ -199,8 +205,8 @@ Poučení:
 (jako v `lean-audit/scripts/check.sh`, krok 2) by byl levná třetí vrstva.
 
 **Připnutí výroků a definic.**
-- Pozměněné výroky v `Pinned.lean` jsou odmítnuty: 4 mutace v `check.sh` auditu, 6 + 5 mutací výroků PR #34 v
-  posudku `dolni-definice.md` a v jeho ověření.
+- 4 mutace výroků v `Pinned.lean` (`check.sh` auditu) byly odmítnuty. Dále bylo odmítnuto 6 + 5 mutací výroků
+  PR #34 (`Targets.lean`) v posudku `dolni-definice.md` a v jeho ověření.
 - Čtyři záměny definic ve `Spec.lean` rozbijí sestavení `Bridge.lean`: cena násobení $+1$, $L_j$ bez $-3j$,
   $K_{\max}$ podle velikosti $m\le D$ místo defektu, $\log_2$ místo $\log_3$. Ekvivalence tedy na definicích
   skutečně závisí.
@@ -208,9 +214,11 @@ Poučení:
   seznamem axiomů.
 
 **Externí jádra.**
-- Pozměněné exporty `R0399`, `main_lower` a `cx_eq_C` odmítla všechna použitá jádra.
+- Pozměněné exporty `R0399` a `main_lower` odmítla všechna čtyři jádra. Pozměněnou hodnotu v `cx_eq_C` odmítly
+  `nanoda_lib` a `lean4lean`, na kterých byla spuštěna.
 - Teorém přidaný s `skipKernelTC` odmítnou `leanchecker`, `nanoda_lib` i `lean4lean`.
-- Nepovolený axiom a `sorryAx` zachytí `nanoda_lib` i skript.
+- Export s nepovoleným axiomem (`AxiomCtl.myAx`) a `sorryAx` odmítne `nanoda_lib`, který ohlásí první nepovolený
+  axiom (`myAx`). Skript vypíše oba.
 
 ## 6. Dolní mez R-0399
 
@@ -247,7 +255,8 @@ Protiověření nerovnost přepočítalo přesně v racionálních číslech pro
 Supremum podílu je $0{,}5625$, rezerva je tedy aspoň $1{,}78$. Audit tuto aritmetiku dokazuje znovu vlastní větou
 `envelope_le`.
 
-**Matematický důkaz.** Prošel jsem ho sám a nezávisle na mně ho prošli agent posudku a agent protiověření. Žádná
+**Matematický důkaz.** Krok po kroku ho prošli agent posudku a nezávisle agent protiověření (záznamy v
+`posudky/horni-mez.md` a v ověření). Jejich závěry jsem kontroloval proti zdrojům Lean a `UPPER.md`. Žádná
 nepravdivá věta v `UPPER.md` není. Klíčové kroky:
 1. Nerovnost `gains` $9n^3\le8\cdot3^{C(x)}y^3$ pro $0<x\le y$, $x+y\ge4$. Optimalitu nepotřebuje a $9/8$ je ostré
    v $n=4=2+2$.
@@ -262,7 +271,8 @@ Numericky prošlo bez jediného porušení:
 - všech 160 374 965 optimálních součtů $n=x+y\le3^{18}$;
 - přehrání indukce `estimate` pro $n\le2\cdot10^5$ dvěma politikami rozkladu (362 433 a 320 291 dvojic).
 
-Samotnou horní mez numericky testovat nelze, protože pro $m\ne3^k$ je aspoň 6920.
+Samotnou horní mez numericky testovat nelze: celočíselná obálka je pro $m\ne3^k$ aspoň $\mathrm{envelope}(1)=6920$
+a reálná mez je vždy aspoň $4096\cdot2^2=16\,384$, kdežto tabulka do $3^{18}$ vidí jen $K_{\rm obs}\le6$.
 
 **Hodnocení textu.** Jako průvodce kontrolovanou formalizací je text dobrý. Jako samostatný důkaz pro článek ne.
 Chybí:
@@ -282,7 +292,7 @@ je 3–4 strany. Riziko je v čitelnosti, ne ve správnosti. Status textu: po do
 | Srovnání | Poměr nové meze ke staré | Nová mez menší až pro |
 |---|---|---|
 | T0048 Věta 1 (R-0381): $P(D)(2^D+10{,}1D)+15{,}7D$ | 240 pro $D=0$; 34,5–165 pro celá $1\le D\le60$ (minimum 33,6 pro $D\approx1{,}58$) | $\log_2(D+2)>1613$ |
-| zostřená T0048: $0{,}525P(D)(2^D+10{,}1D)+77{,}1D$ | 458 pro $D=0$; 63–315 pro $1\le D\le60$ | $\log_2(D+2)>3078$ |
+| zostřená T0048: $0{,}525P(D)(2^D+10{,}1D)+77{,}1D$ | 458 pro $D=0$; 63–315 pro celá $1\le D\le60$ (minimum 61,1 pro $D\approx1{,}50$) | $\log_2(D+2)>3078$ |
 | T0031 Důsledek 3: $\approx9{,}33D\,2^DP(D)$ | menší | od $D\approx18$ |
 
 Mez je tedy numericky slabší než meze opřené o literaturu (T0048) a asymptoticky o činitel $\Theta(\log D)$ silnější.
@@ -296,13 +306,14 @@ Na rozdíl od nich je bez literatury a formálně ověřená. Konstantu lze uvni
 ## 8. Původnost
 
 Podklady: [`posudky/puvodnost.md`](posudky/puvodnost.md) a jeho protiověření. Agent protiověření sám otevřel
-arXiv:1606.03635v2, 1310.2894v2, 1207.4841v1, 2111.00671v6 a 2611.37265v1 a zkontroloval 18 citovaných míst.
-Všechna sedí.
+arXiv:1606.03635v2, 1310.2894v2, 1207.4841v1, 2111.00671v6 a 2611.37265v1 a zkontroloval 18 citovaných míst (seznam v
+ověření, O-7). Všechna sedí.
 
 - **Dolní mez (D).** Exponenciální dolní mez, ani pouhou neomezenost $K$, jsem v literatuře nenašel. Altman se na
   neomezenost výslovně ptá (arXiv:1606.03635v2, Question 2.5; Integers 18 (2018) A45, Question 2). Rodiny
-  z Altman–Arias de Reyna (arXiv:2111.00671v6, Cor. 5.4, 5.5) mají $K(N)\le K(b)$, velké $K$ tedy nedávají.
-  Výsledek se **zdá nový**. Je to výsledek hledání, `OBSERVATION`.
+  z práce Altmana a Ariase de Reyny (arXiv:2111.00671v6, Cor. 5.4, 5.5) mají $K(N)\le K(b)$, velké $K$ tedy nedávají.
+  Výsledek se **jeví jako nový**. Je to výsledek hledání, `OBSERVATION`: nejbližší status podle CLAUDE.md §4, kde
+  daty jsou výsledky rešerše. Dílčí posudky tu místy píší `UNVERIFIED`; sjednocuji na `OBSERVATION`.
   - *Riziko priority:* Altman a Arias de Reyna ohlašují práci „The Complexity of $q3^k+r$“ (in preparation,
     2111.00671v6, s. 38). Svědci R-0399 mají přesně tvar $3^kA+b$. Ke dni 2026-12-27 tato práce na arXivu není.
 - **Horní mez (H).** Explicitní horní mez $K$ v literatuře není. Altman (1606.03635v2, s. 8): „Although we have now
@@ -313,13 +324,19 @@ Všechna sedí.
     z konečného pokrytí $S_r$ (1310.2894v2, Thm 4.10). Lemma 6.1 (1606.03635v2, s. 22) pak dává
     $K(n)\le v_3(3^Kn)\le V(f)\le\max_{S_r}V$.
   - Mez je vyčíslitelná, ale neexplicitní: koeficienty v $S_r$ Altman neomezuje. Odvození je v `puvodnost.md` §3.2.
-    Agent protiověření ho zopakoval z vlastního čtení důkazů a zjednodušil: algoritmus 8 není potřeba. Status:
-    `PROVEN` vůči `LITERATURE` (krátký argument). Doporučuji ho zapsat do výzkumných záznamů projektu.
-  - **V projektu** existovala už před PR #34 explicitní formální mez $K(n)\le(3^D)^{13}$, tedy $\approx2^{20{,}6D}$
-    (`Atlas.uniform`, `Atlas/Defect.lean:241`, commit `ca3e592`, 2026-12-23). Používá stejnou kostru indukce přes
-    optimální výraz. I ta je bez klasifikací.
-  - Skutečná novost (H): báze 2 s polynomiálním činitelem $(D+2)^2$, explicitní konstanta, důkaz bez pokrývací věty
-    a bez katalogů a formalizace. Novým prvkem metody jsou dvě oddělené ceny (`Score` s exponenty $D+2$ a $6$) a
+    Agent protiověření ho zopakoval z vlastního čtení důkazů a zjednodušil: algoritmus 8 není potřeba. Návrh
+    statusu: `PROVEN` vůči `LITERATURE` (Thm 4.10, Lemma 6.1), až vedoucí argument přijme do výzkumných záznamů a
+    kontrola obou míst bude zapsána v `BIBLIOGRAPHY.md` (pravidlo 6). `puvodnost.md` ho zatím vede jako `UNVERIFIED`.
+  - **V projektu** existovala už před PR #34 explicitní formální mez. `Atlas.uniform` (`Atlas/Defect.lean:241`,
+    commit `ca3e592`, 2026-12-23) dává $K(n)\le(3^D)^{13}$ za předpokladu $3^k\le n$, $C(n)\le3k+D$, tedy pro
+    obyčejnou složitost. `uniform_star` (`Atlas2/Onset.lean:61`, commit `5b2f4a7`, 2026-12-23) dává totéž s $C_*(n)$
+    místo $C(n)$. V proměnné reálného $\delta_{\rm st}\le D$ z toho plyne $K\le(3^{\lceil D\rceil+2})^{13}$
+    (`indices_bounded`, `lean-real/AtlasReal/Lower.lean:70`), tedy zhruba $2^{20{,}6(D+3)}$. Obě věty používají
+    stejnou kostru indukce přes optimální výraz a jsou bez klasifikací.
+  - Skutečná novost (H): vůči literatuře explicitní tvar vůbec. Vůči projektu mez bez logaritmického činitele navíc
+    (R-0381/T0048 a T0031 mají také tvar $2^D$ krát polynom a logaritmus s explicitními konstantami), důkaz bez
+    literatury, pokrývací věty a katalogů, báze 2 místo formální $3^{13}$ a formalizace.
+    Novým prvkem metody jsou dvě oddělené ceny (`Score` s exponenty $D+2$ a $6$) a
     strom `Pack`. Je to bodová, induktivní varianta Altmanovy metody nízkodefektních polynomů (multilineární
     polynomy stupně $\le\lfloor r\rfloor$ mají nejvýše $2^{\lfloor r\rfloor}$ monomů). Tvar
     $2^{\delta+O(\log\delta)}$ se tedy dal čekat. Projekt ho už měl v R-0356/R-0358, opřený o literaturu.
@@ -354,22 +371,26 @@ Otevřené zůstávají jen evidenční body:
 ## 10. Nálezy
 
 Závažnost: kritická (hlavní tvrzení neplatí) / závažná (chybné dokumentované tvrzení, hlavní výsledky platí) /
-drobná / info. **Kritické a závažné: žádné.** Sloupec „Ověření“ uvádí verdikt protiověření.
+drobná / info. **Kritické a závažné: žádné.** Sloupec „Zdroj, ověření“ uvádí verdikt protiověření.
+
+Závažnosti dílčích posudků (minor, nit, info) převádím jednotně: **drobná** znamená, že doporučuji změnit dokumentaci
+nebo text článku; **info** znamená, že změna je volitelná nebo jen kosmetická. Proto se u A4, A8, A9 a A12 označení
+liší od dílčích posudků; původní označení je uvedeno v posledním sloupci.
 
 | ID | Závažnost | Nález | Doporučení | Zdroj, ověření |
 |---|---|---|---|---|
 | A1 | drobná | `Targets.lean:23-25` připíná horní mez jen ve tvaru `Kmax D ≤ …`. Pro neomezenou množinu by platil prázdně (`sSup` = 0). Bodový tvar se 4096 není připnut, existuje jen `upper_pointwise` v log-tvaru. Obsah je dokázán (`csSup_le` potřebuje mez pro každý prvek). | Připnout a v článku vyslovit bodově: $\delta_{\rm st}(m)\le D\Rightarrow K(m)\le4096(D+2)^22^D$. Audit to dělá (`upper_all`, `upper_point`). | F1, H2; potvrzeno |
 | A2 | drobná | `upper_pointwise` a `attained_max` jdou přes `indices_bounded` → `uniform_star` (stará mez $3^{13(\lceil D\rceil+2)}$). `UPPER.md` to zmiňuje jen u dolní meze. Není to klasifikace a nezávislost na dolní mezi zůstává. | Doplnit větu do `UPPER.md`, nebo převzít přímý důkaz: `kontroly/horni/UpperPointwiseDirect.lean`, resp. `adm_bdd`/`kmax_attained` v auditu, kde je maximum dosaženo pro každé $D\ge0$. | F2, H8; potvrzeno |
-| A3 | drobná | `RESULTS.md` na `afaa260` (zděděno z `ec0eee3`, PR #34 ho nemění) má na ř. 137 (R-0385) a 151 (R-0399) vyvrácený převod $2^{0{,}528D-2{,}65}$ a na ř. 151 „r ≥ 3 not formalized“. | Při sloučení převzít znění R-0399 z PR #32 (ř. 154) a status aktualizovat podle oddílu 11, až to vedoucí schválí. | F3; potvrzeno |
-| A4 | drobná (podle ověření jen formální) | Rozhraní `N_recurrence`, `Z_recurrence`, `Z_cut`, `Windows`, `unshift` a regresní věty nejsou v uzávěru `R0399`. Hlavní věta stojí na silnějším `theorem_N`/`theorem_Z`. REPORT ř. 174 to částečně říká. | V článku a REPORT výslovně uvést, že rozhraní jsou ověřené důsledky v notaci článku. | N1; potvrzeno, závažnost snížena |
+| A3 | drobná | `RESULTS.md` na `afaa260` (zděděno z `ec0eee3`, PR #34 ho nemění) má na ř. 137 (R-0385) a 151 (R-0399) vyvrácený převod $2^{0{,}528D-2{,}65}$ a na ř. 151 „r ≥ 3 not formalized“. | Při sloučení převzít znění R-0385 a R-0399 z PR #32 (ř. 140 a 154) a status aktualizovat podle oddílu 11, až to vedoucí schválí. | F3; potvrzeno |
+| A4 | drobná (podle ověření jen formální) | Rozhraní `N_recurrence`, `Z_recurrence`, `Z_cut`, `Windows`, `unshift` a regresní věty nejsou v uzávěru `R0399`. Hlavní věta stojí na silnějším `theorem_N`/`theorem_Z`. REPORT ř. 174 to částečně říká. | V článku a REPORT výslovně uvést, že rozhraní jsou ověřené důsledky v notaci článku. | N1 (ověření: nit); potvrzeno |
 | A5 | drobná | Formální důkaz Věty Z a (N\*) nesleduje kroky 3, 5, 6 ručního důkazu (atomy, shluky, Lemma B, C) ani Větu C′. | V článku buď podat formální cestu (řez s rozpočtem $<2v$, `addend`, `compare_windows`, `gain*`), nebo mezikroky ručního důkazu označit jako ručně kontrolované. | N2; potvrzeno |
 | A6 | drobná | `UPPER.md` není samostatný důkaz, chybějící části viz oddíl 7. Tvrdí „dva soubory“, uzávěr má 11 modulů. Neuvádí, které kroky optimalitu nepotřebují. | Pro článek sepsat úplný důkaz `Estimate` (3–4 strany). | H10; potvrzeno |
 | A7 | drobná | Srovnání se staršími mezemi je v `UPPER.md` jen „může být větší“. Ve skutečnosti je nová mez 34–165× větší než T0048 Věta 1 pro $1\le D\le60$ (240× pro $D=0$) a 63–315× větší než zostřená T0048. Průsečíky jsou $\log_2(D+2)\approx1613$, resp. 3078. | Uvést tabulku z oddílu 7. | H9 + ověření (čísla opravena) |
-| A8 | info | Z cen plyne přímo $j\le D$, Lean používá $j\le D+1$. Dále $t\le\lfloor6D\log_23\rfloor$ místo $12D$. Konstanta 4096 jde snížit. | Volitelné zlepšení konstanty. | H5; potvrzeno |
-| A9 | drobná | Neexplicitní stejnoměrná mez $K\le G(\delta_{\rm st})$ plyne z Altmana 2018 (pokrytí + vůdce + Lemma 6.1). `UPPER.md` ani REPORT necitují Lemma 6.1 ani Question 2.5. | V článku přiznat kvalitativní mez Altmanovu stroji. Za nové prohlásit explicitní tvar, důkaz bez pokrytí a formalizaci. Doplnit citace. | O-2; potvrzeno |
-| A10 | drobná | Explicitní formální mez $K\le(3^D)^{13}$ existovala v projektu už před PR #34 (`Atlas.uniform`, `ca3e592`). | Netvrdit, že PR #34 dává první explicitní nebo formální mez $K$. Novinkou je báze 2. | ověření O-8 (přehlédnuto v posudku) |
+| A8 | info | Z cen plyne přímo $j\le D$, Lean používá $j\le D+1$. Dále $t\le\lfloor6D\log_23\rfloor$ místo $12D$. Konstanta 4096 jde snížit. | Volitelné zlepšení konstanty. | H5 (ověření: minor); potvrzeno, změna je volitelná |
+| A9 | drobná | Neexplicitní stejnoměrná mez $K\le G(\delta_{\rm st})$ plyne z Altmana 2018 (pokrytí + vůdce + Lemma 6.1). `UPPER.md` ani REPORT necitují Lemma 6.1 ani Question 2.5. | V článku přiznat kvalitativní mez Altmanovu stroji. Za nové prohlásit explicitní tvar, důkaz bez pokrytí a formalizaci. Doplnit citace. | O-2 (info); potvrzeno, vyžaduje změnu textu článku |
+| A10 | drobná | Explicitní formální mez $K\le(3^D)^{13}$ existovala v projektu už před PR #34 (`Atlas.uniform`, `ca3e592`; v proměnné $\delta_{\rm st}$ `uniform_star`, `5b2f4a7`). | Netvrdit, že PR #34 dává první explicitní nebo formální mez $K$ v projektu. Novinkou proti formální mezi je báze 2, proti mezím T0048/T0031 chybějící logaritmický činitel a nezávislost na literatuře. | ověření O-8 (přehlédnuto v posudku) |
 | A11 | drobná | Riziko priority: ohlášená práce Altman–Arias de Reyna o $q3^k+r$. | Zmínit v článku. Případný dotaz autorům je rozhodnutí vedoucího (CLAUDE.md pravidlo 10). | O-4, O-5; potvrzeno |
-| A12 | drobná | Značení: PR #34 píše $K_{\max}$/`Kmax`, PR #32 a #33 doporučují $K^{\rm st}_{\max}$. Význam je v PR #34 správný. | V článku a `RESULTS.md` používat $K^{\rm st}_{\max}$. | N7, I7; potvrzeno |
+| A12 | drobná | Značení: PR #34 píše $K_{\max}$/`Kmax`, PR #32 a #33 doporučují $K^{\rm st}_{\max}$. Význam je v PR #34 správný. | V článku a `RESULTS.md` používat $K^{\rm st}_{\max}$. | N7 (nit), I7 (info); potvrzeno, vyžaduje změnu značení |
 | A13 | info | `theorem_R` je existenční v úrovních, HLAVY formuluje Větu R pro každou volbu splňující (L1)–(L3). Univerzální verzi dává `R_at` s předpoklady. Ověření dodává, že (L1) má v HLAVY explicitní práh, neexplicitní jsou jen (L2) a $k$. | V článku formulovat Větu R jako existenci úrovní, nebo citovat `R_at`. | I5; potvrzeno s upřesněním |
 | A14 | info | Logická nezávislost horní meze platí na úrovni jádra, ne souborů. `AtlasReal` importuje `AtlasReal.Lower`, a tím celou dolní mez. Import `Packing` táhne 26 modulů. | Kosmetika: oddělit `stableDefect`/`Kmax`/`defect_iff` a `sum_bridge`/`tight_sum_small` do malých modulů. | horni-mez 4.4; potvrzeno |
 | A15 | info | Ověřovací řetězec: `AxiomCheck` sám nepozná deklaraci vloženou se `skipKernelTC`, jejíž term zmiňuje povolené axiomy. Zachytí ji jen přehrání jádrem. | Ve `VERIFICATION.md` výslovně uvést, že přehrání je nezbytná vrstva. Přidat statický zákaz `set_option`/`debug.`. | oddíl 5 |
@@ -384,18 +405,20 @@ Vedlejší postřehy k samotnému auditu, opravené nebo vyjasněné během prot
 
 | Tvrzení | Navržený status | Opora |
 |---|---|---|
-| R-0399: $K^{\rm st}_{\max}(D)\ge3^{\lfloor D/3\rfloor-1}$, reálné $D\ge9$; Věta R pro libovolných $r\ge2$ semínek | `FORMALLY VERIFIED` (`lean`: `theorem_R`, `exponential_family`; `lean-real`: `R0399`, `real_R`, `continuous_lower`); nezávisle přeformulováno v `lean-audit` | oddíly 3–6 |
+| R-0399: $K^{\rm st}_{\max}(D)\ge3^{\lfloor D/3\rfloor-1}$, reálné $D\ge9$; Věta R pro libovolných $r\ge2$ semínek | `FORMALLY VERIFIED` (`lean`: `theorem_R`, `exponential_family`; `lean-real`: `R0399`, `real_R`, `continuous_lower`, viz výhrada níže); nezávisle přeformulováno v `lean-audit` | oddíly 3–6 |
 | Nová horní mez, celočíselný tvar `upper_integer`: $3^{C_*(n)}\le3^Dn^3\Rightarrow K(n)\le\mathrm{envelope}(D)$ | `FORMALLY VERIFIED` (`lean/`) | oddíly 4, 7 |
 | Nová horní mez, reálný tvar: $K^{\rm st}_{\max}(D)\le4096(D+2)^22^D$ a bodově $K(m)\le4096(\delta_{\rm st}+2)^22^{\delta_{\rm st}}$ | `FORMALLY VERIFIED` v `lean-real` (Mathlib); viz výhrada níže | oddíly 3, 4, 7 |
-| Maximum $K^{\rm st}_{\max}(D)$ je dosaženo pro každé $D\ge0$ | `FORMALLY VERIFIED` v `lean-audit` (`kmax_attained`); PR #34 jen pro $D\ge9$ | oddíl 3 |
+| Maximum $K^{\rm st}_{\max}(D)$ je dosaženo pro každé $D\ge0$ | `FORMALLY VERIFIED` v `lean-audit` (`kmax_attained`, mimo `lean/`, viz výhrada níže); PR #34 jen pro $D\ge9$ | oddíl 3 |
 | Text `UPPER.md` jako lidský důkaz | po doplnění podle A6 `PROVEN` | oddíl 7 |
-| Neexplicitní stejnoměrná mez $K\le G(\delta_{\rm st})$ z Altmana 2018 | `PROVEN` vůči `LITERATURE` (zapsat do repozitáře) | oddíl 8 |
+| Neexplicitní stejnoměrná mez $K\le G(\delta_{\rm st})$ z Altmana 2018 | návrh: `PROVEN` vůči `LITERATURE` (argument v `puvodnost.md` §3.2 a v ověření O-2), po přijetí vedoucím a záznamu v `BIBLIOGRAPHY.md`; dosud `UNVERIFIED` | oddíl 8 |
 | Důsledek $K(n)\le4096(1{,}1073\log_2n+2)^2n^{1{,}1073}$, $n>1$ (z $C(n)\le3\log_2n$) | po sepsání krátkého důkazu `PROVEN`. Slabší než R-0358 ($n^{0{,}3503+o(1)}$), ale bez literatury | `puvodnost.md` O-9, ověření |
 | „Explicitní mez $K$ ani exponenciální dolní mez nejsou v literatuře“ | `OBSERVATION` (výsledek hledání) | oddíl 8 |
 
 **Výhrada k `lean-real`.** CLAUDE.md §4 vyžaduje pro `FORMALLY VERIFIED` Lean soubor v `lean/`. Celočíselné tvary obou
 vět (`exponential_family`, `upper_integer`) tam jsou. Reálné tvary a supremum jsou v samostatném projektu `lean-real`
-s Mathlibem. Uznání `lean-real` jako místa formalizace, případně úpravu CLAUDE.md, musí rozhodnout vedoucí projektu.
+s Mathlibem, nezávislá reformulace v `lean-audit`. Obojí leží mimo `lean/`. Uznání těchto projektů jako místa
+formalizace, případně úpravu CLAUDE.md, musí rozhodnout vedoucí projektu. Do té doby platí `FORMALLY VERIFIED` u
+reálných tvarů s touto výhradou.
 
 ## 12. Doporučení pro odborný článek
 
@@ -418,7 +441,8 @@ s Mathlibem. Uznání `lean-real` jako místa formalizace, případně úpravu C
    - Mezera mezi bázemi $3^{1/3}$ a $2$ je hlavní otevřený problém.
 4. **Původnost a citace.**
    - Citovat Altmanovy otázky přesně: disertace Q 5.1.11 a 6.5.1, arXiv:1606.03635v2 Q 2.5, Integers 18 A45 Q 2.
-   - Dolní mez prezentovat jako kladnou odpověď na otázku neomezenosti, horní mez jako první explicitní odpověď.
+   - Dolní mez prezentovat jako kladnou odpověď na otázku neomezenosti, horní mez jako první explicitní odpověď
+     v publikované literatuře (vůči dřívějším mezím projektu viz oddíl 7).
    - Kvalitativní omezení přiznat Altmanovu stroji (Thm 4.10 z 1310.2894v2 a Lemma 6.1 z 1606.03635v2).
    - Zmínit ohlášenou práci Altman–Arias de Reyna o $q3^k+r$ a paralelu Masierak 2026 pro adiční řetězce.
    - Novost formulovat „podle našeho nejlepšího vědomí“.
@@ -443,7 +467,7 @@ s Mathlibem. Uznání `lean-real` jako místa formalizace, případně úpravu C
 - Nezávislost `con-ron`/`con-leche` na jádru Lean jsem neposuzoval. Rozhodující externí svědci jsou
   `nanoda_lib` a `lean4lean`.
 - Skutečné hodnoty $K(m)$ jsme numericky neurčovali (Altmanův algoritmus). Data dávají jen dolní odhady.
-- Rešerše je neúplná (oddíl 8). Unpublished práce Altman–Arias de Reyna nebyla dostupná.
+- Rešerše je neúplná (oddíl 8). Připravovaná (nepublikovaná) práce Altmana a Ariase de Reyny nebyla dostupná.
 - Sloučený strom PR #32 + PR #34 je ověřen z `git merge-tree`/aplikace diffu, ne ze skutečného merge commitu na
   GitHubu.
 - Logy a exporty větší než desítky kB nejsou v repozitáři. Kontrolní součty a příkazy pro obnovení jsou
@@ -455,11 +479,14 @@ s Mathlibem. Uznání `lean-real` jako místa formalizace, případně úpravu C
 
 > **2026-12-27 · Atlas II D: nezávislá oponentura PR #34.** Obě hlavní věty PR #34 jsou správně formulovány a
 > formálně ověřeny: $K^{\rm st}_{\max}(D)\ge3^{\lfloor D/3\rfloor-1}$ pro $D\ge9$ a $K^{\rm st}_{\max}(D)\le4096(D+2)^22^D$
-> pro $D\ge0$. Ověření zahrnuje čisté sestavení, přesný audit axiomů, přehrání jádrem, čtyři externí jádra a
+> pro $D\ge0$. Reálné tvary leží v `lean-real` mimo `lean/` (výhrada
+> v oddílu 11 posudku). Ověření zahrnuje čisté sestavení, přesný audit axiomů, přehrání jádrem, čtyři externí jádra a
 > nezávislou Lean reformulaci s 21 předem připnutými výroky. Kritické ani závažné nálezy nejsou, je 15 drobných nebo
 > informativních. Zjištěno: neexplicitní stejnoměrná mez $K\le G(\delta_{\rm st})$ plyne z Altmana 2018 a projekt měl
-> už dříve explicitní mez $(3^D)^{13}$. Novinkou (H) je báze 2, explicitní konstanta a důkaz bez pokrytí. Maximum
-> je dosaženo pro každé $D\ge0$. Podklady: `research/atlas2-formalization-audit/`.
+> už dříve explicitní formální mez $(3^{D})^{13}$ (`Atlas.uniform`, `uniform_star`) a explicitní meze T0048/T0031
+> opřené o literaturu. Novinkou (H) je mez bez logaritmického činitele, důkaz bez literatury a bez pokrytí a
+> formalizace; vůči publikované literatuře je to první explicitní mez. Maximum je dosaženo pro každé $D\ge0$
+> (formálně v `lean-audit`). Podklady: `research/atlas2-formalization-audit/`.
 
 **`BIBLIOGRAPHY.md`** (návrh doplnění, ověřeno čtením PDF v tomto auditu):
 - Altman 2018 (arXiv:1606.03635v2): Lemma 6.1 (s. 22–23), Algoritmy 6–8 se správností (s. 21–26), Question 2.5 a věta

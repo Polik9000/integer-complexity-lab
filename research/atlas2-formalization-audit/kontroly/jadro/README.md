@@ -83,7 +83,8 @@ Negativní kontroly:
 - Vlastní axiom a `sorryAx` v exportu zachytí skript i `nanoda_lib` („unpermitted axiom“). `lean4lean --import`
   axiomy nefiltruje. Proto se kontrola axiomů dělá vždy i ve skriptu a v `nanoda_lib`.
 
-Výstupy jsou ve [`vystupy/`](vystupy/): `pr34-run.txt`, `audit-run.txt`, `audit-run-cx_eq_C.txt`, `selftest.txt`,
+Výstupy jsou ve [`vystupy/`](vystupy/): `pr34-check-sh.txt` (plná kontrola `lean-real/scripts/check.sh` v čisté
+kopii PR #34, exit 0, 60 s), `pr34-run.txt`, `audit-run.txt`, `audit-run-cx_eq_C.txt`, `selftest.txt`,
 `con-checkers.txt` a `setup.txt`. Cesty k dočasným adresářům jsou nahrazeny `$SCRATCH` a `$REPO`.
 
 ## Závěr a status

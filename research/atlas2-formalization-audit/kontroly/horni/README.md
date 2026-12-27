@@ -47,7 +47,8 @@ e45175168d1d0324e39d8b8f40b6de3511478dd5574555077278d61f69108525  vystupy/analyz
 ## Statusy
 
 - Konečná tvrzení z kroků 2 a 3 (žádné porušení nerovností pro $n\le3^{18}$, popř. $n\le2\cdot10^5$, obálka pro
-  $k\le2000$): `COMPUTATIONALLY VERIFIED`. Obecnou platnost dokazuje formalizace PR #34, ne tato data.
+  $k\le2000$): `COMPUTATIONALLY VERIFIED` (kód v commitu `e1adcd5`, běh 2026-12-27, jedna implementace).
+  Obecnou platnost dokazuje formalizace PR #34, ne tato data.
 - Samotnou horní mez $K(m)\le4096(\delta_{\rm st}+2)^22^{\delta_{\rm st}}$ data neověřují a ověřit nemohou. Pro každé $m$,
   které není mocninou 3, je mez aspoň 6920, kdežto tabulka vidí jen $K_{\rm obs}\le6$.
 - Krok D dává jen dolní odhady skutečných $K(m)$ (`OBSERVATION`).

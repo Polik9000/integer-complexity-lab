@@ -31,8 +31,12 @@ a návrhy oprav. [VYPOCTY.md](VYPOCTY.md) obsahuje přesné příkazy, prostřed
 | [HeadOne.lean](HeadOne.lean) | `Review.F_one`: $F(1,b)=s(b)$ |
 | [Siblings.lean](Siblings.lean) | nesplnitelnost premis sourozeneckých redukcí s triviálním filtrem |
 | [N5-upper.json](N5-upper.json) | výraz s 243 jedničkami pro $N_5$, ověřený `certificates/verify.py` |
+| [DODATEK-PR37-38.md](DODATEK-PR37-38.md) | dodatek po uložení verdiktu: jak PR #37 a #38 mění význam tvrzení |
+| [h0010scan.c](h0010scan.c) | konečná kontrola věty PR #37 pro všechna $n\le4\cdot10^9$ (dodatek) |
 
 ## Zaslepení
 
-Výsledky PR #37 a #38 jsem před uložením posudku nečetl. Posudek a všechny výpočty jsou v prvním commitu této
-složky. Vliv PR #37 a #38 popíše až dodatek v následujícím commitu.
+Výsledky PR #37 a #38 jsem před uložením posudku nečetl. Posudek a všechny jeho výpočty jsou v prvním commitu
+této složky (`8851718`), odeslaném před otevřením obou PR. [Dodatek](DODATEK-PR37-38.md) vznikl až potom.
+Verdikty o správnosti nemění. Popisuje, jak se mění jejich role. Hlavně bod 1 je řádově překonán mezí PR #38
+a bod 2 je speciálním případem ruční věty PR #37.

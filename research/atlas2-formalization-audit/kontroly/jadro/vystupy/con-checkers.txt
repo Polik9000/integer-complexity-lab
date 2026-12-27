@@ -1,0 +1,32 @@
+# con-ron / con-leche (toolchain v4.35.0), plné exporty
+== con-ron pr34
+con-ron: accepted 17360 declarations (--verified)
+exit=0 wall=6s
+== con-leche pr34
+con-leche: accepted 17360 declarations (--verified)
+exit=0 wall=9s
+== con-ron audit
+con-ron: accepted 17762 declarations (--verified)
+exit=0 wall=4s
+== con-leche audit
+con-leche: accepted 17762 declarations (--verified)
+exit=0 wall=9s
+# pozměněné exporty PR #34 (R0399)
+pr34/base.ndjson con-ron exit=0 
+pr34/base.ndjson con-leche exit=0 
+pr34/lit.ndjson con-ron exit=1 con-ron: rejected: application type mismatch [at theorem IntegerComplexity.Atlas.Exponential.R0399, fold position 16464] (--verified) t=4.303s
+pr34/lit.ndjson con-leche exit=1 con-leche: invalid: application type mismatch [at theorem IntegerComplexity.Atlas.Exponential.R0399, fold position 16464] (--verified) t=8.1s
+pr34/swap.ndjson con-ron exit=1 con-ron: rejected: type mismatch in theorem [at theorem IntegerComplexity.Atlas.Exponential.R0399, fold position 16464] (--verified) t=4.629s
+pr34/swap.ndjson con-leche exit=1 e mismatch in theorem IntegerComplexity.Atlas.Exponential.R0399 [at theorem IntegerComplexity.Atlas.Exponential.R0399, fold position 16464] (--verified) t=8.2s
+pr34/value.ndjson con-ron exit=1 con-ron: rejected: type mismatch in theorem [at theorem IntegerComplexity.Atlas.Exponential.R0399, fold position 16464] (--verified) t=4.000s
+pr34/value.ndjson con-leche exit=1 e mismatch in theorem IntegerComplexity.Atlas.Exponential.R0399 [at theorem IntegerComplexity.Atlas.Exponential.R0399, fold position 16464] (--verified) t=8.2s
+# pozměněné exporty auditu (main_lower), con-ron
+negative/base.ndjson con-ron exit=0 wall=5s 
+negative/lit.ndjson con-ron exit=1 wall=4s con-ron: rejected: application type mismatch [at theorem AtlasAudit.main_lower, fold position 17356] (--verified) t=4.302s 
+negative/swap.ndjson con-ron exit=1 wall=4s con-ron: rejected: type mismatch in theorem [at theorem AtlasAudit.main_lower, fold position 17356] (--verified) t=4.339s 
+negative/value.ndjson con-ron exit=1 wall=4s con-ron: rejected: type mismatch in theorem [at theorem AtlasAudit.main_lower, fold position 17356] (--verified) t=4.205s 
+# pozměněné exporty auditu (main_lower), con-leche
+base.ndjson con-leche exit=0 
+lit.ndjson con-leche exit=1 con-leche: invalid: application type mismatch [at theorem AtlasAudit.main_lower, fold position 17356] (--verified) t=8.9s
+swap.ndjson con-leche exit=1 con-leche: invalid: type mismatch in theorem AtlasAudit.main_lower [at theorem AtlasAudit.main_lower, fold position 17356] (--verified) t=8.8s
+value.ndjson con-leche exit=1 con-leche: invalid: type mismatch in theorem AtlasAudit.main_lower [at theorem AtlasAudit.main_lower, fold position 17356] (--verified) t=8.7s

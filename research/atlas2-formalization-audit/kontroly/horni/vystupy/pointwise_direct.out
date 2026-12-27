@@ -1,0 +1,6 @@
+OK: direct pointwise bounds avoid [IntegerComplexity.Atlas.uniform_star,
+ IntegerComplexity.Atlas.defect,
+ IntegerComplexity.Atlas.Exponential.indices_bounded,
+ IntegerComplexity.Atlas.Budget]; closure size 17277 (PR version 17328); control: PR upper_pointwise reaches uniform_star
+'AuditUpper.upper_pointwise_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditUpper.upper_pointwise_poly' depends on axioms: [propext, Classical.choice, Quot.sound]

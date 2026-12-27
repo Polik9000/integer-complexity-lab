@@ -1,0 +1,8 @@
+name = "SkipTC"
+defaultTargets = ["SkipTC"]
+
+[[lean_lib]]
+name = "SkipTC"
+
+[[lean_lib]]
+name = "AxiomCtl"

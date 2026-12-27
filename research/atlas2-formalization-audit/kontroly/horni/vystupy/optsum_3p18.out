@@ -1,0 +1,8 @@
+N=387420489  maxDmin=12
+optimal sums (x<=y, n>=4): 160374965  (x=1: 142419889, x=2: 17581393)
+gains violations: 0; min 3^C(x) y^3/n^3 = 1.1250000000 at n=4 x=2 (9/8 = 1.125)
+DefectLe.sum violations: 0
+tight_sum_small violations: 0; max 3len3(x)-(Dmin+4) = -2 at n=4 x=1
+sum_bridge violations: 0; max 2v3(n)-s(y)-2len3(x) = -3 at n=4 x=1
+large sums (y>=12(Dmin+2)): 160374936; large_addition violations: 0; flagged(slack<1e-9): 0
+min large_addition slack (natural-log units) = 0.078472298480 at n=382021919 x=1 d=14

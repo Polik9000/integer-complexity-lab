@@ -1,0 +1,48 @@
+== výstup: $SCRATCH/ext-audit-run
+== export: $REPO/research/atlas2-formalization-audit/lean-audit / AtlasAudit / 21 deklarací
+[measure] lean4export: exit=0 wall=7.9s user=4.3s sys=0.8s maxrss=2561MiB
+export.ndjson  90510655 bajtů  1710739 řádků  sha256 e3f32a8d522adc50e70fdff0d2fb34b02885c1c75f284bb7982278a6d801df66
+meta: {"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc", "version": "4.35.0"}}
+declarations: 19009 {"axiom": 3, "ctor": 665, "def": 4573, "inductive": 580, "opaque": 14, "quot": 4, "rec": 582, "thm": 12588}
+axioms: ['Classical.choice', 'Quot.sound', 'propext']
+target AtlasAudit.cx_eq_C: thm
+target AtlasAudit.cstar_eq_star: thm
+target AtlasAudit.kst_eq_K: thm
+target AtlasAudit.dst_eq: thm
+target AtlasAudit.kmax_eq: thm
+target AtlasAudit.small_values: thm
+target AtlasAudit.dst_nonneg: thm
+target AtlasAudit.dst_le_iff: thm
+target AtlasAudit.kst_le_iff: thm
+target AtlasAudit.adm_neg: thm
+target AtlasAudit.adm_nonempty: thm
+target AtlasAudit.adm_bdd: thm
+target AtlasAudit.lower_witnesses: thm
+target AtlasAudit.main_lower: thm
+target AtlasAudit.main_lower_rpow: thm
+target AtlasAudit.upper_all: thm
+target AtlasAudit.upper_point: thm
+target AtlasAudit.main_upper: thm
+target AtlasAudit.kmax_attained: thm
+target AtlasAudit.kmax_attained_big: thm
+target AtlasAudit.seeds: thm
+axiomy v exportu: Classical.choice  Quot.sound  propext (vše povoleno)
+== nanoda_lib
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+axiom propext {a b : Prop} : Iff a b → Eq a b
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+Checked 19009 declarations with no errors
+[measure] nanoda: exit=0 wall=4.5s user=8.1s sys=0.0s maxrss=113MiB
+== lean4lean
+checked 17759 declarations
+[measure] lean4lean: exit=0 wall=22.9s user=18.4s sys=0.1s maxrss=250MiB
+== negativní kontroly na AtlasAudit.cx_eq_C (exportován samostatně, je poslední řádek souboru)
+tampered AtlasAudit.cx_eq_C: value replaced by Sort 0; 0 new expression node(s)
+  base / nanoda: přijato (očekáváno)
+  base / lean4lean: přijato (očekáváno)
+  value / nanoda: odmítnuto, exit 101 (očekáváno)
+  value / lean4lean: odmítnuto, exit 1 (očekáváno)
+base.ndjson  12204358 bajtů  233450 řádků  sha256 72e530f2755f449eabec0f1dd14f3aba4e84e00cd137df4698eab3bc29737e43
+value.ndjson  12204354 bajtů  233450 řádků  sha256 6193defedada02bfdbdf98a889cb0e2f019089199f33015075167a8efb391345
+== VÝSLEDEK: vše v pořádku
+EXIT 0 TIME 47s

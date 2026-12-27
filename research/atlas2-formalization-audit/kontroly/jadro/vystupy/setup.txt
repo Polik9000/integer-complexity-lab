@@ -1,0 +1,2 @@
+== nástroje připraveny v $SCRATCH/ext-checkers/tools-fresh
+[measure] run.sh setup (fresh): exit=0 wall=88.5s user=116.6s sys=10.1s maxrss=1659MiB

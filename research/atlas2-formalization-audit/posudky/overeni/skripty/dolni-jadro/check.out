@@ -1,0 +1,6 @@
+n=1 q=(1, 2): r=2 h=2 sigma=[2, 2] C0=4 delta1=164 w*=500 Gamma0=1001 expect=1001
+n=1 q=(1, 2, 2): r=3 h=4 sigma=[2, 2, 2] C0=6 delta1=725 w*=2918 Gamma0=5107 expect=5107
+n=1 q=(2, 2, 2, 2): r=4 h=16 sigma=[4, 2, 2, 2] C0=8 delta1=5126 w*=25712 Gamma0=41128 expect=41128
+n=3 q=(1, 1): r=2 h=3 sigma=[2, 1] C0=5 delta1=245 w*=750 Gamma0=1496 expect=None
+counterexample: 4664 level pairs (incl. i=1, j=i+1 and (1496,4488)), 0 failures
+Gamma0(r=2,h=3,n=3,C0=5) = 1496 ; (1496,4488) separated: True

@@ -1,0 +1,96 @@
+@DChain.last : ∀ {l : Seeds} {d U i T : Nat},
+  0 < i → 0 < U → 3 ^ i * T + d = A l * U + 1 → DChain l d U (s T) (Exponential.loss l)
+@DChain.peel : ∀ {l p q : Seeds} {d D U i T c f : Nat},
+  Part l p q →
+    p ≠ [] →
+      0 < i →
+        0 < D → 3 ^ i * T + d = A p * D + 1 → DChain q (D + 1) U c f → DChain l d U (s T + c) (Exponential.loss p + f)
+@N_recurrence : ∀ {l : Seeds} {U c f n h : Nat},
+  0 < U →
+    U < 3 ^ n →
+      0 < h →
+        coeff l < 3 ^ h →
+          2 ≤ List.length l →
+            Separated (gamma (List.length l) h n (s U + 1 + Exponential.loss l)) l → DChain l 0 U c f → s U + 2 + f ≤ c
+@Z_recurrence : ∀ {l p q : Seeds} {D U c f n h C₀ : Nat},
+  0 < U →
+    U < 3 ^ n →
+      0 < h →
+        0 < C₀ →
+          coeff l < 3 ^ h →
+            Separated (gamma (List.length l) h n C₀) l →
+              Part l p q →
+                p ≠ [] →
+                  ∀ {c₁ f₁ : Nat},
+                    DChain p 0 D c₁ f₁ →
+                      DChain q (D + 1) U c f ∨ q = [] ∧ D = U ∧ c = 0 ∧ f = 0 →
+                        c₁ + c ≤ C₀ →
+                          have v := paperPad (List.length l) h C₀;
+                          Windows v (starWidth (List.length l) h n v) q D
+@Z_cut : ∀ {l p q : Seeds} {y U n h C₀ c f D : Nat},
+  0 < U →
+    U < 3 ^ n →
+      0 < h →
+        0 < C₀ →
+          coeff l < 3 ^ h →
+            Separated (gamma (List.length l) h n C₀) l →
+              Part l p q →
+                p ≠ [] →
+                  0 < D →
+                    ∀ {c₁ f₁ : Nat},
+                      Flow p (A p * D + 1) c₁ f₁ →
+                        Flow q y c f →
+                          y + D = A q * U →
+                            c₁ + c ≤ C₀ →
+                              have v := paperPad (List.length l) h C₀;
+                              Windows v (starWidth (List.length l) h n v) q D
+@theorem_N : ∀ {l p q : Seeds} {x y U n h c f : Nat},
+  0 < U →
+    U < 3 ^ n →
+      0 < h →
+        coeff l < 3 ^ h →
+          2 ≤ List.length l →
+            Separated (gamma (List.length l) h n (s U + 1 + Exponential.loss l)) l →
+              Part l p q →
+                p ≠ [] → Flow q y c f → x + A p * y = A l * U + 1 → 3 ∣ x → s U + 2 + (Exponential.loss p + f) ≤ s x + c
+@theorem_N_at : ∀ {l p q : Seeds} {x y w v W U c f : Nat},
+  Layout l U v w W →
+    2 ≤ List.length l →
+      factor l * (s U + 1 + Exponential.loss l) < 2 * v →
+        Part l p q →
+          p ≠ [] → Flow q y c f → x + A p * y = A l * U + 1 → 3 ∣ x → s U + 2 + (Exponential.loss p + f) ≤ s x + c
+@theorem_Z : ∀ {l p q : Seeds} {y w v W U c f D : Nat},
+  Layout l U v w W →
+    Flow q y c f →
+      Part l p q →
+        p ≠ [] →
+          0 < D →
+            y + D = A q * U →
+              s (A p * D + 1) + factor l * c < 2 * v →
+                Clean (v + w + Exponential.mass q) q (3 ^ v * D) ∧ s U + sig q ≤ c + s D
+@no_carry : ∀ {x y v k i j : Nat},
+  x + y = 3 ^ k * (3 ^ v * i) + j →
+    j < 3 ^ k → s x + s y < 2 * v → x / 3 ^ k + y / 3 ^ k = 3 ^ v * i ∧ x % 3 ^ k + y % 3 ^ k = j
+@borrow : ∀ {a b x y k : Nat}, x + y = 3 ^ k * a + b → b < x → 2 * k ≤ s y + s (x - b - 1)
+@compare_windows : ∀ {l p q : Seeds} {x y z a w W : Nat},
+  Part l p q →
+    Spread W l →
+      Exponential.mass p + w + 3 ≤ W →
+        Clean w l x →
+          Clean w l z →
+            Clean w q y → len3 a ≤ w → (p = [] → a = 0) → A p * x + z = A p * y + a → ∃ t, y = x + t ∧ Clean w q t
+inductive IntegerComplexity.Atlas.Exponential.Flow : Seeds → Nat → Nat → Nat → Prop
+number of parameters: 0
+constructors:
+IntegerComplexity.Atlas.Exponential.Flow.done : Flow [] 0 0 0
+IntegerComplexity.Atlas.Exponential.Flow.put : ∀ {l p q : Seeds} {x y c f : Nat},
+  Part l p q → Flow q y c f → Flow l (x + A p * y) (s x + c) (Exponential.loss p + f)
+def IntegerComplexity.Atlas.Exponential.Separated : Nat → Seeds → Prop :=
+fun g x => List.brecOn x (Separated._f g)
+def IntegerComplexity.Atlas.loss : Events → Nat → Nat → Nat :=
+fun x x_1 x_2 => List.brecOn (motive := fun x => Nat → Nat → Nat) x IntegerComplexity.Atlas.loss._f x_1 x_2
+def IntegerComplexity.Atlas.Exponential.loss : Seeds → Nat :=
+fun x => List.brecOn x Exponential.loss._f
+$AUDIT/posudky/overeni/skripty/dolni-jadro/V.lean:58:51: warning: exponent 4488 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'v_gamma_cx' depends on axioms: [propext, Quot.sound]
+'v_separated_instance' depends on axioms: [propext, Classical.choice, Quot.sound]

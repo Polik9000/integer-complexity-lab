@@ -1,0 +1,88 @@
+== A. cross-check of the C table with algorithms.exact_table (n <= 100000)
+mismatches: 0   (C(1)=1, C(2)=2, C(3)=3, C(4)=4, C(6)=5)  0.1s
+== B. envelope(ceil D) <= 4096 (D+2)^2 2^D for real D >= 0
+all k <= 2000 ok: True;  sup ratio envelope(ceil D)/(4096(D+2)^2 2^D) over D in (0,2000]: 0.562500  (limit 2304/4096 = 0.562500)
+ratio at integer D = 0,1,2,5,10,20,100: [0.0002, 0.0939, 0.1407, 0.2009, 0.2344, 0.2557, 0.2757]
+  D=  0: envelope(D)=               4  4096(D+2)^2 2^D=             16384  envelope with j<=D:                2
+  D=  1: envelope(D)=            6920  4096(D+2)^2 2^D=             73728  envelope with j<=D:             3460
+  D=  2: envelope(D)=           36880  4096(D+2)^2 2^D=            262144  envelope with j<=D:            18440
+  D=  3: envelope(D)=          138272  4096(D+2)^2 2^D=            819200  envelope with j<=D:            69136
+  D=  5: envelope(D)=         1290368  4096(D+2)^2 2^D=           6422528  envelope with j<=D:           645184
+  D= 10: envelope(D)=       141561856  4096(D+2)^2 2^D=         603979776  envelope with j<=D:         70780928
+  D= 20: envelope(D)=    531506397184  4096(D+2)^2 2^D=     2078764171264  envelope with j<=D:     265753198592
+  D=  1: 4096(D+2)^2 2^D / T0048 bound = 36.3
+  D=  5: 4096(D+2)^2 2^D / T0048 bound = 73.5
+  D= 10: 4096(D+2)^2 2^D / T0048 bound = 158.2
+  D= 20: 4096(D+2)^2 2^D / T0048 bound = 158.8
+  D= 50: 4096(D+2)^2 2^D / T0048 bound = 141.6
+  4096 <= 14.5 + 2.53 log2(D+2)  <=>  log2(D+2) >= 1613.2
+== C. replay of `estimate` for n <= 200000 (D = Dmin(n))
+largest x that can occur in an optimal sum n=x+y<= 200000: 16
+n in [4,200000] without an optimal decomposition found: 0   (0.5s)
+-- policy sum-first: 362433 pairs (n, D) checked, failures: 0
+   D   pairs   max j  max t  12D   max s(n)  max v3(red)  envelope(D)   #(j>D)  max s/envelope
+   0      11      0      0    0         1           0             4       0   2.50e-01
+   1     207      1      9   12         8           0          6920       0   1.16e-03
+   2    2890      2     16   24        16           0         36880       0   4.34e-04
+   3   24394      3     17   36        18           2        138272       0   1.30e-04
+   4   95318      4     18   48        20           3        442432       0   4.52e-05
+   5  149455      5     19   60        22           3       1290368       0   1.70e-05
+   6   80024      6     20   72        21           3       3539200       0   5.93e-06
+   7    9867      6     19   84        21           1       9290240       0   2.26e-06
+   8     267      6     17   96        19           0      23593984       0   8.05e-07
+-- policy product-first: 320291 pairs (n, D) checked, failures: 0
+   D   pairs   max j  max t  12D   max s(n)  max v3(red)  envelope(D)   #(j>D)  max s/envelope
+   0      11      0      0    0         1           0             4       0   2.50e-01
+   1     207      1      9   12         8           0          6920       0   1.16e-03
+   2    2891      2     17   24        16           0         36880       0   4.34e-04
+   3   24358      3     18   36        18           2        138272       0   1.30e-04
+   4   93759      4     19   48        20           3        442432       0   4.52e-05
+   5  132045      5     20   60        22           3       1290368       0   1.70e-05
+   6   59202      5     20   72        21           2       3539200       0   5.93e-06
+   7    7568      6     19   84        21           1       9290240       0   2.26e-06
+   8     250      6     19   96        19           0      23593984       0   8.05e-07
+replay time 10.2s
+== D. observed stabilisation for 3-free m <= 1594323 (table up to N = 387420489)
+1062882 seeds, J(m) >= 5, time 1.3s
+K_obs distribution: {np.int64(0): np.int64(999602), np.int64(1): np.int64(49170), np.int64(2): np.int64(9012), np.int64(3): np.int64(3991), np.int64(4): np.int64(607), np.int64(5): np.int64(485), np.int64(6): np.int64(15)}
+star certified by the Selfridge floor ceil(3 log3 m): 28 seeds (max K_obs among them: 1)
+largest K_obs:   m   K_obs  J(m)  plateau  C*_obs  delta_obs
+      38249    6     8      2     33  4.1858
+      76498    6     7      1     35  4.2930
+     152996    6     7      1     37  4.4002
+     168109    6     7      1     38  5.1430
+     236519    6     6      0     39  5.2107
+     296297    6     6      0     39  4.5954
+     323945    6     6      0     40  5.3518
+     333161    6     6      0     40  5.2752
+     336218    6     6      0     40  5.2502
+     420659    6     6      0     41  5.6384
+     438793    6     6      0     41  5.5231
+     473038    6     6      0     41  5.3179
+D     max K_obs (rigorous lower bound for K_max(D))   witness m  plateau   3^(floor(D/3)-1)   4096(D+2)^2 2^D
+  0.0      1             1    17   exact=True       None             16384
+  0.5      1             1    17   exact=True       None             36204
+  1.0      1             1    17   exact=True       None             73728
+  1.5      1             1    17   exact=True       None            141919
+  2.0      1             1    17   exact=True       None            262144
+  2.5      1             1    17   exact=True       None            469202
+  3.0      2          3641     8   exact=True       None            819200
+  4.0      5          3643     5   exact=True       None           2359296
+  5.0      6         38249     2   exact=True       None           6422528
+  6.0      6         38249     2   exact=True       None          16777216
+  7.0      6         38249     2   exact=True       None          42467328
+  8.0      6         38249     2   exact=True       None         104857600
+  9.0      6         38249     2   exact=True          9         253755392
+ 10.0      6         38249     2   exact=True          9         603979776
+ 11.0      6         38249     2   exact=True          9        1417674752
+ 12.0      6         38249     2   exact=True         27        3288334336
+ 13.0      6         38249     2   exact=True         27        7549747200
+ 14.0      6         38249     2   exact=True         27       17179869184
+ 15.0      6         38249     2   exact=True         81       38788923392
+total time 11.6s
+== E. cross-check with Altman, Integers 18 (2018) A45, Thm 9 (as recorded in BIBLIOGRAPHY.md, LITERATURE)
+smallest m > 1 with K_obs(m) >= 1: 107  (Thm 9(1): 107)
+delta(107) = 3.2398  (Thm 9(2): 3.2398...)
+m=683: K_obs=1, C*_obs=20, delta_obs=2.17799, J=12  (Thm 9(3): delta_st(683)=delta(2049)=2.17798...)
+m=2049: K_obs=0, C*_obs=23, delta_obs=2.17799, J=11  (Thm 9(3): delta_st(683)=delta(2049)=2.17798...)
+total time 11.6s

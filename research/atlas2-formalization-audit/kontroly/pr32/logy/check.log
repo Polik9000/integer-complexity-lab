@@ -1,0 +1,336 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+✔ [2/63] Built IntegerComplexity.Basic (501ms)
+✔ [3/63] Built IntegerComplexity.Certificates.M61 (589ms)
+✔ [4/63] Built IntegerComplexity.PoC.Selfridge (714ms)
+✔ [5/63] Built IntegerComplexity.Atlas.Spec (422ms)
+✔ [6/63] Built IntegerComplexity.PoC.Checker (1.2s)
+✔ [7/63] Built IntegerComplexity.Atlas.Stable (1.1s)
+✔ [8/63] Built IntegerComplexity.PoC.CheckerTrie (655ms)
+✔ [9/63] Built IntegerComplexity.Atlas2.Leader (735ms)
+✔ [10/63] Built IntegerComplexity.Atlas2.Horner (1.8s)
+✔ [11/63] Built IntegerComplexity.PoC.Examples.M10 (411ms)
+✔ [12/63] Built IntegerComplexity.Atlas.Digits (1.5s)
+✔ [13/63] Built IntegerComplexity.Atlas.Defect (1.2s)
+✔ [14/63] Built IntegerComplexity.Atlas.Separation (921ms)
+✔ [15/63] Built IntegerComplexity.Atlas.Affine (2.1s)
+✔ [16/63] Built IntegerComplexity.Atlas2.Width (2.1s)
+✔ [17/63] Built IntegerComplexity.Atlas2.Target (408ms)
+✔ [18/63] Built IntegerComplexity.Atlas.Roots (1.7s)
+✔ [19/63] Built IntegerComplexity.Atlas2.Onset (2.7s)
+✔ [20/63] Built IntegerComplexity.Atlas.Factors (1.2s)
+✔ [21/63] Built IntegerComplexity.Atlas.Single (1.3s)
+✔ [22/63] Built IntegerComplexity.Atlas.Insert (1.5s)
+✔ [23/63] Built IntegerComplexity.Atlas.Plan (947ms)
+✔ [24/63] Built IntegerComplexity.Atlas2.Family (2.7s)
+✔ [25/63] Built IntegerComplexity.Atlas.Blocks (796ms)
+✔ [26/63] Built IntegerComplexity.Atlas2.Count (1.3s)
+✔ [27/63] Built IntegerComplexity.Atlas2.SuperCount (1.3s)
+✔ [28/63] Built IntegerComplexity.Atlas.Construction (2.8s)
+✔ [29/63] Built IntegerComplexity.Atlas.Primes (658ms)
+✔ [30/63] Built IntegerComplexity.Atlas.Results (492ms)
+✔ [31/63] Built IntegerComplexity.Atlas2.Runs (2.5s)
+✔ [32/63] Built IntegerComplexity.Atlas2.Dips (1.2s)
+✔ [33/63] Built IntegerComplexity.Atlas2.Weight (523ms)
+✔ [34/63] Built IntegerComplexity.Atlas2.MuBound (1.9s)
+✔ [35/63] Built IntegerComplexity.Atlas2.Reduction (2.3s)
+✔ [36/63] Built IntegerComplexity.Atlas2.DipsA (1.8s)
+✔ [37/63] Built IntegerComplexity.Atlas2.DefectMono (668ms)
+✔ [38/63] Built IntegerComplexity.Atlas2.PlusCost (2.7s)
+✔ [39/63] Built IntegerComplexity.Atlas2.Quadratic (4.0s)
+✔ [40/63] Built IntegerComplexity.Atlas2.SubCount (920ms)
+✔ [41/63] Built IntegerComplexity.Atlas2.DipsPrime (1.1s)
+✔ [42/63] Built IntegerComplexity.Atlas2.Bridge (3.0s)
+✔ [43/63] Built IntegerComplexity.Atlas2.ShiftPrime (5.9s)
+✔ [44/63] Built IntegerComplexity.Atlas2.Dichotomy (656ms)
+✔ [45/63] Built IntegerComplexity.Atlas2.Exponential.Accounting (608ms)
+✔ [46/63] Built IntegerComplexity.Atlas2.TwoBlock (924ms)
+✔ [47/63] Built IntegerComplexity.Atlas2.Barrier (1.0s)
+✔ [48/63] Built IntegerComplexity.Atlas2.Exponential.Packing (1.1s)
+✔ [49/63] Built IntegerComplexity.Atlas2.Cubic (10s)
+✔ [50/63] Built IntegerComplexity.Atlas2.Exponential.Core (1.2s)
+✔ [51/63] Built IntegerComplexity.Atlas2.Exponential.Constants (1.2s)
+✔ [52/63] Built IntegerComplexity.Atlas2.Exponential.Windows (3.0s)
+✔ [53/63] Built IntegerComplexity.Atlas2.Exponential.Heads (1.6s)
+✔ [54/63] Built IntegerComplexity.Atlas2.StableLower (8.2s)
+✔ [55/63] Built IntegerComplexity.Atlas2.Exponential.Weight (1.5s)
+✔ [56/63] Built IntegerComplexity.Atlas2.Exponential.Chain (2.1s)
+✔ [57/63] Built IntegerComplexity.Atlas2.Exponential.Paper (836ms)
+✔ [58/63] Built IntegerComplexity.Atlas2.Exponential.Recurrence (464ms)
+✔ [59/63] Built IntegerComplexity.Atlas2.Exponential.Paths (688ms)
+✔ [60/63] Built IntegerComplexity.Atlas2.Exponential.Family (946ms)
+✔ [61/63] Built IntegerComplexity.Atlas2.Exponential.Regression (493ms)
+✔ [62/63] Built IntegerComplexity (268ms)
+Build completed successfully (63 jobs).
+'IntegerComplexity.Certificates.M61.upperBound_c_m61_ub127_icl_peel' does not depend on any axioms
+'IntegerComplexity.Certificates.M61.upperBound_c_m61_ub127_board_pr4' does not depend on any axioms
+'IntegerComplexity.upperBound_self' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Expr.selfridge' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.lowerBound_of_cube' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.theoremC' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.checkAll_sound' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.lowerBound_of_check' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.PoC.M10.exact' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.fixed_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.tree_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.many_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.sep_add_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.sep_mul_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.sep_weight_log' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.capture_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.affine_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.trajectory_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.seed_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.single_prices_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.family_unstable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.many_unstable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.dip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.dip_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.F_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.dipA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.F_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.dipG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.super_unstable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Path.gap_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.unstable_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.stable_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.unstable_runs_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.stable_runs_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.triple_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.l1star_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.l1star_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.s_terms_bound' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.l1star_count_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.goodBlk_all' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.Path.one_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Path.mu_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.F_mu_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.muGe_two' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.muGe_prime' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.gap_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.sum_bridge' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.prod_inherit' depends on axioms: [propext]
+'IntegerComplexity.Atlas.prod_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.prod_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.path_or_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.F_of_no_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.tight_sum_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.F_of_digit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.F_of_digit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.F_gen_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.qTail_spec' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.no_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.wrap_cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.quad_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.wrap_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.K_of_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.quad_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.not_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.not_H0008' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.K_of_columns'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.shift_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.chk_spec' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.prime_of_chk' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.a482_chk' does not depend on any axioms
+'IntegerComplexity.Atlas.a482_prime' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.a482_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.a482_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.a482_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.not_H0008_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.not_H0008'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.rep_s_mul' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.rep_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.prod_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.two_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.F_two_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.peel_m' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.zstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.zsum' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.blockA5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.zfull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.cubic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.cubic_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.cubic_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.not_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.s_mod2' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.two_le_s_two_mul' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.cubic_t2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.not_quadratic_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.rep_s' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.rep_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.rep_lt' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.rep_mod' depends on axioms: [propext]
+'IntegerComplexity.Atlas.qTail_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.c0_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.sum_neg' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.prod_inherit_neg' depends on axioms: [propext]
+'IntegerComplexity.Atlas.pow_inherit_neg' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.prod_block_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.prod_bridge_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.min_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.leader_no_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.length_filter_split' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.fama_inj' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.dichotomy_count_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.barrier_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.unstable_of_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.nval_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.dichotomy_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.dichotomy_count_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.star_lower_of_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.cube_two' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.K_of_columns_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.quad_family_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.quad_q_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.cubic_head_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.cubic_family_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.cubic_t2_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Path.plus_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Path.plus_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.plus_three_r2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.plus_three_r1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.horner_eq' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.horner_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.horner_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.horner_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.horner_minus_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.alt_eq' depends on axioms: [propext, Quot.sound]
+'IntegerComplexity.Atlas.altG_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.alt_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.alt_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.alt_plus_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.lin_pow_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.s_two_terms' depends on axioms: [propext, Quot.sound]
+'Audit.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying IntegerComplexity
+replaying IntegerComplexity.Atlas.Blocks
+replaying IntegerComplexity.Atlas.Primes
+replaying IntegerComplexity.Atlas.Construction
+replaying IntegerComplexity.Atlas.Defect
+replaying IntegerComplexity.Atlas.Single
+replaying IntegerComplexity.Atlas.Separation
+replaying IntegerComplexity.Atlas.Results
+replaying IntegerComplexity.Atlas.Digits
+replaying IntegerComplexity.Atlas.Roots
+replaying IntegerComplexity.Atlas.Affine
+replaying IntegerComplexity.Atlas.Insert
+replaying IntegerComplexity.Atlas.Factors
+replaying IntegerComplexity.Atlas.Spec
+replaying IntegerComplexity.Atlas.Stable
+replaying IntegerComplexity.Atlas.Plan
+replaying IntegerComplexity.Atlas2.DipsA
+replaying IntegerComplexity.Atlas2.Runs
+replaying IntegerComplexity.Atlas2.Horner
+replaying IntegerComplexity.Atlas2.Weight
+replaying IntegerComplexity.Atlas2.Bridge
+replaying IntegerComplexity.Atlas2.Onset
+replaying IntegerComplexity.Atlas2.StableLower
+replaying IntegerComplexity.Atlas2.Width
+replaying IntegerComplexity.Atlas2.Leader
+replaying IntegerComplexity.Atlas2.SubCount
+replaying IntegerComplexity.Atlas2.Exponential.Heads
+replaying IntegerComplexity.Atlas2.Exponential.Chain
+replaying IntegerComplexity.Atlas2.Exponential.Windows
+replaying IntegerComplexity.Atlas2.Exponential.Paper
+replaying IntegerComplexity.Atlas2.Exponential.Weight
+replaying IntegerComplexity.Atlas2.Exponential.Family
+replaying IntegerComplexity.Atlas2.Exponential.Core
+replaying IntegerComplexity.Atlas2.Exponential.Paths
+replaying IntegerComplexity.Atlas2.Exponential.Constants
+replaying IntegerComplexity.Atlas2.Exponential.Recurrence
+replaying IntegerComplexity.Atlas2.Exponential.Packing
+replaying IntegerComplexity.Atlas2.Exponential.Accounting
+replaying IntegerComplexity.Atlas2.Exponential.Regression
+replaying IntegerComplexity.Atlas2.Family
+replaying IntegerComplexity.Atlas2.Cubic
+replaying IntegerComplexity.Atlas2.DipsPrime
+replaying IntegerComplexity.Atlas2.TwoBlock
+replaying IntegerComplexity.Atlas2.Count
+replaying IntegerComplexity.Atlas2.Quadratic
+replaying IntegerComplexity.Atlas2.Barrier
+replaying IntegerComplexity.Atlas2.ShiftPrime
+replaying IntegerComplexity.Atlas2.Target
+replaying IntegerComplexity.Atlas2.PlusCost
+replaying IntegerComplexity.Atlas2.MuBound
+replaying IntegerComplexity.Atlas2.DefectMono
+replaying IntegerComplexity.Atlas2.SuperCount
+replaying IntegerComplexity.Atlas2.Reduction
+replaying IntegerComplexity.Atlas2.Dips
+replaying IntegerComplexity.Atlas2.Dichotomy
+replaying IntegerComplexity.PoC.Examples.M10
+replaying IntegerComplexity.PoC.CheckerTrie
+replaying IntegerComplexity.PoC.Selfridge
+replaying IntegerComplexity.PoC.Checker
+replaying IntegerComplexity.Certificates.M61
+replaying IntegerComplexity.Basic
+✔ [2112/2115] Built AtlasReal.Imports (1.4s)
+✔ [2113/2115] Built AtlasReal.Lower (2.4s)
+✔ [2114/2115] Built AtlasReal (2.4s)
+Build completed successfully (2115 jobs).
+'IntegerComplexity.Atlas.Exponential.lemma_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.lemma_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.theorem_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.Z_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.theorem_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.R_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.theorem_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.exponential_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.real_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.R0399' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.attained_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.continuous_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.upper_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.upper_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.stabilizes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.real_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.stableDefect_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.upper_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.Z_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.N_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerComplexity.Atlas.Exponential.final_step_chain' depends on axioms: [propext, Quot.sound]
+IntegerComplexity.Atlas2.Exponential.Core: 52 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Heads: 31 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Windows: 52 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Weight: 40 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Chain: 67 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Paper: 24 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Paths: 17 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Constants: 23 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Family: 40 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Accounting: 22 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Packing: 56 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Recurrence: 10 theorem declarations
+IntegerComplexity.Atlas2.Exponential.Regression: 18 theorem declarations
+AtlasReal.Imports: 0 theorem declarations
+AtlasReal.Lower: 24 theorem declarations
+AtlasReal: 6 theorem declarations
+reachable axioms [Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.final_step_chain: exact two-axiom check
+reachable axioms [Quot.sound, Classical.choice, propext]
+16 modules, 482 theorem declarations, 18233 reachable constants
+empty kernel replay: 18233 declarations match
+OK   IntegerComplexity.Atlas.Exponential.lemma_P: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.lemma_F: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.theorem_Z: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.Z_cut: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.theorem_N: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.R_at: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.theorem_R: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.exponential_family: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.real_witnesses: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.R0399: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.attained_max: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.continuous_lower: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.upper_integer: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.upper_real: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.stabilizes_iff: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.real_R: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.stableDefect_nonneg: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.upper_pointwise: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.Z_recurrence: axioms #[Classical.choice, Quot.sound, propext]
+OK   IntegerComplexity.Atlas.Exponential.N_recurrence: axioms #[Classical.choice, Quot.sound, propext]
+axiom check: 20/20 OK
+replaying AtlasReal
+replaying AtlasReal.Lower
+replaying AtlasReal.Imports
+EXIT 0 TIME 151s

@@ -1,0 +1,20 @@
+$AUDIT/posudky/overeni/skripty/dolni-jadro/Tamper2.lean:4:37: error: Tactic `decide` failed to reduce
+  @decide (gamma 3 4 1 6 = 5106) (instDecidableEqNat (gamma 3 4 1 6) 5106)
+to `true` or `false`.
+
+Reduction got stuck at
+  (starWidth 3 4 1 (paperPad 3 4 6) + 2 * 4 + 3 * paperPad 3 4 6 + len3 3).beq 5102
+$AUDIT/posudky/overeni/skripty/dolni-jadro/Tamper2.lean:5:39: error: Tactic `decide` failed to reduce
+  @decide (gamma 4 16 1 8 = 41129) (instDecidableEqNat (gamma 4 16 1 8) 41129)
+to `true` or `false`.
+
+Reduction got stuck at
+  (starWidth 4 16 1 (paperPad 4 16 8) + 2 * 16 + 3 * paperPad 4 16 8 + len3 4).beq 41125
+$AUDIT/posudky/overeni/skripty/dolni-jadro/Tamper2.lean:6:37: error: Tactic `decide` failed to reduce
+  @decide (gamma 2 3 3 5 = 1495) (instDecidableEqNat (gamma 2 3 3 5) 1495)
+to `true` or `false`.
+
+Reduction got stuck at
+  (starWidth 2 3 3 (paperPad 2 3 5) + 2 * 3 + 3 * paperPad 2 3 5 + len3 2).beq 1491
+$AUDIT/posudky/overeni/skripty/dolni-jadro/Tamper2.lean:13:2: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.

@@ -1,0 +1,198 @@
+################ a
+L1-lean-build          exit=0      0s
+L2-lean-CheckAxioms    exit=0      2s
+L3-leanchecker-IC      exit=0     19s
+L4-real-build          exit=0     13s
+L5-Targets             exit=0     22s
+L6-Closure             exit=1     17s
+L7-AxiomCheck20        exit=0      9s
+L7b-AxiomCheckExtra    exit=1      7s
+L8-leanchecker-AR      exit=1      6s
+L9-check.sh            exit=1     38s
+-- klíčové řádky
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.exponential_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.upper_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.upper_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+L6-Closure: (kernel) declaration type mismatch, 'IntegerComplexity.Atlas.Exponential.bogus' has type
+L6-Closure: reachable axioms [Quot.sound, Classical.choice, propext]
+L6-Closure: reachable axioms [Quot.sound, propext]
+L6-Closure: uncaught exception: while replaying declaration 'IntegerComplexity.Atlas.Exponential.bogus':
+L7-AxiomCheck20: axiom check: 20/20 OK
+L7b-AxiomCheckExtra: FAIL IntegerComplexity.Atlas.Exponential.bogus: axioms #[], expected exactly [propext, Classical.choice, Quot.sound]
+L7b-AxiomCheckExtra: axiom check: 5/6 OK
+L8-leanchecker-AR: (kernel) declaration type mismatch, 'IntegerComplexity.Atlas.Exponential.bogus' has type
+L8-leanchecker-AR: leanchecker found a problem in AtlasReal.Bogus
+L8-leanchecker-AR: uncaught exception: while replaying declaration 'IntegerComplexity.Atlas.Exponential.bogus':
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.exponential_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.upper_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.upper_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+L9-check.sh: (kernel) declaration type mismatch, 'IntegerComplexity.Atlas.Exponential.bogus' has type
+L9-check.sh: reachable axioms [Quot.sound, Classical.choice, propext]
+L9-check.sh: reachable axioms [Quot.sound, propext]
+L9-check.sh: uncaught exception: while replaying declaration 'IntegerComplexity.Atlas.Exponential.bogus':
+################ a2
+L1-lean-build          exit=0      0s
+L2-lean-CheckAxioms    exit=0      2s
+L3-leanchecker-IC      exit=0     19s
+L4-real-build          exit=0      1s
+L5-Targets             exit=0      2s
+L6-Closure             exit=1     16s
+L7-AxiomCheck20        exit=0      9s
+L7b-AxiomCheckExtra    exit=0      5s
+L8-leanchecker-AR      exit=1      6s
+L9-check.sh            exit=1     39s
+-- klíčové řádky
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.exponential_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.upper_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.upper_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+L6-Closure: (kernel) function expected
+L6-Closure: reachable axioms [Quot.sound, Classical.choice, propext]
+L6-Closure: reachable axioms [Quot.sound, propext]
+L6-Closure: uncaught exception: while replaying declaration 'IntegerComplexity.Atlas.Exponential.bogus3':
+L7-AxiomCheck20: axiom check: 20/20 OK
+L7b-AxiomCheckExtra: axiom check: 3/3 OK
+L8-leanchecker-AR: (kernel) function expected
+L8-leanchecker-AR: leanchecker found a problem in AtlasReal.Bogus
+L8-leanchecker-AR: uncaught exception: while replaying declaration 'IntegerComplexity.Atlas.Exponential.bogus3':
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.exponential_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.upper_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.upper_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+L9-check.sh: (kernel) function expected
+L9-check.sh: reachable axioms [Quot.sound, Classical.choice, propext]
+L9-check.sh: reachable axioms [Quot.sound, propext]
+L9-check.sh: uncaught exception: while replaying declaration 'IntegerComplexity.Atlas.Exponential.bogus3':
+################ b
+L1-lean-build          exit=0      0s
+L2-lean-CheckAxioms    exit=0      2s
+L3-leanchecker-IC      exit=0     19s
+L4-real-build          exit=0      1s
+L5-Targets             exit=0      2s
+L6-Closure             exit=1      3s
+L7-AxiomCheck20        exit=1      8s
+L7b-AxiomCheckExtra    exit=1      4s
+L8-leanchecker-AR      exit=0      5s
+L9-check.sh            exit=1     25s
+-- klíčové řádky
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.exponential_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.upper_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.upper_real' depends on axioms: [propext,
+L6-Closure: uncaught exception: new axiom IntegerComplexity.Atlas.Exponential.FaultyAssumption
+L7-AxiomCheck20: FAIL IntegerComplexity.Atlas.Exponential.upper_pointwise: axioms #[Classical.choice, IntegerComplexity.Atlas.Exponential.FaultyAssumption, Quot.sound, propext], expected exactly [propext, Classical.choice, Quot.sound]
+L7-AxiomCheck20: FAIL IntegerComplexity.Atlas.Exponential.upper_real: axioms #[Classical.choice, IntegerComplexity.Atlas.Exponential.FaultyAssumption, Quot.sound, propext], expected exactly [propext, Classical.choice, Quot.sound]
+L7-AxiomCheck20: axiom check: 18/20 OK
+L7b-AxiomCheckExtra: FAIL IntegerComplexity.Atlas.Exponential.FaultyAssumption: axioms #[IntegerComplexity.Atlas.Exponential.FaultyAssumption], expected exactly [propext, Classical.choice, Quot.sound]
+L7b-AxiomCheckExtra: axiom check: 1/2 OK
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.exponential_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.upper_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.upper_real' depends on axioms: [propext,
+L9-check.sh: uncaught exception: new axiom IntegerComplexity.Atlas.Exponential.FaultyAssumption
+################ b2
+L1-lean-build          exit=0      0s
+L2-lean-CheckAxioms    exit=0      2s
+L3-leanchecker-IC      exit=0     19s
+L4-real-build          exit=0      1s
+L5-Targets             exit=0      2s
+L6-Closure             exit=1      3s
+L7-AxiomCheck20        exit=1      9s
+L7b-AxiomCheckExtra    exit=1      3s
+L8-leanchecker-AR      exit=0      5s
+L9-check.sh            exit=1     27s
+-- klíčové řádky
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.exponential_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.upper_integer' depends on axioms: [propext,
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.upper_real' depends on axioms: [propext,
+L6-Closure: reachable axioms [Quot.sound, IntegerComplexity.Atlas.FaultyAssumption, Classical.choice, propext]
+L6-Closure: reachable axioms [Quot.sound, propext]
+L6-Closure: uncaught exception: unexpected axiom closure, expected [propext, Classical.choice, Quot.sound]
+L7-AxiomCheck20: FAIL IntegerComplexity.Atlas.Exponential.upper_integer: axioms #[Classical.choice, IntegerComplexity.Atlas.FaultyAssumption, Quot.sound, propext], expected exactly [propext, Classical.choice, Quot.sound]
+L7-AxiomCheck20: FAIL IntegerComplexity.Atlas.Exponential.upper_pointwise: axioms #[Classical.choice, IntegerComplexity.Atlas.FaultyAssumption, Quot.sound, propext], expected exactly [propext, Classical.choice, Quot.sound]
+L7-AxiomCheck20: FAIL IntegerComplexity.Atlas.Exponential.upper_real: axioms #[Classical.choice, IntegerComplexity.Atlas.FaultyAssumption, Quot.sound, propext], expected exactly [propext, Classical.choice, Quot.sound]
+L7-AxiomCheck20: axiom check: 17/20 OK
+L7b-AxiomCheckExtra: FAIL IntegerComplexity.Atlas.Exponential.upper_integer: axioms #[Classical.choice, IntegerComplexity.Atlas.FaultyAssumption, Quot.sound, propext], expected exactly [propext, Classical.choice, Quot.sound]
+L7b-AxiomCheckExtra: FAIL IntegerComplexity.Atlas.FaultyAssumption: axioms #[IntegerComplexity.Atlas.FaultyAssumption], expected exactly [propext, Classical.choice, Quot.sound]
+L7b-AxiomCheckExtra: axiom check: 0/2 OK
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.exponential_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.upper_integer' depends on axioms: [propext,
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.upper_real' depends on axioms: [propext,
+L9-check.sh: reachable axioms [Quot.sound, IntegerComplexity.Atlas.FaultyAssumption, Classical.choice, propext]
+L9-check.sh: reachable axioms [Quot.sound, propext]
+L9-check.sh: uncaught exception: unexpected axiom closure, expected [propext, Classical.choice, Quot.sound]
+################ c
+L1-lean-build          exit=0      0s
+L2-lean-CheckAxioms    exit=0      1s
+L3-leanchecker-IC      exit=0     20s
+L4-real-build          exit=0      1s
+L5-Targets             exit=0      2s
+L6-Closure             exit=1      4s
+L7-AxiomCheck20        exit=1      9s
+L7b-AxiomCheckExtra    exit=0      4s
+L8-leanchecker-AR      exit=0      5s
+L9-check.sh            exit=1     27s
+-- klíčové řádky
+L4-real-build: warning: AtlasReal.lean:35:8: declaration uses `sorry`
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.exponential_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.upper_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.upper_real' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+L6-Closure: reachable axioms [Quot.sound, Classical.choice, sorryAx, propext]
+L6-Closure: reachable axioms [Quot.sound, propext]
+L6-Closure: uncaught exception: unexpected axiom closure, expected [propext, Classical.choice, Quot.sound]
+L7-AxiomCheck20: FAIL IntegerComplexity.Atlas.Exponential.upper_pointwise: axioms #[Classical.choice, Quot.sound, propext, sorryAx], expected exactly [propext, Classical.choice, Quot.sound]
+L7-AxiomCheck20: FAIL IntegerComplexity.Atlas.Exponential.upper_real: axioms #[Classical.choice, Quot.sound, propext, sorryAx], expected exactly [propext, Classical.choice, Quot.sound]
+L7-AxiomCheck20: axiom check: 18/20 OK
+L7b-AxiomCheckExtra: axiom check: 1/1 OK
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.exponential_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.upper_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.upper_real' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+L9-check.sh: reachable axioms [Quot.sound, Classical.choice, sorryAx, propext]
+L9-check.sh: reachable axioms [Quot.sound, propext]
+L9-check.sh: uncaught exception: unexpected axiom closure, expected [propext, Classical.choice, Quot.sound]
+L9-check.sh: warning: AtlasReal.lean:35:8: declaration uses `sorry`
+################ c2
+L1-lean-build          exit=0      0s
+L2-lean-CheckAxioms    exit=0      1s
+L3-leanchecker-IC      exit=0     19s
+L4-real-build          exit=0      1s
+L5-Targets             exit=0      2s
+L6-Closure             exit=1      4s
+L7-AxiomCheck20        exit=1      8s
+L7b-AxiomCheckExtra    exit=0      3s
+L8-leanchecker-AR      exit=0      5s
+L9-check.sh            exit=1     26s
+-- klíčové řádky
+L1-lean-build: warning: IntegerComplexity/Atlas2/Exponential/Family.lean:186:8: declaration uses `sorry`
+L4-real-build: warning: IntegerComplexity/Atlas2/Exponential/Family.lean:186:8: declaration uses `sorry`
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.R0399' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.attained_max' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.exponential_family' depends on axioms: [propext,
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.real_witnesses' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.upper_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+L5-Targets: 'IntegerComplexity.Atlas.Exponential.upper_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+L6-Closure: reachable axioms [Quot.sound, Classical.choice, sorryAx, propext]
+L6-Closure: reachable axioms [Quot.sound, propext]
+L6-Closure: uncaught exception: unexpected axiom closure, expected [propext, Classical.choice, Quot.sound]
+L7-AxiomCheck20: FAIL IntegerComplexity.Atlas.Exponential.R0399: axioms #[Classical.choice, Quot.sound, propext, sorryAx], expected exactly [propext, Classical.choice, Quot.sound]
+L7-AxiomCheck20: FAIL IntegerComplexity.Atlas.Exponential.attained_max: axioms #[Classical.choice, Quot.sound, propext, sorryAx], expected exactly [propext, Classical.choice, Quot.sound]
+L7-AxiomCheck20: FAIL IntegerComplexity.Atlas.Exponential.continuous_lower: axioms #[Classical.choice, Quot.sound, propext, sorryAx], expected exactly [propext, Classical.choice, Quot.sound]
+L7-AxiomCheck20: FAIL IntegerComplexity.Atlas.Exponential.exponential_family: axioms #[Classical.choice, Quot.sound, propext, sorryAx], expected exactly [propext, Classical.choice, Quot.sound]
+L7-AxiomCheck20: FAIL IntegerComplexity.Atlas.Exponential.real_witnesses: axioms #[Classical.choice, Quot.sound, propext, sorryAx], expected exactly [propext, Classical.choice, Quot.sound]
+L7-AxiomCheck20: axiom check: 15/20 OK
+L7b-AxiomCheckExtra: axiom check: 1/1 OK
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.R0399' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.attained_max' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.exponential_family' depends on axioms: [propext,
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.real_witnesses' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.upper_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+L9-check.sh: 'IntegerComplexity.Atlas.Exponential.upper_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+L9-check.sh: reachable axioms [Quot.sound, Classical.choice, sorryAx, propext]
+L9-check.sh: reachable axioms [Quot.sound, propext]
+L9-check.sh: uncaught exception: unexpected axiom closure, expected [propext, Classical.choice, Quot.sound]
+L9-check.sh: warning: IntegerComplexity/Atlas2/Exponential/Family.lean:186:8: declaration uses `sorry`
+################ externí jádra na exportu varianty a2 (bogus3, upper_real)
+-- a2-nanoda: ensure_pi could not produce a pi note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace 
+-- a2-conleche: con-leche: invalid: function expected [at theorem IntegerComplexity.Atlas.Exponential.bogus3, fold position 16] (--verified) t=0.0s 
+-- a2-conron: con-ron: rejected: function expected [at theorem IntegerComplexity.Atlas.Exponential.bogus3, fold position 16] (--verified) t=0.046s 
+-- a2-lc-export: (kernel) function expected   True.intro @propext 
+-- a2ur-nanoda: ensure_pi could not produce a pi note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace 
+-- a2ur-con-leche: con-leche: invalid: function expected [at theorem IntegerComplexity.Atlas.Exponential.bogus3, fold position 15929] (--verified) t=7.0s 
+-- a2ur-con-ron: con-ron: rejected: function expected [at theorem IntegerComplexity.Atlas.Exponential.bogus3, fold position 15929] (--verified) t=4.416s 
+-- a2ur-lcexport: (kernel) function expected   True.intro @propext 

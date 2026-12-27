@@ -1,0 +1,51 @@
+S1-times-cost-plus-1: build exit=1 errors=3 8s first: error: AtlasAudit/Bridge.lean:51:22: unsolved goals
+S2-Lj-without-3j: build exit=1 errors=2 3s first: error: AtlasAudit/Bridge.lean:103:52: unsolved goals
+S3-adm-size-bound: build exit=1 errors=3 4s first: error: AtlasAudit/Bridge.lean:151:21: Tactic `assumption` failed
+S4-dst-log2: build exit=1 errors=2 4s first: error: AtlasAudit/Bridge.lean:142:2: Tactic `rfl` failed: The left-hand side
+-- S1-times-cost-plus-1: změna Spec.lean
+<   | times a b => a.ones + b.ones
+>   | times a b => a.ones + b.ones + 1
+-- S1-times-cost-plus-1: chyby
+error: AtlasAudit/Bridge.lean:51:22: unsolved goals
+case times
+a b : Tm
+--
+error: AtlasAudit/Bridge.lean:63:20: unsolved goals
+case mul
+a b : IntegerComplexity.Expr
+--
+error: build failed
+-- S2-Lj-without-3j: změna Spec.lean
+<   (cx (3 ^ j * m) : ℤ) - 3 * (j : ℤ)
+>   (cx (3 ^ j * m) : ℤ)
+-- S2-Lj-without-3j: chyby
+error: AtlasAudit/Bridge.lean:103:52: unsolved goals
+m : ℕ
+hm : 0 < m
+--
+error: build failed
+-- S3-adm-size-bound: změna Spec.lean
+<   {k : ℕ | ∃ m : ℕ, 0 < m ∧ dst m ≤ D ∧ kst m = k}
+>   {k : ℕ | ∃ m : ℕ, 0 < m ∧ (m : ℝ) ≤ D ∧ kst m = k}
+-- S3-adm-size-bound: chyby
+error: AtlasAudit/Bridge.lean:151:21: Tactic `assumption` failed
+
+D : ℝ
+--
+error: AtlasAudit/Bridge.lean:153:34: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dst m
+in the target expression
+--
+error: build failed
+-- S4-dst-log2: změna Spec.lean
+<   (cstar m : ℝ) - 3 * Real.logb 3 (m : ℝ)
+>   (cstar m : ℝ) - 3 * Real.logb 2 (m : ℝ)
+-- S4-dst-log2: chyby
+error: AtlasAudit/Bridge.lean:142:2: Tactic `rfl` failed: The left-hand side
+  ↑(IntegerComplexity.Atlas.star m) - 3 * Real.logb 2 ↑m
+is not definitionally equal to the right-hand side
+--
+error: build failed
+-- native_decide (NativeDecide.lean)
+'nd_check' depends on axioms: [nd_check._native.native_decide.ax_1_1]
+'nd_ok' does not depend on any axioms

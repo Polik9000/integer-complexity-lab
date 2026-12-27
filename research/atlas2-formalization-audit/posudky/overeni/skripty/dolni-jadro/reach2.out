@@ -1,0 +1,95 @@
+== root R0399: closure size 17219
+DChain=false N_recurrence=false Z_recurrence=false Z_cut=false Windows=false unshift=false final_step_chain=false final_step_regression=false spacing_regression=false integer_budget=false exponential_family=true theorem_R=true R_at=true theorem_N=true theorem_N_at=true theorem_Z=true no_carry=true compare_windows=true addend=true Separated=true gamma=true paperPad=true starWidth=true paper_layout=true lemma_P=true lemma_F=true below_wrap=true Route=true Flow=true loss=true choose_levels=true 
+sorryAx=false Classical.choice=true propext=true Quot.sound=true Lean.ofReduceBool=false Lean.trustCompiler=false 
+  module IntegerComplexity.Atlas2.Exponential.Core: 67/109 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Heads: 33/38 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Windows: 51/58 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Weight: 40/40 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Chain: 73/86 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Paper: 22/38 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Paths: 22/29 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Constants: 24/31 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Family: 37/40 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Accounting: 0/23 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Packing: 0/76 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Recurrence: 0/21 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Regression: 0/18 constants in closure
+  module AtlasReal.Imports: 0/0 constants in closure
+  module AtlasReal.Lower: 12/27 constants in closure
+  module AtlasReal: 0/6 constants in closure
+== root continuous_lower: closure size 17916
+DChain=false N_recurrence=false Z_recurrence=false Z_cut=false Windows=false unshift=false final_step_chain=false final_step_regression=false spacing_regression=false integer_budget=false exponential_family=true theorem_R=true R_at=true theorem_N=true theorem_N_at=true theorem_Z=true no_carry=true compare_windows=true addend=true Separated=true gamma=true paperPad=true starWidth=true paper_layout=true lemma_P=true lemma_F=true below_wrap=true Route=true Flow=true loss=true choose_levels=true 
+sorryAx=false Classical.choice=true propext=true Quot.sound=true Lean.ofReduceBool=false Lean.trustCompiler=false 
+  module IntegerComplexity.Atlas2.Exponential.Core: 67/109 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Heads: 33/38 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Windows: 51/58 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Weight: 40/40 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Chain: 73/86 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Paper: 22/38 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Paths: 22/29 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Constants: 24/31 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Family: 37/40 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Accounting: 0/23 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Packing: 0/76 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Recurrence: 0/21 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Regression: 0/18 constants in closure
+  module AtlasReal.Imports: 0/0 constants in closure
+  module AtlasReal.Lower: 14/27 constants in closure
+  module AtlasReal: 0/6 constants in closure
+== root attained_max: closure size 17251
+DChain=false N_recurrence=false Z_recurrence=false Z_cut=false Windows=false unshift=false final_step_chain=false final_step_regression=false spacing_regression=false integer_budget=false exponential_family=true theorem_R=true R_at=true theorem_N=true theorem_N_at=true theorem_Z=true no_carry=true compare_windows=true addend=true Separated=true gamma=true paperPad=true starWidth=true paper_layout=true lemma_P=true lemma_F=true below_wrap=true Route=true Flow=true loss=true choose_levels=true 
+sorryAx=false Classical.choice=true propext=true Quot.sound=true Lean.ofReduceBool=false Lean.trustCompiler=false 
+  module IntegerComplexity.Atlas2.Exponential.Core: 67/109 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Heads: 33/38 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Windows: 51/58 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Weight: 40/40 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Chain: 73/86 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Paper: 22/38 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Paths: 22/29 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Constants: 24/31 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Family: 37/40 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Accounting: 0/23 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Packing: 0/76 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Recurrence: 0/21 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Regression: 0/18 constants in closure
+  module AtlasReal.Imports: 0/0 constants in closure
+  module AtlasReal.Lower: 14/27 constants in closure
+  module AtlasReal: 0/6 constants in closure
+== root real_R: closure size 17189
+DChain=false N_recurrence=false Z_recurrence=false Z_cut=false Windows=false unshift=false final_step_chain=false final_step_regression=false spacing_regression=false integer_budget=false exponential_family=false theorem_R=true R_at=true theorem_N=true theorem_N_at=true theorem_Z=true no_carry=true compare_windows=true addend=true Separated=true gamma=true paperPad=true starWidth=true paper_layout=true lemma_P=true lemma_F=true below_wrap=true Route=true Flow=true loss=true choose_levels=true 
+sorryAx=false Classical.choice=true propext=true Quot.sound=true Lean.ofReduceBool=false Lean.trustCompiler=false 
+  module IntegerComplexity.Atlas2.Exponential.Core: 67/109 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Heads: 33/38 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Windows: 51/58 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Weight: 40/40 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Chain: 73/86 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Paper: 22/38 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Paths: 22/29 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Constants: 24/31 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Family: 29/40 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Accounting: 0/23 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Packing: 0/76 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Recurrence: 0/21 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Regression: 0/18 constants in closure
+  module AtlasReal.Imports: 0/0 constants in closure
+  module AtlasReal.Lower: 6/27 constants in closure
+  module AtlasReal: 0/6 constants in closure
+== root integer_budget: closure size 3704
+DChain=false N_recurrence=false Z_recurrence=false Z_cut=false Windows=false unshift=false final_step_chain=false final_step_regression=false spacing_regression=false integer_budget=true exponential_family=true theorem_R=true R_at=true theorem_N=true theorem_N_at=true theorem_Z=true no_carry=true compare_windows=true addend=true Separated=true gamma=true paperPad=true starWidth=true paper_layout=true lemma_P=true lemma_F=true below_wrap=true Route=true Flow=true loss=true choose_levels=true 
+sorryAx=false Classical.choice=true propext=true Quot.sound=true Lean.ofReduceBool=false Lean.trustCompiler=false 
+  module IntegerComplexity.Atlas2.Exponential.Core: 67/109 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Heads: 33/38 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Windows: 51/58 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Weight: 40/40 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Chain: 73/86 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Paper: 22/38 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Paths: 22/29 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Constants: 24/31 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Family: 40/40 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Accounting: 0/23 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Packing: 0/76 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Recurrence: 0/21 constants in closure
+  module IntegerComplexity.Atlas2.Exponential.Regression: 0/18 constants in closure
+  module AtlasReal.Imports: 0/0 constants in closure
+  module AtlasReal.Lower: 0/27 constants in closure
+  module AtlasReal: 0/6 constants in closure

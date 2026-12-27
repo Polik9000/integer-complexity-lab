@@ -116,3 +116,30 @@ def test_tight_product_and_shifted_equality():
     # Expanding M*(a+1) must not charge M*1 for a redundant unit.
     assert bound["digits"](32768*(3**10+1)) == 2*bound["digits"](32768)
     assert bound["digits"](32768*(3**9+1)) < 2*bound["digits"](32768)
+
+
+def test_pinned_cost_and_dense_families():
+    import json
+    checks = runpy.run_path(str(EXPERIMENT / "records.py"))
+    for k, (name, n, c, m) in checks["RECORDS"].items():
+        doc = json.loads((checks["ROOT"] / "certificates" / name).read_text())
+        assert checks["verify"](k, doc) == (n, c, 2**m, c+2-m)
+        with pytest.raises(ValueError, match="statement"):
+            checks["verify"](k, dict(doc, n=str(n+3)))
+        with pytest.raises(ValueError, match="statement"):
+            checks["verify"](k, dict(doc, ones=c-1))
+        with pytest.raises(ValueError, match="upper"):
+            checks["verify"](k, dict(doc, expression="1"))
+    for r in range(1, 10):
+        b = 2**r
+        x = prod(3**(2**i)+1 for i in range(r))
+        assert x*2 == 3**b-1
+        assert search["weight"](2*x) == 2*b
+        assert 4*8**2*8 > 21*9**2
+
+
+def test_small_positive_valuations_have_a_product():
+    c = cross["price_prefix"](321)
+    for n in range(6, 321, 3):
+        assert c[n] == min(c[i]+c[n//i] for i in range(2, n) if n%i == 0)
+    assert c[321] < c[3]+c[107]

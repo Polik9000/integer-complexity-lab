@@ -1,0 +1,20 @@
+{
+  "hashes": [
+    "939a78d3ddf819c042cbbb386b7f46f1dd4177639947d5708e9f41e42ef7bc6f",
+    "3e0f0db5b2445b1fcbb583f04d367bf02a378c47ab745464f1b711fa78c37284"
+  ],
+  "unpruned": 10000,
+  "roots": {
+    "leaf": 1,
+    "sums": 411198,
+    "products": 3864022,
+    "splits": 4275220
+  },
+  "sparse": {
+    "admitted": 606,
+    "overlap": 360,
+    "excluded": 133,
+    "pairs": 282,
+    "strict_doubling_drops": []
+  }
+}

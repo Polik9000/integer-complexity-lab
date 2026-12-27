@@ -75,3 +75,9 @@ what happened, why we think it failed, and what might still be worth trying.
 - **Data:** pre-registered T47 (R-0380) shows sharing at small W (F2 fails; an estimation artefact is unlikely but not excluded); the regime of
   Věta 6′ (W ≥ 2^21) is beyond the table.
 - **Do not retry** without a new lower-bound principle for numbers with a periodic block relative to their head.
+
+## 2026-12-27 · H-0010, product estimates and the smallest repeated shift
+
+- Separately bounding the two factors squares the unwanted constant. Even in the product-context argument a redundant paid unit in the second branch of M(a+1) spoils contraction. [Equations (2) and (3)](atlas3-digit-bound/PROOF.md) instead compare two smaller products and allow an empty context at zero cost.
+- Deleting all triple shifts leaves a logarithmic tail bound of 6/81 at shift 4. This exceeds the guaranteed first loss of 1/16. The final proof groups a double at 4 into the starting coefficient. Its multiplicative penalty is 82^4/2^26, and the resulting tail is at most 4/81.
+- A finite comparison by rounded logarithms cannot separate c₅ from the supremum. The exact geometric sum and integer comparisons in [EXP-0023](../experiments/EXP-0023-atlas3-digit-bound/) avoid this issue.

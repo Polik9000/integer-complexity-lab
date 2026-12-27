@@ -1,12 +1,15 @@
 # H-0010 — The ternary digit sum is at most 2^{δ(n)+3}
 
-- **Status:** `CONJECTURE` (registered 2026-12-24, Atlas II loop task T0017, before the test below).
+- **Status on the Atlas III digit branch** · `PROVEN` by a [hand proof](../research/atlas3-digit-bound/PROOF.md), pending independent review. The strict exponent offset is $45\log_3 2-26-3\log_3(1-3^{-10})$. It is sharp as a supremum.
+- **Original status** · `CONJECTURE` (registered 2026-12-24, Atlas II loop task T0017, before the test below).
 - **Statement.** For every n ≥ 1: s(n) ≤ 2^{δ(n)+3}, i.e. log₂ s(n) − δ(n) ≤ 3 (s = ternary digit sum, δ(n) = ‖n‖ − 3log₃n).
 - **Why it matters.** The manuscript's bound s(n) ≤ 2^{δ(n)/e} (exponent 1/e ≈ 9.33) gives the separation width
   2M(Λ) = 2·2^{Λ/e} and hence the exponential in Theorem A. H-0010 would give width 2^{Λ+O(1)}, matching the lower bound
   2^{Λ−2} of T0014 (R-0329) up to a constant factor: the onset of the affine formula would be 2^{Λ+O(log Λ)}.
   Note: in the pure form s(n) ≤ 2^{κδ(n)} (no constant) κ = 1/e is forced by n = 2 (s = 2, δ = e), and multiplying the bounds alone
   would square the constant 2³. This does not exclude other inductive invariants.
+## Historical record through Atlas II
+
 - **Evidence (seen before registration).** Exact table to 4·10⁹ (3 ∤ n): max of log₂ s(n) − δ(n) per dyadic block is
   2.04–2.39, overall 2.392 at n = 1934950400 (s = 32). The family 3^{2^r} − 1 gives log₂ s − δ → 2 from below.
 - **Pre-registered test (T1).** Structured numbers beyond the table with explicit upper bounds for ‖n‖ (hence LOWER bounds
@@ -44,3 +47,13 @@ Proven up to a factor polynomial in δ: s(n) ≤ 2^(δ(n)+1)(δ(n)+2)²(14.5 + 2
 - The stronger form sup_n (log₂ s(n) − δ(n)) < 2.393 cannot go below c_∞ = c₂ − 3log₃(1 − 3^(−10)) =
   2.3918851560508589910…: the family 2¹⁵·Π(3^(10·2^i)+1) reaches values arbitrarily close to it with δ → ∞ (R-0406, `PROVEN`).
 - Status of H-0010 stays `CONJECTURE`. The asymptotic statement (δ → ∞) is open.
+
+## 2026-12-27 · Atlas III
+
+The [main proof](../research/atlas3-digit-bound/PROOF.md) gives the best constant for all positive integers, with unbounded ordinary defect, and identifies the exact maxima under every defect cap starting at $15\delta(2)$. No finite integer realizes the global supremum. The upper argument keeps the rest of the product when splitting a sum. In the remaining products, the loss from the first ternary carry exceeds the total possible gain from the remaining shifts.
+
+- [Small caps](../research/atlas3-digit-bound/SMALL.md) complete the maximum function below $15\delta(2)$ using a separate `COMPUTATIONALLY VERIFIED` comparison of 206 multisets.
+- [Applications](../research/atlas3-digit-bound/CONSEQUENCES.md) include a constant prefactor for the stabilization upper bound, a sharp restricted bound on powers of two times powers of three, and a coefficient bound on low-defect polynomials.
+- [The family proof](../research/atlas3-digit-bound/FAMILIES.md) gives exact stable costs without the pruned search of R-0405. The separate [experiments](../experiments/EXP-0023-atlas3-digit-bound/) do not substitute for the universal proof.
+
+The earlier open statuses above belong to their dated stages. The new hand proof has no external referee or Lean verification yet.

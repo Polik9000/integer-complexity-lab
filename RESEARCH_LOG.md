@@ -1237,3 +1237,10 @@ Branch `research/loop` (from `main` 3a50dea), draft PR #32; loop control in `mas
   successfully after freeing the temporary table. All 241 Python tests, certificate checks, Lean core
   replay, the 243-theorem axiom inventory and [CI for the corrected tree](https://github.com/Polik9000/integer-complexity-lab/actions/runs/51966489181)
   passed. The reviewer's [extensions](research/atlas2/REVIEW-EXTENSIONS.md) are UNVERIFIED pending separate review.
+
+## 2026-12-27 · Atlas III, digit bound (Codex, PR #37)
+
+- Started from #32 at `55a658676d225ed96fc865cfdc28e9222249f496` on `research/atlas3-digit-bound`. Compared W and R-0404..R-0406 with #33 at `63331d2f24ba3cf1ea1ab878d28ee5cf726a2a35` and the direct estimate in #34. See [the scope checks](research/atlas3-digit-bound/CHECKS.md).
+- R-0500, R-0502 and R-0503 are `PROVEN` by hand on this branch. The first carry gives a strict loss against the preceding prefix even after all further shifts. The sharp offset is the limit in R-0406. Exact expression costs, stability of the record family and K_max(D) < (T/4)2^D follow. R-0504 and R-0505 cover powers of two, fixed prime support and polynomials. Only the fixed-prime asymptotic needs the external digit theorem.
+- R-0501 uses a separate `COMPUTATIONALLY VERIFIED` finite step. R-0506 records counterexample searches. [EXP-0023](experiments/EXP-0023-atlas3-digit-bound/) includes independent code, upper-cost trials, overlap tests and replicated outputs. An early precision check for p used the wrong neighboring integers and failed. Corrected to 3^18927 < 2^30000 < 3^18928 before committing the check. The failed tail estimate is recorded in [failed approaches](research/failed-approaches.md).
+- At `ea08453265b583d5472e9fb51d81d1b349eae530` all 252 local tests, the upper certificates and [CI](https://github.com/Polik9000/integer-complexity-lab/actions/runs/52094837082) passed. The new proof is not formalized. An independent expert review is still needed. The exact exponential base of K and general complexity of powers of two remain open. No merge.

@@ -71,6 +71,15 @@ Moreover $M$ can end with an arbitrarily long string of copies of $G$
 and a minimizing path can already be at 1 before this string.
 Only finitely many matrices are used for fixed $D,P,G,U$.
 
+**Weaker diagonal requirement.** It suffices to have strict increase
+$g_a>g_d$ on proper multiples of **each $d$ in $U\cup\{1\}$ only**.
+Use (5) and (8) only for these columns. For a state $b$ properly
+above a required column $d$, every path in $PG^L$ ending at $b$
+has cost at least $L(g_d+1)-O(1)$. Indeed all its $G$ loops are on
+multiples of $b$, and there are at most $r-1$ strict moves.
+This lower bound replaces (8) for those other endpoints in both
+comparisons below. All constants are uniform on the finite state set.
+
 ### Proof
 
 Order $U$ increasingly. For each $u$ choose $H_u=M_{w(u)}$ with
@@ -89,7 +98,7 @@ A match in phase $u$ means that the path visits state $u$ at any
 vertex of that phase, including either boundary. It can match at most
 one phase, since the phase labels increase.
 
-**Initial segment.** Put $r=|D|$. For $L\ge r$,
+**Initial segment.** Put $r=|D|$. For $L\ge r$ and each required $d$,
 
 $$
  (PG^L)(a,d)=P(d,d)+L g_d+\lambda(a,d). \tag{8}
@@ -140,7 +149,7 @@ $$
 $$
 
 Starting those preceding phases at any larger multiple $b$ costs
-an additional $L(g_b-g_u)+O(1)$ in (8). Subtract $h_v(u)$ per
+at least an additional $L-O(1)$ by the preceding loop bound. Subtract $h_v(u)$ per
 letter in each preceding phase $v$. All loops on multiples of
 $u$ then have nonnegative cost. Add one per letter in phase $u$.
 All loops there have nonnegative cost as well. After the match

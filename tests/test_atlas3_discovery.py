@@ -152,3 +152,96 @@ def test_freeze_and_outputs():
     assert len(candidates)==27
     assert all(int(r["Cn"])-int(r["C4n"])==2 and int(r["Cn"])-int(r["C2n"])!=1
                for r in candidates)
+
+
+def test_mixed_and_calibration():
+    from functools import lru_cache
+    import itertools
+    m = load("doubling")
+    c = control.independent(700)
+    # Independent unrestricted recurrence, including arbitrary summands
+    # and grouped divisors. Only the small unpadded section is sampled.
+    @lru_cache(None)
+    def affine(a, b):
+        if not b:
+            return m.price(a)
+        best = min(c[x]+affine(a,b-x) for x in range(1,b+1))
+        for d in range(2,b+1):
+            if b % d:
+                continue
+            u, shift = d, 0
+            while u % 3 == 0:
+                u, shift = u//3, shift+1
+            if a % u == 0:
+                best = min(best, c[d]-3*shift+affine(a//u,b//d))
+        return best
+    for a in m.divisors(40):
+        for b in range(250):
+            assert affine(a,b)==m.price(a)+m.mixed(b,a)
+            assert m.mixed(b,a)==m.grid(b,a)
+        for b in range(1,8):
+            assert m.mixed(9*a*b,a)==m.mixed(a*b,a)
+    assert [m.mixed(3301*a,a) for a in (1,2,4)]==[9,6,3]
+    for top, nominal in [(2**15,30),(5*2**10,25)]:
+        assert 3**(nominal-1)*10**3 < 3*9**3*top**3
+    with pytest.raises(ValueError):
+        m.matrix(2**16,1)
+    with pytest.raises(ValueError):
+        m.matrix(25,1)
+    assert any(not witness for _,witness in m.cover(5,[(1,1)]))
+    # Tiny arbitrary radix strings, including those with a factor 5.
+    for bases in itertools.product((2,3,5),repeat=3):
+        for x in range(1,90):
+            q, v = x, 0
+            for b in bases:
+                q,r = divmod(q,b)
+                v += r
+            assert v+m.s(q)<=c[x]
+
+
+def test_profile_certificates():
+    import sys
+    for script, out in (("doubling.py","supports.csv"),("exclude.py","exclusion.txt")):
+        got = subprocess.check_output([sys.executable,HERE/script])
+        assert got==(HERE/out).read_bytes()
+    with (HERE/"supports.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    assert len({r["support_in_time_order"] for r in rows if r["steps"]=="10"})==1024
+    assert {r["support_in_time_order"] for r in rows if r["states"]=="excluded"}=={
+        "001000100","011000100","001000010","001000110"}
+    assert all(ok for ok,_ in load("score").score())
+
+
+def test_short_obstruction_independent():
+    # Exhaust residues directly. A zero stretch after i admits no gain
+    # while the first binary cut of a maximizing i-path is still ahead.
+    m = load("doubling")
+    for support in m.EXCEPTIONS:
+        good=[]
+        for n in range(1,729):
+            if n%3==0:
+                continue
+            live={0,*support}
+            for p in (3,9,27,81,243,729):
+                gains=[]
+                for i in range(9):
+                    low=(n<<i)%p
+                    gains.append(m.s(low)-m.s(low+low))
+                for i in live:
+                    x=0
+                    for j in range(i+1,10):
+                        if j in support:
+                            break
+                        x+=gains[j-1]
+                        if x>0:
+                            break
+                    if x>0:
+                        break
+                else:
+                    live={i for i in live if i==0 or gains[i-1]<=0}
+                    continue
+                break
+            else:
+                assert 3 in live
+                good.append(n)
+        assert good==([91,727] if 8 in support else [91,182])

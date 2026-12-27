@@ -219,3 +219,9 @@ example {G A d : Nat} {P : Nat → Nat → Nat} {good : List Nat → Nat → Boo
 
 end Audit
 #print axioms Audit.impossible
+
+-- Atlas III A, RQ-15
+#print axioms IntegerComplexity.Atlas.BaseTwo.consecutive_gap
+#print axioms IntegerComplexity.Atlas.BaseTwo.block_cost
+#print axioms IntegerComplexity.Atlas.BaseTwo.from_block
+#print axioms IntegerComplexity.Atlas.BaseTwo.dyadic_lower

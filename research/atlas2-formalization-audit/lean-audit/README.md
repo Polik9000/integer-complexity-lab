@@ -162,7 +162,7 @@ replaying AtlasAudit / AtlasAudit.Bridge / AtlasAudit.Imports / AtlasAudit.Spec 
 Časy kroků: sestavení ~11 s, `Pinned.lean` ~3 s, `Closure.lean` ~41 s (včetně přehrání 18 585
 deklarací do prázdného jádra), `AxiomCheck` ~19 s, mutace ~15 s, `leanchecker -v` ~11 s.
 
-`lake env leanchecker --fresh AtlasAudit`: VIZ_FRESH
+`lake env leanchecker --fresh AtlasAudit` (2026-12-27, kontrola celého prostředí včetně Mathlib a `lean-real` od nuly): exit 0, bez výstupu, 222 s.
 
 Informativní výstup `Closure.lean` (k tvrzení PR #34 o nezávislosti horní meze na dřívějších
 klasifikačních větách): uzávěr `upper_all` zasahuje 11 modulů `IntegerComplexity`
@@ -179,6 +179,10 @@ Uzávěry `lower_witnesses` a `seeds` zasahují 22 modulů a 92 pojmenovaných k
 
 - `bash scripts/check.sh` (koordinátor, `LEAN_NUM_THREADS=4`): `ALL CHECKS PASSED (total 75s)`, exit 0. Výsledky jsou
   stejné jako výše: 18 585 konstant, 21/21, 4 mutace odmítnuty.
+- **Replikace z čistého stromu:** `git archive e1adcd5 lean lean-real lean-cert research/atlas2-formalization-audit/lean-audit`
+  do prázdného adresáře, pak `lake exe cache get` (72 s) a `bash scripts/check.sh`: `ALL CHECKS PASSED (total 92s)`,
+  exit 0. Moduly `lean`, `lean-real` a `lean-audit` se přeložily od nuly, Mathlib se vzal z cache. Log je v
+  [`logy/replikace-e1adcd5.txt`](logy/replikace-e1adcd5.txt).
 - Nezávislá jádra (`../kontroly/jadro/`): export 21 vět (19 009 deklarací, 91 MB) přijaly `nanoda_lib`, `lean4lean`,
   `con-ron` i `con-leche`. Pozměněné exporty `main_lower` (důkaz → `Sort 0`, literál 9→10, prohozené `≤`) a
   `cx_eq_C` všechna jádra odmítla.

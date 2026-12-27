@@ -154,7 +154,8 @@ $C_*(1)=0$, $K(1)=1$, $\delta_{\rm st}(1)=0$), `dst_nonneg`, `dst_le_iff`, `kst_
    $\lfloor D/3\rfloor$ místo $\lfloor D/3\rfloor-1$, $K+1$, báze $3/2$.
 8. `leanchecker` prošel.
 
-Externí jádra viz oddíl 4, záměny definic viz oddíl 5.
+Replikace z čistého stromu (`git archive` commitu `e1adcd5` do prázdného adresáře, `lake exe cache get`, `check.sh`) prošla
+stejně, za 92 s, viz `lean-audit/logy/replikace-e1adcd5.txt`. Externí jádra viz oddíl 4, záměny definic viz oddíl 5.
 
 ## 4. Sestavení, axiomy a kontrola jádrem
 
@@ -163,7 +164,7 @@ Externí jádra viz oddíl 4, záměny definic viz oddíl 5.
 | Sestavení | `lean` 63 úloh, `lean-real` 2115 úloh, 0 varování | 2121 úloh, 0 varování |
 | `#print axioms` / `AxiomCheck` s přesným seznamem | 20/20 + `final_step_chain` přesně `[propext, Quot.sound]` | 21/21 |
 | Uzávěr a přehrání do prázdného jádra | 16 modulů, 482 vět, 18 233 konstant, vše souhlasí | 5 modulů, 88 vět, 18 585 konstant, vše souhlasí |
-| `leanchecker` | OK; `--fresh IntegerComplexity` OK na sloučeném stromu s PR #32 (124 s) | OK |
+| `leanchecker` | OK; `--fresh IntegerComplexity` OK na sloučeném stromu s PR #32 (124 s) | OK; `--fresh AtlasAudit` OK (222 s) |
 | `nanoda_lib` (Rust, připnutý zdroj) | 18 600 deklarací přijato | 19 009 přijato |
 | `lean4lean` (Lean, připnutý zdroj) | 17 357 přijato | 17 759 přijato |
 | `con-ron`, `con-leche` (distribuce toolchainu) | 17 360 přijato | 17 762 přijato |

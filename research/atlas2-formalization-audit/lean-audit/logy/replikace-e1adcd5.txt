@@ -1,0 +1,115 @@
+# Replikace z git archive e1adcd5 (lean lean-real lean-cert research/atlas2-formalization-audit/lean-audit), 2026-12-27 UTC
+# příkazy: lake exe cache get; bash scripts/check.sh  (LEAN_NUM_THREADS=2)
+# zkompilováno od nuly: lean 37 .olean, lean-real 3 .olean, lean-audit 5 .olean (Mathlib z cache)
+== cache get
+No files to download
+Decompressed 9030 already-cached file(s)
+Completed successfully in 35436 ms!
+cache exit=0 72s
+== check.sh
+
+== 1. frozen statement files (SHA-256) (t=0s)
+AtlasAudit/Spec.lean: OK
+scripts/Pinned.lean: OK
+
+== 2. forbidden constructs in the audit sources (t=0s)
+
+== 3. toolchain and fresh build of the audit modules (t=0s)
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+Build completed successfully (2121 jobs).
+
+== 4. pinned statements (scripts/Pinned.lean) (t=34s)
+'AtlasAudit.cx_eq_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasAudit.cstar_eq_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasAudit.kst_eq_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasAudit.dst_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasAudit.kmax_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasAudit.small_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasAudit.dst_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasAudit.dst_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasAudit.kst_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasAudit.adm_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasAudit.adm_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasAudit.adm_bdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasAudit.lower_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasAudit.main_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasAudit.main_lower_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasAudit.upper_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasAudit.upper_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasAudit.main_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasAudit.kmax_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasAudit.kmax_attained_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasAudit.seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== 5. closure, independence checks and empty-kernel replay (scripts/Closure.lean) (t=36s)
+AtlasAudit.Imports: 0 theorem declarations
+AtlasAudit.Spec: 9 theorem declarations
+AtlasAudit.Bridge: 43 theorem declarations
+AtlasAudit.Main: 36 theorem declarations
+AtlasAudit: 0 theorem declarations
+reachable axioms [Classical.choice, Quot.sound, propext]
+5 modules, 88 theorem declarations, 135 roots, 18585 reachable constants
+OK   AtlasAudit.cx_eq_C: 3408 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+OK   AtlasAudit.cstar_eq_star: 4344 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+OK   AtlasAudit.kst_eq_K: 4350 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+OK   AtlasAudit.dst_eq: 16359 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+OK   AtlasAudit.kmax_eq: 16368 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+OK   AtlasAudit.small_values: 16384 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+OK   AtlasAudit.dst_nonneg: 16397 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+OK   AtlasAudit.dst_le_iff: 16879 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+OK   AtlasAudit.kst_le_iff: 4378 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+OK   AtlasAudit.adm_neg: 16401 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+OK   AtlasAudit.adm_nonempty: 16386 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+OK   AtlasAudit.adm_bdd: 17367 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+OK   AtlasAudit.lower_witnesses: 17986 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+OK   AtlasAudit.main_lower: 18119 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+OK   AtlasAudit.main_lower_rpow: 18120 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+OK   AtlasAudit.upper_all: 17362 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+OK   AtlasAudit.upper_point: 17381 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+OK   AtlasAudit.main_upper: 17374 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+OK   AtlasAudit.kmax_attained: 17564 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+OK   AtlasAudit.kmax_attained_big: 18321 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+OK   AtlasAudit.seeds: 17479 constants in closure, axioms [Classical.choice, Quot.sound, propext], independence checks passed
+INFO AtlasAudit.upper_all reaches 11 IntegerComplexity modules: [IntegerComplexity.Atlas.Defect, IntegerComplexity.Atlas.Digits, IntegerComplexity.Atlas.Spec, IntegerComplexity.Atlas.Stable, IntegerComplexity.Atlas2.Bridge, IntegerComplexity.Atlas2.Exponential.Accounting, IntegerComplexity.Atlas2.Exponential.Packing, IntegerComplexity.Atlas2.Onset, IntegerComplexity.Atlas2.Width, IntegerComplexity.Basic, IntegerComplexity.PoC.Selfridge]
+INFO AtlasAudit.upper_all uses 31 named constants of older Atlas/Atlas2 modules: [IntegerComplexity.Atlas.DefectLe [IntegerComplexity.Atlas2.Onset], IntegerComplexity.Atlas.DefectLe.prod [IntegerComplexity.Atlas2.Onset], IntegerComplexity.Atlas.DefectLe.sum [IntegerComplexity.Atlas2.Onset], IntegerComplexity.Atlas.Reduced [IntegerComplexity.Atlas.Defect], IntegerComplexity.Atlas.blocks [IntegerComplexity.Atlas.Digits], IntegerComplexity.Atlas.borrow [IntegerComplexity.Atlas.Digits], IntegerComplexity.Atlas.digit [IntegerComplexity.Atlas.Digits], IntegerComplexity.Atlas.distribute [IntegerComplexity.Atlas.Defect], IntegerComplexity.Atlas.full [IntegerComplexity.Atlas.Digits], IntegerComplexity.Atlas.gains [IntegerComplexity.Atlas.Defect], IntegerComplexity.Atlas.gap [IntegerComplexity.Atlas.Defect], IntegerComplexity.Atlas.inc [IntegerComplexity.Atlas.Digits], IntegerComplexity.Atlas.len3 [IntegerComplexity.Atlas2.Width], IntegerComplexity.Atlas.len3_le_iff [IntegerComplexity.Atlas2.Width], IntegerComplexity.Atlas.len3_lower [IntegerComplexity.Atlas2.Width], IntegerComplexity.Atlas.len3_pos [IntegerComplexity.Atlas2.Width], IntegerComplexity.Atlas.len3_zero [IntegerComplexity.Atlas2.Width], IntegerComplexity.Atlas.low [IntegerComplexity.Atlas.Digits], IntegerComplexity.Atlas.lt_len3 [IntegerComplexity.Atlas2.Width], IntegerComplexity.Atlas.pow_cancel [IntegerComplexity.Atlas2.Onset], IntegerComplexity.Atlas.reduced_factor [IntegerComplexity.Atlas.Defect], IntegerComplexity.Atlas.root [IntegerComplexity.Atlas.Defect], IntegerComplexity.Atlas.s [IntegerComplexity.Atlas.Digits], IntegerComplexity.Atlas.sa [IntegerComplexity.Atlas.Digits], IntegerComplexity.Atlas.sl [IntegerComplexity.Atlas.Digits], IntegerComplexity.Atlas.sp [IntegerComplexity.Atlas.Digits], IntegerComplexity.Atlas.sum_bridge [IntegerComplexity.Atlas2.Bridge], IntegerComplexity.Atlas.sz [IntegerComplexity.Atlas.Digits], IntegerComplexity.Atlas.three_mul [IntegerComplexity.Atlas.Defect], IntegerComplexity.Atlas.tight_sum_small [IntegerComplexity.Atlas2.Bridge], IntegerComplexity.Atlas.triple [IntegerComplexity.Atlas.Digits]]
+INFO AtlasAudit.lower_witnesses reaches 22 IntegerComplexity modules: [IntegerComplexity.Atlas.Affine, IntegerComplexity.Atlas.Defect, IntegerComplexity.Atlas.Digits, IntegerComplexity.Atlas.Factors, IntegerComplexity.Atlas.Separation, IntegerComplexity.Atlas.Spec, IntegerComplexity.Atlas.Stable, IntegerComplexity.Atlas2.Cubic, IntegerComplexity.Atlas2.Exponential.Chain, IntegerComplexity.Atlas2.Exponential.Constants, IntegerComplexity.Atlas2.Exponential.Core, IntegerComplexity.Atlas2.Exponential.Family, IntegerComplexity.Atlas2.Exponential.Heads, IntegerComplexity.Atlas2.Exponential.Paper, IntegerComplexity.Atlas2.Exponential.Paths, IntegerComplexity.Atlas2.Exponential.Weight, IntegerComplexity.Atlas2.Exponential.Windows, IntegerComplexity.Atlas2.MuBound, IntegerComplexity.Atlas2.Quadratic, IntegerComplexity.Atlas2.Width, IntegerComplexity.Basic, IntegerComplexity.PoC.Selfridge]
+INFO AtlasAudit.lower_witnesses uses 92 named constants of older Atlas/Atlas2 modules
+INFO AtlasAudit.seeds reaches 22 IntegerComplexity modules: [IntegerComplexity.Atlas.Affine, IntegerComplexity.Atlas.Defect, IntegerComplexity.Atlas.Digits, IntegerComplexity.Atlas.Factors, IntegerComplexity.Atlas.Separation, IntegerComplexity.Atlas.Spec, IntegerComplexity.Atlas.Stable, IntegerComplexity.Atlas2.Cubic, IntegerComplexity.Atlas2.Exponential.Chain, IntegerComplexity.Atlas2.Exponential.Constants, IntegerComplexity.Atlas2.Exponential.Core, IntegerComplexity.Atlas2.Exponential.Family, IntegerComplexity.Atlas2.Exponential.Heads, IntegerComplexity.Atlas2.Exponential.Paper, IntegerComplexity.Atlas2.Exponential.Paths, IntegerComplexity.Atlas2.Exponential.Weight, IntegerComplexity.Atlas2.Exponential.Windows, IntegerComplexity.Atlas2.MuBound, IntegerComplexity.Atlas2.Quadratic, IntegerComplexity.Atlas2.Width, IntegerComplexity.Basic, IntegerComplexity.PoC.Selfridge]
+INFO AtlasAudit.seeds uses 92 named constants of older Atlas/Atlas2 modules
+empty kernel replay: 18585 declarations match
+
+== 6. exact axiom whitelist with the repository checker (lean-cert/scripts/AxiomCheck.lean) (t=64s)
+OK   AtlasAudit.cx_eq_C: axioms #[Classical.choice, Quot.sound, propext]
+OK   AtlasAudit.cstar_eq_star: axioms #[Classical.choice, Quot.sound, propext]
+OK   AtlasAudit.kst_eq_K: axioms #[Classical.choice, Quot.sound, propext]
+OK   AtlasAudit.dst_eq: axioms #[Classical.choice, Quot.sound, propext]
+OK   AtlasAudit.kmax_eq: axioms #[Classical.choice, Quot.sound, propext]
+OK   AtlasAudit.small_values: axioms #[Classical.choice, Quot.sound, propext]
+OK   AtlasAudit.dst_nonneg: axioms #[Classical.choice, Quot.sound, propext]
+OK   AtlasAudit.dst_le_iff: axioms #[Classical.choice, Quot.sound, propext]
+OK   AtlasAudit.kst_le_iff: axioms #[Classical.choice, Quot.sound, propext]
+OK   AtlasAudit.adm_neg: axioms #[Classical.choice, Quot.sound, propext]
+OK   AtlasAudit.adm_nonempty: axioms #[Classical.choice, Quot.sound, propext]
+OK   AtlasAudit.adm_bdd: axioms #[Classical.choice, Quot.sound, propext]
+OK   AtlasAudit.lower_witnesses: axioms #[Classical.choice, Quot.sound, propext]
+OK   AtlasAudit.main_lower: axioms #[Classical.choice, Quot.sound, propext]
+OK   AtlasAudit.main_lower_rpow: axioms #[Classical.choice, Quot.sound, propext]
+OK   AtlasAudit.upper_all: axioms #[Classical.choice, Quot.sound, propext]
+OK   AtlasAudit.upper_point: axioms #[Classical.choice, Quot.sound, propext]
+OK   AtlasAudit.main_upper: axioms #[Classical.choice, Quot.sound, propext]
+OK   AtlasAudit.kmax_attained: axioms #[Classical.choice, Quot.sound, propext]
+OK   AtlasAudit.kmax_attained_big: axioms #[Classical.choice, Quot.sound, propext]
+OK   AtlasAudit.seeds: axioms #[Classical.choice, Quot.sound, propext]
+axiom check: 21/21 OK
+
+== 7. negative checks: mutated copies of Pinned.lean must be rejected (t=76s)
+OK   mutation upper4095 rejected (exactly one error: type mismatch)
+OK   mutation lowerNoMinusOne rejected (exactly one error: type mismatch)
+OK   mutation kstPlusOne rejected (exactly one error: type mismatch)
+OK   mutation upperBase3 rejected (exactly one error: type mismatch)
+
+== 8. kernel replay of the audit modules (leanchecker) (t=84s)
+
+== ALL CHECKS PASSED (total 92s) (t=92s)
+check exit=0 92s

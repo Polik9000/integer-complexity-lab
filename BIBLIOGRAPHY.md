@@ -54,3 +54,14 @@ extraction that garbled some formulas · ○ not read yet (cited by others).
 | MittalSharma2024 | Mittal, Sharma, arXiv:2409.06232 (2024), introduction read via HTML (2026-12-24, loop T0031). | ◐ (introduction only) | States "In 1980, Stewart [30] proved an effective version" of the Senge–Straus finiteness theorem. Secondary source for the effectivity of Stewart's bound. |
 | RoettgerRen2025 | C. Roettger, X. Ren, "Ternary digits of powers of two", arXiv:2511.03861 (v1, 5 Nov 2025); abstract and HTML read 2026-12-24 (loop T0031 novelty check). | ◐ (read via fetch) | No lower bound on nonzero ternary digits or digit sums of 2^n (only Baker-type bound on zero runs after the leading digit); mentions Selfridge's ‖2^n‖ = 2n and the Altman–Zelinsky "many zeros" remark; no defect bounds. Does not overlap R-0356/R-0357. |
 | BugeaudKaneko2017 | Y. Bugeaud, H. Kaneko, "On the digital representation of smooth numbers", arXiv:1704.00432 (2017); related DOI 10.1017/S0305004117000640. Abstract and HTML v1 read 2026-12-24 (loop T0031). | ◐ (Thm 1.2 and Cor. 1.5 read in HTML v1) | Cor. 1.5: for b ≥ 2 and a finite set S of primes, every S-unit n ≥ n₀ (n₀ effectively computable) not divisible by b has more than (1−ε) log log n/log log log n nonzero base-b digits. Used in R-0357 (effective defect growth for P-units). Also restates Stewart 1980: a^n has more than log n/(2 log log n) nonzero base-b digits. |
+
+## Atlas III B source checks · 2026-12-27
+
+* Altman2018, [preprint, p. 8, Question 2.5](https://arxiv.org/pdf/1606.03635#page=8).
+  First part checked directly. It asks for the natural density of unstable numbers.
+* KonyaginOganesyan2026, [preprint, Theorem 2](https://arxiv.org/pdf/2603.20876).
+  Rechecked the statement about almost all n. LITERATURE only. No replication
+  of that proof or claim of uniformity in a growing number of shifts.
+* [Research input and scope of the comparison with Atlas II](research/atlas3-density/BASELINE.md).
+  The counting and matching proofs in III B do not require an external theorem
+  about the distribution of complexity. No priority survey is implied.
